@@ -20,7 +20,7 @@ The handle has methods. <code>file:write</code> writes like <code>io.write</code
 
 === Files on a Compy ===
 
-Compy adapts <code>io.write</code> and leaves the rest of the library as standard Lua, so the file functions take file names as the operating system understands them. The files of the open project are read and written with Compy's own <code>readFile</code>, <code>readLines</code> and <code>writeFile</code>, described on [[Console commands]]. [[Introduction to love.filesystem]] covers LÖVE's save area.
+Compy adapts <code>io.write</code> and leaves the rest of the library as standard Lua, so the file functions take file names as the operating system understands them. The files of the open project are read and written with Compy's own <code>readFile</code>, <code>readLines</code> and <code>writeFile</code>, described on [[Console commands]]. [[Read and write files]] covers LÖVE's save area.
 
 == Examples ==
 
@@ -158,9 +158,9 @@ Each name links to its entry in the Lua 5.1 manual. The entries that begin with 
 == See also ==
 
 * [[Console commands]] — <code>readFile</code>, <code>readLines</code> and <code>writeFile</code> for the files of a project
-* [[Introduction to love.filesystem]] — LÖVE's save area
+* [[Read and write files]] — LÖVE's save area
 * [[os]] — removing and renaming files, dates and times
-* [[Introduction to microbit.io]] — the pins of the micro:bit board, an unrelated module
+* [[Read and write micro:bit pins]] — the pins of the micro:bit board, an unrelated module
 
 == Sources ==
 

@@ -1,6 +1,6 @@
 The <code>compy.color</code> table is Compy's palette of 64 colors, together with the names of the colors and three functions that work on colors. Its short name is <code>pal</code>.
 
-New here? Read [[Introduction to compy.graphics and compy.fonts]].
+New here? Read [[Draw with Compy's shapes and fonts]].
 
 == The palette ==
 The colors are numbered 0 to 63. <code>pal[n]</code> is color number <code>n</code> as a table <code>{ r, g, b, a }</code> with each part from 0 to 1, ready for [[love.graphics.setColor]]:
@@ -105,8 +105,8 @@ Each name holds the number of a plain color.
 |}
 
 == See also ==
-* [[Introduction to compy.graphics and compy.fonts]]
-* [[Introduction to love.graphics]]
+* [[Draw with Compy's shapes and fonts]]
+* [[Draw shapes, text, and images]]
 * [[love.graphics.setBackgroundColor]]
 * [[compy]]
 

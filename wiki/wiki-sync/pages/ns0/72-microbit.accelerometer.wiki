@@ -5,7 +5,7 @@
 }}Support for the onboard accelerometer of micro:bit
 
 == Introduction ==
-New to this module? Read [[Introduction to microbit.accelerometer]].
+New to this module? Read [[Detect tilt and motion]].
 
 == Module ==
 === Functions ===

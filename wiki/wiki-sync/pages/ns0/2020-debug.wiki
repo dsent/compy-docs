@@ -106,7 +106,7 @@ Each name links to its entry in the Lua 5.1 manual.
 
 == See also ==
 
-* [[Introduction to Compy projects]] — <code>pause()</code> returns to the console with the program's variables kept
+* [[Create and run Compy projects]] — <code>pause()</code> returns to the console with the program's variables kept
 
 == Sources ==
 

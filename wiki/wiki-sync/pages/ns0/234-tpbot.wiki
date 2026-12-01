@@ -5,7 +5,7 @@
 }}Support for the [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/microbit-tpbot/ TPBot] robot car (a.k.a. TPBot Classic).
 
 == Introduction ==
-New to this module? Read [[Introduction to tpbot]].
+New to this module? Read [[Drive a TPBot Classic]].
 
 == Module ==
 === Functions ===

@@ -5,7 +5,7 @@
 }}Support for serial communication over the [https://en.wikipedia.org/wiki/Bluetooth_Low_Energy BLE] radio of micro:bit
 
 == Introduction ==
-New to this module? Read [[Introduction to microbit.ble.uart]].
+New to this module? Read [[Exchange text over Bluetooth]].
 
 == Module ==
 === Functions ===

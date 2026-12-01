@@ -8,17 +8,17 @@ This wiki is the manual for programming a Compy and the BBC micro:bit. It is org
 
 == Programming a Compy ==
 
-* [[Introduction to Compy projects]] and [[Console commands]] — projects, files, and running programs
+* [[Create and run Compy projects]] and [[Console commands]] — projects, files, and running programs
 * [[Lua Reference]] and [[Compy helpers]] — Lua 5.1 libraries, value types, and Compy's extra helpers
 * [[Compy Lua Reference]] — Compy's own modules: input, terminal, screen, drawing, sound, serial, and flashing a micro:bit
-* [[Introduction to micro:bit project tools]], [[Easy library]], [[shapes library]], and [[tixy]] — libraries and environments of shipped projects
-* [[Introduction to LÖVE on Compy]] and [[love]] — LÖVE 11.5 modules, callbacks, types, and bundled networking ([[lua-enet]], [[socket]])
+* [[Install firmware and run micro:bit code]], [[Easy library]], [[shapes library]], and [[tixy]] — libraries and environments of shipped projects
+* [[Run a LÖVE program on Compy]] and [[love]] — LÖVE 11.5 modules, callbacks, types, and bundled networking ([[lua-enet]], [[socket]])
 * [https://www.lua.org/manual/5.1/ Lua 5.1 Reference Manual] — the language definition, on lua.org
 * [https://love2d.org/wiki/ LÖVE Wiki] — the upstream source of the LÖVE reference pages, on love2d.org
 
 == Programming a micro:bit ==
 
-* [[Introduction to micro:bit programming]] — how Lua runs on the board: buttons, events, and time
+* [[Program a micro:bit in Lua]] — how Lua runs on the board: buttons, events, and time
 * [[Microbit-Lua Reference]] — display, sensors, sound, pins, serial, radio, Bluetooth (on Bluetooth-enabled firmware), I²C, and robots
-* [[Introduction to robot]] — driving a robot car and holding a heading
-* [[Introduction to micro:bit project tools]] — sending programs and firmware to the board from a Compy
+* [[Drive a robot and steer by compass]] — driving a robot car and holding a heading
+* [[Install firmware and run micro:bit code]] — sending programs and firmware to the board from a Compy

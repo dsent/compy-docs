@@ -1,0 +1,74 @@
+The [[tpbot2]] module drives a TPBot Edu robot car from the micro:bit that sits in the slot on its top. Use it to drive a set distance, turn by a set angle, hold a steady speed and move servos.
+
+== How it works ==
+
+The TPBot Edu is a two-wheeled car whose motors have encoders, which count how far each wheel has turned. The car measures its own movement, so you can ask for a distance in millimeters, an angle in degrees or a speed in millimeters per second. On a TPBot Classic you set only the power of each motor.
+
+The program runs on the micro:bit, and the micro:bit tells the car what to do. Load the module with <code>require("tpbot2")</code>.
+
+The calls fall into four groups:
+
+* '''Measured moves.''' [[tpbot2.run distance|tpbot2.runDistance]] drives straight for a distance in millimeters, backward for a negative number. [[tpbot2.turn]] spins the car on the spot by an angle in degrees, and <code>tpbot2.pivot</code> swings it around one wheel. <code>tpbot2.setSpeed</code> sets the speed of these moves in millimeters per second. Each call starts its move and returns, and <code>tpbot2.busy</code> returns <code>true</code> while the move is running.
+* '''Wheels.''' <code>tpbot2.speedControl</code> holds the left wheel and the right wheel each at a speed in millimeters per second; 200 to 500 is typical. [[tpbot2.set motors speed|tpbot2.setMotorsSpeed]] sets motor power as on the Classic: it accepts -255 to 255, with -100 to 100 as the recommended range. In both calls a negative number turns the wheel backward and 0 stops it.
+* '''Servos.''' <code>tpbot2.setServo</code> takes a port number, 1 to 4 for the ports S1 to S4, and a value. For a 180-degree servo the value is the angle, from 0 to 180. For a continuous servo it is the speed, and 90 stops it.
+* '''Headlights and distance sensor.''' [[tpbot2.set car light|tpbot2.setLight]] takes red, green and blue, each from 0 to 255. [[tpbot.get distance|tpbot2.getDistance]] takes no argument and returns the distance to the nearest obstacle in millimeters, or <code>nil</code> when no echo comes back.
+
+[[tpbot2.info]] tells you which car the micro:bit is sitting in. It returns <code>true</code> and <code>"TPBot Edu"</code> or <code>"TPBot Classic"</code>, or <code>false</code> when no car answers.
+
+<code>tpbot2.tuneMotorSpeed</code> makes the car tune its own motors, and <code>tpbot2.resetMotorTuning</code> clears the stored result.
+
+The TPBot Classic has its own module; see [[Drive a TPBot Classic]]. The robot words <code>move</code>, <code>turn</code>, <code>go</code>, <code>light</code> and <code>distance</code> are described in [[Drive a robot and steer by compass]].
+
+== A first program ==
+
+This program drives a square 300 millimeters on a side, turning right at each corner. Save it in a file and run it on the board with <code>exec</code>, as [[Program a micro:bit in Lua]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local tpbot2 = require("tpbot2")
+
+local function wait()
+  while tpbot2.busy() do
+    microbit.sleep(20)
+  end
+end
+
+local connected, model = tpbot2.info()
+if connected and model == "TPBot Edu" then
+  tpbot2.setSpeed(250)
+  for side = 1, 4 do
+    tpbot2.runDistance(300)
+    wait()
+    tpbot2.turn(-90)
+    wait()
+  end
+end
+</syntaxhighlight>
+
+The program first asks [[tpbot2.info]] which car is attached, and drives only a TPBot Edu. Each [[tpbot2.run distance|tpbot2.runDistance]] and [[tpbot2.turn]] call starts a move and returns, so <code>wait</code> asks <code>tpbot2.busy</code> fifty times a second, pausing with [[microbit.sleep]], until the move is over.
+
+== Things to watch for ==
+
+* '''A move runs while your program goes on.''' Starting a distance, a turn or a pivot before the last one is over cuts that one short. Wait until <code>tpbot2.busy()</code> returns <code>false</code>, or cancel with <code>tpbot2.setMotorsSpeed(0, 0)</code>.
+* '''Positive angles turn left.''' <code>tpbot2.turn(-90)</code> turns 90 degrees right, and <code>tpbot2.pivot</code> works the same way.
+* '''Never call <code>tpbot2.busy</code> on a TPBot Classic.''' It locks up the Classic until you switch the car off and on again. Ask <code>tpbot2.info</code> first when the car could be a Classic.
+* '''Leave the car alone while it tunes its motors.''' The car drives forward and backward, then turns its headlights green, and takes no commands for about 20 seconds. A <code>tpbot2.busy</code> call in that time makes it stop answering until you switch it off and on again.
+* '''Very small moves misbehave.''' A distance of 1 or 2 millimeters or a turn of 1 degree can leave the car moving until <code>tpbot2.setMotorsSpeed(0, 0)</code> stops it.
+
+== Reference ==
+
+* [[tpbot2]] — the module page, with every member
+* [[tpbot2.run distance|tpbot2.runDistance]] — drive straight for a distance
+* [[tpbot2.turn]] — spin on the spot by an angle
+* [[tpbot2.set motors speed|tpbot2.setMotorsSpeed]] — <code>tpbot2.setMotorsSpeed(left, right)</code> sets motor power, each from -255 to 255, or stops the wheels
+* [[tpbot2.info]] — find out which car is attached
+* [[microbit.sleep]] — pause the program
+* [[Drive a TPBot Classic]] — the TPBot Classic
+* [[Drive a robot and steer by compass]] — the robot words and holding a heading
+* [[Program a micro:bit in Lua]] — how programs reach the board
+
+== Sources ==
+
+'''Background.''' ELECFREAKS’ [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/microbit-tpbot-edu/products-description/ TPBot Edu hardware guide] and [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/microbit-tpbot-edu/cases-libraries/TPBot_tianpeng_case_02/ driving by distance example] explain how the car measures wheel movement. The Lua commands come from the [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/tpbot2.d.lua TPBot Edu firmware reference].
+
+[[Category:Introductions|tpbot2]]

@@ -5,7 +5,7 @@
 }}Support for serial communication, including USB serial
 
 == Introduction ==
-New to this module? Read [[Introduction to microbit.serial]].
+New to this module? Read [[Exchange serial data on a micro:bit]].
 
 == Module ==
 === Functions ===

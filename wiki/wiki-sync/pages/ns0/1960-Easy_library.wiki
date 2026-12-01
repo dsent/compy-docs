@@ -52,7 +52,7 @@ Capital and small letters count as the same in a name, so <code>hero("Mouse")</c
 * '''<code>color</code> sets the backdrop here.''' The [[shapes library]] has a word of the same name that chooses the drawing color.
 
 == See also ==
-* [[Introduction to Compy projects]]
+* [[Create and run Compy projects]]
 * [[compy.color]]
 * [[Console commands]]
 * [[shapes library]]

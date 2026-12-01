@@ -1,0 +1,1 @@
+#REDIRECT [[Install firmware and run micro:bit code]]

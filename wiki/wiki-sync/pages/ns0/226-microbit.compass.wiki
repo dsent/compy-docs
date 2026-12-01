@@ -5,7 +5,7 @@
 }}Support for the onboard magnetometer of micro:bit
 
 == Introduction ==
-New to this module? Read [[Introduction to microbit.compass]].
+New to this module? Read [[Find north and detect magnets]].
 
 == Module ==
 === Functions ===

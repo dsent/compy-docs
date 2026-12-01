@@ -23,7 +23,7 @@ end
 </source>
 
 == On a Compy ==
-A Compy runs a LÖVE program in its own way: setup code goes at the top of the file, and <code>love.load</code> is not called. Read [[Introduction to LÖVE on Compy]] before the callbacks below.
+A Compy runs a LÖVE program in its own way: setup code goes at the top of the file, and <code>love.load</code> is not called. Read [[Run a LÖVE program on Compy]] before the callbacks below.
 
 == Modules ==
 {{#ask: [[Category:Modules]] [[parent::love]] [[Concept:Current]]

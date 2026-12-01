@@ -1,6 +1,6 @@
 The <code>compy</code> table holds Compy's own modules and the functions for asking the person at the keyboard a question. Assigning to a name the table does not have, such as a misspelled callback, raises an error.
 
-New here? Read [[Introduction to Compy projects]] or [[Introduction to compy.input]].
+New here? Read [[Create and run Compy projects]] or [[Ask for text and check answers]].
 
 == Functions ==
 {| class="wikitable"
@@ -71,8 +71,8 @@ Each short name is the same function or table as its full name. They work at the
 |}
 
 == See also ==
-* [[Introduction to Compy projects]]
-* [[Introduction to compy.input]]
+* [[Create and run Compy projects]]
+* [[Ask for text and check answers]]
 * [[Console commands]]
 * [[Compy helpers]]
 

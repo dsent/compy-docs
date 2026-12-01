@@ -8,7 +8,7 @@ It is available in Compy programs, and the micro:bit board does not have it.
 
 <code>os.date(format, time)</code> turns a time into text, and without a time it uses the present moment. The format is text with codes in it: <code>%Y</code> is the year, <code>%m</code> the month, <code>%d</code> the day, <code>%H</code> the hour, <code>%M</code> the minute and <code>%S</code> the second. With the format <code>"*t"</code> it returns a table with the fields <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>min</code>, <code>sec</code>, <code>wday</code> (the day of the week), <code>yday</code> (the day of the year) and <code>isdst</code> (whether daylight saving time applies).
 
-<code>os.clock()</code> returns the processor time the program has used, in seconds. The difference between two readings tells you how long the code in between took to compute. For the time that passes in a game, such as a countdown, use [[love.timer.getTime]], which [[Introduction to love.timer]] explains.
+<code>os.clock()</code> returns the processor time the program has used, in seconds. The difference between two readings tells you how long the code in between took to compute. For the time that passes in a game, such as a countdown, use [[love.timer.getTime]], which [[Measure time and frame rate]] explains.
 
 The remaining functions, listed in the table, work on files and on the operating system. For the files of a Compy project and for ending a program, use the commands on [[Console commands]].
 
@@ -106,7 +106,7 @@ Each name links to its entry in the Lua 5.1 manual.
 
 == See also ==
 
-* [[Introduction to love.timer]] — time in a LÖVE program
+* [[Measure time and frame rate]] — time in a LÖVE program
 * [[Console commands]] — <code>stop</code>, <code>quit</code> and the commands for the files of a project
 * [[io]] — reading and writing files
 

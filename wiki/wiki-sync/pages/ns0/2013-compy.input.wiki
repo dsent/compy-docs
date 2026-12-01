@@ -2,7 +2,7 @@ The <code>compy.input</code> module controls the input field a program shows for
 
 Every key, mouse and touch event goes first to Compy's own keys (such as '''Ctrl+Q''' and '''F12'''), then to <code>compy.input.shortcuts</code>, then to <code>compy.input.hooks</code>, and last to the input field when it is showing. A shortcut or hook that returns <code>true</code> keeps the event; one that returns nothing passes it on.
 
-New here? Read [[Introduction to compy.input]].
+New here? Read [[Ask for text and check answers]].
 
 == Functions ==
 {| class="wikitable"
@@ -105,7 +105,7 @@ On '''Enter''' the field calls <code>beforesubmit</code>, checks that there is s
 |}
 
 == See also ==
-* [[Introduction to compy.input]]
+* [[Ask for text and check answers]]
 * [[compy]]
 * [[compy.key]]
 * [[compy.char]]

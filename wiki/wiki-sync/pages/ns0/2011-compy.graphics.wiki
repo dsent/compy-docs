@@ -1,6 +1,6 @@
 The <code>compy.graphics</code> table holds Compy's drawing helpers beyond [[love.graphics]]. It has no short name: <code>gfx</code> is the short name of <code>love.graphics</code>.
 
-New here? Read [[Introduction to compy.graphics and compy.fonts]].
+New here? Read [[Draw with Compy's shapes and fonts]].
 
 == Modules ==
 {| class="wikitable"
@@ -10,8 +10,8 @@ New here? Read [[Introduction to compy.graphics and compy.fonts]].
 |}
 
 == See also ==
-* [[Introduction to compy.graphics and compy.fonts]]
-* [[Introduction to love.graphics]]
+* [[Draw with Compy's shapes and fonts]]
+* [[Draw shapes, text, and images]]
 * [[compy.color]]
 * [[compy.fonts]]
 * [[compy]]

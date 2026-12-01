@@ -1,6 +1,6 @@
 The <code>robot</code> module keeps a two-wheeled robot on a compass heading; this page also lists the robot words, five short commands for driving a TPBot from the board's prompt.
 
-New to this module? Read [[Introduction to robot]].
+New to this module? Read [[Drive a robot and steer by compass]].
 
 == Functions ==
 {| class="wikitable"

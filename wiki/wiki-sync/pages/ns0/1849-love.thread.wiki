@@ -15,7 +15,7 @@ LÖVE provides a default implementation of the [[love.threaderror]] callback in 
 {{notice|If LÖVE is programmatically [[love.event.quit|restarted]], all active threads must stop their work and the main thread must [[Thread:wait|wait]] for them to finish, otherwise LOVE may fail to start again.}}
 
 == On a Compy ==
-A Compy does not call <code>love.load</code>, so the example under Examples never starts its thread as written. Put the two statements of its <code>love.load</code>, <code>thread = love.thread.newThread( threadCode )</code> and <code>thread:start( 99, 1000 )</code>, at the top of the file, after the line <code>local timer = 0</code>, and leave <code>love.load</code> out. [[Introduction to LÖVE on Compy]] explains how a Compy runs a LÖVE program.
+A Compy does not call <code>love.load</code>, so the example under Examples never starts its thread as written. Put the two statements of its <code>love.load</code>, <code>thread = love.thread.newThread( threadCode )</code> and <code>thread:start( 99, 1000 )</code>, at the top of the file, after the line <code>local timer = 0</code>, and leave <code>love.load</code> out. [[Run a LÖVE program on Compy]] explains how a Compy runs a LÖVE program.
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.thread]] [[Concept:Current]]

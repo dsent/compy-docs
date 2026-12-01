@@ -1,0 +1,61 @@
+The [[joystick]] module is for the ElecFreaks Joystick:bit V2, a handle with a stick and buttons that a micro:bit plugs into. The module makes the handle vibrate. The stick and the buttons are read through [[microbit.io]].
+
+== How it works ==
+
+The Joystick:bit V2 runs on two AAA batteries and has a power switch. Its stick, its four buttons, its buzzer and its vibration motor are each wired to pins of the micro:bit.
+
+The program runs on the micro:bit. Load the module with <code>require("joystick")</code>.
+
+* '''Vibration motor.''' [[joystick.vibrate]] makes the handle vibrate for a time in milliseconds. Without an argument it vibrates for one second. The motor is on pin P16.
+* '''Stick.''' The stick moves along two axes, X on pin P1 and Y on pin P2. [[microbit.io.getAnalogValue]] reads an axis as a number from 0 to 1023.
+* '''Buttons.''' The buttons C, D, E and F are on pins P12, P13, P14 and P15. [[microbit.io.getDigitalValue]] reads a button as 0 or 1.
+* '''Buzzer.''' The buzzer is on pin P0.
+
+[[microbit.io.getPin]] returns a pin by its number, 1 for P1 and so on.
+
+== A first program ==
+
+This program makes the handle vibrate while you push the stick away from its rest position along the X axis. Save it in a file and run it on the board with <code>exec</code>, as [[Program a micro:bit in Lua]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local io = require("microbit.io")
+local joystick = require("joystick")
+
+local stick = io.getPin(1)
+local rest = io.getAnalogValue(stick)
+
+while true do
+  local x = io.getAnalogValue(stick)
+  if math.abs(x - rest) > 200 then
+    joystick.vibrate(100)
+  end
+  microbit.sleep(100)
+end
+</syntaxhighlight>
+
+The program reads the X axis once at the start and keeps that number as the rest position. In the loop it reads the axis ten times a second. When the reading is more than 200 away from the rest position, <code>joystick.vibrate(100)</code> vibrates the handle for a tenth of a second.
+
+== Things to watch for ==
+
+* '''Leave the stick alone at the start.''' The program takes its first reading as the rest position.
+* '''The time is in milliseconds.''' <code>joystick.vibrate(500)</code> vibrates for half a second.
+* '''Find out what a button reads.''' Print the value of <code>io.getDigitalValue</code> for a button, released and then held down, before you write a test for it.
+* '''Switch the handle on.''' It runs on its own batteries.
+
+== Reference ==
+
+* [[joystick]] — the module page
+* [[joystick.vibrate]] — make the handle vibrate
+* [[microbit.io.getPin]] — get a pin by its number
+* [[microbit.io.getAnalogValue]] — read the stick
+* [[microbit.io.getDigitalValue]] — read a button
+* [[microbit.sleep]] — pause the program
+* [[Read and write micro:bit pins]] — the micro:bit's pins
+* [[Program a micro:bit in Lua]] — how programs reach the board
+
+== Sources ==
+
+'''Background.''' ELECFREAKS’ [https://wiki.elecfreaks.com/en/microbit/expansion-board/joystick-bit-v2/ Joystick:bit V2 guide] and [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/cutebot-fun-football-game-kit/cases-libraries/introduction-to-joystickbit-v2/ hardware introduction] identify the batteries, buttons, vibration motor and pins. The Lua vibration call is documented in [[joystick.vibrate]].
+
+[[Category:Introductions|joystick]]

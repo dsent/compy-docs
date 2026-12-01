@@ -1,6 +1,6 @@
 == Lua API for Compy ==
 
-Compy's own modules are available in every Compy program and at the console. New to them? Start with [[Introduction to Compy projects]] or pick a topic from [[Introductions]].
+Compy's own modules are available in every Compy program and at the console. New to them? Start with [[Create and run Compy projects]] or pick a topic from [[Introductions]].
 
 === Modules ===
 
@@ -31,16 +31,16 @@ Compy's own modules are available in every Compy program and at the console. New
 
 === Introductions ===
 
-* [[Introduction to Compy projects]]
-* [[Introduction to compy.input]]
-* [[Introduction to compy.terminal]]
-* [[Introduction to compy.screen]]
-* [[Introduction to compy.graphics and compy.fonts]]
-* [[Introduction to compy.audio]]
-* [[Introduction to compy.serial and compy.microbit]]
-* [[Introduction to micro:bit project tools]]
+* [[Create and run Compy projects]]
+* [[Ask for text and check answers]]
+* [[Print text at a row and column]]
+* [[Switch between text and graphics]]
+* [[Draw with Compy's shapes and fonts]]
+* [[Play built-in sound effects]]
+* [[Talk to a micro:bit from Compy]]
+* [[Install firmware and run micro:bit code]]
 
 === See also ===
 
-* [[Introduction to LÖVE on Compy]] — the LÖVE framework in a Compy program
+* [[Run a LÖVE program on Compy]] — the LÖVE framework in a Compy program
 * [[Lua Reference]] — the Lua libraries

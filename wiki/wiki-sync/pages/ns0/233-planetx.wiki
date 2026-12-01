@@ -5,7 +5,7 @@
 }}Support for the [https://wiki.elecfreaks.com/en/microbit/planetx-series/sensors/ PlanetX] peripherials.
 
 == Introduction ==
-New to this module? Read [[Introduction to planetx]].
+New to this module? Read [[Use PlanetX sensors and lights]].
 
 == Module ==
 === Functions ===

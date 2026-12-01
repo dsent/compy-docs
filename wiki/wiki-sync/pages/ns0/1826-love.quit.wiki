@@ -1,6 +1,6 @@
 Callback function triggered when a program ends or is stopped.
 
-On a Compy, Compy calls <code>love.quit</code> before a program ends while its variables still exist, so you can save state or finish cleanup. Unlike standalone LÖVE, Compy ignores any return value from <code>love.quit</code> and a program cannot refuse a stop. <code>love.quit</code> is skipped when top-level code fails with an error and when '''Ctrl+Esc''' closes the Compy app immediately. See [[Introduction to LÖVE on Compy]] and [[Introduction to love.event]].
+On a Compy, Compy calls <code>love.quit</code> before a program ends while its variables still exist, so you can save state or finish cleanup. Unlike standalone LÖVE, Compy ignores any return value from <code>love.quit</code> and a program cannot refuse a stop. <code>love.quit</code> is skipped when top-level code fails with an error and when '''Ctrl+Esc''' closes the Compy app immediately. See [[Run a LÖVE program on Compy]] and [[Handle events and quit a program]].
 
 == Function ==
 === Synopsis ===
@@ -31,7 +31,7 @@ end
 == See Also ==
 * [[parent::love]]
 * [[love.event.quit]]
-* [[Introduction to love.event]]
+* [[Handle events and quit a program]]
 [[Category:Callbacks]]
 {{#set:Description=Callback function triggered when a program ends or is stopped.}}
 {{#set:Subcategory=General}}

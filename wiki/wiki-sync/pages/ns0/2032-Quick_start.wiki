@@ -75,21 +75,21 @@ Press '''Ctrl+T''' to run it. Tap the space bar a few times. Each press adds fiv
 {| class="wikitable"
 ! Try this !! Start here
 |-
-| Draw shapes in color || [[Introduction to love.graphics]]
+| Draw shapes in color || [[Draw shapes, text, and images]]
 |-
-| Steer with keys or ask for a name || [[Introduction to love.keyboard]] and [[Introduction to compy.input]]
+| Steer with keys or ask for a name || [[Handle keyboard input]] and [[Ask for text and check answers]]
 |-
-| Give a game a jump sound || [[Introduction to compy.audio]]
+| Give a game a jump sound || [[Play built-in sound effects]]
 |-
-| Change text or sort a list of scores || [[Introduction to the string library]] and [[Introduction to the table library]]
+| Change text or sort a list of scores || [[Search, cut, and format strings]] and [[Build and sort lists in Lua]]
 |-
-| Save a score for the next run || [[Introduction to love.filesystem]]
+| Save a score for the next run || [[Read and write files]]
 |-
-| Light up a micro:bit || [[Introduction to micro:bit programming]]. You write the code on Compy and send it to the board. The board runs it and controls its own lights.
+| Light up a micro:bit || [[Program a micro:bit in Lua]]. You write the code on Compy and send it to the board. The board runs it and controls its own lights.
 |}
 
 == Sources ==
 
-'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/getting-started.md Getting started] covers the card and power button. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/basics.md The basics] and the [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/usage.md usage reference] describe entering and editing blocks. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/first-program.md A first program] explains when Compy calls <code>love.draw</code>. [[Introduction to love.graphics]] and [[Introduction to love.keyboard]] document the circle and key press.
+'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/getting-started.md Getting started] covers the card and power button. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/basics.md The basics] and the [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/usage.md usage reference] describe entering and editing blocks. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/first-program.md A first program] explains when Compy calls <code>love.draw</code>. [[Draw shapes, text, and images]] and [[Handle keyboard input]] document the circle and key press.
 
 [[Category:Introductions|Quick start]]

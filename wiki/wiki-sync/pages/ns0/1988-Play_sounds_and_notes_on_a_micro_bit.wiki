@@ -1,0 +1,76 @@
+The [[microbit.audio]] module plays sound through the speaker built into the micro:bit. Use it to play one of ten ready-made sounds, to set the volume, or to play notes of your own.
+
+== How it works ==
+
+The micro:bit has a speaker on the board, so a program can make sound with nothing plugged in. The module offers three things:
+
+* '''Ready-made sounds.''' [[microbit.audio.express]] plays a sound that you choose by name: <code>"giggle"</code>, <code>"happy"</code>, <code>"hello"</code>, <code>"mysterious"</code>, <code>"sad"</code>, <code>"slide"</code>, <code>"soaring"</code>, <code>"spring"</code>, <code>"twinkle"</code> or <code>"yawn"</code>. The call starts the sound and returns at once, and the sound plays while the program carries on.
+* '''Volume.''' [[microbit.audio.setVolume]] sets how loud the speaker is, from 0 (silent) to 255 (loudest). [[microbit.audio.getVolume]] returns the current setting.
+* '''Notes.''' [[microbit.audio.getAudioPin]] returns a pin handle that stands for the speaker. The functions of [[microbit.io]] that switch a pin on and off many times a second make a tone on it, and how fast they switch sets the pitch.
+
+The program runs on the micro:bit. Load the module with <code>require("microbit.audio")</code>.
+
+== A first program ==
+
+This program sets the volume and plays two sounds, two seconds apart. Save it in a file and run it on the board with <code>exec</code>, as [[Program a micro:bit in Lua]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local audio = require("microbit.audio")
+
+audio.setVolume(120)
+audio.express("hello")
+microbit.sleep(2000)
+audio.express("giggle")
+</syntaxhighlight>
+
+<code>audio.express("hello")</code> returns as soon as the sound has started, so the program waits with [[microbit.sleep]] before it starts the second sound. Change the names to hear the other eight.
+
+== Playing notes ==
+
+This program plays the notes C, E and G one after another.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local audio = require("microbit.audio")
+local io = require("microbit.io")
+
+local speaker = audio.getAudioPin()
+
+local function tone(hertz, ms)
+  io.setAnalogPeriodUs(speaker, math.floor(1000000 / hertz))
+  io.setAnalogValue(speaker, 512)
+  microbit.sleep(ms)
+  io.setAnalogValue(speaker, 0)
+end
+
+tone(262, 300)
+tone(330, 300)
+tone(392, 300)
+</syntaxhighlight>
+
+The pitch of a note is its frequency in hertz, the number of times the speaker moves back and forth in a second. [[microbit.io.setAnalogPeriodUs]] takes the time of one such movement in microseconds, which is 1,000,000 divided by the frequency. [[microbit.io.setAnalogValue]] switches the tone on with 512, the middle of its range, and off with 0. The function <code>tone</code> does all of this for one note and holds it for <code>ms</code> milliseconds.
+
+== Things to watch for ==
+
+* '''A sound plays in the background.''' <code>express</code> returns before the sound is over. Pause with <code>microbit.sleep</code> when the program should wait for it.
+* '''A wrong name makes no sound.''' <code>express</code> ignores a name it does not know and reports no error. Check the spelling; every name is in lowercase.
+* '''The volume stops at 255.''' <code>setVolume</code> returns <code>false</code> for a number outside 0 to 255 and leaves the volume as it was.
+* '''A tone plays until you switch it off.''' Set the speaker pin back to 0 with <code>setAnalogValue</code> when the note is over.
+
+== Reference ==
+
+* [[microbit.audio]] — the module page, with every member
+* [[microbit.audio.express]] — play a ready-made sound
+* [[microbit.audio.setVolume]], [[microbit.audio.getVolume]] — set and read the volume
+* [[microbit.audio.getAudioPin]] — get the pin handle of the speaker
+* [[microbit.io.setAnalogPeriodUs]], [[microbit.io.setAnalogValue]] — set the pitch of a tone and switch it on and off
+* [[microbit.sleep]] — pause the program
+* [[Read and write micro:bit pins]] — pins and pin handles
+* [[Program a micro:bit in Lua]] — how programs reach the board
+
+== Sources ==
+
+'''Background.''' The [https://microbit-micropython.readthedocs.io/en/v2-docs/audio.html micro:bit MicroPython V2 audio guide] describes the board’s speaker and built-in expressive sounds. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/microbit-audio.d.lua Lua audio reference] and [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/microbit-io.d.lua pin reference] define the Lua calls used to play sounds and tones.
+
+[[Category:Introductions|microbit.audio]]

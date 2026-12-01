@@ -1,7 +1,7 @@
 Provides access to information about the user's system.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.system]].
+New to this module? Read [[Read device information]].
 
 == Functions ==
 {{#ask: [[Category:Functions]] [[parent::love.system]] [[Concept:Current]]

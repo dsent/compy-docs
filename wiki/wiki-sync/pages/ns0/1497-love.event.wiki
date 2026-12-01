@@ -1,9 +1,9 @@
 Manages events, like keypresses.
 
-On a Compy, Compy owns the event loop and forwards the supported keyboard, pointer, and touch callbacks listed in [[Introduction to LÖVE on Compy]] (not all desktop LÖVE events). Custom handlers added to <code>love.handlers</code> are not called. See [[Introduction to love.event]] for how events and quitting work on a Compy.
+On a Compy, Compy owns the event loop and forwards the supported keyboard, pointer, and touch callbacks listed in [[Run a LÖVE program on Compy]] (not all desktop LÖVE events). Custom handlers added to <code>love.handlers</code> are not called. See [[Handle events and quit a program]] for how events and quitting work on a Compy.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.event]].
+New to this module? Read [[Handle events and quit a program]].
 
 == Functions ==
 {{#ask: [[Category:Functions]] [[parent::love.event]] [[Concept:Current]]

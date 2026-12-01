@@ -5,7 +5,7 @@
 }}Support for the [https://wiki.elecfreaks.com/en/microbit/planetx-series/expansion-board/nezha-v2 Nezha Pro] breakout board
 
 == Introduction ==
-New to this module? Read [[Introduction to nezha2]].
+New to this module? Read [[Control Nezha Pro smart motors]].
 
 == Module ==
 === Functions ===

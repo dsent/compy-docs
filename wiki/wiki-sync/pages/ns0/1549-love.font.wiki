@@ -1,7 +1,7 @@
 Allows you to work with fonts.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.font]].
+New to this module? Read [[Choose a font and measure text]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.font]] [[Concept:Current]]

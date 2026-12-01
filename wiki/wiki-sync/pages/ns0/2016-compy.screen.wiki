@@ -1,6 +1,6 @@
 The <code>compy.screen</code> table chooses what the screen shows: the console text, the program's picture, or both at once. It also shows a notice above the status line.
 
-New here? Read [[Introduction to compy.screen]].
+New here? Read [[Switch between text and graphics]].
 
 == Functions ==
 {| class="wikitable"
@@ -14,7 +14,7 @@ New here? Read [[Introduction to compy.screen]].
 |}
 
 == See also ==
-* [[Introduction to compy.screen]]
+* [[Switch between text and graphics]]
 * [[compy.terminal]]
 * [[love.graphics]]
 * [[Console commands]]

@@ -1,6 +1,6 @@
 Sends text to a micro:bit plugged into the Compy over USB and receives what the board sends back (shorthand <code>serial</code>).
 
-New here? Read [[Introduction to compy.serial and compy.microbit]].
+New here? Read [[Talk to a micro:bit from Compy]].
 
 == Functions ==
 {| class="wikitable"

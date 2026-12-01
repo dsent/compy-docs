@@ -1,6 +1,6 @@
 The <code>compy.fonts</code> table holds the file paths of the four fonts built into a Compy. Give one to [[love.graphics.newFont]] with a size in pixels, as in <code>gfx.newFont(compy.fonts.mono, 32)</code>.
 
-New here? Read [[Introduction to compy.graphics and compy.fonts]].
+New here? Read [[Draw with Compy's shapes and fonts]].
 
 == Values ==
 {| class="wikitable"
@@ -16,8 +16,8 @@ New here? Read [[Introduction to compy.graphics and compy.fonts]].
 |}
 
 == See also ==
-* [[Introduction to compy.graphics and compy.fonts]]
-* [[Introduction to love.font]]
+* [[Draw with Compy's shapes and fonts]]
+* [[Choose a font and measure text]]
 * [[love.graphics.setFont]]
 * [[compy]]
 

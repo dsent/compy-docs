@@ -1,6 +1,6 @@
 Reads and writes Intel HEX firmware files, and reads and replaces the Lua script inside a micro:bit firmware file. The library comes with the <code>microbit</code> project and loads with <code>local hex = require("hex")</code>.
 
-New here? Read [[Introduction to micro:bit project tools]].
+New here? Read [[Install firmware and run micro:bit code]].
 
 == Functions ==
 

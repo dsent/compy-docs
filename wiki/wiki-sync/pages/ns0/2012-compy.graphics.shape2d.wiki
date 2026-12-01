@@ -1,6 +1,6 @@
 The <code>compy.graphics.shape2d</code> table fills and strokes shapes made of straight lines and curves, drawing them with [[love.graphics]] in the current color. It also holds the functions that work on the points of such a shape.
 
-New here? Read [[Introduction to compy.graphics and compy.fonts]].
+New here? Read [[Draw with Compy's shapes and fonts]].
 
 == Paths ==
 A <code>path</code> is a list of commands. Each command is a table.
@@ -41,7 +41,7 @@ The fill and stroke functions work out the points of a path table the first time
 |}
 
 == See also ==
-* [[Introduction to compy.graphics and compy.fonts]]
+* [[Draw with Compy's shapes and fonts]]
 * [[compy.graphics]]
 * [[love.graphics.setColor]]
 * [[love.graphics.setLineWidth]]

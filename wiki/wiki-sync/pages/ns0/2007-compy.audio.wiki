@@ -1,6 +1,6 @@
 The <code>compy.audio</code> table holds 32 ready-made sounds, one function for each. A call plays its sound from the beginning; when that sound is still playing, it starts over.
 
-New here? Read [[Introduction to compy.audio]].
+New here? Read [[Play built-in sound effects]].
 
 == Functions ==
 {| class="wikitable"
@@ -72,9 +72,9 @@ New here? Read [[Introduction to compy.audio]].
 |}
 
 == See also ==
-* [[Introduction to compy.audio]]
+* [[Play built-in sound effects]]
 * [[love.audio]]
-* [[Introduction to love.audio and love.sound]]
+* [[Play sounds and music]]
 * [[compy]]
 
 == Sources ==

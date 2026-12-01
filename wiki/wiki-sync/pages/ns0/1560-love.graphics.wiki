@@ -14,7 +14,7 @@ Because of how the coordinate system is set up, with an origin in the upper left
 Many of the functions are used to manipulate the ''graphics coordinate system'', which is essentially the way coordinates are mapped to the display. You can change the position, scale, and even change rotation in this way.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.graphics]].
+New to this module? Read [[Draw shapes, text, and images]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.graphics]] [[Concept:Current]]

@@ -5,7 +5,7 @@
 }}Basic micro:bit-specific functionality
 
 == Introduction ==
-New to this module? Read [[Introduction to micro:bit programming]].
+New to this module? Read [[Program a micro:bit in Lua]].
 
 == Module ==
 === Functions ===

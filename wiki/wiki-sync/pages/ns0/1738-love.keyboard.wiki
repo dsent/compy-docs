@@ -1,7 +1,7 @@
 Provides an interface to the user's keyboard.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.keyboard]].
+New to this module? Read [[Handle keyboard input]].
 
 == Functions ==
 {{#ask: [[Category:Functions]] [[parent::love.keyboard]] [[Concept:Current]]

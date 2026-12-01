@@ -5,7 +5,7 @@
 }}Support for direct control of the I/O pins on micro:bit
 
 == Introduction ==
-New to this module? Read [[Introduction to microbit.io]].
+New to this module? Read [[Read and write micro:bit pins]].
 
 == Module ==
 === Functions ===

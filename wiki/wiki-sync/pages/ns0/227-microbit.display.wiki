@@ -28,7 +28,7 @@ The [[microbit.display]] module provides a driver for a general purpose matrix d
 
 == Using the Display ==
 
-When using Lua on the micro:bit (see [[Introduction to micro:bit programming]]), the display is automatically set up, and ready for you to use. Use any or all of the functions listed in the API section below to create effects on the LED display. Here are a few examples to get you started though!
+When using Lua on the micro:bit (see [[Program a micro:bit in Lua]]), the display is automatically set up, and ready for you to use. Use any or all of the functions listed in the API section below to create effects on the LED display. Here are a few examples to get you started though!
 
 === Scrolling Text ===
 

@@ -1,7 +1,7 @@
 Provides an interface to decode encoded image data.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.image]].
+New to this module? Read [[Read and change image pixels]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.image]] [[Concept:Current]]

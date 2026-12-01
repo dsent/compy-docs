@@ -1,6 +1,6 @@
 The <code>compy.terminal</code> table moves the cursor on the console's grid of text and switches the echo of typed console lines on and off. Its shorthand is <code>tty</code>.
 
-New here? Read [[Introduction to compy.terminal]].
+New here? Read [[Print text at a row and column]].
 
 == Functions ==
 {| class="wikitable"
@@ -12,7 +12,7 @@ New here? Read [[Introduction to compy.terminal]].
 |}
 
 == See also ==
-* [[Introduction to compy.terminal]]
+* [[Print text at a row and column]]
 * [[Console commands]]
 * [[compy.screen]]
 * [[compy]]

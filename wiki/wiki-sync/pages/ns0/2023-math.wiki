@@ -8,7 +8,7 @@ It is available in Compy programs and on the micro:bit board. In a Compy program
 
 '''Angles.''' Every function that takes or returns an angle works in radians. A full turn is <code>2 * math.pi</code> radians, so a half turn is <code>math.pi</code>. <code>math.rad</code> converts degrees to radians and <code>math.deg</code> converts back. For an angle, <code>math.cos</code> and <code>math.sin</code> give the x part and the y part of one step in that direction. <code>math.atan2(y, x)</code> goes the other way: it returns the angle of the direction from <code>(0, 0)</code> to <code>(x, y)</code>.
 
-'''Random numbers.''' <code>math.random()</code> returns a number from 0 up to, but never reaching, 1. <code>math.random(m)</code> returns a whole number from 1 through <code>m</code>, and <code>math.random(m, n)</code> one from <code>m</code> through <code>n</code>. The numbers are calculated from a starting value called the ''seed'', and the same seed gives the same numbers in the same order. <code>math.randomseed</code> sets the seed. In a LÖVE program on a Compy, prefer [[love.math.random]], which takes the same arguments and needs no seed; see [[Introduction to love.math]].
+'''Random numbers.''' <code>math.random()</code> returns a number from 0 up to, but never reaching, 1. <code>math.random(m)</code> returns a whole number from 1 through <code>m</code>, and <code>math.random(m, n)</code> one from <code>m</code> through <code>n</code>. The numbers are calculated from a starting value called the ''seed'', and the same seed gives the same numbers in the same order. <code>math.randomseed</code> sets the seed. In a LÖVE program on a Compy, prefer [[love.math.random]], which takes the same arguments and needs no seed; see [[Generate random numbers and noise]].
 
 == Examples ==
 
@@ -164,7 +164,7 @@ Each name links to its entry in the Lua 5.1 manual.
 
 == See also ==
 
-* [[Introduction to love.math]] — LÖVE's random numbers and other number helpers
+* [[Generate random numbers and noise]] — LÖVE's random numbers and other number helpers
 * [[love.math.random]] — random numbers that need no seed
 * [[Compy helpers]] — Compy's additions to <code>math</code>, <code>string</code> and <code>table</code>
 

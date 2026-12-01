@@ -2,7 +2,7 @@ This module is responsible for decoding sound files.
 It can't play the sounds, see [[love.audio]] for that.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.audio and love.sound]].
+New to this module? Read [[Play sounds and music]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.sound]] [[Concept:Current]]

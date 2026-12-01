@@ -1,0 +1,94 @@
+Compy adds three things to the drawing functions of [[love.graphics]]: a palette of named colors in [[compy.color]], four built-in fonts in [[compy.fonts]], and functions that draw shapes with curved edges in [[compy.graphics]]. They work together with the drawing calls that [[Draw shapes, text, and images]] describes. The examples here use <code>gfx</code>, the short name of <code>love.graphics</code>.
+
+== How it works ==
+
+=== The palette ===
+
+[[compy.color]], or <code>pal</code> for short, holds 64 colors numbered 0 to 63. Each color name holds a number: <code>pal.red</code> is 2 and <code>pal.yellow</code> is 6. To get the color itself, look the number up in the table. <code>pal[pal.red]</code> is a table with red, green, blue and opacity, each from 0 to 1, which is the form [[love.graphics.setColor]] takes:
+
+<syntaxhighlight lang="lua">
+gfx.setColor(pal[pal.green + pal.bright])
+gfx.circle("fill", 200, 150, 40)
+</syntaxhighlight>
+
+Every color comes in a plain form and a bright form. The name alone gives the plain one, and adding <code>pal.bright</code>, which is 8, gives the bright one. <code>pal[pal.red]</code> is a deep red and <code>pal[pal.red + pal.bright]</code> is a vivid red.
+
+There are 32 names, from <code>black</code>, <code>red</code> and <code>white</code> to <code>orange</code>, <code>turquoise</code> and <code>lavender</code>. The [[compy.color]] page lists them all.
+
+<code>pal.withAlpha(color, alpha)</code> returns a copy of a color with the opacity you give, from 0 to 1. <code>pal.withAlpha(pal[pal.white + pal.bright], 0.5)</code> is white at half opacity.
+
+=== Fonts ===
+
+[[compy.fonts]] holds the file paths of the four fonts built into a Compy: <code>mono</code>, <code>retro</code> (a pixel font), <code>sans</code> and <code>serif</code>. Give one to [[love.graphics.newFont]] together with a size in pixels and keep the [[Font]] it returns. Choose that font with [[love.graphics.setFont]] before you draw text with [[love.graphics.print]]. [[Choose a font and measure text]] says more about fonts.
+
+=== Paths ===
+
+[[compy.graphics]] has one part, [[compy.graphics.shape2d]], which draws shapes made of straight lines and curves. You describe a shape as a path: a list of commands, each a small table.
+
+* <code>{ "M", x, y }</code> starts the shape at a point.
+* <code>{ "L", x, y }</code> adds a straight line to a point.
+* <code>{ "C", cx1, cy1, cx2, cy2, x, y }</code> adds a curve to the point <code>(x, y)</code>. The two points before it are control points that bend the curve toward them.
+* <code>{ "Z" }</code> closes the shape with a line back to the starting point.
+
+Four functions draw a path in the current color. <code>bezierStroke</code> draws it as a line. The other three fill it, and you choose the one that fits the shape: <code>convexFill</code> for a shape without dents, <code>concaveFill</code> for a shape with dents, such as a star, and <code>selfxFill</code> for a shape whose edges cross, such as a bow tie. <code>convexFill</code> on a shape with dents can color the wrong area. The [[compy.graphics.shape2d]] page describes every function.
+
+== A first program ==
+
+This program draws a yellow curved arch with a white outline and a word in the pixel font.
+
+<syntaxhighlight lang="lua">
+local shape2d = compy.graphics.shape2d
+local font = gfx.newFont(compy.fonts.retro, 24)
+
+local arch = {}
+arch[1] = { "M", 120, 220 }
+arch[2] = { "C", 170, 60, 290, 60, 340, 220 }
+arch[3] = { "Z" }
+
+gfx.setBackgroundColor(pal[pal.blue])
+
+local function drawLabel()
+  gfx.setColor(pal[pal.black])
+  gfx.setFont(font)
+  gfx.print("COMPY", 170, 155)
+end
+
+function love.draw()
+  gfx.setColor(pal[pal.yellow + pal.bright])
+  shape2d.convexFill(arch)
+  gfx.setColor(pal[pal.white + pal.bright])
+  gfx.setLineWidth(4)
+  shape2d.bezierStroke(arch)
+  drawLabel()
+end
+</syntaxhighlight>
+
+The font and the path are made once, at the top of the file, and [[love.draw]] uses them in every frame. The path is filled in one command to a line, which keeps the lines short. A palette color also works as the background color. The arch has no dents, so <code>convexFill</code> fills it and <code>bezierStroke</code> outlines the same path at width 4. Each <code>gfx.setColor</code> call applies to the drawing calls below it, the path functions included.
+
+== Things to watch for ==
+
+* '''A color name is a number.''' <code>gfx.setColor(pal.red)</code> passes the number 2. Write <code>pal[pal.red]</code> to pass the color.
+* '''The name alone is the darker form.''' <code>pal[pal.white]</code> is a light gray. Pure white is <code>pal[pal.white + pal.bright]</code>.
+* '''Make a font once.''' Every call of <code>love.graphics.newFont</code> makes a new font. Call it at the top of the file, and inside <code>love.draw</code> only choose the font.
+* '''A path is worked out once.''' The fill and stroke functions remember the points of a path table the first time they draw it. Changing the numbers inside that table later changes nothing on the screen. Make a new table for a new shape.
+
+== Reference ==
+
+* [[compy.graphics]] — Compy's drawing helpers
+* [[compy.graphics.shape2d]] — every function for filling and stroking paths
+* [[compy.fonts]] — the four built-in fonts
+* [[compy.color]] — the palette, every color name and the color functions
+* [[love.graphics.setColor]] — set the drawing color
+* [[love.graphics.setBackgroundColor]] — set the color the picture is cleared to
+* [[love.graphics.newFont]] — make a font from a file
+* [[love.graphics.setFont]] — choose the font for text
+* [[love.graphics.print]] — draw text
+* [[love.graphics.setLineWidth]] — set how wide lines are drawn
+* [[Draw shapes, text, and images]] — shapes, colors and the drawing callbacks
+* [[Choose a font and measure text]] — loading and measuring fonts
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-graphics.d.lua Compy graphics reference], [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-color.d.lua palette reference] and [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua built-in font reference] describe the paths, colors and font choices used in this introduction.
+
+[[Category:Introductions|compy.graphics]]

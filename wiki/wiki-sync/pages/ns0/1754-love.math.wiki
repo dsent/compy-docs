@@ -1,7 +1,7 @@
 Provides system-independent mathematical functions.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.math]].
+New to this module? Read [[Generate random numbers and noise]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.math]] [[Concept:Current]]

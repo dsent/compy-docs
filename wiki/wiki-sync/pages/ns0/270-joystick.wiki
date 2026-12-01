@@ -5,7 +5,7 @@
 }}Support for the [https://wiki.elecfreaks.com/en/microbit/expansion-board/joystick-bit-v2/ Joystick:bit] game controller
 
 == Introduction ==
-New to this module? Read [[Introduction to joystick]].
+New to this module? Read [[Use the Joystick:bit controller]].
 
 == Module ==
 === Functions ===

@@ -94,8 +94,8 @@ For the bright form, eight palette numbers higher, put <code>"bright "</code> in
 
 == See also ==
 * [[compy.color]]
-* [[Introduction to love.graphics]]
-* [[Introduction to Compy projects]]
+* [[Draw shapes, text, and images]]
+* [[Create and run Compy projects]]
 * [[Easy library]]
 * [[Console commands]]
 

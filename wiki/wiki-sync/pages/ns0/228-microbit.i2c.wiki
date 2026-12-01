@@ -5,7 +5,7 @@
 }}Support for i2c peripherials
 
 == Introduction ==
-New to this module? Read [[Introduction to microbit.i2c]].
+New to this module? Read [[Talk to I²C accessories]].
 
 == Module ==
 === Functions ===

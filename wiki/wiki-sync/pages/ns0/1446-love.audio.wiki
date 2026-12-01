@@ -1,7 +1,7 @@
 Provides of audio interface for playback/recording sound.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.audio and love.sound]].
+New to this module? Read [[Play sounds and music]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.audio]] [[Concept:Current]]

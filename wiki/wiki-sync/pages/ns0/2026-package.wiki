@@ -14,7 +14,7 @@ A module runs once. <code>require</code> stores the returned value in the table 
 
 <code>require("score")</code> loads <code>score.lua</code> from the open project. The name is written without <code>.lua</code>. The libraries that come with Compy load the same way. <code>dofile("score.lua")</code> runs a file of the open project and takes the whole file name.
 
-When a program stops, Compy removes the modules that the program loaded from <code>package.loaded</code>, so every run loads them again from their files. [[Introduction to Compy projects]] shows how to add a second file to a project.
+When a program stops, Compy removes the modules that the program loaded from <code>package.loaded</code>, so every run loads them again from their files. [[Create and run Compy projects]] shows how to add a second file to a project.
 
 === On the micro:bit board ===
 
@@ -73,7 +73,7 @@ The line is printed three times. The first <code>require</code> runs the file, t
 
 === Modules on the board ===
 
-Save this in a file and run it on the board with <code>exec</code>, as [[Introduction to micro:bit programming]] shows.
+Save this in a file and run it on the board with <code>exec</code>, as [[Program a micro:bit in Lua]] shows.
 
 <syntaxhighlight lang="lua">
 local microbit = require("microbit")
@@ -132,8 +132,8 @@ Each name links to its entry in the Lua 5.1 manual. <code>require</code> and <co
 == See also ==
 
 * [[require]] — the wiki page of the function, with the places LÖVE searches
-* [[Introduction to Compy projects]] — files, projects and running a program
-* [[Introduction to micro:bit programming]] — running a file on the board
+* [[Create and run Compy projects]] — files, projects and running a program
+* [[Program a micro:bit in Lua]] — running a file on the board
 
 == Sources ==
 

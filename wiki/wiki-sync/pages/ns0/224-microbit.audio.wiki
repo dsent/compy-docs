@@ -5,7 +5,7 @@
 }}Support for the onboard speaker of micro:bit and similar devices
 
 == Introduction ==
-New to this module? Read [[Introduction to microbit.audio]].
+New to this module? Read [[Play sounds and notes on a micro:bit]].
 
 == Module ==
 === Functions ===

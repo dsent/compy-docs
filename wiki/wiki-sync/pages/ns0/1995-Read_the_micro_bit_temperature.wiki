@@ -1,0 +1,47 @@
+The [[microbit.thermometer]] module reads the temperature sensor inside the micro:bit's processor. Use it to watch the board warm up and cool down, or to get a rough idea of how warm the room is.
+
+== How it works ==
+
+The sensor sits inside the processor, the chip that runs your program, and it measures the temperature of that chip. [[microbit.thermometer.getTemperature]] returns the reading in whole degrees Celsius.
+
+A working chip makes heat of its own. While the board does little, the reading stays close to the temperature of the air around it. On a busy board it has been seen 4 to 5 degrees higher.
+
+The program runs on the micro:bit. Load the module with <code>require("microbit.thermometer")</code>.
+
+== A first program ==
+
+This program reads the temperature every two seconds and scrolls it across the display. Save it in a file and run it on the board with <code>exec</code>, as [[Program a micro:bit in Lua]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local thermometer = require("microbit.thermometer")
+local display = require("microbit.display")
+
+while true do
+  local degrees = thermometer.getTemperature()
+  display.scroll(tostring(degrees) .. "C")
+  microbit.sleep(2000)
+end
+</syntaxhighlight>
+
+<code>getTemperature</code> returns a number such as 24. <code>tostring</code> turns it into text and <code>..</code> adds the letter C, so [[microbit.display.scroll]] shows <code>24C</code>. [[microbit.sleep]] then pauses the program for 2000 milliseconds before the next reading.
+
+== Things to watch for ==
+
+* '''The reading is the chip's temperature.''' It is close to the room's while the board does little, and it climbs when the program keeps the board busy. For a better room temperature, compare the reading with a room thermometer and subtract the difference in your program.
+* '''Whole degrees only.''' A change of less than one degree does not show in the reading.
+* '''Load the module before you use it.''' <code>microbit.thermometer</code> exists only after <code>require("microbit.thermometer")</code> has run, at the board's prompt too.
+
+== Reference ==
+
+* [[microbit.thermometer]] — the module page
+* [[microbit.thermometer.getTemperature]] — read the temperature of the processor
+* [[microbit.display.scroll]] — scroll text across the display
+* [[microbit.sleep]] — pause the program
+* [[Program a micro:bit in Lua]] — how programs reach the board
+
+== Sources ==
+
+'''Background.''' Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/thermometer/ thermometer guide] explains how the chip temperature relates to room temperature. The Lua reading is documented in [[microbit.thermometer.getTemperature]].
+
+[[Category:Introductions|microbit.thermometer]]

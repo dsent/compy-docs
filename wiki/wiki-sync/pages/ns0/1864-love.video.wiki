@@ -3,7 +3,7 @@ This module is responsible for decoding, controlling, and streaming video files.
 It can't draw the videos, see [[love.graphics.newVideo]] and [[Video]] objects for that.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.video]].
+New to this module? Read [[Play video clips]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.video]]

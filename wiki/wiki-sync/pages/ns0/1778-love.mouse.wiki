@@ -1,7 +1,7 @@
 Provides an interface to the user's mouse.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.mouse]].
+New to this module? Read [[Handle mouse input]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.mouse]] [[Concept:Current]]

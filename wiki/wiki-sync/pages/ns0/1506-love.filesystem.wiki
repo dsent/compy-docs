@@ -49,7 +49,7 @@ Note: '''All''' paths are relative to the .love archive and save directory. (exc
 It is recommended to set your game's identity first in standalone LÖVE's <code>conf.lua</code>, or call [[love.filesystem.setIdentity]] in your program.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.filesystem]].
+New to this module? Read [[Read and write files]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.filesystem]] [[Concept:Current]]

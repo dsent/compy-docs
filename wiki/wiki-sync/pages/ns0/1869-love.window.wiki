@@ -1,7 +1,7 @@
 Provides an interface for modifying and retrieving information about the program's window.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.window]].
+New to this module? Read [[Read window and display settings]].
 
 == Functions ==
 {{#ask: [[Category:Functions]] [[parent::love.window]] [[Concept:Current]]

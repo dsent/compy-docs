@@ -1,6 +1,6 @@
 Console commands for a micro:bit plugged into the Compy: they run Lua files on the board, restart it, and build and send its firmware. They load with <code>require("tools")</code> in the <code>microbit</code> project.
 
-New here? Read [[Introduction to micro:bit project tools]].
+New here? Read [[Install firmware and run micro:bit code]].
 
 == Functions ==
 {| class="wikitable"
@@ -26,7 +26,7 @@ New here? Read [[Introduction to micro:bit project tools]].
 == See also ==
 * [[hex]], the library the firmware commands use
 * [[compy.serial]] and [[compy.microbit]], which the tools are built on
-* [[Introduction to micro:bit programming]]
+* [[Program a micro:bit in Lua]]
 * [[Console commands]]
 
 == Sources ==

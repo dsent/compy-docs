@@ -12,7 +12,7 @@ print(string.usub(word, 2, 4))  -- afé
 print(string.charAt(word, -1))  -- é
 </syntaxhighlight>
 
-The other text helpers cut and tidy strings. <code>string.split</code> and <code>string.startsWith</code> read their second argument as a Lua pattern, in which characters such as <code>.</code> and <code>-</code> have a special meaning. Put <code>%</code> in front of such a character to mean the character itself, as in <code>string.split("a.b.c", "%.")</code>. [[Introduction to the string library]] explains patterns.
+The other text helpers cut and tidy strings. <code>string.split</code> and <code>string.startsWith</code> read their second argument as a Lua pattern, in which characters such as <code>.</code> and <code>-</code> have a special meaning. Put <code>%</code> in front of such a character to mean the character itself, as in <code>string.split("a.b.c", "%.")</code>. [[Search, cut, and format strings]] explains patterns.
 
 {| class="wikitable"
 ! Name !! What it does
@@ -40,7 +40,7 @@ The other text helpers cut and tidy strings. <code>string.split</code> and <code
 
 These functions join Lua's [[table]] library. <code>table.deleteByValue</code> changes the table you give it. The others leave it as it was, and those that return a table return a new one.
 
-<code>table.imap</code>, <code>table.filterArray</code>, <code>table.slice</code> and <code>table.minBy</code> work on a list, a table with the keys 1, 2, 3 and so on, and go through it in order. <code>table.keys</code>, <code>table.map</code>, <code>table.find</code>, <code>table.findBy</code>, <code>table.findByV</code> and <code>table.isMember</code> look at every key of any table, in the order of <code>pairs</code> that [[Introduction to the table library]] describes.
+<code>table.imap</code>, <code>table.filterArray</code>, <code>table.slice</code> and <code>table.minBy</code> work on a list, a table with the keys 1, 2, 3 and so on, and go through it in order. <code>table.keys</code>, <code>table.map</code>, <code>table.find</code>, <code>table.findBy</code>, <code>table.findByV</code> and <code>table.isMember</code> look at every key of any table, in the order of <code>pairs</code> that [[Build and sort lists in Lua]] describes.
 
 <syntaxhighlight lang="lua">
 local scores = { 12, 5, 19, 8 }
@@ -106,7 +106,7 @@ One more helper, <code>hypot</code>, exists in the <code>tixy</code> example pro
 
 == Checking input ==
 
-Three global functions work with the input field of [[compy.input]]. A highlighter colors the text in the field, and a validator decides on '''Enter''' whether the text is accepted. [[Introduction to compy.input]] shows both at work.
+Three global functions work with the input field of [[compy.input]]. A highlighter colors the text in the field, and a validator decides on '''Enter''' whether the text is accepted. [[Ask for text and check answers]] shows both at work.
 
 <code>luaHighlighter</code> is a highlighter for Lua code. Give it as the <code>highlighter</code> setting of <code>compy.input.show</code> or <code>compy.input.configure</code>, or as the second argument of <code>compy.ask</code>. <code>luaSyntaxValidator</code> is a validator that accepts Lua code without syntax errors. This field uses both:
 
@@ -131,9 +131,9 @@ compy.input.show({
 |}
 
 == See also ==
-* [[Introduction to compy.input]]
-* [[Introduction to the string library]]
-* [[Introduction to the table library]]
+* [[Ask for text and check answers]]
+* [[Search, cut, and format strings]]
+* [[Build and sort lists in Lua]]
 * [[compy.char]]
 * [[compy.input]]
 * [[math]]

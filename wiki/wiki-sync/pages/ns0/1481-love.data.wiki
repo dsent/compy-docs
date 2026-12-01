@@ -1,7 +1,7 @@
 Provides functionality for creating and transforming data.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.data]].
+New to this module? Read [[Pack, encode, and compress data]].
 
 == Types ==
 {{#ask: [[Category:Types]] [[parent::love.data]]

@@ -1,6 +1,6 @@
 The console commands are the global functions for working with projects, files and running programs. You can type them at the console or call them from a program. A few, such as <code>run</code> and <code>quit</code>, answer differently at the console than inside a running program; their rows say how. <code>prj</code> is a shorthand for <code>project</code>.
 
-New here? Read [[Introduction to Compy projects]].
+New here? Read [[Create and run Compy projects]].
 
 == Projects ==
 {| class="wikitable"
@@ -83,7 +83,7 @@ New here? Read [[Introduction to Compy projects]].
 |}
 
 == See also ==
-* [[Introduction to Compy projects]]
+* [[Create and run Compy projects]]
 * [[compy]]
 * [[compy.terminal]]
 * [[compy.screen]]

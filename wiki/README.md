@@ -15,16 +15,14 @@ Edit the wikitext directly. Keep explanations, examples, images, tables, and
 source credits as authored content. Structured API templates provide the
 separate contract information.
 
-Capture a snapshot with `wiki-reference fetch`, reconcile local and wiki
-edits with `wiki-sync reimport`, and publish with `wiki-sync-publish`, which
-reads back each saved change. The [synchronization guide][sync] documents
-these steps. There is no single command that performs this whole sequence.
-If a page or upload you plan to publish has changed on the wiki, reimport a
-fresh snapshot and reconcile the differences before publishing it.
+Synchronization preserves the authored wiki source and checks the saved
+content after each update. If an article or upload you plan to publish has
+changed on the wiki, import the new version and reconcile the differences
+first. The [synchronization guide][sync] documents the workflow.
 
-The [reference builder][book], `wiki-reference build-editions`, generates
-both books from the captured wiki. It reads `Module index` for the hierarchy
-and `Compy Docs:Reference build profile` for the scope.
+The [reference books][book] are generated from a wiki capture. `Module index`
+sets their chapter hierarchy, and `Compy Docs:Reference build profile`
+records their scope.
 
 [sync]: https://git.baldvin.net/educationmatters/compy-project/src/branch/main/src/wiki-sync/README.md
 [book]: https://git.baldvin.net/educationmatters/compy-project/src/branch/main/src/wiki-reference/README.md

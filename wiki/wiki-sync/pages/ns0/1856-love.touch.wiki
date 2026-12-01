@@ -1,7 +1,7 @@
 Provides an interface to touch-screen presses.
 
 == Introduction ==
-New to this module? Read [[Introduction to love.touch]].
+New to this module? Read [[Track fingers on a touchscreen]].
 
 == Functions ==
 {{#ask: [[Category:Functions]] [[parent::love.touch]]
