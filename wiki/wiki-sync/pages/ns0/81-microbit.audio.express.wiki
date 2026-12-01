@@ -1,0 +1,36 @@
+Plays the specified sound expression asynchronously.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.audio.express
+|arity=1
+|p1=expression
+|t1=string
+|o1=required
+|returns=none
+}}
+=== Arguments ===
+* `expression` — A string. Built-in expressions:
+** giggle
+** happy
+** hello
+** mysterious
+** sad
+** slide
+** soaring
+** spring
+** twinkle
+** yawn
+
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.audio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

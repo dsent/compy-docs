@@ -1,0 +1,146 @@
+Compy adds helper functions to Lua's own [[string]], [[table]] and [[math]] libraries, and three global functions that check and color the text in an input field. They are ready at the console and in every program, with no <code>require</code>.
+
+== Text ==
+
+Lua stores a string as bytes, and <code>#s</code> and <code>string.sub</code> count bytes. English letters, digits and common punctuation marks take one byte each, but a character such as <code>é</code>, <code>я</code> or an emoji takes two to four, so on such text the byte count is too high and <code>string.sub</code> can cut a character in two. <code>string.ulen</code>, <code>string.usub</code> and <code>string.charAt</code> count characters. For more tools of this kind, Compy has the [[utf8]] library ready without <code>require</code>.
+
+<syntaxhighlight lang="lua">
+local word = "café"
+print(#word)                    -- 5, the bytes
+print(string.ulen(word))        -- 4, the characters
+print(string.usub(word, 2, 4))  -- afé
+print(string.charAt(word, -1))  -- é
+</syntaxhighlight>
+
+The other text helpers cut and tidy strings. <code>string.split</code> and <code>string.startsWith</code> read their second argument as a Lua pattern, in which characters such as <code>.</code> and <code>-</code> have a special meaning. Put <code>%</code> in front of such a character to mean the character itself, as in <code>string.split("a.b.c", "%.")</code>. [[Search, cut, and format strings]] explains patterns.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>string.lines(s)</code> || Splits text at every line break and returns a table of the lines. <code>s</code> is a string or a table of strings.
+|-
+| <code>string.ulen([s])</code> || Returns the number of characters in <code>s</code>. Returns <code>0</code> when <code>s</code> is <code>nil</code> or <code>false</code>, and <code>nil</code> with a byte position when <code>s</code> is not valid UTF-8.
+|-
+| <code>string.usub(s[, i[, j]])</code> || Returns the characters of <code>s</code> from position <code>i</code> to position <code>j</code>. Negative positions count from the end. Without <code>i</code> and <code>j</code> it runs from the first character to the last.
+|-
+| <code>string.forAll(s, f)</code> || Calls <code>f</code> with each character of <code>s</code> in turn, for example one of the tests in [[compy.char]]. Returns <code>true</code> when <code>f</code> accepts every character, or <code>false</code> and the position of the first character it refuses.
+|-
+| <code>string.split(str[, delimiter])</code> || Cuts <code>str</code> at every match of the pattern <code>delimiter</code> and returns a table of the pieces. Without <code>delimiter</code> it cuts at each space.
+|-
+| <code>string.trim([s])</code> || Returns <code>s</code> without the spaces and other blank characters at its start and end. Returns <code>""</code> when <code>s</code> is <code>nil</code> or <code>false</code>.
+|-
+| <code>string.startsWith(s, sub)</code> || Returns <code>true</code> when <code>s</code> begins with the pattern <code>sub</code>.
+|-
+| <code>string.charAt(s, i)</code> || Returns the character at position <code>i</code> of <code>s</code>, or <code>""</code> when there is none. Negative positions count from the end.
+|-
+| <code>string.wrapWords(s, width)</code> || Breaks <code>s</code> between words into lines of at most <code>width</code> characters and returns a table of the lines. A word longer than <code>width</code> gets a line of its own.
+|}
+
+== Tables ==
+
+These functions join Lua's [[table]] library. <code>table.deleteByValue</code> changes the table you give it. The others leave it as it was, and those that return a table return a new one.
+
+<code>table.imap</code>, <code>table.filterArray</code>, <code>table.slice</code> and <code>table.minBy</code> work on a list, a table with the keys 1, 2, 3 and so on, and go through it in order. <code>table.keys</code>, <code>table.map</code>, <code>table.find</code>, <code>table.findBy</code>, <code>table.findByV</code> and <code>table.isMember</code> look at every key of any table, in the order of <code>pairs</code> that [[Build and sort lists in Lua]] describes.
+
+<syntaxhighlight lang="lua">
+local scores = { 12, 5, 19, 8 }
+local high = table.filterArray(scores, function(n)
+  return n >= 10
+end)
+print(#high, table.find(scores, 19), table.isMember(scores, 7))
+</syntaxhighlight>
+
+<code>high</code> is a new list, <code>{ 12, 19 }</code>, so its length is 2. <code>table.find</code> returns 3, the position of 19 in <code>scores</code>, and <code>table.isMember</code> returns <code>false</code>.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>table.keys(t)</code> || Returns a list of all the keys of <code>t</code>.
+|-
+| <code>table.clone(obj[, seen[, omit]])</code> || Returns a deep copy of <code>obj</code>, in which the tables inside it are copies too. <code>seen</code> is for the function's own bookkeeping: leave it out, or pass <code>nil</code> when you give <code>omit</code>, a table such as <code>{ cache = true }</code> that names top-level keys to leave out.
+|-
+| <code>table.map(t, f)</code> || Returns a new table with the same keys, in which each value <code>v</code> is replaced by <code>f(v)</code>.
+|-
+| <code>table.imap(t, f)</code> || Returns a new list in which the item <code>v</code> at position <code>i</code> is replaced by <code>f(v, i)</code>.
+|-
+| <code>table.filterArray(t, pred)</code> || Returns a new list of the items of <code>t</code> for which <code>pred(v)</code> is true.
+|-
+| <code>table.find(t, e)</code> || Returns the key under which the value <code>e</code> is stored in <code>t</code>, or <code>nil</code> when it is not there.
+|-
+| <code>table.findBy(t, pred)</code> || Returns the key of the first value for which <code>pred(v)</code> is true, or <code>nil</code> when there is none.
+|-
+| <code>table.findByV(t, pred)</code> || Returns the first value for which <code>pred(v)</code> is true, or <code>nil</code> when there is none.
+|-
+| <code>table.isMember(t, e)</code> || Returns <code>true</code> when <code>e</code> is one of the values in <code>t</code>, and <code>false</code> otherwise.
+|-
+| <code>table.deleteByValue(t, e)</code> || Removes the value <code>e</code> from the list <code>t</code> and returns <code>true</code>, or returns <code>false</code> when <code>e</code> is not in it.
+|-
+| <code>table.slice(t[, first[, last[, step]]])</code> || Returns a new list of the items of <code>t</code> from position <code>first</code> to position <code>last</code>, <code>step</code> positions apart. Without them it starts at 1, ends at the last item and takes every item.
+|-
+| <code>table.fill(n, f)</code> || Returns a list of <code>n</code> items, calling <code>f()</code> once for each.
+|-
+| <code>table.minBy(t, select)</code> || Returns the item of the list <code>t</code> for which <code>select(item)</code> is smallest. The list must hold at least one item.
+|-
+| <code>table.pack(...)</code> || Returns a table that holds all the arguments, with their number in the field <code>n</code>.
+|}
+
+== Numbers ==
+
+<code>math.intDiv</code> divides and drops the fraction. It turns a position in pixels into a cell of a grid.
+
+<syntaxhighlight lang="lua">
+local cellSize = 32
+local column = math.intDiv(135, cellSize)  -- 4
+local row = math.intDiv(70, cellSize)      -- 2
+</syntaxhighlight>
+
+One more helper, <code>hypot</code>, exists in the <code>tixy</code> example project only, where <code>require("mathlib")</code> defines it. In a tixy expression, <code>hypot(x - 7.5, y - 7.5)</code> is the distance from the dot at <code>(x, y)</code> to <code>(7.5, 7.5)</code>.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>math.intDiv(x, y)</code> || Returns <code>x / y</code> with the fraction dropped. Returns <code>0</code> when the result is not a number, as in <code>math.intDiv(0, 0)</code>.
+|-
+| <code>hypot(a, b)</code> || In the <code>tixy</code> project only. Returns the length of the diagonal of a rectangle with the sides <code>a</code> and <code>b</code>, <code>math.sqrt(a ^ 2 + b ^ 2)</code>.
+|}
+
+== Checking input ==
+
+Three global functions work with the input field of [[compy.input]]. A highlighter colors the text in the field, and a validator decides on '''Enter''' whether the text is accepted. [[Ask for text and check answers]] shows both at work.
+
+<code>luaHighlighter</code> is a highlighter for Lua code. Give it as the <code>highlighter</code> setting of <code>compy.input.show</code> or <code>compy.input.configure</code>, or as the second argument of <code>compy.ask</code>. <code>luaSyntaxValidator</code> is a validator that accepts Lua code without syntax errors. This field uses both:
+
+<syntaxhighlight lang="lua">
+compy.input.show({
+  prompt = "Lua:",
+  highlighter = luaHighlighter,
+  validator = luaSyntaxValidator,
+})
+</syntaxhighlight>
+
+<code>lineValidators</code> builds a validator from a line filter, a function of your own that checks one line. The filter returns <code>true</code> for a good line, or <code>false</code> and a message, or <code>false</code>, a message and the column where the problem starts. <code>lineValidators</code> runs the filter on every line and adds the line number to each problem.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>luaHighlighter(lines)</code> || Takes a table of lines of Lua code and returns, for each line, a table of [[compy.color]] numbers from 0 to 63 that color its characters.
+|-
+| <code>luaSyntaxValidator(lines)</code> || Takes a table of lines and returns <code>true</code> when they are Lua code without syntax errors. Otherwise it returns <code>false</code> and a list of one error, a table with the message <code>msg</code>, the column <code>c</code> and the line <code>l</code>.
+|-
+| <code>lineValidators(filters)</code> || Takes one line filter or a table of line filters and returns a validator that runs every filter on every line.
+|}
+
+== See also ==
+* [[Ask for text and check answers]]
+* [[Search, cut, and format strings]]
+* [[Build and sort lists in Lua]]
+* [[compy.char]]
+* [[compy.input]]
+* [[math]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/helpers.d.lua Compy helper reference] defines the extra string, table, number and input functions described here.
+
+[[Category:Compy]]
+[[Category:Introductions|compy helpers]]

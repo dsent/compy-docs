@@ -1,0 +1,63 @@
+Draws a rectangle.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.rectangle( mode, x, y, width, height, rx, ry, segments )
+</source>
+=== Arguments ===
+{{param|DrawMode|mode|How to draw the rectangle.}}
+{{param|number|x|The position of top-left corner along the x-axis.}}
+{{param|number|y|The position of top-left corner along the y-axis.}}
+{{param|number|width|Width of the rectangle.}}
+{{param|number|height|Height of the rectangle.}}
+{{param|number|rx (nil)|The x-axis radius of each round corner. Cannot be greater than half the rectangle's width.}}
+{{param|number|ry (rx)|The y-axis radius of each round corner. Cannot be greater than half the rectangle's height.}}
+{{param|number|segments (nil)|The number of segments used for drawing the round corners. A default amount will be chosen if no number is given.}}
+=== Returns ===
+Nothing.
+
+== Notes ==
+Custom shaders which use texture coordinates will not work correctly with love.graphics.rectangle (or other shape-drawing functions), since primitive shapes don't have UV texture coordinates associated with the shape's vertex positions.
+
+== Examples == 
+
+=== Draw a rectangle at 20,50 with a size of 60x120 ===
+<source lang="lua">
+function love.draw()
+	love.graphics.rectangle("fill", 20,50, 60,120)
+end
+</source>
+
+=== Draw a rotated rectangle ===
+<source lang="lua">
+function drawRotatedRectangle(mode, x, y, width, height, angle)
+	-- We cannot rotate the rectangle directly, but we
+	-- can move and rotate the coordinate system.
+	love.graphics.push()
+	love.graphics.translate(x, y)
+	love.graphics.rotate(angle)
+	love.graphics.rectangle(mode, 0, 0, width, height) -- origin in the top left corner
+--	love.graphics.rectangle(mode, -width/2, -height/2, width, height) -- origin in the middle
+	love.graphics.pop()
+end
+
+local angle = 0
+function love.update(dt)
+	angle = angle + dt * 1 -- Rotate at one radian per second.
+end
+
+function love.draw()
+	drawRotatedRectangle("fill", 150,150, 100,60, angle)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.polygon]]
+* [[love.graphics.draw]]
+[[Category:Functions]]
+[[Sub-Category::Drawing| ]]
+{{#set:Description=Draws a rectangle.}}
+{{#set:Since=032}}
+{{#set:PrettySince=0.3.2}}
+{{#set:Since=100}}

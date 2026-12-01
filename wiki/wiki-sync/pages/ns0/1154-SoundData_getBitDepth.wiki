@@ -1,0 +1,16 @@
+Returns the number of bits per sample.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+bitdepth = SoundData:getBitDepth( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|bitdepth|Either 8, or 16.}}
+== See Also ==
+* [[parent::SoundData]]
+[[Category:Functions]]
+{{#set:Description=Returns the number of bits per sample.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

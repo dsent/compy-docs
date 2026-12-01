@@ -1,0 +1,97 @@
+The console commands are the global functions for working with projects, files and running programs. You can type them at the console or call them from a program. A few, such as <code>run</code> and <code>quit</code>, answer differently at the console than inside a running program; their rows say how. <code>prj</code> is a shorthand for <code>project</code>.
+
+New here? Read [[Create and run Compy projects]].
+
+== Projects ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>projects()</code> || Returns a table with the name of every project.
+|-
+| <code>ps()</code> || Prints the name of every project, one per line.
+|-
+| <code>project()</code> || Prints and returns the name of the open project, leaving a running or paused program as it is.
+|-
+| <code>project(name)</code> || Opens the project <code>name</code>, or creates it with a starter <code>main.lua</code> and <code>README.md</code> when no project has that name. Ends the console line or callback that called it. A refused name prints the reason and returns <code>false</code> and a message.
+|-
+| <code>prj([name])</code> || Another name for <code>project</code>.
+|-
+| <code>clone(old, new)</code> || Copies the project <code>old</code> to a new project named <code>new</code>.
+|}
+
+== Files ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>files()</code> || Returns a table with the names of the files and folders in the open project.
+|-
+| <code>fs()</code> || Prints the names of the files and folders in the open project, one per line.
+|-
+| <code>edit([name])</code> || Opens a file of the open project in the editor: <code>main.lua</code> when no name is given, a new file when the name is new. Stops a program that is paused or still alive behind the console, and then ends the line that called it.
+|-
+| <code>tidy([name])</code> || Lays out a file the way the editor does: <code>main.lua</code> when no name is given. Returns <code>true</code> when the file is tidy and <code>false</code> when it could not be formatted.
+|-
+| <code>readFile(name[, quiet])</code> || Returns the whole file as one string, or <code>nil</code> when it cannot be read. Pass <code>true</code> as <code>quiet</code> to keep it from printing a message in that case.
+|-
+| <code>readLines(name)</code> || Returns the file as a table of lines, or <code>nil</code> when it cannot be read.
+|-
+| <code>writeFile(name, content)</code> || Writes <code>content</code>, a string or a table of lines, to the file, replacing what was there.
+|}
+
+== Running programs ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>run([name[, entry]])</code> || Runs the open project, or the existing project <code>name</code>, from <code>main.lua</code> or from the file <code>entry</code>. The run starts with no variables from the run before and a blank picture. Called by a running program, it replaces that program. Typed at the console while a program is running or paused, it prints a refusal. A successful call ends the console line or callback that called it.
+|-
+| <code>stop()</code> || Stops the program, after calling its [[love.quit]], and returns to the console with the project still open. Ends the console line or callback that called it.
+|-
+| <code>pause([msg])</code> || Pauses the program and returns to the console, keeping the program's variables and picture for <code>continue()</code>. Prints <code>msg</code> when one is given.
+|-
+| <code>continue()</code> || Carries on with a paused program.
+|-
+| <code>reset()</code> || Stops any program and clears its variables, the sounds playing, the picture and the console text, leaving the files unchanged. Ends the console line or callback that called it.
+|-
+| <code>quit()</code> || Asks Compy to quit, through [[love.event.quit]]. <code>love.quit</code> is called first for a live program. A running program that updates or draws, shows an input field, or set a mouse or touch handler as it started is then stopped, and the console returns. A paused program, a program that only waits with key hooks, shortcuts or serial handlers, and an idle console close the Compy app instead. <code>stop()</code> always returns to the console.
+|-
+| <code>appVer()</code> || Prints the version of the Compy app.
+|}
+
+== Lua loading and output ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>require(modname)</code> || Loads the file <code>modname.lua</code> from the open project, or a library that comes with Compy, and returns its value. See [[require]].
+|-
+| <code>dofile(name)</code> || Runs a file of the open project and returns what the file returns.
+|-
+| <code>loadfile([name[, mode[, env]]])</code> || Compiles a file of the open project and returns it as a function, or <code>nil</code> and a message when that fails.
+|-
+| <code>loadstring(text[, chunkname])</code> || Compiles Lua code from a string and returns it as a function, or <code>nil</code> and a message on a syntax error.
+|-
+| <code>load(chunk[, chunkname[, mode[, env]]])</code> || Compiles Lua code from a string, or from a function that supplies it piece by piece, and returns it as a function, or <code>nil</code> and a message when that fails.
+|-
+| <code>eval(s)</code> || Works out the Lua expression in the string <code>s</code> and returns its first value.
+|-
+| <code>print(...)</code> || Writes its arguments to the console as one line, separated by tabs.
+|-
+| <code>printList(items)</code> || Prints each element of the list <code>items</code> on its own line.
+|-
+| <code>io.write(...)</code> || Writes strings or numbers to the console at the cursor, without starting a new line.
+|-
+| <code>cls()</code> || Clears the console screen and moves the cursor to the top left.
+|}
+
+== See also ==
+* [[Create and run Compy projects]]
+* [[compy]]
+* [[compy.terminal]]
+* [[compy.screen]]
+* [[package]]
+* [[io]]
+
+== Sources ==
+
+'''Background.''' The Compy references for [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/console.d.lua console commands], [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/console-listing.d.lua project listings] and [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/lua-adapted.d.lua Lua loading and output] define the commands in these tables.
+
+[[Category:Compy]]

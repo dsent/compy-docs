@@ -1,0 +1,17 @@
+Gets the window icon.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+imagedata = love.window.getIcon( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|ImageData|imagedata|The window icon imagedata, or nil if no icon has been set with [[love.window.setIcon]].}}
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.setIcon]]
+[[Category:Functions]]
+{{#set:Description=Gets the window icon.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

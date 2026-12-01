@@ -1,0 +1,15 @@
+Returns the [[File|file]] size.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+size = File:getSize( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|size|The file size in bytes.}}
+== See Also ==
+* [[parent::File]]
+[[Category:Functions]]
+{{#set:Description=Returns the [[File|file]] size.}}
+{{#set:Since=000}}

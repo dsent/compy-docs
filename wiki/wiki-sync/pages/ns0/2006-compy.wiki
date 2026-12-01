@@ -1,0 +1,84 @@
+The <code>compy</code> table holds Compy's own modules and the functions for asking the person at the keyboard a question. Assigning to a name the table does not have, such as a misspelled callback, raises an error.
+
+New here? Read [[Create and run Compy projects]] or [[Ask for text and check answers]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.ask([prompt[, highlighter[, text[, cursor]]]])</code> || Shows an input field and asks one question. The answer arrives in <code>compy.answered</code>. <code>prompt</code> is the label of the field, <code>highlighter</code> a function that colors the text, <code>text</code> the text the field starts with, and <code>cursor</code> the starting cursor position as <code>{ line, col }</code>. Raises an error when the program already has a [[love.keypressed]] or a <code>compy.input.hooks.keypressed</code>.
+|-
+| <code>compy.unask()</code> || Takes back an open question: hides the input field without calling <code>compy.answered</code>.
+|}
+
+== Callbacks ==
+Assign a function to each of these names; Compy calls it.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.answered(answer)</code> || Called when a question from <code>compy.ask</code> ends. <code>answer</code> is the typed text after '''Enter''', with lines joined by <code>"\n"</code>, or <code>nil</code> after '''Esc'''. It may call <code>compy.ask</code> again.
+|-
+| <code>compy.askkey(key, scancode, isrepeat)</code> || Called while a question is open for each key press that is not typing: keys that produce no text, and combinations with '''Ctrl''' or '''Alt'''. A modifier key pressed alone is not reported. Return <code>true</code> to keep the key from the input field.
+|}
+
+== Modules ==
+{| class="wikitable"
+! Module !! What it is for
+|-
+| [[compy.audio]] || Ready-made sound effects.
+|-
+| [[compy.char]] || Tests for a single character: letter, digit, space and so on.
+|-
+| [[compy.color]] || The palette of 64 colors and the color names (shorthand <code>pal</code>).
+|-
+| [[compy.fonts]] || The built-in fonts, for [[love.graphics.newFont]].
+|-
+| [[compy.graphics]] || Drawing helpers beyond [[love.graphics]]; holds [[compy.graphics.shape2d]].
+|-
+| [[compy.input]] || The input field, and your own handlers for keys, mouse and touch.
+|-
+| [[compy.key]] || Reading the keyboard and naming key combinations (shorthand <code>kbd</code>).
+|-
+| [[compy.microbit]] || Detecting a micro:bit and flashing firmware to it (shorthand <code>ubit</code>).
+|-
+| [[compy.screen]] || What the screen shows: the console text, the picture or both, and a notice above the status line.
+|-
+| [[compy.serial]] || Talking to a connected micro:bit over USB (shorthand <code>serial</code>).
+|-
+| [[compy.terminal]] || The console's text cursor and echo (shorthand <code>tty</code>).
+|}
+
+== Shorthands ==
+Each short name is the same function or table as its full name. They work at the console and in a program.
+
+{| class="wikitable"
+! Short name !! Full name
+|-
+| <code>prj</code> || <code>project</code> (see [[Console commands]])
+|-
+| <code>tty</code> || [[compy.terminal]]
+|-
+| <code>gfx</code> || [[love.graphics]]
+|-
+| <code>kbd</code> || [[compy.key]]
+|-
+| <code>pal</code> || [[compy.color]]
+|-
+| <code>ubit</code> || [[compy.microbit]]
+|-
+| <code>serial</code> || [[compy.serial]]
+|}
+
+== See also ==
+* [[Create and run Compy projects]]
+* [[Ask for text and check answers]]
+* [[Console commands]]
+* [[Compy helpers]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua Compy namespace reference] defines the question functions. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/package.lua Compy API index] lists the module references and shorthands.
+
+[[Category:Modules]]
+[[Category:Compy]]

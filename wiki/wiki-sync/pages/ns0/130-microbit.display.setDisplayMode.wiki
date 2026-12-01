@@ -1,0 +1,26 @@
+Set Display Mode.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.setDisplayMode
+|arity=1
+|p1=mode
+|t1=number
+|o1=required
+|s1=number
+|returns=none
+}}
+=== Arguments ===
+* `mode` — A Lua number.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

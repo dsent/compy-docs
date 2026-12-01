@@ -1,0 +1,6 @@
+<includeonly>
+|style="padding: 1px 5px 1px 5px; background-color: #ffffff; vertical-align: top;"|{{#if: {{{6|}}} |{{#if: {{{7|}}} |[[{{{6}}}|{{{7}}}]] |{{{1}}}}} |{{{1}}}}}||style="padding: 1px 5px 1px 5px; background-color: #ffffff; vertical-align: top;"|{{{2}}}||{{#if: {{{3|}}}|style="padding: 1px 5px 1px 5px; background-color: #f8fff8; vertical-align: top;"|style="padding: 1px 5px 1px 5px; background-color: #ffffff; vertical-align: top;"}}|{{#if: {{{3|}}}|[[File:Add.png|frameless|link=|alt=Added since]] {{{3}}}}} ||{{#if: {{{4|}}}|style="padding: 1px 5px 1px 5px; background-color: #fff8f8; vertical-align: top;"|style="padding: 1px 5px 1px 5px; background-color: #ffffff; vertical-align: top;"}}|{{#if: {{{4|}}}|[[File:Remove.png|frameless|link=|alt=Removed in]] {{{4}}}|{{#if: {{{5|}}}|[[File:Deprecate.png|frameless|link=|alt=Deprecated in]] {{{5}}}}}}}
+|-
+</includeonly><noinclude>
+{{documentation}}
+</noinclude>

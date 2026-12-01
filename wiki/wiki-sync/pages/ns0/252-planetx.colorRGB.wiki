@@ -1,0 +1,22 @@
+Reads the red, green, blue and clear light measured by a PlanetX color sensor (such as [https://wiki.elecfreaks.com/en/microbit/sensor/planet-x-sensors/Plant_X_EF05006/ EF05006]).
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=planetx
+|kind=function
+|name=planetx.colorRGB
+|arity=0
+|returns=number,number,number,number
+}}
+=== Returns ===
+Four numbers: red, green, blue and clear light, as measured. An error is raised if no sensor answers.
+
+== See Also ==
+* [[Package::planetx]]
+* [[planetx.color]]
+* [[planetx.colorHSV]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

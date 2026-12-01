@@ -1,0 +1,8 @@
+= Upcoming Compy API: documentation preview =
+
+Two function pages absent from the development wiki, reproduced from the reviewed repository API reference. These are proposed API documents, not a claim that every installed firmware supports this interface.
+
+* [[Upcoming API preview/a9adb784466e4d30ac8cfee3e759ba42/microbit.display.busy|microbit.display.busy]]
+* [[Upcoming API preview/a9adb784466e4d30ac8cfee3e759ba42/microbit.version|microbit.version]]
+
+The complete structured-template migration and revised PDF are separate work in progress. Existing wiki articles are unchanged.

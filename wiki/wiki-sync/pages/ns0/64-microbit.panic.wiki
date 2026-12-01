@@ -1,0 +1,25 @@
+Enters the micro:bit panic handler with the specified status code.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.panic
+|arity=1
+|p1=statusCode
+|t1=integer
+|o1=required
+|returns=never
+}}
+=== Arguments ===
+One integer argument, `statusCode`.
+=== Returns ===
+Does not return normally.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

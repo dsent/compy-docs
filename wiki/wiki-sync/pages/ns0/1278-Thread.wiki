@@ -1,0 +1,33 @@
+A Thread is a chunk of code that can run in parallel with other threads. Data can be sent between different threads with [[Channel]] objects.
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Thread]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Thread||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.thread]]
+[[Category:Types]]
+{{#set:Description=A Thread represents a thread.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

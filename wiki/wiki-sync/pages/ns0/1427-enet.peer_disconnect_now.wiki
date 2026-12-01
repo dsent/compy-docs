@@ -1,0 +1,14 @@
+Force immediate disconnection from [[enet.peer | peer]]. Foreign [[enet.peer | peer]] not guaranteed to receive disconnect notification.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+peer:disconnect_now(data)
+</source>
+=== Arguments ===
+{{param|number|data|Optional integer value to be associated with the disconnect.}}
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::lua-enet]]
+* [[enet.peer]]

@@ -1,0 +1,18 @@
+Creates a new copy of current decoder.
+
+The new decoder will start decoding from the beginning of the audio stream.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+decoder = Decoder:clone( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Decoder|decoder|New copy of the decoder.}}
+== See Also ==
+* [[parent::Decoder]]
+[[Category:Functions]]
+{{#set:Description=Create new copy of existing decoder.}}
+{{#set:Since=113}}
+{{#set:PrettySince=11.3}}

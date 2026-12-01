@@ -1,0 +1,11 @@
+<div style="width:280px;background-color:#e5f1fa;float:left;padding:3px;">
+ <div style="width: 280px; height:200px;">
+  <div style="text-align:center;">
+[[{{{8|File:NoThumb.png}}}|center|274x200px|link={{{2|NoPage}}}]]
+  </div>
+ </div>
+ <div style="padding-top:2px;">
+  <div style="white-space: nowrap;overflow: hidden;text-overflow:ellipsis;"><!-- gamename -->{{{1|[[Name]]}}} <span style="font-size: xx-small;color:grey;">(<!-- version -->{{{4|Unknown}}}, <!-- genre -->{{{7|Unknown}}}, <!-- status -->{{{5|Unknown}}})</span></div>
+  <div style="font-size: xx-small;white-space: nowrap;overflow: hidden;text-overflow:ellipsis;"><!-- author -->{{{6|Unknown}}} <span style="color:grey;">- <!-- description -->{{{3|No description}}}</span></div>
+ </div>
+</div>

@@ -1,0 +1,7 @@
+A string is a chain of characters, such as this text.
+
+Strings are defined by enclosing a portion of text using either single or double quotes:
+
+<source lang="lua">greeting = "Hello World"
+farewell = 'Goodbye'</source>
+[[Category:Lua]]

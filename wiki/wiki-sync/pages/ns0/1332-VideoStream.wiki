@@ -1,0 +1,36 @@
+An object which decodes, streams, and controls [[Video]]s.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::VideoStream]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::VideoStream||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Supertypes ==
+* [[parent::Object]]
+
+== See Also ==
+* [[parent::love.video]]
+* [[Video]]
+[[Category:Types]]
+{{#set:Description=An object which decodes, streams, and controls [[Video]]s.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

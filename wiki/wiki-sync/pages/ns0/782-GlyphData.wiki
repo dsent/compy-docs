@@ -1,0 +1,33 @@
+A GlyphData represents a drawable symbol of a font Rasterizer.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::GlyphData]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::GlyphData||Data||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Data]]
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.font]]
+[[Category:Types]]
+{{#set:Description=A GlyphData represents a drawable symbol of a font.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

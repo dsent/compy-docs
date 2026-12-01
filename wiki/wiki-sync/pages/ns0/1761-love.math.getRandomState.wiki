@@ -1,0 +1,22 @@
+Gets the current state of the random number generator. This returns an opaque implementation-dependent string which is only useful for later use with [[love.math.setRandomState]] or [[RandomGenerator:setState]].
+
+This is different from [[love.math.getRandomSeed]] in that getRandomState gets the random number generator's current state, whereas getRandomSeed gets the previously set seed number.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+state = love.math.getRandomState( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|state|The current state of the random number generator, represented as a string.}}
+== Notes ==
+The value of the state string does not depend on the current operating system.
+== See Also ==
+* [[parent::love.math]]
+* [[love.math.setRandomState]]
+[[Category:Functions]]
+{{#set:Description=Gets the current state of the random number generator.}}
+{{#set:Since=091}}
+{{#set:PrettySince=0.9.1}}

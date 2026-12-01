@@ -1,0 +1,2 @@
+Comparison between wrap modes.
+Tile taken from Dungeon Crawl Stone Soup([[http://code.google.com/p/crawl-tiles/downloads/list]])

@@ -1,0 +1,23 @@
+Sets whether the Source should loop.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Source:setLooping( loop )
+</source>
+=== Arguments ===
+{{param|boolean|loop|True if the source should loop, false otherwise.}}
+=== Returns ===
+Nothing.
+== Examples ==
+<source lang="lua">
+music = love.audio.newSource("music_loop.wav", "stream")
+
+music:setLooping(true)
+music:play()
+-- Music will now play forever, until stopped or paused.
+</source>
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Sets whether the Source should loop.}}
+{{#set:Since=000}}

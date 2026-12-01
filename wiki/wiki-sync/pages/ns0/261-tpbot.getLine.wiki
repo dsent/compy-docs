@@ -1,0 +1,33 @@
+{{Compy API v1
+|surface=tpbot2
+|kind=function
+|name=tpbot2.getLine
+|display=none
+|arity=?
+|returns=?
+|note=Listed as a TPBot2 function; the shared article gives a TPBot call form.
+}}Reads the TPBot's two line sensors.
+ 
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.getLine
+|arity=0
+|returns=number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number from 0 to 3: 1 when a line is under the left sensor, 2 under the right one, 3 under both, 0 under neither.
+ 
+== See Also ==
+* [[Package::tpbot]]
+* [[Package::tpbot2]]
+* [[tpbot2.getLine]]
+* [[tpbot.watchLine]]
+ 
+[[Category:Functions]]
+ 
+[[Category:Microbit]]

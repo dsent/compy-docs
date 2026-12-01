@@ -1,0 +1,48 @@
+Provides of audio interface for playback/recording sound.
+
+== Introduction ==
+New to this module? Read [[Play sounds and music]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.audio]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.audio]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::love.audio]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+[[Category:Modules]]
+{{#set:Description=Provides of audio interface for playback/recording sound.}}
+== See Also ==
+* [[parent::love]]
+* [[Audio Formats]]
+{{#set:Since=000}}

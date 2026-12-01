@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.io
+}}Support for direct control of the I/O pins on micro:bit
+
+== Introduction ==
+New to this module? Read [[Read and write micro:bit pins]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.io]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

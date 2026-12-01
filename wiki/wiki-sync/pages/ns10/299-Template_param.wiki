@@ -1,0 +1,6 @@
+<onlyinclude>;<code>{{#ifeq: {{{link|}}} | no | {{{4|{{{1|LongType}}}}}} | {{#if: {{{4|}}} |[[{{{1|LongType}}}|{{{4|DisplayedLongType}}}]] |[[{{{1|LongType}}}]]}} }} {{{2|param}}}</code>: {{{3|Some description goes here.}}}</onlyinclude><noinclude>
+{{documentation}}
+[[Category:Templates]]
+== Other Languages ==
+{{i18n|Template:param}}
+</noinclude>

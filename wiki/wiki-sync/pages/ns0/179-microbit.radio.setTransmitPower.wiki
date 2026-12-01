@@ -1,0 +1,26 @@
+Set Transmit Power.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.radio.setTransmitPower
+|arity=1
+|p1=power
+|t1=number
+|o1=required
+|s1=number
+|returns=boolean
+}}
+=== Arguments ===
+* `power` — A Lua number.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.radio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

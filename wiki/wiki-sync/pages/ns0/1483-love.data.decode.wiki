@@ -1,0 +1,33 @@
+Decode Data or a string from any of the [[EncodeFormat|EncodeFormats]] to Data or string.
+ 
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+decoded = love.data.decode( container, format, sourceString )
+</source>
+=== Arguments ===
+{{param|ContainerType|container|What type to return the decoded data as.}}
+{{param|EncodeFormat|format|The format of the input data.}}
+{{param|string|sourceString|The raw (encoded) data to decode.}}
+=== Returns ===
+{{param|value|decoded|[[ByteData]]/[[string]] which contains the decoded version of source.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+decoded = love.data.decode( container, format, sourceData )
+</source>
+=== Arguments ===
+{{param|ContainerType|container|What type to return the decoded data as.}}
+{{param|EncodeFormat|format|The format of the input data.}}
+{{param|Data|sourceData|The raw (encoded) data to decode.}}
+=== Returns ===
+{{param|value|decoded|[[ByteData]]/[[string]] which contains the decoded version of source.}}
+
+== See Also ==
+* [[parent::love.data]]
+* [[love.data.encode]]
+[[Category:Functions]]
+{{#set:Description=Decode Data or a string from any of the [[EncodeFormat|EncodeFormats]] to Data or string.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

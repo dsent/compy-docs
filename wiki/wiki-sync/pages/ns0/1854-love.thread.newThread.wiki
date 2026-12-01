@@ -1,0 +1,39 @@
+Creates a new Thread from a filename, string or [[FileData]] object containing Lua code.
+
+== Function==
+=== Synopsis ===
+<source lang="lua">
+thread = love.thread.newThread( filename )
+</source>
+=== Arguments ===
+{{param|string|filename|The name of the Lua file to use as the source.}}
+=== Returns ===
+{{param|Thread|thread|A new Thread that has yet to be started.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+thread = love.thread.newThread( fileData )
+</source>
+=== Arguments ===
+{{param|FileData|fileData|The FileData containing the Lua code to use as the source.}}
+=== Returns ===
+{{param|Thread|thread|A new Thread that has yet to be started.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+thread = love.thread.newThread( codestring )
+</source>
+=== Arguments ===
+{{param|string|codestring|A string containing the Lua code to use as the source. It needs to either be at least 1024 characters long, or contain at least one newline.}}
+=== Returns ===
+{{param|Thread|thread|A new Thread that has yet to be started.}}
+
+== See Also ==
+* [[parent::love.thread]]
+* [[Constructs::Thread]]
+[[Category:Functions]]
+{{#set:Description=Creates a new Thread from a filename, string or [[FileData]] object containing Lua code.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

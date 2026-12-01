@@ -1,0 +1,29 @@
+Reads the specified number of bytes from an I2C address.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.i2c.read
+|arity=2
+|p1=address
+|t1=number
+|o1=required
+|p2=length
+|t2=number
+|o2=required
+|returns=string
+}}
+=== Arguments ===
+* `address` — A number indicating the '''8-bit''' I2C address. It is twice the value of the 7-bit address.
+* `length` — The number of bytes to be read.
+=== Returns ===
+A string, consisting of the bytes read from the I2C address.
+
+== See Also ==
+* [[Package::microbit.i2c]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

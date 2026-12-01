@@ -1,0 +1,30 @@
+Set motors speed.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.set_motors_speed
+|arity=2
+|p1=left
+|t1=number
+|o1=required
+|p2=right
+|t2=number
+|o2=required
+|returns=none
+|note=The written range is 0 to 100 but the text also allows negative speeds.
+}}
+=== Arguments ===
+* `left` — A Lua number between 0 and 100. Forward speed; negative for spinning backward.
+* `right` — A Lua number between 0 and 100. Forward speed; negative for spinning backward.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::tpbot]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

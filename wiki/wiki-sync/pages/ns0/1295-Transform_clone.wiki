@@ -1,0 +1,20 @@
+Creates a new copy of this Transform.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+clone = Transform:clone( )
+</source>
+=== Arguments ===
+None.
+
+=== Returns ===
+{{param|Transform|clone|The copy of this Transform.}}
+
+== See Also ==
+* [[parent::Transform]]
+* [[love.math.newTransform]]
+[[Category:Functions]]
+{{#set:Description=Creates a new copy of this Transform.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

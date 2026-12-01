@@ -1,0 +1,17 @@
+Gets whether the Source's position, velocity, direction, and cone angles are relative to the listener.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+relative = Source:isRelative( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|relative|True if the position, velocity, direction and cone angles are relative to the listener, false if they're absolute.}}
+== See Also ==
+* [[parent::Source]]
+* [[Source:setRelative]]
+[[Category:Functions]]
+{{#set:Description=Gets whether the Source's position and direction are relative to the listener.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

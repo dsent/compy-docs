@@ -1,0 +1,65 @@
+The Easy library turns a few lines of <code>main.lua</code> into a small collecting game. You choose a hero, a food, how many pieces of food there are, a speed and a backdrop color. The library belongs to the projects <code>easy</code> and <code>mygame</code>, where <code>require("game")</code> loads it.
+
+== How it works ==
+
+In either project, <code>main.lua</code> starts with <code>require("game")</code>. That line loads the game and gives you five words to call: <code>hero</code>, <code>food</code>, <code>many</code>, <code>speed</code> and <code>color</code>. Each word takes one value and returns nothing. A word you leave out keeps its default, so <code>require("game")</code> alone already makes a game: a cat that collects ten stars.
+
+Run the project and steer the hero with the arrow keys. A hero that crosses an edge of the screen comes back at the opposite edge. When all the food is collected, press '''Space''' to play another round. '''Esc''' or '''Ctrl+Q''' stops the program.
+
+The two projects share the game and the five words. In <code>easy</code>, <code>main.lua</code> comes with a four-line game for you to change. In <code>mygame</code> the file is empty, and you type every line. <code>mygame</code> also has the hero <code>"mypicture"</code>, an 8 by 8 picture that you edit in <code>mypicture.lua</code>.
+
+The names that the words accept are kept in the project's <code>game.lua</code>, in the tables <code>HEROES</code>, <code>FOODS</code>, <code>SPEEDS</code> and <code>BACKDROPS</code>. Edit those tables to add pictures, speeds or backdrop colors.
+
+== A first game ==
+
+Open one of the two projects, for example with <code>project("mygame")</code>, and make its <code>main.lua</code> read:
+
+<syntaxhighlight lang="lua">
+require("game")
+hero("mouse")
+food("cheese")
+many(12)
+speed("fast")
+color("blue")
+</syntaxhighlight>
+
+The first line loads the game. The other five ask for a fast mouse that collects 12 pieces of cheese on a blue backdrop. Start the game with <code>run()</code>.
+
+== Words ==
+
+{| class="wikitable"
+! Word !! What it does !! Values
+|-
+| <code>hero([name])</code> || Chooses the picture you steer. || In both projects: <code>"bee"</code>, <code>"cat"</code>, <code>"chicken"</code>, <code>"dino"</code>, <code>"diplo"</code>, <code>"dog"</code>, <code>"fish"</code>, <code>"fox"</code>, <code>"frame"</code>, <code>"hamster"</code>, <code>"hen"</code>, <code>"house"</code>, <code>"kitty"</code>, <code>"lemon"</code>, <code>"meteor"</code>, <code>"mouse"</code>, <code>"pokefox"</code>, <code>"rocket"</code>, <code>"spider"</code>, <code>"squish"</code>, <code>"tornado"</code>, <code>"tree"</code>, <code>"turtle"</code>, <code>"twins"</code>, <code>"ufo"</code>, <code>"wizard"</code>. In <code>easy</code> also <code>"smallfish"</code>, in <code>mygame</code> also <code>"mypicture"</code>. The default is <code>"cat"</code>.
+|-
+| <code>food([name])</code> || Chooses the picture the hero collects. || <code>"acorn"</code>, <code>"apple"</code>, <code>"cheese"</code>, <code>"droplet"</code>, <code>"fish"</code>, <code>"lemon"</code>, <code>"lightning"</code>, <code>"rainbow"</code>, <code>"star"</code>. The default is <code>"star"</code>.
+|-
+| <code>many([count])</code> || Chooses how many pieces of food a round starts with. || A number, or a string that holds a number. The game rounds it down and keeps it between 1 and 40, so <code>many(50)</code> gives 40 pieces. The default is <code>10</code>.
+|-
+| <code>speed([name])</code> || Chooses how fast the hero moves while you hold an arrow key. || <code>"slow"</code> (130 pixels per second), <code>"walk"</code> (220 pixels per second), <code>"fast"</code> (380 pixels per second). The default is <code>"walk"</code>.
+|-
+| <code>color([name])</code> || Chooses the backdrop color behind the game. || <code>"black"</code>, <code>"blue"</code>, <code>"red"</code>, <code>"magenta"</code>, <code>"green"</code>, <code>"cyan"</code>, <code>"yellow"</code>, <code>"white"</code>. These are the dark colors 0 to 7 of [[compy.color]], in this order. The default is <code>"black"</code>.
+|}
+
+Capital and small letters count as the same in a name, so <code>hero("Mouse")</code> works too.
+
+== Things to watch for ==
+
+* '''A value the game cannot use raises no error.''' A misspelled name gives the default, so <code>hero("mose")</code> plays as the cat. A count that is not a number gives 10 pieces.
+* '''A round reads your choices when it starts.''' A word called while a round is running takes effect in the next round.
+* '''The words belong to these projects.''' They exist only after <code>require("game")</code>, in <code>easy</code>, in <code>mygame</code> or in a copy of one of them made with <code>clone</code>.
+* '''In <code>mygame</code>, two names stand for different pictures as a hero and as a food.''' The hero <code>"fish"</code> is a small gray fish and the food <code>"fish"</code> is a blue one. The hero <code>"lemon"</code> has eyes and teeth and the food <code>"lemon"</code> is plain.
+* '''<code>color</code> sets the backdrop here.''' The [[shapes library]] has a word of the same name that chooses the drawing color.
+
+== See also ==
+* [[Create and run Compy projects]]
+* [[compy.color]]
+* [[Console commands]]
+* [[shapes library]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy.easy/blob/90000e644acf0e23d03c2c540a1448da3ef15c63/README.md Easy project guide] describes how to start a game. The [https://github.com/dsent/compy.easy/blob/90000e644acf0e23d03c2c540a1448da3ef15c63/api/easy.d.lua Easy library reference] defines the game settings, and the hero lists for [https://github.com/dsent/compy.easy/blob/90000e644acf0e23d03c2c540a1448da3ef15c63/api/easy-heroes.d.lua easy] and [https://github.com/dsent/compy.easy/blob/90000e644acf0e23d03c2c540a1448da3ef15c63/api/mygame-heroes.d.lua mygame] identify each project’s characters.
+
+[[Category:Compy]]
+[[Category:Introductions|easy]]

@@ -1,0 +1,17 @@
+Wait for a thread to finish.
+This call will block until the thread finishes.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Thread:wait( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+None.
+== See Also ==
+* [[parent::Thread]]
+[[Category:Functions]]
+{{#set:Description=Wait for a thread to finish.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

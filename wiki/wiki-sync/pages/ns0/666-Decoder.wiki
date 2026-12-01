@@ -1,0 +1,33 @@
+An object which can gradually decode a sound file.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Decoder]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Decoder||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.sound]]
+[[Category:Types]]
+{{#set:Description=An object which can gradually decode a sound file.}}
+{{#set:Since=000}}

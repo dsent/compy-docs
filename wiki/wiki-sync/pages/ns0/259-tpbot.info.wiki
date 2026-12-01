@@ -1,0 +1,9 @@
+#REDIRECT[[tpbot2.info]]
+
+== See Also ==
+* [[Package::tpbot]]
+* [[tpbot2.info]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

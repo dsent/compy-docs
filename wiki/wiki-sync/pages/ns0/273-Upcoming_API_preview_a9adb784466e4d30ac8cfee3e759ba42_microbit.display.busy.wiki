@@ -1,0 +1,29 @@
+''Upcoming API documentation, imported from the reviewed Compy API reference. It describes the planned API and does not assert compatibility with every installed firmware build.''
+
+<syntaxhighlight lang="text">function microbit.display.busy() -> busy: boolean</syntaxhighlight>
+Return <code>true</code> while a display animation, scroll, multi-character print, or timed image show is currently running, or <code>false</code> when the display is idle.
+
+<syntaxhighlight lang="lua">microbit.display.scrollAsync("Hi")
+while microbit.display.busy() do
+ microbit.sleep(10)
+end</syntaxhighlight>
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>busy</code>
+| <code>boolean</code>
+| <code>true</code> if an animation is running.
+|}
+
+== Documentation source ==
+Reviewed repository API reference: <code>microbit-lua</code>, commit <code>a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4</code>; surface <code>board-prompt</code>, micro:bit v2 default and BLE profiles.
+
+== See Also ==
+* [[microbit.display]]

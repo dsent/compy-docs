@@ -1,0 +1,37 @@
+Attempts to find a decoder for the encoded sound data in the specified file.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+decoder = love.sound.newDecoder( file, buffer )
+</source>
+=== Arguments ===
+{{param|File|file|The file with encoded sound data.}}
+{{param|number|buffer (2048)|The size of each decoded chunk, in bytes.}}
+=== Returns ===
+{{param|Decoder|decoder|A new Decoder object.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+decoder = love.sound.newDecoder( filename, buffer )
+</source>
+=== Arguments ===
+{{param|string|filename|The filename of the file with encoded sound data.}}
+{{param|number|buffer (2048)|The size of each decoded chunk, in bytes.}}
+=== Returns ===
+{{param|Decoder|decoder|A new Decoder object.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+decoder = love.sound.newDecoder( filedata, buffer )
+</source>
+=== Arguments ===
+{{param|FileData|filedata|The encoded file data to decode into sound data.}}
+{{param|number|buffer (2048)|The size of each decoded chunk, in bytes.}}
+=== Returns ===
+{{param|Decoder|decoder|A new Decoder object.}}
+== See Also ==
+* [[parent::love.sound]]
+* [[Constructs::Decoder]]
+[[Category:Functions]]
+{{#set:Description=Attempts to find a decoder for the encoded sound data in the specified file.}}
+{{#set:Since=000}}

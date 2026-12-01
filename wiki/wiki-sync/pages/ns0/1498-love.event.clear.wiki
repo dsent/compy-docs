@@ -1,0 +1,16 @@
+Clears the event queue.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.event.clear()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.event]]
+[[Category:Functions]]
+{{#set:Description=Clears the event queue.}}
+{{#set:Since=072}}
+{{#set:PrettySince=0.7.2}}

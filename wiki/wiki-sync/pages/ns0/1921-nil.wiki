@@ -1,0 +1,5 @@
+From the Lua 5.1 [http://www.lua.org/manual/5.1/manual.html#2.2 reference manual §2.2]:
+
+Nil is the type of the value nil, whose main property is to be different from any other value; it usually represents the absence of a useful value.
+
+[[Category:Lua]]

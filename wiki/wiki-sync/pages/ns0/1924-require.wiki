@@ -1,0 +1,21 @@
+Opens and executes Lua modules.
+
+Use periods to seperate folders. If the module is a lua file, don't use the .lua extension in the string passed to <code>require</code>.
+
+<source lang="lua">
+require("foo")
+require("subfolder.bar")
+</source>
+
+
+LÖVE adds two loaders (before the Lua loaders) that search for modules in the [[love.filesystem|game and save directory]]. These loaders are not affected by Lua's <code>package.path</code>. The paths can be altered with [[love.filesystem.setRequirePath]] for Lua modules and [[love.filesystem.setCRequirePath]] for C modules, the latter only work on files located at [[love.filesystem.getSaveDirectory|save directory]].
+
+== On a Compy ==
+In a Compy program <code>require</code> loads a file of the open project by its name without <code>.lua</code>. A project keeps its files in one folder, so the name has no folder part. Read [[package]] for the details.
+
+== Notes ==
+It's strongly recommended to use period as directory separator! Forward slashes ''accidently'' work, hence its usage is discouraged!
+One of the reasons is that loading modules that are not Lua code files is only possible with dots as separator, and using dots and slashes at the same time might lead to mixing separators, and due to mixing require might load the same code multiple times.
+== See Also ==
+* [http://www.lua.org/manual/5.1/manual.html#pdf-require require on the Lua manual.]
+* [http://www.lua.org/pil/8.1.html Programming in Lua.]

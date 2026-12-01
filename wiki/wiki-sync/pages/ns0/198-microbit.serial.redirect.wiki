@@ -1,0 +1,32 @@
+Redirect.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.redirect
+|arity=2
+|p1=tx
+|t1=pin
+|o1=required
+|s1=pin
+|p2=rx
+|t2=pin
+|o2=required
+|s2=pin
+|returns=boolean
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `tx` — A pin value returned by an I/O or board pin function.
+* `rx` — A pin value returned by an I/O or board pin function.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,10 @@
+== All Enums ==
+{{#ask: [[Category:Enums]]
+| headers=hide
+| ?Description
+}}
+
+== Other Languages ==
+{{i18n|:Category:Enums}}
+
+[[Category:Documentation]]

@@ -1,0 +1,39 @@
+Adds an event to the event queue.
+
+See [[Variant]] for the list of supported types for the arguments.
+
+From 0.10.0 onwards, you may pass an arbitrary amount of arguments with this function, though the default callbacks don't ever use more than six.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.event.push( n, a, b, c, d, e, f, ... )
+</source>
+=== Arguments ===
+{{param|Event|n|The name of the event.}}
+{{param|Variant|a (nil)|First event argument.}}
+{{param|Variant|b (nil)|Second event argument.}}
+{{param|Variant|c (nil)|Third event argument.}}
+{{param|Variant|d (nil)|Fourth event argument.}}
+{{param|Variant|e (nil)|Fifth event argument.}}
+{{param|Variant|f (nil)|Sixth event argument.}}
+{{param|Variant|... (nil)|Further event arguments may follow.}}
+=== Returns ===
+Nothing.
+== Examples ==
+<source lang="lua">
+function love.keypressed(k)
+	if k == 'escape' then
+		love.event.push('quit') -- Quit the game.
+	end	
+end
+</source>
+== See Also ==
+* [[parent::love.event]]
+[[Category:Functions]]
+{{#set:Description=Adds an event to the event queue.}}
+{{#set:Since=000}}
+{{#set:Since=060}}
+{{#set:PrettySince=0.6.0}}
+{{#set:Since=080}}
+{{#set:Since=100}}

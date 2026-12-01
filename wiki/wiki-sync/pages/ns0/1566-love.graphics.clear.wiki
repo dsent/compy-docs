@@ -1,0 +1,109 @@
+Clears the screen or active [[Canvas]] to the specified color.
+
+This function is called automatically before [[love.draw]] in the default <code>love.run</code> loop.
+
+Note that the [[love.graphics.setScissor|scissor area]] bounds the cleared region.
+
+In versions prior to 11.0, color component values were within the range of 0 to 255 instead of 0 to 1.
+
+In versions prior to 0.10.0, this function clears the screen to the currently set [[love.graphics.setBackgroundColor|background color]] instead.
+== Function ==
+Clears the screen to the background color in 0.9.2 and earlier, or to transparent black (0, 0, 0, 0) in LÖVE 0.10.0 and newer.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.clear( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== Function ==
+Clears the screen or active [[Canvas]] to the specified color.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.clear( r, g, b, a, clearstencil, cleardepth )
+</source>
+=== Arguments ===
+{{param|number|r|The red channel of the color to clear the screen to.}}
+{{param|number|g|The green channel of the color to clear the screen to.}}
+{{param|number|b|The blue channel of the color to clear the screen to.}}
+{{param|number|a (1)|The alpha channel of the color to clear the screen to.}}
+{{param|boolean|clearstencil (true)|Whether to clear the active stencil buffer, [[love.graphics.setCanvas|if present]]. It can also be an integer between 0 and 255 to clear the stencil buffer to a specific value.}}
+{{param|boolean|cleardepth (true)|Whether to clear the active depth buffer, [[love.graphics.setCanvas|if present]]. It can also be a number between 0 and 1 to clear the depth buffer to a specific value.}}
+
+=== Returns ===
+Nothing.
+
+== Function ==
+Clears multiple active [[Canvas]]es to different colors, if multiple Canvases are active at once via [[love.graphics.setCanvas]].
+=== Synopsis ===
+<source lang="lua">
+love.graphics.clear( color, ..., clearstencil, cleardepth )
+</source>
+=== Arguments ===
+{{param|table|color|A table in the form of <code>{r, g, b, a}</code> containing the color to clear the first active Canvas to.}}
+{{param|table|...|Additional tables for each active Canvas.}}
+{{param|boolean|clearstencil (true)|Whether to clear the active stencil buffer, [[love.graphics.setCanvas|if present]]. It can also be an integer between 0 and 255 to clear the stencil buffer to a specific value.}}
+{{param|boolean|cleardepth (true)|Whether to clear the active depth buffer, [[love.graphics.setCanvas|if present]]. It can also be a number between 0 and 1 to clear the depth buffer to a specific value.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+A color must be specified for each active Canvas, when this function variant is used.
+
+== Function ==
+Clears the stencil or depth buffers without having to clear the color canvas as well.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.clear( clearcolor, clearstencil, cleardepth )
+</source>
+=== Arguments ===
+{{param|boolean|clearcolor|Whether to clear the active color canvas to transparent black (<code>0, 0, 0, 0</code>). Typically this should be set to false with this variant of the function.}}
+{{param|boolean|clearstencil|Whether to clear the active stencil buffer, [[love.graphics.setCanvas|if present]]. It can also be an integer between 0 and 255 to clear the stencil buffer to a specific value.}}
+{{param|boolean|cleardepth|Whether to clear the active depth buffer, [[love.graphics.setCanvas|if present]]. It can also be a number between 0 and 1 to clear the depth buffer to a specific value.}}
+=== Returns ===
+Nothing.
+
+== Examples ==
+=== Clear canvas before drawing ===
+If the c-key is pressed the canvas will be cleared before drawing a new line on the screen.
+<source lang="lua">
+local canvas = love.graphics.newCanvas()
+local clear
+
+function love.update()
+    -- Use an anonymous function to draw lines on our canvas.
+    canvas:renderTo( function()
+        if clear then
+            love.graphics.clear() -- Clear the canvas before drawing lines.
+        end
+
+        -- Draw lines from the screen's origin to a random x and y coordinate.
+        local rx, ry = love.math.random( 0, love.graphics.getWidth() ), love.math.random( 0, love.graphics.getHeight() )
+        love.graphics.setColor( love.math.random( ), 0, 0 )
+        love.graphics.line( 0, 0, rx, ry )
+        love.graphics.setColor( 1, 1, 1 )
+    end)
+end
+
+function love.draw()
+    love.graphics.draw( canvas )
+end
+
+function love.keypressed( key )
+    if key == "c" then
+        clear = not clear
+    end
+end
+</source>
+
+== See Also ==
+* [[love.graphics.present]]
+* [[love.graphics.setBackgroundColor]]
+* [[love.graphics.setScissor]]
+* [[love.graphics.setCanvas]]
+* [[parent::love.graphics]]
+[[Category:Functions]]
+[[Sub-Category::Drawing| ]]
+{{#set:Description=Clears the screen or active [[Canvas]] to the specified color.}}
+{{#set:Since=000}}

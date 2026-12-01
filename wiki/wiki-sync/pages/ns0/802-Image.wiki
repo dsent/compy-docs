@@ -1,0 +1,39 @@
+Drawable image type.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Image]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+These functions have parentheses in odd places. This is because the ''Image:'' namespace is reserved in Mediawiki.
+{{#ask: [[Category:Functions]] [[parent::Image||Texture||Drawable||Object]][[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Supertypes ==
+* [[parent::Texture]]
+* [[parent::Drawable]]
+* [[parent::Object]]
+== See Also ==
+* [[parent::ImageData]]
+* [[parent::love.graphics]]
+* [[Canvas]]
+* [[parent::Image Formats]]
+* [[GraphicsLimit]]
+[[Category:Types]]
+{{#set:Description=Drawable image type.}}
+{{#set:Since=000}}

@@ -1,0 +1,16 @@
+Gets the name of the recording device.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+name = RecordingDevice:getName( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|name|The name of the device.}}
+== See Also ==
+* [[parent::RecordingDevice]]
+[[Category:Functions]]
+{{#set:Description=Gets the name of the recording device.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

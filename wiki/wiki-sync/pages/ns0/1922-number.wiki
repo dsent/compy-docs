@@ -1,0 +1,5 @@
+From the Lua 5.1 [http://www.lua.org/manual/5.1/manual.html#2.2 reference manual §2.2]:
+
+Number represents real (double-precision floating-point) numbers.
+
+[[Category:Lua]]

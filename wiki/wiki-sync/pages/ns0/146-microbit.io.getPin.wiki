@@ -1,0 +1,27 @@
+Get Pin.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.io.getPin
+|arity=1
+|p1=pinNumber
+|t1=number
+|o1=required
+|s1=number
+|returns=pin
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `pinNumber` — A Lua number.
+=== Returns ===
+A pin.
+
+== See Also ==
+* [[Package::microbit.io]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

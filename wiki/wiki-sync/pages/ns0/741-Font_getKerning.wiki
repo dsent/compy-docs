@@ -1,0 +1,31 @@
+Gets the kerning between two characters in the Font.
+
+Kerning is normally handled automatically in [[love.graphics.print]], [[Text]] objects, [[Font:getWidth]], [[Font:getWrap]], etc. This function is useful when stitching text together manually.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+kerning = Font:getKerning( leftchar, rightchar )
+</source>
+=== Arguments ===
+{{param|string|leftchar|The left character.}}
+{{param|string|rightchar|The right character.}}
+=== Returns ===
+{{param|number|kerning|The kerning amount to add to the spacing between the two characters. May be negative.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+kerning = Font:getKerning( leftglyph, rightglyph )
+</source>
+=== Arguments ===
+{{param|number|leftglyph|The unicode number for the left glyph.}}
+{{param|number|rightglyph |The unicode number for the right glyph.}}
+=== Returns ===
+{{param|number|kerning|The kerning amount to add to the spacing between the two glyphs. May be negative.}}
+
+== See Also ==
+* [[parent::Font]]
+[[Category:Functions]]
+{{#set:Description=Gets the kerning between two characters in the Font.}}
+{{#set:Since=114}}
+{{#set:PrettySince=11.4}}

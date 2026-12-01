@@ -1,0 +1,25 @@
+Provides an interface to touch-screen presses.
+
+== Introduction ==
+New to this module? Read [[Track fingers on a touchscreen]].
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.touch]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== See Also ==
+* [[parent::love]]
+* [[love.touchpressed]]
+* [[love.touchreleased]]
+* [[love.touchmoved]]
+[[Category:Modules]]
+{{#set:Description=Provides an interface to touch-screen presses.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

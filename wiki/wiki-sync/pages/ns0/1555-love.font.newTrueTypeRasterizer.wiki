@@ -1,0 +1,53 @@
+Creates a new TrueType Rasterizer.
+
+== Function ==
+Create a TrueTypeRasterizer with the default font.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newTrueTypeRasterizer( size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|number|size (12)|The font size.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.window.getDPIScale]]())|The font DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+Create a TrueTypeRasterizer with custom font.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newTrueTypeRasterizer( fileName, size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|string|fileName|Path to font file.}}
+{{param|number|size (12)|The font size.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.window.getDPIScale]]())|The font DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+Create a TrueTypeRasterizer with custom font.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newTrueTypeRasterizer( fileData, size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|FileData|fileData|File data containing font.}}
+{{param|number|size (12)|The font size.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.window.getDPIScale]]())|The font DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== See Also ==
+* [[parent::love.font]]
+* [[love.font.newRasterizer]]
+* [[love.font.newBMFontRasterizer]]
+* [[love.font.newImageRasterizer]]
+* [[Constructs::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Creates a new TrueType Rasterizer.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

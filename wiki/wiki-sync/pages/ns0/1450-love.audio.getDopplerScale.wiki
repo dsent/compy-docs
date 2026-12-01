@@ -1,0 +1,17 @@
+Gets the current global scale factor for velocity-based doppler effects.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+scale = love.audio.getDopplerScale( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|scale|The current doppler scale factor.}}
+== See Also ==
+* [[parent::love.audio]]
+* [[love.audio.setDopplerScale]]
+[[Category:Functions]]
+{{#set:Description=Gets the global scale factor for doppler effects.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

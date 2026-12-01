@@ -1,0 +1,17 @@
+Gets the mode used when the ParticleSystem adds new particles.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+mode = ParticleSystem:getInsertMode( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|ParticleInsertMode|mode|The mode used when the ParticleSystem adds new particles.}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:setInsertMode]]
+[[Category:Functions]]
+{{#set:Description=Gets the mode used when the ParticleSystem adds new particles.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

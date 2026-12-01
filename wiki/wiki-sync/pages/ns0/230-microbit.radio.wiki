@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.radio
+}}Support for microbit radio
+
+== Introduction ==
+New to this module? Read [[Send radio messages between micro:bits]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.radio]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

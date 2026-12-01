@@ -1,0 +1,18 @@
+Sets whether love.filesystem follows symbolic links. It is enabled by default in version 0.10.0 and newer, and disabled by default in 0.9.2.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.filesystem.setSymlinksEnabled( enable )
+</source>
+=== Arguments ===
+{{param|boolean|enable|Whether love.filesystem should follow symbolic links.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.filesystem]]
+* [[love.filesystem.areSymlinksEnabled]]
+* [[love.filesystem.isSymlink]]
+[[Category:Functions]]
+{{#set:Description=Sets whether love.filesystem follows symbolic links.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

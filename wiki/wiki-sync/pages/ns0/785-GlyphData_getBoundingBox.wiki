@@ -1,0 +1,20 @@
+Gets glyph bounding box.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+x, y, width, height = GlyphData:getBoundingBox()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|x|Glyph position x.}}
+{{param|number|y|Glyph position y.}}
+{{param|number|width|Glyph width.}}
+{{param|number|height|Glyph height.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph bounding box.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

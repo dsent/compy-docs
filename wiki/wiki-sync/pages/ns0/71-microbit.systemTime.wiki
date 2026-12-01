@@ -1,0 +1,22 @@
+Returns the current CODAL system time.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.systemTime
+|arity=0
+|returns=integer
+}}
+=== Arguments ===
+None.
+=== Returns ===
+One integer representing the system time in milliseconds.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,32 @@
+Send a message to the thread Channel and wait for a thread to accept it.
+
+See [[Variant]] for the list of supported types.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = Channel:supply( value )
+</source>
+=== Arguments ===
+{{param|Variant|value|The contents of the message.}}
+=== Returns ===
+{{param|boolean|success|Whether the message was successfully supplied (always <code>true</code>).}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = Channel:supply( value, timeout )
+</source>
+=== Arguments ===
+{{param|Variant|value|The contents of the message.}}
+{{param|number|timeout|The maximum amount of time to wait, in seconds.}}
+=== Returns ===
+{{param|boolean|success|Whether the message was successfully supplied before the timeout expired.}}
+== See Also ==
+* [[parent::Channel]]
+* [[Channel:demand]]
+* [[Channel:push]]
+[[Category:Functions]]
+{{#set:Description=Send a message to a thread Channel and wait for a thread to accept it.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}
+{{#set:Since=110}}

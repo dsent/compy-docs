@@ -1,0 +1,12 @@
+Encoding format used to [[love.data.encode|encode]] or [[love.data.decode|decode]] data.
+== Constants ==
+;base64: Encode/decode data as base64 binary-to-text encoding.
+;hex: Encode/decode data as hexadecimal string.
+== See Also ==
+* [[parent::love.data]]
+* [[love.data.encode]]
+* [[love.data.decode]]
+[[Category:Enums]]
+{{#set:Description=Encoding format used to [[love.data.encode|encode]] or [[love.data.decode|decode]] data.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

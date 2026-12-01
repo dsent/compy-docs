@@ -1,0 +1,17 @@
+Gets font advance.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+advance = Rasterizer:getAdvance()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|advance|Font advance.}}
+
+== See Also ==
+* [[parent::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Gets font advance.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

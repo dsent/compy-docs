@@ -1,0 +1,20 @@
+Check whether something is a directory.
+
+Deprecated in LÖVE 11.0; replaced by [[love.filesystem.getInfo]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+isDir = love.filesystem.isDirectory( filename )
+</source>
+=== Arguments ===
+{{param|string|filename|The path to a potential directory.}}
+=== Returns ===
+{{param|boolean|isDir|True if there is a directory with the specified name. False otherwise.}}
+== See Also ==
+* [[parent::love.filesystem]]
+* [[love.filesystem.isFile]]
+[[Category:Functions]]
+{{#set:Description=Check whether something is a directory.}}
+{{#set:Since=000}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

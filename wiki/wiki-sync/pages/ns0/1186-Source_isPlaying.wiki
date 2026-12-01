@@ -1,0 +1,16 @@
+Returns whether the Source is playing.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+playing = Source:isPlaying( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|playing|True if the Source is playing, false otherwise.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Returns whether the Source is playing.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

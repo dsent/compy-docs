@@ -1,0 +1,10 @@
+<includeonly>{|class='new-section' bgcolor='#d0d0ff' style='margin-top: 1em; padding: 3px; border-radius:5px; -moz-border-radius:5px;' data-newin='{{{1}}}'
+|'' '''Available since LÖVE {{{1}}}''' ''
+|-
+| <small>{{#if: {{{text|}}} |{{{text}}}|{{#if: {{{type|}}} |{{#if: {{{plural|}}} |These|This}} {{{type}}} |It}} {{#if: {{{plural|}}}|are|is}} not supported in earlier versions}}.</small>
+|}
+{{#switch: {{{type}}} | callback | module | enum | function | method | type = {{#if: {{{2|}}} |{{#set:Since={{{2}}}}}}}{{#if: {{{1|}}} |{{#set:PrettySince={{{1}}}}}}}|}}</includeonly><noinclude>
+{{documentation}}
+== Other Languages ==
+{{i18n|Template:newin}}
+</noinclude>

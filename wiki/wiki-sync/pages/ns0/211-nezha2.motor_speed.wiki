@@ -1,0 +1,22 @@
+Returns the speed of a Nezha 2 motor.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=nezha2
+|kind=function
+|name=nezha2.motor_speed
+|arity=0
+|returns=number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number.
+
+== See Also ==
+* [[Package::nezha2]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

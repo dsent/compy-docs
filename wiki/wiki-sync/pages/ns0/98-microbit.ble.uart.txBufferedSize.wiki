@@ -1,0 +1,22 @@
+Tx Buffered Size.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.ble.uart.txBufferedSize
+|arity=0
+|returns=number+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.ble.uart]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,46 @@
+Provides an interface to decode encoded image data.
+
+== Introduction ==
+New to this module? Read [[Read and change image pixels]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.image]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.image]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::love.image]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== See Also ==
+* [[parent::love]]
+* [[Image]] - the love.graphics data type
+* [[Image Formats]]
+* [[love.graphics.newImage]]
+[[Category:Modules]]
+{{#set:Description=Provides an interface to decode encoded image data.}}
+{{#set:Since=000}}

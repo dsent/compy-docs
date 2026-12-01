@@ -1,0 +1,23 @@
+Sets the fallback fonts. When the Font doesn't contain a glyph, it will substitute the glyph from the next subsequent fallback Fonts. This is akin to setting a "font stack" in Cascading Style Sheets (CSS).
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Font:setFallbacks( fallbackfont1, ... )
+</source>
+=== Arguments ===
+{{param|Font|fallbackfont1|The first fallback Font to use.}}
+{{param|Font|...|Additional fallback Fonts.}}
+=== Returns ===
+Nothing.
+== Notes ==
+If this is called it should be before [[love.graphics.print]], [[Font:getWrap]], and other Font methods which use glyph positioning information are called.
+
+Every fallback Font must be created from the same file type as the primary Font. For example, a Font created from a .ttf file can only use fallback Fonts that were created from .ttf files.
+
+== See Also ==
+* [[parent::Font]]
+[[Category:Functions]]
+{{#set:Description=Sets other Fonts to use if this Font doesn't have a specific character.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

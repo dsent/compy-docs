@@ -1,0 +1,22 @@
+Recv.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.radio.recv
+|arity=0
+|returns=string+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A string, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.radio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

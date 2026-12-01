@@ -1,0 +1,48 @@
+Adds the quit event to the queue.
+
+On a Compy, the quit event calls [[love.quit]] first for a live program that defines it, while the program's variables still exist; its return value is ignored and cannot cancel the stop. What follows depends on the program: a running program that updates or draws, shows an input field, or set a mouse or touch handler as it started is stopped and returns to the console. A paused program, a program that only waits with key hooks, shortcuts, or serial handlers, and an idle console close the Compy app instead, passing <code>exitstatus</code> on that path. To stop a program and always return to the console, call <code>stop()</code> or press '''Ctrl+Q'''. See [[Handle events and quit a program]] and [[Console commands]].
+
+Equivalent to <code>love.event.push("quit", exitstatus)</code>.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.event.quit( exitstatus )
+</source>
+=== Arguments ===
+{{param|number|exitstatus (0)|The program exit status to use when closing the application (preserved on Compy on the path that closes the app).}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Restarts the game without relaunching the executable in standalone LÖVE. On a Compy, use '''Ctrl+R''' or ''run()'' to restart a project cleanly.
+=== Synopsis ===
+<source lang="lua">
+love.event.quit( "restart" )
+</source>
+=== Arguments ===
+{{param|string|"restart"|Tells standalone LÖVE's default event loop to exit and restart the game without relaunching the executable.}}
+=== Returns ===
+Nothing.
+
+== Example ==
+Pressing '''Esc''' queues a quit event. Because this program defines [[love.draw]], Compy stops the program and returns to the console; a program with only key callbacks closes the Compy app instead.
+<source lang="lua">
+function love.keypressed(key)
+   if key == "escape" then
+      love.event.quit()
+   end
+end
+
+function love.draw()
+   love.graphics.print("Press Esc to return to the console", 20, 20)
+end
+</source>
+== See Also ==
+* [[parent::love.event]]
+* [[love.quit]]
+* [[Handle events and quit a program]]
+[[Category:Functions]]
+{{#set:Description=Queues a quit event.}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

@@ -1,0 +1,18 @@
+Gets whether the Image was created from [[CompressedData]].
+
+Compressed images take up less space in VRAM, and drawing a compressed image will generally be more efficient than drawing one created from raw pixel data.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+compressed = Image:isCompressed( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|compressed|Whether the Image is stored as a compressed texture on the GPU.}}
+== See Also ==
+* [[parent::Image]]
+[[Category:Functions]]
+{{#set:Description=Gets whether the Image was created from [[CompressedData]].}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

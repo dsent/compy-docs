@@ -1,0 +1,16 @@
+Sets the master volume.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.audio.setVolume( volume )
+</source>
+=== Arguments ===
+{{param|number|volume|1.0 is max and 0.0 is off.}}
+
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Sets the master volume.}}
+{{#set:Since=000}}

@@ -1,0 +1,26 @@
+Disconnect.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.io.disconnect
+|arity=1
+|p1=pin
+|t1=pin
+|o1=required
+|returns=none
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `pin` — A pin value returned by an I/O or board pin function.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.io]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

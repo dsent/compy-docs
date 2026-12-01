@@ -1,0 +1,16 @@
+Gets the filename of the FileData.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+name = FileData:getFilename( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|name|The name of the file the FileData represents.}}
+== See Also ==
+* [[parent::FileData]]
+[[Category:Functions]]
+{{#set:Description=Gets the filename of the FileData.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

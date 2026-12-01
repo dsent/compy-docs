@@ -1,0 +1,16 @@
+How [[Mesh]] geometry is culled when rendering.
+
+== Constants ==
+;back: Back-facing triangles in Meshes are culled (not rendered). The [[love.graphics.setFrontFaceWinding|vertex order]] of a triangle determines whether it is back- or front-facing.
+;front: Front-facing triangles in Meshes are culled.
+;none: Both back- and front-facing triangles in Meshes are rendered.
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.setMeshCullMode]]
+* [[Parent::Mesh]]
+
+[[Category:Enums]]
+{{#set:Description=How [[Mesh]] geometry is culled when rendering.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

@@ -1,0 +1,21 @@
+Move the Bézier curve by an offset.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+BezierCurve:translate(dx, dy)
+</source>
+=== Arguments ===
+{{param|number|dx|Offset along the x axis.}}
+{{param|number|dy|Offset along the y axis.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[BezierCurve:rotate]]
+* [[BezierCurve:scale]]
+* [[parent::BezierCurve]]
+* [[love.math]]
+[[Category:Functions]]
+{{#set:Description=Move the Bézier curve.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

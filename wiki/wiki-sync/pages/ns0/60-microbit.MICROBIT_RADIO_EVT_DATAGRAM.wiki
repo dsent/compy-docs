@@ -1,0 +1,20 @@
+Radio event value indicating receipt of a datagram.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=microbit.MICROBIT_RADIO_EVT_DATAGRAM
+|type=integer
+|value=?
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]
+
+[[Category:Microbit]]

@@ -1,0 +1,50 @@
+Checks whether the specified [[Scancode]]s are pressed. Not to be confused with [[love.keypressed]] or [[love.keyreleased]].
+
+Unlike regular [[KeyConstant]]s, Scancodes are keyboard layout-independent. The scancode "w" is used if the key in the same place as the "w" key on an [https://en.wikipedia.org/wiki/British_and_American_keyboards#/media/File:KB_United_States-NoAltGr.svg American keyboard] is pressed, no matter what the key is labelled or what the user's operating system settings are.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+down = love.keyboard.isScancodeDown( scancode, ... )
+</source>
+=== Arguments ===
+{{param|Scancode|scancode|A Scancode to check.}}
+{{param|Scancode|...|Additional Scancodes to check.}}
+=== Returns ===
+{{param|boolean|down|True if any supplied Scancode is down, false if not.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+down = love.keyboard.isScancodeDown({ scancode, ... })
+</source>
+=== Arguments ===
+{{param|table|scancodes|Table of Scancodes to check.}}
+{{subparam|Scancode|scancode|A Scancode to check.}}
+{{subparam|Scancode|...|Additional Scancodes to check.}}
+=== Returns ===
+{{param|boolean|down|True if any supplied Scancode is down, false if not.}}
+
+== Examples ==
+
+=== Standard WASD or arrow keys for movement ===
+<source lang="lua">
+function love.update(dt)
+	local up    = love.keyboard.isScancodeDown('w', 'up')
+	local down  = love.keyboard.isScancodeDown('s', 'down')
+	local left  = love.keyboard.isScancodeDown('a', 'left')
+	local right = love.keyboard.isScancodeDown('d', 'right')
+end
+</source>
+
+== See Also ==
+* [[parent::love.keyboard]]
+* [[love.keyboard.isDown]]
+* [[love.keyboard.getKeyFromScancode]]
+* [[love.keyboard.getScancodeFromKey]]
+* [[love.keypressed]] 
+* [[love.keyreleased]] 
+[[Category:Functions]]
+{{#set:Description=Checks whether the specified [[Scancode]]s are pressed.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

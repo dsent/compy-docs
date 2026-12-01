@@ -1,0 +1,26 @@
+Called automatically when the user attempts to fetch readings when the compass is uncalibrated. Can also be called manually by the user before use to set up the compass. This is a blocking method, and will only return once calibration is complete.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.compass.calibrate
+|arity=0
+|returns=boolean
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A boolean value. True on success.
+
+== See Also ==
+* [[Package::microbit.compass]]
+* [[microbit.compass.clearCalibration]]
+* [[microbit.compass.isCalibrated]]
+* [[microbit.compass.getCalibration]]
+* [[microbit.compass.setCalibration]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

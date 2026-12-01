@@ -1,0 +1,24 @@
+Gets the maximum number of active Effects in a single [[Source]] object, that the system can support.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+maximum = love.audio.getMaxSourceEffects( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|maximum|The maximum number of active Effects per Source.}}
+
+== Notes ==
+This function return 0 for system that doesn't support audio effects.
+
+== See Also ==
+* [[parent::love.audio]]
+* [[love.audio.isEffectsSupported]]
+* [[love.audio.setEffect]]
+
+[[Category:Functions]]
+{{#set:Description=Gets the maximum number of active Effects for each [[Source]].}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

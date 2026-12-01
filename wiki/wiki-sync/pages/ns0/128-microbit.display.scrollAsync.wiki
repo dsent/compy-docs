@@ -1,0 +1,50 @@
+Scroll a text across the LED matrix. This is a non-blocking function, returning immediately.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.scrollAsync
+|case=case1
+|arity=1
+|p1=text
+|t1=string+number
+|o1=required
+|returns=boolean
+|note=The microbit.display module article gives Async calls the same parameters as their synchronous forms, including numeric text.
+}}
+=== Arguments ===
+* `text` — A string. The text to be scrolled.
+=== Returns ===
+A boolean value. True on success.
+
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.scrollAsync
+|case=case2
+|arity=2
+|p1=text
+|t1=string+number
+|o1=required
+|p2=delay
+|t2=number
+|o2=required
+|returns=boolean
+|note=The microbit.display module article gives Async calls the same parameters as their synchronous forms, including numeric text.
+}}
+=== Arguments ===
+* `text` — A string. The text to be scrolled.
+* `delay` — A number. The delay in milliseconds between scrolling the text by one pixel.
+=== Returns ===
+A boolean value. True on success.
+
+== See Also ==
+* [[Package::microbit.display]]
+* [[microbit.display.scroll]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

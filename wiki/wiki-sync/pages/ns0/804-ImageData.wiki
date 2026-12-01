@@ -1,0 +1,67 @@
+Raw (decoded) image data.
+
+You can't draw ImageData directly to screen. See [[Image]] for that.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::ImageData]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::ImageData||Data||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::ImageData]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Supertypes ==
+* [[parent::Data]]
+* [[parent::Object]]
+
+== Examples ==
+
+=== Load map from image ===
+(Note that this example creates a ''lot'' of tables.)
+<source lang="lua">
+local filename      = "image.png"
+local imageData     = love.image.newImageData(filename)
+local width, height = imageData:getDimensions()
+local map           = {}
+
+for y = 1, height do
+	map[y] = {}
+	for x = 1, width do
+		local r, g, b, a = imageData:getPixel(x-1, y-1)
+		map[y][x]        = {r, g, b, a}
+	end
+end
+</source>
+
+== See Also ==
+* [[parent::love.image]]
+* [[Image]]
+[[Category:Types]]
+{{#set:Description=Raw (decoded) image data.}}
+{{#set:Since=000}}

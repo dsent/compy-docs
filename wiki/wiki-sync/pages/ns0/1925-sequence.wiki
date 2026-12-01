@@ -1,0 +1,19 @@
+From the Lua 5.2 [http://www.lua.org/manual/5.2/manual.html#2.1 reference manual §2.1]:
+
+We use the term sequence to denote a [[table]] where the set of all positive numeric keys is equal to {1..n} for some integer n, which is called the length of the sequence (see [http://www.lua.org/manual/5.2/manual.html#3.4.6 §3.4.6]).
+
+<source lang='lua'>
+sequence = { 'foo', 'bar', 'baz', 'qux', --[[ ... ]] }
+
+-- or
+
+sequence = {
+    [1] = 'foo',
+    [2] = 'bar',
+    [3] = 'baz',
+    [4] = 'qux',
+    -- [n] = ...,
+}
+</source>
+
+[[Category:Lua]]

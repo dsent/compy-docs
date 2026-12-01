@@ -1,0 +1,45 @@
+Represents a hardware cursor.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Cursor]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Cursor||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::Cursor]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.mouse]]
+* [[love.mouse.setCursor]]
+* [[love.mouse.getCursor]]
+[[Category:Types]]
+{{#set:Description=Represents a hardware cursor.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

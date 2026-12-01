@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.ble.uart
+}}Support for serial communication over the [https://en.wikipedia.org/wiki/Bluetooth_Low_Energy BLE] radio of micro:bit
+
+== Introduction ==
+New to this module? Read [[Exchange text over Bluetooth]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.ble.uart]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

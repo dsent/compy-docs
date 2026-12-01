@@ -1,0 +1,3 @@
+<includeonly>{| class="smwtable" style="background-color: #eeeeff;"
+|-
+</includeonly>

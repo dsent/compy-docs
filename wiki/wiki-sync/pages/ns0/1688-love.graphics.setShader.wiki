@@ -1,0 +1,62 @@
+Sets or resets a [[Shader]] as the current pixel effect or vertex shaders. All drawing operations until the next ''love.graphics.setShader'' will be drawn using the [[Shader]] object specified.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setShader( shader )
+</source>
+=== Arguments ===
+{{param|Shader|shader|The new shader.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+Sets the current shader to a specified [[Shader]]. All drawing operations until the next ''love.graphics.setShader'' will be drawn using the [[Shader]] object specified.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setShader( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+=== Notes ===
+Disables shaders, allowing unfiltered drawing operations.
+
+== Examples ==
+=== Drawing a rectangle using a pixel effect shader ===
+<source lang="lua">
+effect = love.graphics.newShader [[
+    extern number time;
+    vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 pixel_coords)
+    {
+        return vec4((1.0+sin(time))/2.0, abs(cos(time)), abs(sin(time)), 1.0);
+    }
+]]
+
+function love.draw()
+    -- boring white
+    love.graphics.setShader()
+    love.graphics.rectangle('fill', 10,10,780,285)
+
+    -- LOOK AT THE PRETTY COLORS!
+    love.graphics.setShader(effect)
+    love.graphics.rectangle('fill', 10,305,780,285)
+end
+
+local t = 0
+function love.update(dt)
+    t = t + dt
+    effect:send("time", t)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[Shader]]
+[[Category:Functions]]
+{{#set:Description=Routes drawing operations through a shader.}}
+{{#set:Sub-Category=State}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

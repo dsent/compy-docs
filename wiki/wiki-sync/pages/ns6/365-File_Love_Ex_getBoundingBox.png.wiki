@@ -1,0 +1,2 @@
+Illustrates what shape:getBoundingBox() returns and
+in wich order!

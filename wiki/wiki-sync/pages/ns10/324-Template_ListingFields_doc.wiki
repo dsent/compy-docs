@@ -1,0 +1,71 @@
+__TOC__
+
+== General usage ==
+
+This template is usually used in combination with Semantic Mediawiki queries, like this:
+<pre>{{#ask: [[Category:Functions]] [[parent::love.filesystem]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince
+| ?PrettyRemoved
+| ?PrettyDeprecated
+}}</pre>
+
+[[Template:ListingIntro]] and [[Template:ListingOutro]] accompany this template and format the result as a table.
+
+The 4 fields correspond to the columns of the table, with the notable exception that PrettyDeprecated is shown in the PrettyRemoved field when a type/function/etc hasn't been removed yet.
+
+The result then looks like this:
+{{#ask: [[Category:Functions]] [[parent::love.filesystem]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince
+| ?PrettyRemoved
+| ?PrettyDeprecated
+}}
+
+== Display names for translated pages ==
+
+Normally, an automatically generated list looks like this:
+<pre>{{#ask: [[Category:Functions]] [[parent::love.audio (Português)]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince
+| ?PrettyRemoved
+| ?PrettyDeprecated
+}}</pre>
+You can see similar ones all over the wiki.
+
+It works fine for the English wiki, but not so much for the translated ones, because if an English page name is "pagename", the Portuguese one is "pagename (Português). Now imagine that each big page has 20 links, all with (Português) appended to it. It's an annoyance. Now another situation: "number" in Portuguese is "número", but the link to the page is "number (Português). Not a big problem, but it can be better.
+
+So I added the possibility of having two extra arguments:
+<pre>{{#ask: [[Category:Functions]] [[parent::love.audio (Português)]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince
+| ?PrettyRemoved
+| ?PrettyDeprecated
+| ?RealLink# -
+| ?DisplayName# -
+}}</pre>
+
+If it finds a page with RealLink and DisplayName set, it displays the DisplayName instead. Here's an example of how it can be set:
+<pre>{{#set:RealLink=number (Português)}}
+{{#set:DisplayName=número}}</pre>
+Just put that anywhere on the page!

@@ -1,0 +1,22 @@
+Reads the temperature of the micro:bit's processor. At low load it is close to the air's; on a busy board it was seen 4 to 5 degrees higher.
+ 
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.thermometer.getTemperature
+|arity=0
+|returns=number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number. The temperature in whole degrees Celsius.
+ 
+== See Also ==
+* [[Package::microbit.thermometer]]
+ 
+[[Category:Functions]]
+ 
+[[Category:Microbit]]

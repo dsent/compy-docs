@@ -1,0 +1,16 @@
+Minimizes the window to the system's task bar / dock.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.window.minimize( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.window]]
+[[Category:Functions]]
+{{#set:Description=Minimizes the window to the system's task bar / dock.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

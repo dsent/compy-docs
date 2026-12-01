@@ -1,0 +1,143 @@
+The <code>package</code> library and the function [[require]] load Lua code from other files. Reach for them when a program grows past one file, or when it needs a library that is not loaded yet.
+
+It is available in Compy programs. On the micro:bit board, <code>require</code> loads the modules built into the firmware, and of the <code>package</code> table only <code>package.loaded</code> exists.
+
+== How it works ==
+
+A module is a file that builds a table of functions and values and returns that table on its last line. <code>require("score")</code> runs the file of the module <code>score</code> and returns what the file returned. Keep the result in a variable, as in <code>local score = require("score")</code>.
+
+A module runs once. <code>require</code> stores the returned value in the table <code>package.loaded</code> under the module's name, and every later <code>require</code> of that name returns the stored value without running the file again. All the files of a program therefore share one copy of the module.
+
+[https://www.lua.org/manual/5.1/manual.html#pdf-dofile dofile], one of Lua's basic functions, is the plain way to run another file. It takes a file name and runs that file every time it is called. It returns every value the file returns, and if the file cannot be read, fails to compile or raises an error, that error reaches the caller.
+
+=== In a Compy program ===
+
+<code>require("score")</code> loads <code>score.lua</code> from the open project. The name is written without <code>.lua</code>. The libraries that come with Compy load the same way. <code>dofile("score.lua")</code> runs a file of the open project and takes the whole file name.
+
+When a program stops, Compy removes the modules that the program loaded from <code>package.loaded</code>, so every run loads them again from their files. [[Create and run Compy projects]] shows how to add a second file to a project.
+
+=== On the micro:bit board ===
+
+The board has no file system. <code>require</code> there takes the name of a module built into the firmware, such as <code>"microbit"</code>, <code>"microbit.display"</code>, <code>"microbit.accelerometer"</code>, <code>"microbit.compass"</code>, <code>"tpbot"</code> or <code>"planetx"</code>, and returns that module's table. See [[Module index]] for the full list of board modules; an unknown module name raises an error.
+
+=== In plain Lua ===
+
+Lua on a desktop computer finds a module's file through <code>package.path</code>, a string of file name patterns separated by semicolons. Each <code>?</code> in a pattern stands for the module name. With the path <code>./?.lua;./lib/?.lua</code>, <code>require("score")</code> tries <code>./score.lua</code> and then <code>./lib/score.lua</code>. LÖVE searches further places of its own, which the [[require]] page describes.
+
+== Examples ==
+
+=== A module and the program that uses it ===
+
+The module goes in a file of its own, <code>score.lua</code>:
+
+<syntaxhighlight lang="lua">
+local M = { points = 0 }
+
+function M.add(n)
+  M.points = M.points + n
+end
+
+return M
+</syntaxhighlight>
+
+<code>main.lua</code> loads it:
+
+<syntaxhighlight lang="lua">
+local score = require("score")
+score.add(10)
+
+local same = require("score")
+print(same.points)
+</syntaxhighlight>
+
+The last line of <code>score.lua</code> hands the table to whoever loads the module. The second <code>require("score")</code> returns the table that the first one stored, so the program prints 10.
+
+=== Once or every time ===
+
+Put one line in a file called <code>hello.lua</code>:
+
+<syntaxhighlight lang="lua">
+print("hello.lua is running")
+</syntaxhighlight>
+
+Then run this <code>main.lua</code>:
+
+<syntaxhighlight lang="lua">
+require("hello")
+require("hello")
+dofile("hello.lua")
+dofile("hello.lua")
+</syntaxhighlight>
+
+The line is printed three times. The first <code>require</code> runs the file, the second finds the module already loaded, and each <code>dofile</code> runs the file again.
+
+=== Modules on the board ===
+
+Save this in a file and run it on the board with <code>exec</code>, as [[Program a micro:bit in Lua]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local display = require("microbit.display")
+
+display.scroll("Hello")
+microbit.sleep(1000)
+display.scroll("Bye")
+</syntaxhighlight>
+
+Each <code>require</code> line returns one module of the firmware. [[microbit.display.scroll]] moves the text across the display, and [[microbit.sleep]] waits for a second between the two words.
+
+== Functions ==
+
+Each name links to its entry in the Lua 5.1 manual. <code>require</code> and <code>module</code> are global functions, and the other entries are fields of the <code>package</code> table.
+
+{| class="wikitable"
+! Name
+! What it does
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-module module]
+| Makes the file that calls it a module: it creates a table under the given name, stores it in <code>package.loaded</code> and makes it the place where the file's global names go.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-require require]
+| Loads the module with the given name, running it once, and returns the value stored for it in <code>package.loaded</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-package.cpath package.cpath]
+| The search path that <code>require</code> uses for modules written in C.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-package.loaded package.loaded]
+| The table of modules already loaded, with the module name as the key.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-package.loaders package.loaders]
+| The list of search functions that <code>require</code> tries in order to find a module.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-package.loadlib package.loadlib]
+| Opens the C library with the given file name and returns the named function from it.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-package.path package.path]
+| The search path that <code>require</code> uses for modules written in Lua.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-package.preload package.preload]
+| A table of loader functions for particular modules, which <code>require</code> looks in before it searches the paths.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-package.seeall package.seeall]
+| An option for <code>module</code> that lets the module read the program's global names.
+|}
+
+== Things to watch for ==
+
+* '''<code>require</code> takes a module name, <code>dofile</code> a file name.''' Write <code>require("score")</code> and <code>dofile("score.lua")</code>.
+* '''Return the table.''' A module file without <code>return M</code> gives <code>require</code> nothing to hand back, and <code>require</code> returns <code>true</code>. The first <code>score.add</code> then fails.
+* '''Use <code>local</code> in a module.''' A project module shares its global names with the rest of the program, so a variable written without <code>local</code> can overwrite one of the same name in another file.
+* '''A file for the board needs all its <code>require</code> lines.''' Begin it with one line for every module it uses, <code>microbit</code> included.
+
+== See also ==
+
+* [[require]] — the wiki page of the function, with the places LÖVE searches
+* [[Create and run Compy projects]] — files, projects and running a program
+* [[Program a micro:bit in Lua]] — running a file on the board
+
+== Sources ==
+
+'''Background.''' This original overview draws on “[https://www.lua.org/manual/5.1/manual.html#5.3 Modules]” in the Lua 5.1 Reference Manual. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/lua-adapted.d.lua Compy Lua reference] describes loading files from the project. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/globals.d.lua board reference] describes loading built-in modules on a micro:bit.
+
+[[Category:Lua]]
+[[Category:Introductions|package]]

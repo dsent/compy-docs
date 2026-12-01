@@ -1,0 +1,24 @@
+Causes the device to vibrate, if possible. Currently this will only work on Android and iOS devices that have a built-in vibration motor.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.system.vibrate( seconds )
+</source>
+=== Arguments ===
+{{param|number|seconds (0.5)|The duration to vibrate for. If called on an iOS device, it will always vibrate for 0.5 seconds due to limitations in the iOS system APIs.}}
+=== Returns ===
+Nothing.
+=== Example ===
+<source lang="lua">
+function love.touchpressed( id, x, y, dx, dy, pressure )
+	love.system.vibrate(0.1)
+end
+</source>
+
+== See Also ==
+* [[parent::love.system]]
+[[Category:Functions]]
+{{#set:Description=Causes the device to vibrate, if possible.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

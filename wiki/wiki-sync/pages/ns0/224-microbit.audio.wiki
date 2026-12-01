@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.audio
+}}Support for the onboard speaker of micro:bit and similar devices
+
+== Introduction ==
+New to this module? Read [[Play sounds and notes on a micro:bit]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.audio]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

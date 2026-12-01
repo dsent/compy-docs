@@ -1,0 +1,18 @@
+Gets glyph pixel format.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+format = GlyphData:getFormat()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|PixelFormat|format|Glyph pixel format.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+* [[PixelFormat]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph pixel format.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

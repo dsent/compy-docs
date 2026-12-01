@@ -1,0 +1,18 @@
+Gets the lifetime of the particles.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, max = ParticleSystem:getParticleLifetime( )
+</source>
+=== Arguments ===
+Nothing.
+=== Returns ===
+{{param|number|min|The minimum life of the particles (in seconds).}}
+{{param|number|max|The maximum life of the particles (in seconds).}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:setParticleLifetime]]
+[[Category:Functions]]
+{{#set:Description=Gets the lifetime of the particles.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

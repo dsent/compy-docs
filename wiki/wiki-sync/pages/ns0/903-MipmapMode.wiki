@@ -1,0 +1,16 @@
+Controls whether a [[Canvas]] has mipmaps, and its behaviour when it does.
+
+== Constants ==
+;none:The Canvas has no mipmaps.
+;manual:The Canvas has mipmaps. [[love.graphics.setCanvas]] can be used to render to a specific mipmap level, or [[Canvas:generateMipmaps]] can (re-)compute all mipmap levels based on the base level.
+;auto:The Canvas has mipmaps, and all mipmap levels will automatically be recomputed when switching away from the Canvas with [[love.graphics.setCanvas]].
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.newCanvas]]
+* [[parent::Canvas]]
+
+[[Category:Enums]]
+{{#set:Description=Controls whether a [[Canvas]] has mipmaps, and its behaviour when it does.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

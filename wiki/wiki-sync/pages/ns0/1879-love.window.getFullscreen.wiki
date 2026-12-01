@@ -1,0 +1,20 @@
+Gets whether the window is fullscreen.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+fullscreen, fstype = love.window.getFullscreen( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|fullscreen|True if the window is fullscreen, false otherwise.}}
+{{param|FullscreenType|fstype|The type of fullscreen mode used.}}
+
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.setFullscreen]]
+* [[love.window.setMode]]
+[[Category:Functions]]
+{{#set:Description=Gets whether the window is fullscreen.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

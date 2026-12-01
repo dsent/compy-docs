@@ -1,0 +1,26 @@
+Set Rx Buffer Size.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.setRxBufferSize
+|arity=1
+|p1=size
+|t1=number
+|o1=required
+|s1=number
+|returns=boolean
+}}
+=== Arguments ===
+* `size` — A Lua number.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

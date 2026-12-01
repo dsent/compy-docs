@@ -1,0 +1,56 @@
+Creates a new drawable [[Video]]. Currently only Ogg Theora video files are supported.
+{{newobjectnotice}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+video = love.graphics.newVideo( filename )
+</source>
+=== Arguments ===
+{{param|string|filename|The file path to the Ogg Theora video file.}}
+=== Returns ===
+{{param|Video|video|A new Video.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+video = love.graphics.newVideo( videostream )
+</source>
+=== Arguments ===
+{{param|VideoStream|videostream|A video stream object.}}
+=== Returns ===
+{{param|Video|video|A new Video.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+video = love.graphics.newVideo( filename, settings )
+</source>
+=== Arguments ===
+{{param|string|filename|The file path to the Ogg Theora video file (or [[VideoStream]]).}}
+{{param|table|settings|A table containing the following fields:}}
+{{subparam|boolean|audio (false)|Whether to try to load the video's audio into an audio [[Source]]. If not explicitly set to true or false, it will try without causing an error if the video has no audio.}}
+{{subparam|number|dpiscale ([[love.graphics.getDPIScale]]())|The DPI scale factor of the video.}}
+=== Returns ===
+{{param|Video|video|A new Video.}}
+
+== Examples ==
+Load and play a video.
+<source lang="lua">
+video = love.graphics.newVideo("myvideo.ogv")
+video:play()
+
+function love.draw()
+    love.graphics.draw(video, 0, 0)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[Constructs::Video]]
+* [[love.graphics.draw]]
+[[Category:Functions]]
+[[Sub-Category::Object Creation| ]]
+{{#set:Description=Creates a new [[Video]].}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

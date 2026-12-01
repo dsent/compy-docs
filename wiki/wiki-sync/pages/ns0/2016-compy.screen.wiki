@@ -1,0 +1,28 @@
+The <code>compy.screen</code> table chooses what the screen shows: the console text, the program's picture, or both at once. It also shows a notice above the status line.
+
+New here? Read [[Switch between text and graphics]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.screen.show(mode)</code> || Switches the screen to the mode <code>"text"</code>, <code>"combined"</code> or <code>"picture"</code>, and keeps the program's first drawing call from changing it.
+|-
+| <code>compy.screen.getMode()</code> || Returns the mode the screen is showing: <code>"text"</code>, <code>"combined"</code> or <code>"picture"</code>.
+|-
+| <code>compy.screen.showNotice(text)</code> || Shows <code>text</code> in the notice band above the status line, or clears the band when <code>text</code> is <code>""</code>.
+|}
+
+== See also ==
+* [[Switch between text and graphics]]
+* [[compy.terminal]]
+* [[love.graphics]]
+* [[Console commands]]
+* [[compy]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua Compy API reference] defines the screen modes and notice commands described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

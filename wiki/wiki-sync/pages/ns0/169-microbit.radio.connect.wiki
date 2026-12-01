@@ -1,0 +1,32 @@
+Connects to a board with the specified friendly name and returns whether the connection succeeded.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.radio.connect
+|arity=2
+|p1=friendlyName
+|t1=string
+|o1=required
+|s1=string
+|p2=timeout
+|t2=number
+|o2=optional
+|s2=number
+|shown-args=string [, number]
+|returns=boolean
+}}
+=== Arguments ===
+* `friendlyName` — A string.
+* `timeout` — A Lua number. Optional.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.radio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

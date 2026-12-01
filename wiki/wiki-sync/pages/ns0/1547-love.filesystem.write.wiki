@@ -1,0 +1,53 @@
+Write data to a file in the save directory. If the file existed already, it will be completely replaced by the new contents.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success, message = love.filesystem.write( name, data, size )
+</source>
+=== Arguments ===
+{{param|string|name|The name (and path) of the file.}}
+{{param|string|data|The string data to write to the file.}}
+{{param|number|size (all)|How many bytes to write.}}
+=== Returns ===
+{{param|boolean|success|If the operation was successful.}}
+{{param|string|message|Error message if operation was unsuccessful.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success, message = love.filesystem.write( name, data, size )
+</source>
+=== Arguments ===
+{{param|string|name|The name (and path) of the file.}}
+{{param|Data|data|The Data object to write to the file.}}
+{{param|number|size (all)|How many bytes to write.}}
+=== Returns ===
+{{param|boolean|success|If the operation was successful.}}
+{{param|string|message|Error message if operation was unsuccessful.}}
+
+== Example ==
+<source lang="lua">
+local success, message =love.filesystem.write( filename, "")
+if success then 
+	print ('file created')
+else 
+	print ('file not created: '..message)
+end
+</source>
+
+
+
+
+== Notes ==
+If you are getting the error message "Could not set write directory", try setting the save directory. This is done either with [[love.filesystem.setIdentity]] or by setting the identity field in standalone LÖVE's <code>love.conf</code> (Compy sets the shared save directory automatically).
+
+'''Writing to multiple lines''': In Windows, some text editors (e.g. Notepad) only treat CRLF ("\r\n") as a new line.
+
+== See Also ==
+* [[love.filesystem.append]]
+* [[love.filesystem.read]]
+* [[parent::love.filesystem]]
+
+[[Category:Functions]]
+{{#set:Description=Write data to a file.}}
+{{#set:Since=000}}

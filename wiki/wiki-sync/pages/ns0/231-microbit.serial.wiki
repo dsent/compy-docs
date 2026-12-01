@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.serial
+}}Support for serial communication, including USB serial
+
+== Introduction ==
+New to this module? Read [[Exchange serial data on a micro:bit]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.serial]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

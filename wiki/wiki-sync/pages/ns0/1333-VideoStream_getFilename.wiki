@@ -1,0 +1,18 @@
+Gets filename of video stream.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+filename = VideoStream:getFilename( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|filename|The filename of video stream}}
+
+== See Also ==
+* [[parent::VideoStream]]
+[[Category:Functions]]
+{{#set:Description=Gets filename of video stream.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

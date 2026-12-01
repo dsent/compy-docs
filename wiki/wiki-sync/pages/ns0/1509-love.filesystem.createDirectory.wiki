@@ -1,0 +1,18 @@
+Recursively creates a directory.
+
+When called with "a/b" it creates both "a" and "a/b", if they don't exist already.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = love.filesystem.createDirectory( name )
+</source>
+=== Arguments ===
+{{param|string|name|The directory to create.}}
+=== Returns ===
+{{param|boolean|success|True if the directory was created, false if not.}}
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Functions]]
+{{#set:Description=Creates a directory.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

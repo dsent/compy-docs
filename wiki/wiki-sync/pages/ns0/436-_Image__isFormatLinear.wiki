@@ -1,0 +1,19 @@
+Gets whether the Image was [[love.graphics.newImage|created]] with the linear (non-gamma corrected) flag set to true.
+
+This method always returns false when [[love.graphics.isGammaCorrect|gamma-correct rendering]] is not enabled.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+linear = Image:isFormatLinear( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|linear|Whether the Image's internal pixel format is linear (not gamma corrected), when gamma-correct rendering is enabled.}}
+== See Also ==
+* [[parent::Image]]
+* [[love.graphics.newImage]]
+[[Category:Functions]]
+{{#set:Description=Gets whether the Image was [[love.graphics.newImage|created]] with a the linear (non-gamma corrected) flag set to true.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

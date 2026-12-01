@@ -1,0 +1,23 @@
+Returns the current sample period for the accelerometer.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.accelerometer.getPeriod
+|arity=0
+|returns=one-unknown
+|note=One sample period in milliseconds; the Lua type is unspecified.
+}}
+=== Arguments ===
+None.
+=== Returns ===
+The current sample period, in milliseconds.
+
+== See Also ==
+* [[Package::microbit.accelerometer]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

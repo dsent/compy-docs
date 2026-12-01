@@ -1,0 +1,39 @@
+Sets the [[BlendMode|blending mode]].
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setBlendMode( mode, alphamode )
+</source>
+=== Arguments ===
+{{param|BlendMode|mode|The blend mode to use.}}
+{{param|BlendAlphaMode|alphamode ("alphamultiply")|What to do with the alpha of drawn objects when blending.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The default "alphamultiply" alpha mode should normally be preferred except when drawing content with pre-multiplied alpha. If content is drawn to a [[Canvas]] using the "alphamultiply" mode, the Canvas texture will have pre-multiplied alpha afterwards, so the "premultiplied" alpha mode should generally be used when drawing a Canvas to the screen.
+
+== Examples ==
+<source lang="lua">
+love.graphics.setBackgroundColor(.21, .67, .97)
+
+function love.draw()
+	love.graphics.setBlendMode("alpha") -- Default blend mode.
+	love.graphics.setColor(.90, .17, .48)
+	love.graphics.rectangle("fill", 50,50, 100,100)
+
+	love.graphics.setColor(.04, .39, .90)
+	love.graphics.setBlendMode("multiply", "premultiplied")
+	love.graphics.rectangle("fill", 75,75, 125,125)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getBlendMode]]
+* [[BlendMode]]
+[[Category:Functions]]
+{{#set:Description=Sets the blending mode.}}
+{{#set:Sub-Category=State}}
+{{#set:Since=020}}
+{{#set:PrettySince=0.2.0}}

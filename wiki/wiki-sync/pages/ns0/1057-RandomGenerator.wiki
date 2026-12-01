@@ -1,0 +1,36 @@
+A random number generation object which has its own random state.
+{{notice|Neither [[love.math.random]], this class, nor Lua [https://www.lua.org/manual/5.1/manual.html#pdf-math.random math.random] generates truly random number, thus it's unsuitable for cryptographic usage!}}
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::RandomGenerator]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::RandomGenerator||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.math]]
+[[Category:Types]]
+{{#set:Description=A random number generation object which has its own random state.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

@@ -1,0 +1,39 @@
+Callback function triggered when a program ends or is stopped.
+
+On a Compy, Compy calls <code>love.quit</code> before a program ends while its variables still exist, so you can save state or finish cleanup. Unlike standalone LÖVE, Compy ignores any return value from <code>love.quit</code> and a program cannot refuse a stop. <code>love.quit</code> is skipped when top-level code fails with an error and when '''Ctrl+Esc''' closes the Compy app immediately. See [[Run a LÖVE program on Compy]] and [[Handle events and quit a program]].
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+abort = love.quit( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|abort|In standalone LÖVE, returning true aborts quitting. On a Compy, the return value is ignored and the stop always proceeds.}}
+
+== Example ==
+Save a score before the program stops. <code>writeFile</code> reports whether the file was written or refused.
+<source lang="lua">
+local score = 0
+
+function love.keypressed(key)
+    if key == "space" then
+        score = score + 1
+    end
+end
+
+function love.quit()
+    writeFile("score.txt", tostring(score))
+end
+</source>
+
+== See Also ==
+* [[parent::love]]
+* [[love.event.quit]]
+* [[Handle events and quit a program]]
+[[Category:Callbacks]]
+{{#set:Description=Callback function triggered when a program ends or is stopped.}}
+{{#set:Subcategory=General}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

@@ -1,0 +1,17 @@
+Sets the texture ([[Image]] or [[Canvas]]) to be used for the particles.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setTexture( texture )
+</source>
+=== Arguments ===
+{{param|Texture|texture|An [[Image]] or [[Canvas]] to use for the particles.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:getTexture]]
+[[Category:Functions]]
+{{#set:Description=Sets the texture ([[Image]] or [[Canvas]]) to be used for the particles.}}
+{{#set:Since=091}}
+{{#set:PrettySince=0.9.1}}

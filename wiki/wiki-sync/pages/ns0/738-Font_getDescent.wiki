@@ -1,0 +1,19 @@
+Gets the descent of the Font.
+The descent spans the distance between the baseline and the lowest descending glyph in a typeface.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+descent = Font:getDescent( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|descent|The descent of the Font in pixels.}}
+== See Also ==
+* [[parent::Font]]
+* [[Font:getAscent]]
+* [[Font:getBaseline]]
+[[Category:Functions]]
+{{#set:Description=Gets the descent  of the Font in pixels.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

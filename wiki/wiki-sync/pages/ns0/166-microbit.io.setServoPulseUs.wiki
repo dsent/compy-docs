@@ -1,0 +1,31 @@
+Set Servo Pulse Us.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.io.setServoPulseUs
+|arity=2
+|p1=pin
+|t1=pin
+|o1=required
+|p2=pulseWidthUs
+|t2=number
+|o2=required
+|s2=number
+|returns=boolean
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `pin` — A pin value returned by an I/O or board pin function.
+* `pulseWidthUs` — A Lua number.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.io]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

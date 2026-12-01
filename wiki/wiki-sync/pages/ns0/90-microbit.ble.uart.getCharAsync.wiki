@@ -1,0 +1,22 @@
+Get Char Async.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.ble.uart.getCharAsync
+|arity=0
+|returns=string+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A string, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.ble.uart]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

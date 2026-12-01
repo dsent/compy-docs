@@ -1,0 +1,1 @@
+Shows, visually, how to add your .love file to the bundle resources when building a fused Love game for macOS distribution.

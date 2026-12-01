@@ -1,0 +1,16 @@
+Gets whether end-of-file has been reached.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+eof = File:isEOF( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|eof|Whether EOF has been reached.}}
+== See Also ==
+* [[parent::File]]
+[[Category:Functions]]
+{{#set:Description=Gets whether end-of-file has been reached.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

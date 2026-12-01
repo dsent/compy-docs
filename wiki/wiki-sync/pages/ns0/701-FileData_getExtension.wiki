@@ -1,0 +1,16 @@
+Gets the extension of the FileData.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ext = FileData:getExtension( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|ext|The extension of the file the FileData represents.}}
+== See Also ==
+* [[parent::FileData]]
+[[Category:Functions]]
+{{#set:Description=Gets the extension of the FileData.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

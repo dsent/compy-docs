@@ -1,0 +1,15 @@
+Send a ping request to [[enet.peer | peer]], updates [[enet.peer:round_trip_time | round_trip_time]]. This is called automatically at regular intervals.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+peer:ping()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::lua-enet]]
+* [[enet.peer]]
+* [[enet.peer:round_trip_time]]

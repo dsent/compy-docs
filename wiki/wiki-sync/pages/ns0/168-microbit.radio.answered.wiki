@@ -1,0 +1,27 @@
+Checks whether a board has just called and returns its friendly name when present.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.radio.answered
+|arity=1
+|p1=friendlyName
+|t1=string
+|o1=optional
+|s1=string
+|shown-args=[string]
+|returns=string+nil
+}}
+=== Arguments ===
+* `friendlyName` — A string. Optional.
+=== Returns ===
+A string, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.radio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

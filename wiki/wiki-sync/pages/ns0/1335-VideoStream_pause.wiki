@@ -1,0 +1,20 @@
+Pauses video stream.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+VideoStream:pause( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::VideoStream]]
+* [[VideoStream:play]]
+* [[VideoStream:isPlaying]]
+[[Category:Functions]]
+{{#set:Description=Pauses video stream.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

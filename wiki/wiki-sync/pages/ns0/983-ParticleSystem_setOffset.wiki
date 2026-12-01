@@ -1,0 +1,17 @@
+Set the offset position which the particle sprite is rotated around.
+If this function is not used, the particles rotate around their center.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setOffset( x, y )
+</source>
+=== Arguments ===
+{{param|number|x|The x coordinate of the rotation offset.}}
+{{param|number|y|The y coordinate of the rotation offset.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Set the offset position which the particle sprite is rotated around.}}
+{{#set:Since=000}}

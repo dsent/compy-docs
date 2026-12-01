@@ -1,0 +1,53 @@
+Superclass for drawable objects which represent a texture. All Textures can be drawn with [[Quad]]s. This is an abstract type that can't be created directly.
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Texture]] [[Concept:Current]]
+| headers=hide
+| default=Nothing yet.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+
+== Supertypes ==
+* [[parent::Drawable]]
+* [[parent::Object]]
+== Subtypes ==
+{{#ask: [[Category:Types]] [[parent::Texture]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::Texture]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.draw]]
+* [[Mesh:setTexture]]
+* [[ParticleSystem:setTexture]]
+* [[SpriteBatch:setTexture]]
+* [[Shader:send]]
+[[Category:Types]]
+{{#set:Description=Superclass for drawable objects which represent a texture.}}
+{{#set:Since=091}}
+{{#set:PrettySince=0.9.1}}

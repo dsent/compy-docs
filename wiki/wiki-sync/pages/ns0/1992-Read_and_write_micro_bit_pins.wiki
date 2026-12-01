@@ -1,0 +1,99 @@
+The [[microbit.io]] module controls the pins along the bottom edge of the micro:bit. Reach for it when you connect parts of your own to the board: an LED, a button, a sensor or a servo.
+
+== How it works ==
+
+The strips along the bottom edge of the board are the edge connector, and each strip is a pin. Five of them are large rings that take crocodile clips: 0, 1 and 2 are pins a program can use, and 3V and GND are the two sides of the board's power supply. The narrow strips are further pins, reached with a plug-in connector.
+
+[[microbit.io.getPin]] takes the number of a pin and returns a '''pin handle''', and every other function takes that handle as its first argument. <code>io.getPin(0)</code> is pin P0, and so on up to P16.
+
+The function you call decides what the pin does:
+
+* '''Digital output.''' [[microbit.io.setDigitalValue]] switches the pin on with 1 and off with 0.
+* '''Digital input.''' [[microbit.io.getDigitalValue]] returns 1 when the voltage on the pin is high and 0 when it is low.
+* '''Analog input.''' [[microbit.io.getAnalogValue]] measures the voltage on the pin and returns a number from 0 to 1023. It works on P0, P1 and P2, and on P3, P4 and P10 once the display is switched off.
+* '''Analog output.''' [[microbit.io.setAnalogValue]] takes a number from 0 to 1023 and switches the pin on and off very quickly, on for that share of the time, which dims an LED. The technique is called PWM.
+* '''Servo.''' [[microbit.io.setServoValue]] turns a hobby servo to an angle from 0 to 180 degrees.
+* '''Touch.''' [[microbit.io.isTouched]] returns <code>true</code> while the pin is being touched. The three rings are made for it.
+
+Several pins already have a job on the board:
+
+* P3, P4, P6, P7 and P10 drive the columns of the display.
+* P5 and P11 are buttons A and B.
+* P19 and P20 carry the bus that [[Talk to I²C accessories]] describes.
+
+P0, P1, P2, P8, P13, P14, P15 and P16 are free for your own parts.
+
+A pin can also report changes as events. [[microbit.io.eventOnEdge]], [[microbit.io.eventOnPulse]] and [[microbit.io.eventOnTouch]] switch that on for a pin, and [[microbit.io.eventNone]] switches it off.
+
+== A first program ==
+
+Connect an LED and a resistor, one after the other, between ring 1 and GND, with the longer leg of the LED toward ring 1. This program blinks the LED ten times. Save it in a file and run it on the board with <code>exec</code>, as [[Program a micro:bit in Lua]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local io = require("microbit.io")
+
+local led = io.getPin(1)
+
+for i = 1, 10 do
+  io.setDigitalValue(led, 1)
+  microbit.sleep(500)
+  io.setDigitalValue(led, 0)
+  microbit.sleep(500)
+end
+</syntaxhighlight>
+
+<code>io.getPin(1)</code> fetches the handle of P1 once, and the loop switches the pin on and off for half a second each. For a dimmer light, write <code>io.setAnalogValue(led, 200)</code> in place of <code>io.setDigitalValue(led, 1)</code>.
+
+== Reading a button ==
+
+Connect a push button between ring 2 and GND. This program lights the middle dot of the display while you hold the button down.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local io = require("microbit.io")
+local display = require("microbit.display")
+
+local button = io.getPin(2)
+io.setPullUp(button)
+
+while true do
+  if io.getDigitalValue(button) == 0 then
+    display.setPixelValue(2, 2, 255)
+  else
+    display.setPixelValue(2, 2, 0)
+  end
+  microbit.sleep(50)
+end
+</syntaxhighlight>
+
+[[microbit.io.setPullUp]] switches on a resistor inside the board that holds the pin at 1 while the button is open. Pressing the button connects the pin to GND, and the reading drops to 0. In this circuit 0 means pressed. The loop looks at the pin twenty times a second and sets the dot to match.
+
+== Things to watch for ==
+
+* '''The functions take a handle.''' <code>io.setDigitalValue(1, 1)</code> is an error. Get the handle from <code>io.getPin</code> first.
+* '''Some pins are taken.''' To use a display pin for a part of your own, switch the display off first with [[microbit.display.disable]].
+* '''Only some pins measure voltage.''' <code>getAnalogValue</code> returns <code>nil</code> on a pin that cannot.
+* '''Match the pull to the wiring.''' A button wired to GND needs <code>setPullUp</code>, and a button wired to 3V needs <code>setPullDown</code>. With the wrong one the pin reads the same whether the button is pressed or released.
+* '''The pins work at 3 volts.''' Keep the voltage on a pin between 0 and 3 volts, give every LED a resistor, and never connect a motor straight to a pin.
+
+== Reference ==
+
+* [[microbit.io]] — the module page, with every member
+* [[microbit.io.getPin]] — get the handle of a pin
+* [[microbit.io.setDigitalValue]], [[microbit.io.getDigitalValue]] — switch a pin on or off, and read it
+* [[microbit.io.setAnalogValue]], [[microbit.io.getAnalogValue]] — dim an output, and measure a voltage
+* [[microbit.io.setServoValue]] — turn a servo to an angle
+* [[microbit.io.setPullUp]], [[microbit.io.setPullDown]] — choose the pull resistor of an input
+* [[microbit.io.isTouched]] — find out whether a ring is being touched
+* [[microbit.display.setPixelValue]] — light one dot of the display
+* [[microbit.sleep]] — pause the program
+* [[Talk to I²C accessories]] — the bus on P19 and P20
+* [[Play sounds and notes on a micro:bit]] — the speaker and its pin handle
+* [[Program a micro:bit in Lua]] — how programs reach the board, and how events work
+
+== Sources ==
+
+'''Background.''' Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/io/ pins guide] explains digital and analog signals. The micro:bit [https://tech.microbit.org/hardware/edge-connector/ edge connector diagram] identifies the V2 pins. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/microbit-io.d.lua Lua firmware reference] defines the calls used here.
+
+[[Category:Introductions|microbit.io]]

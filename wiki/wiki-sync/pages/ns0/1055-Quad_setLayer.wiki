@@ -1,0 +1,23 @@
+Sets the layer to use in [[TextureType|Array Textures]].
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Quad:setLayer( layerindex )
+</source>
+=== Arguments ===
+{{param|number|layerindex|Layer index to be used by the Quad for [[TextureType|Array Textures]].}}
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::Quad]]
+* [[Quad:getLayer]]
+* [[love.graphics.drawLayer]]
+* [[SpriteBatch:setLayer]]
+* [[SpriteBatch:addLayer]]
+
+[[Category:Functions]]
+{{#set:Description=Sets the layer to use in [[TextureType|Array Textures]].}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

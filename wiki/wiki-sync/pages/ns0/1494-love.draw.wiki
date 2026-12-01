@@ -1,0 +1,26 @@
+Callback function used to draw on the screen every frame.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.draw( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== Examples ==
+Draw an image loaded at startup (putting [[love.graphics.newImage]] in love.draw would cause the image to be reloaded every frame, which would cause issues).
+<source lang="lua">
+hamster = love.graphics.newImage("hamster.png")
+x = 50
+y = 50
+function love.draw()
+   love.graphics.draw(hamster, x, y)
+end
+</source>
+== See Also ==
+* [[parent::love]]
+[[Category:Callbacks]]
+{{#set:Description=Callback function used to draw on the screen every frame.}}
+{{#set:Subcategory=General}}
+{{#set:Since=000}}

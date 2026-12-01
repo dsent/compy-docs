@@ -1,0 +1,35 @@
+Sets the filter mode for a font.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Font:setFilter( min, mag, anisotropy )
+</source>
+=== Arguments ===
+{{param|FilterMode|min|How to scale a font down.}}
+{{param|FilterMode|mag (min)|How to scale a font up.}}
+{{param|number|anisotropy (1)|Maximum amount of anisotropic filtering used.}}
+=== Returns ===
+Nothing.
+
+== Example ==
+<source lang="lua">
+local font = love.graphics.newFont(40)
+font:setFilter("linear", "nearest")
+
+function love.draw()
+	love.graphics.setFont(font)
+	love.graphics.print("Hello", 100,100, 0, .5) -- Scaled down.
+	love.graphics.print("World", 100,116, 0, 2)  -- Scaled up.
+end
+</source>
+
+== See Also ==
+* [[parent::Font]]
+* [[Font:getFilter]]
+* [[FilterMode]]
+
+[[Category:Functions]]
+{{#set:Description=Sets the filter mode for a font.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

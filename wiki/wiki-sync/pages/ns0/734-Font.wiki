@@ -1,0 +1,33 @@
+Defines the shape of characters that can be drawn onto the screen.
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Font]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Font||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getFont]]
+[[Category:Types]]
+{{#set:Description=Defines the shape of characters than can be drawn onto the screen.}}
+{{#set:Since=000}}

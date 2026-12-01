@@ -1,0 +1,8 @@
+This template can be used to highlight notes, disclaimers, gotchas, and similar such things in a page. to use it, simply type <tt><nowiki>{{notice|Your disclaimer text.}}</nowiki></tt>, which will result in:
+
+{{notice|Your disclaimer text.}}
+
+This template has one optional Parameter, <tt>icon</tt>, if set, its contents will replace the default O-face icon. if you wish to remove the icon, set it to <tt>&amp;nbsp;</tt>. if you wish to set it to a different image, just specify the image name, like <tt><nowiki>your-image.png</nowiki></tt>.
+so if you wanted to use, say [[:Image:Resource-HamsterBall.png]] as the icon, you would use <tt><nowiki>{{notice|Your disclaimer text.|icon=Resource-HamsterBall.png}}</nowiki></tt>
+
+{{notice|Your disclaimer text.|icon=Resource-HamsterBall.png}}

@@ -1,0 +1,18 @@
+Queues a packet to be sent to all connected [[enet.peer | peers]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+host:broadcast(data, channel, flag)
+</source>
+=== Arguments ===
+{{param|string|data|The data to send.}}
+{{param|number|channel|The channel to send the packet on. Defaults to 0.}}
+{{param|string|flag|flag is one of "reliable", "unsequenced", or "unreliable". Reliable packets are guaranteed to arrive, and arrive in the order in which they are sent. Unreliable packets arrive in the order in which they are sent, but they aren't guaranteed to arrive. Unsequenced packets are neither guaranteed to arrive, nor do they have any guarantee on the order they arrive. Optional. Defaults to reliable.}}
+
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::lua-enet]]
+* [[enet.peer]]
+* [[enet.peer:send]]

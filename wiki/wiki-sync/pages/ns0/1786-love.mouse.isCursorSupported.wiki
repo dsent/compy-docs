@@ -1,0 +1,20 @@
+Gets whether cursor functionality is supported.
+
+If it isn't supported, calling [[love.mouse.newCursor]] and [[love.mouse.getSystemCursor]] will cause an error. Some mobile devices do not support cursors.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+supported = love.mouse.isCursorSupported( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|supported|Whether the system has cursor functionality.}}
+
+== See Also ==
+* [[parent::love.mouse]]
+[[Category:Functions]]
+{{#set:Description=Gets whether cursor functionality is supported.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

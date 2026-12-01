@@ -1,0 +1,28 @@
+Gets glyph data of a specified glyph.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+glyphData = Rasterizer:getGlyphData( glyph )
+</source>
+=== Arguments ===
+{{param|string|glyph|Glyph}}
+=== Returns ===
+{{param|GlyphData|glyphData|Glyph data}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+glyphData = Rasterizer:getGlyphData( glyphNumber )
+</source>
+=== Arguments ===
+{{param|number|glyphNumber|Glyph number}}
+=== Returns ===
+{{param|GlyphData|glyphData|Glyph data}}
+
+== See Also ==
+* [[parent::Rasterizer]]
+* [[Constructs::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph data of a specified glyph.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

@@ -1,0 +1,49 @@
+Allows you to work with fonts.
+
+== Introduction ==
+New to this module? Read [[Choose a font and measure text]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.font]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.font]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::love.font]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+[[Category:Modules]]
+{{#set:Description=Allows you to work with fonts.}}
+== See Also ==
+* [[parent::Font]]
+* [[parent::love]]
+* [[love.graphics.newFont]]
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

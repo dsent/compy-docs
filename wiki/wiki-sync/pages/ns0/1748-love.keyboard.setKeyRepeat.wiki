@@ -1,0 +1,39 @@
+Enables or disables key repeat for [[love.keypressed]]. It is disabled by default.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.keyboard.setKeyRepeat( enable )
+</source>
+=== Arguments ===
+{{param|boolean|enable|Whether repeat keypress events should be enabled when a key is held down.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The interval between repeats depends on the user's system settings. This function doesn't affect whether [[love.textinput]] is called multiple times while a key is held down.
+
+== Examples ==
+Hold left or right to change the position.
+<source lang="lua">
+love.keyboard.setKeyRepeat(true)
+x = 50
+
+function love.keypressed(key, scancode, isrepeat)
+	if key == "right" then
+		x = (x + 80) % love.graphics.getWidth()
+	elseif key == "left" then
+		x = (x - 80) % love.graphics.getWidth()
+	end
+end
+
+function love.draw()
+	love.graphics.circle("fill", x, 100, 50, 50)
+end
+</source>
+
+== See Also ==
+* [[parent::love.keyboard]]
+* [[love.keyboard.hasKeyRepeat]]
+* [[love.keypressed]]
+[[Category:Functions]]
+{{#set:Description=Enables or disables key repeat for [[love.keypressed]].}}
+{{#set:Since=000}}

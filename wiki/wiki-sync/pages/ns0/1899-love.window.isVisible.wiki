@@ -1,0 +1,19 @@
+Checks if the game window is visible.
+
+The window is considered visible if it's not minimized and the program isn't hidden.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+visible = love.window.isVisible( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|visible|True if the window is visible or false if not.}}
+== See Also ==
+* [[parent::love.window]]
+* [[love.visible]]
+[[Category:Functions]]
+{{#set:Description=Checks if the game window is visible.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

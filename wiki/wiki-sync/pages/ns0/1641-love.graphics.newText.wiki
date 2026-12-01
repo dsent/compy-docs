@@ -1,0 +1,50 @@
+Creates a new drawable [[Text]] object.
+{{newobjectnotice}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+text = love.graphics.newText( font, textstring )
+</source>
+=== Arguments ===
+{{param|Font|font|The font to use for the text.}}
+{{param|string|textstring (nil)|The initial string of text that the new Text object will contain. May be nil.}}
+=== Returns ===
+{{param|Text|text|The new drawable Text object.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+text = love.graphics.newText( font, coloredtext )
+</source>
+=== Arguments ===
+{{param|Font|font|The font to use for the text.}}
+{{param|table|coloredtext|A table containing colors and strings to add to the object, in the form of <code>{color1, string1, color2, string2, ...}</code>.}}
+{{subparam|table|color1|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string1|A string of text which has a color specified by the previous color.}}
+{{subparam|table|color2|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string2|A string of text which has a color specified by the previous color.}}
+{{subparam|tables and strings|...|Additional colors and strings.|link=no}}
+=== Returns ===
+{{param|Text|text|The new drawable Text object.}}
+
+=== Example ===
+<source lang="lua">
+local font = love.graphics.getFont()
+--regular text
+local plainText = love.graphics.newText(font, "Hello world")
+--colored text
+local coloredText = love.graphics.newText(font, {{1, 0, 0}, "Hello ", {0, 0, 1}, " world"})
+</source>
+
+=== Notes ===
+The color set by [[love.graphics.setColor]] will be combined (multiplied) with the colors of the text, when drawing the Text object.
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[Constructs::Text]]
+* [[Font]]
+[[Category:Functions]]
+[[Sub-Category::Object Creation| ]]
+{{#set:Description=Creates a new drawable [[Text]] object.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

@@ -1,0 +1,21 @@
+Gets a list of the [[Source|Source's]] active [[EffectType|effect]] names.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+effects = Source:getActiveEffects()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|table|effects|A list of the source's active effect names.}}
+
+== See Also ==
+* [[parent::Source]]
+* [[Source:setEffect]]
+* [[love.audio.setEffect]]
+
+[[Category:Functions]]
+{{#set:Description=Gets a list of the Source's active effect names.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

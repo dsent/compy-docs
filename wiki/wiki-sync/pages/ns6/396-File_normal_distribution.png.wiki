@@ -1,0 +1,2 @@
+== Summary ==
+An example of a 1-dimensional normal distribution. License: CC0

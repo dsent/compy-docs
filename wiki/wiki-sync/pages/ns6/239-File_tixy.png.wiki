@@ -1,0 +1,1 @@
+Screenshot of tixy, displaying the function r = y - x.

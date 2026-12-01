@@ -1,0 +1,26 @@
+Displays the results of drawing operations on the screen.
+
+Presents the results of your drawing operations on the screen. On a Compy, Compy's event loop calls this automatically after [[love.draw]]; calling <code>love.graphics.present</code> inside a Compy program raises an error while the program's canvas is active.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.present( )
+</source>
+
+=== Arguments ===
+None.
+
+=== Returns ===
+Nothing.
+
+== Notes ==
+* If [[love.window.setMode]] has <code>vsync</code> equal to <code>true</code>, this function can't run more frequently than the refresh rate (e.g. 60 Hz), and will halt the program until ready if necessary.
+
+== See Also ==
+* [[love.graphics.clear]]
+* [[parent::love.graphics]]
+[[Category:Functions]]
+[[Sub-Category::Drawing| ]]
+{{#set:Description=Displays the results of drawing operations on the screen.}}
+{{#set:Since=000}}

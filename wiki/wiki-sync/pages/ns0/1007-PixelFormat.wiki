@@ -1,0 +1,510 @@
+Pixel formats for [[Texture]]s, [[ImageData]], and [[CompressedImageData]].
+
+== Normal color formats ==
+=== Constants ===
+{| class="wikitable"
+! Name
+! Components
+! Bits per pixel
+! Range
+! Usable with [[Canvas]]es
+! Usable with [[ImageData]]
+! Note(s)
+|-
+|normal
+|4
+|32
+|[0, 1]
+|Yes
+|
+|Alias for <code>rgba8</code>, or <code>srgba8</code> if [[love.graphics.isGammaCorrect|gamma-correct rendering]] is enabled.
+|-
+|r8
+|1
+|8
+|[0, 1]
+|Yes
+|11.3
+|
+|-
+|rg8
+|2
+|16
+|[0, 1]
+|Yes
+|11.3
+|
+|-
+|rgba8
+|4
+|32
+|[0, 1]
+|Yes
+|Yes
+|
+|-
+|srgba8
+|4
+|32
+|[0, 1]
+|Yes
+|
+|[[love.graphics.isGammaCorrect|gamma-correct]] version of rgba8.
+|-
+|r16
+|1
+|16
+|[0, 1]
+|11.4
+|11.3
+|
+|-
+|rg16
+|2
+|32
+|[0, 1]
+|11.4
+|11.3
+|
+|-
+|rgba16
+|4
+|64
+|[0, 1]
+|11.4
+|Yes
+|
+|-
+|r16f
+|1
+|16
+|[-65504, +65504]*
+|Yes
+|11.3
+|
+|-
+|rg16f
+|2
+|32
+|[-65504, +65504]*
+|Yes
+|11.3
+|
+|-
+|rgba16f
+|4
+|64
+|[-65504, +65504]*
+|Yes
+|Yes
+|
+|-
+|r32f
+|1
+|32
+|[-3.4028235e38, 3.4028235e38]*
+|Yes
+|11.3
+|
+|-
+|rg32f
+|2
+|64
+|[-3.4028235e38, 3.4028235e38]*
+|Yes
+|11.3
+|
+|-
+|rgba32f
+|4
+|128
+|[-3.4028235e38, 3.4028235e38]*
+|Yes
+|Yes
+|
+|-
+|la8
+|2
+|16
+|[0, 1]
+|
+|
+| Used by [[GlyphData]]. Same as <code>rg8</code>, but accessed as (L, L, L, A) 
+|-
+|rgba4
+|4
+|16
+|[0, 1]
+|Yes
+|11.3
+|
+|-
+|rgb5a1
+|4
+|16
+|[0, 1]
+|Yes
+|11.3
+|
+|-
+|rgb565
+|3
+|16
+|[0, 1]
+|Yes
+|11.3
+|
+|-
+|rgb10a2
+|4
+|32
+|[0, 1]
+|Yes
+|11.3
+|
+|-
+|rg11b10f
+|3
+|32
+|[0, 65024]**
+|Yes
+|11.3
+|
+|}
+
+<nowiki>*</nowiki> -infinity and +infinity are also valid values.<br>
+<nowiki>**</nowiki> +infinity is also a valid value.
+
+== Depth / stencil formats ==
+All depth and stencil pixel formats are only usable in [[Canvas]]es.
+
+They are [[Texture:isReadable|non-readable]] by default, and Canvases with a depth/stencil format created with the [[love.graphics.newCanvas|readable flag]] can only access the depth values of their pixels in shaders (stencil values are not readable no matter what).
+=== Constants ===
+{| class="wikitable"
+! Name
+! Bits per pixel
+! Has depth
+! Has stencil
+! Note(s)
+|-
+|stencil8
+|8
+|
+|Yes
+|
+|-
+|depth16
+|16
+|Yes
+|
+|
+|-
+|depth24
+|24
+|Yes
+|
+|
+|-
+|depth32f
+|32
+|Yes
+|
+|
+|-
+|depth24stencil8
+|32
+|Yes
+|Yes
+|
+|-
+|depth32fstencil8
+|40
+|Yes
+|Yes
+|
+|}
+
+== Compressed formats ==
+All compressed pixel formats are only usable in [[Image]]s via [[CompressedImageData]] (compressed textures).
+
+Unlike regular color formats, these stay compressed in RAM and VRAM. This is good for saving memory space as well as improving performance, since the graphics card will be able to keep more of the image's pixels in its fast-access cache when drawing it.
+
+=== Constants (desktop GPUs) ===
+{| class="wikitable"
+! Name
+! Components
+! Bits per pixel
+! Range
+! Note(s)
+|-
+|DXT1
+|3
+|4
+|[0, 1]
+|Suitable for fully opaque images on desktop systems.
+|-
+|DXT3
+|4
+|8
+|[0, 1]
+|Smooth variations in opacity do not mix well with this format. DXT1 or DXT5 is generally better in every situation.
+|-
+|DXT5
+|4
+|8
+|[0, 1]
+|Recommended for images with varying opacity on desktop systems.
+|-
+|BC4
+|1
+|4
+|[0, 1]
+|Also known as 3Dc+ or ATI1. Stores just the red channel.
+|-
+|BC4s
+|1
+|4
+|[-1, 1]
+|Less precision than BC4 but allows negative numbers.
+|-
+|BC5
+|2
+|8
+|[0, 1]
+|Also known as 3Dc or ATI2. Often used for normal maps on desktop systems.
+|-
+|BC5s
+|2
+|8
+|[-1, 1]
+|Less precision than BC5 but allows negative numbers. Often used for normal maps on desktop systems.
+|-
+|BC6h
+|3
+|8
+|[0, +infinity]
+|Stores [https://en.wikipedia.org/wiki/Half-precision_floating-point_format half-precision] floating point RGB data. Suitable for HDR images on desktop systems.
+|-
+|BC6hs
+|3
+|8
+|[-infinity, +infinity]
+|Less precision than BC6h but allows negative numbers.
+|-
+|BC7
+|4
+|8
+|[0, 1]
+|Very good at representing opaque or transparent images, but requires a DX11 / OpenGL 4-capable GPU.
+|}
+
+=== Constants (mobile GPUs) ===
+{| class="wikitable"
+! Name
+! Components
+! Bits per pixel
+! Range
+! Note(s)
+|-
+|ETC1
+|3
+|4
+|[0, 1]
+|Suitable for fully opaque images on older Android devices.
+|-
+|ETC2rgb
+|3
+|4
+|[0, 1]
+|Suitable for fully opaque images on newer mobile devices
+|-
+|ETC2rgba
+|4
+|8
+|[0, 1]
+|Recommended for images with varying opacity on newer mobile devices.
+|-
+|ETC2rgba1
+|4
+|4
+|[0, 1]
+|RGBA variant of the ETC2 format where pixels are either fully transparent or fully opaque.
+|-
+|EACr
+|1
+|4
+|[0, 1]
+|Stores just the red channel.
+|-
+|EACrs
+|1
+|4
+|[-1, 1]
+|Less precision than EACr but allows negative numbers.
+|-
+|EACrg
+|2
+|8
+|[0, 1]
+|Stores red and green channels.
+|-
+|EACrgs
+|2
+|8
+|[-1, 1]
+|Less precision than EACrg but allows negative numbers.
+|-
+|PVR1rgb2
+|3
+|2
+|[0, 1]
+|Images using this format must be square and power-of-two sized.
+|-
+|PVR1rgb4
+|3
+|4
+|[0, 1]
+|Images using this format must be square and power-of-two sized.
+|-
+|PVR1rgba2
+|4
+|2
+|[0, 1]
+|Images using this format must be square and power-of-two sized.
+|-
+|PVR1rgba4
+|4
+|4
+|[0, 1]
+|Images using this format must be square and power-of-two sized.
+|-
+|ASTC4x4
+|4
+|8
+|[0, 1]
+|
+|-
+|ASTC5x4
+|4
+|6.4
+|[0, 1]
+|
+|-
+|ASTC5x5
+|4
+|5.12
+|[0, 1]
+|
+|-
+|ASTC6x5
+|4
+|4.27
+|[0, 1]
+|
+|-
+|ASTC6x6
+|4
+|3.56
+|[0, 1]
+|
+|-
+|ASTC8x5
+|4
+|3.2
+|[0, 1]
+|
+|-
+|ASTC8x6
+|4
+|2.67
+|[0, 1]
+|
+|-
+|ASTC8x8
+|4
+|2
+|[0, 1]
+|
+|-
+|ASTC10x5
+|4
+|2.56
+|[0, 1]
+|
+|-
+|ASTC10x6
+|4
+|2.13
+|[0, 1]
+|
+|-
+|ASTC10x8
+|4
+|1.6
+|[0, 1]
+|
+|-
+|ASTC10x10
+|4
+|1.28
+|[0, 1]
+|
+|-
+|ASTC12x10
+|4
+|1.07
+|[0, 1]
+|
+|-
+|ASTC12x12
+|4
+|0.89
+|[0, 1]
+|
+|}
+
+== Notes ==
+Not all formats are supported in love.graphics [[Image]]s and [[Canvas]]es on all systems, although the DXT compressed image formats have close to 100% support on desktop operating systems.
+
+The BC4 and BC5 formats are supported on systems with DirectX 10 / OpenGL 3-capable desktop hardware and drivers. The BC6H and BC7 formats are only supported on desktop systems with DirectX 11 / OpenGL 4-capable hardware and very recent drivers. macOS does not support BC6H or BC7 at all currently.
+
+ETC1 is supported by ''most'' Android devices, as well as the iPhone 5s and newer.
+
+The ETC2 and EAC formats are supported by the iPhone 5s and newer, all OpenGL ES 3-capable Android devices, and OpenGL 4.3-capable desktop GPUs.
+
+The PVR1 formats are supported by all iOS devices, as well as the small number of Android devices which have PowerVR GPUs.
+
+ASTC is supported by new mobile devices (e.g. the iPhone 6 and newer), Android devices which have Adreno 4xx (and later) GPUs, and Skylake (and newer) integrated Intel GPUs. It has a variety of variants to allow for picking the most compressed possible one that doesn't have any noticeable compression artifacts, for a given texture.
+
+Use [[love.graphics.getCanvasFormats]] and [[love.graphics.getImageFormats]] to check for Canvas and Image support, respectively:
+<source lang="lua">
+local supportedformats = love.graphics.getImageFormats()
+
+if not supportedformats["DXT5"] then
+    -- Can't load CompressedImageData with the DXT5 format into images!
+    -- On some Linux systems with Mesa drivers, the user will need to install a "libtxc-dxtn" package because the DXT (aka S3TC) formats used to be patented.
+    -- Support for DXT formats on all other desktop drivers is pretty much guaranteed.
+end
+
+if not supportedformats["BC5"] then
+    -- Can't load CompressedImageData with the BC5 format into images!
+    -- The user likely doesn't have a video card capable of using that format.
+end
+</source>
+
+== See Also ==
+* [[parent::love.image]]
+* [[parent::love.graphics]]
+* [[parent::love.font]]
+* [[love.image.newImageData]]
+* [[love.graphics.getImageFormats]]
+* [[love.graphics.getCanvasFormats]]
+* [[love.graphics.newCanvas]]
+* [[Texture:getFormat]]
+* [[ImageData:getFormat]]
+* [[CompressedImageData:getFormat]]
+* [[GlyphData:getFormat]]
+[[Category:Enums]]
+{{#set:Description=Pixel formats for [[Texture]]s, [[ImageData]], and [[CompressedImageData]].}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

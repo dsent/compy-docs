@@ -1,0 +1,13 @@
+Line join style.
+
+[[File:Linejoin.png]]
+== Constants ==
+;miter: The ends of the line segments beveled in an angle so that they join seamlessly.
+;none: No cap applied to the ends of the line segments.
+;bevel: Flattens the point where line segments join together.
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.setLineJoin]]
+[[Category:Enums]]
+{{#set:Description=Line join style.}}
+{{#set:Since=090}}

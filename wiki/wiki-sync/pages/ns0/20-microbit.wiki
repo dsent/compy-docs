@@ -1,0 +1,26 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit
+}}Basic micro:bit-specific functionality
+
+== Introduction ==
+New to this module? Read [[Program a micro:bit in Lua]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit]]
+|format=ul
+}}
+=== Constants ===
+{{#ask:
+[[Category:Constants]]
+[[Package::microbit]]
+|format=ul
+}}
+
+
+[[Category:Modules]]
+[[Category:Microbit]]

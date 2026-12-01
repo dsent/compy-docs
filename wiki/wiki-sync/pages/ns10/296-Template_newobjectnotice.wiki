@@ -1,0 +1,4 @@
+<includeonly>{{notice|This function can be slow if it is called repeatedly, such as from [[love.update]] or [[love.draw]]. If you need to use a specific resource often, create it once and store it somewhere it can be reused!}}<br></includeonly><noinclude>
+{{documentation}}
+[[Category:Templates]]
+</noinclude>

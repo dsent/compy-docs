@@ -1,0 +1,16 @@
+Gets ascent height.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+height = Rasterizer:getAscent()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|height|Ascent height.}}
+== See Also ==
+* [[parent::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Gets ascent height.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

@@ -1,0 +1,42 @@
+Evaluate Bézier curve at parameter t. The parameter must be between 0 and 1 (inclusive) and there must be at least two control points for the curve.
+
+This function can be used to move objects along paths or tween parameters. However it should not be used to render the curve - see [[BezierCurve:render]] for that purpose.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+x, y = BezierCurve:evaluate( t )
+</source>
+=== Arguments ===
+{{param|number|t|Where to evaluate the curve. Must be between 0 and 1.}}
+=== Returns ===
+{{param|number|x|x coordinate of the curve at parameter t.}}
+{{param|number|y|y coordinate of the curve at parameter t.}}
+== Examples ==
+
+=== Make a circle follow a curve ===
+<source lang="lua">
+local controlPoints = {125,125, 125,225, 175,125, 225,125}
+local curve         = love.math.newBezierCurve(controlPoints)
+
+function love.draw()
+	local time     = love.timer.getTime()
+	local loopTime = 4
+	local t        = (time / loopTime) % 1
+	local x, y     = curve:evaluate(t)
+
+	love.graphics.circle("fill", x, y, 8)
+	love.graphics.line(curve:render())
+end
+</source>
+
+== See Also ==
+* [[parent::BezierCurve]]
+* [[BezierCurve:render]]
+* [[love.math]]
+* [https://love2d.org/forums/viewtopic.php?f=4&t=83825 Bezier Curves, how to trace a line? - LÖVE forum]
+
+[[Category:Functions]]
+{{#set:Description=Evaluate Bézier curve at parameter t.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

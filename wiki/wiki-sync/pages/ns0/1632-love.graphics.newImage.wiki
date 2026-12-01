@@ -1,0 +1,52 @@
+Creates a new [[Image]] from a filepath, [[FileData]], an [[ImageData]], or a [[CompressedImageData]], and optionally generates or specifies mipmaps for the image.
+
+Version 11.0 updated love.graphics.newImage to treat file names ending with "@2x", "@3x", etc. as a pixel density scale factor if none is explicitly supplied.
+{{newobjectnotice}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+image = love.graphics.newImage( filename, settings )
+</source>
+=== Arguments ===
+{{param|string|filename|The filepath to the image file (or a [[FileData]] or [[ImageData]] or [[CompressedImageData]] or [[ByteData]] object).}}
+{{param|table|settings (nil)|Optional table of settings to configure the image, containing the following fields:}}
+{{subparam|boolean|mipmaps (false)|If true, mipmaps for the image will be automatically generated (or taken from the images's file if possible, if the image originated from a [[CompressedImageData]]).}}
+{{subparam|boolean|linear (false)|True to treat the image's pixels as linear instead of sRGB, when [[love.graphics.isGammaCorrect|gamma correct rendering]] is enabled. Most images are authored as sRGB.}}
+{{subparam|number|dpiscale (1)|The DPI scale to use when drawing the image and calling [[Texture:getWidth|getWidth]]/[[Texture:getHeight|getHeight]].}}
+=== Returns ===
+{{param|Image|image|A new Image object which can be drawn on screen.}}
+
+== Examples ==
+=== Draw a bunny on the screen ===
+<source lang="lua">
+bunny = love.graphics.newImage("MyBunny.png")
+function love.draw()
+	love.graphics.draw(bunny, 0, 0)
+end
+</source>
+
+=== Load image if it exists ===
+<source lang="lua">
+function loadImage (path)
+	local info = love.filesystem.getInfo( path )
+	if info then
+		return love.graphics.newImage( path )
+	end
+end
+
+image = loadImage ("graphics/image-1.png")
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.draw]]
+* [[love.graphics.newQuad]]
+* [[Constructs::Image]]
+* [[love.image.newImageData]]
+[[Category:Functions]]
+[[Sub-Category::Object Creation| ]]
+{{#set:Description=Creates a new [[Image]].}}
+{{#set:Since=000}}
+{{#set:Since=100}}
+{{#set:Since=110}}

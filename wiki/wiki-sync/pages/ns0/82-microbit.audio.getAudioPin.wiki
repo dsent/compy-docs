@@ -1,0 +1,24 @@
+Returns the audio output pin.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.audio.getAudioPin
+|arity=0
+|returns=pin
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A pin, corresponding to the built-in speaker.
+
+== See Also ==
+* [[Package::microbit.audio]]
+* [[microbit.io.getPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

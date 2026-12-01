@@ -1,0 +1,25 @@
+Returns a pseudo-random integer using the CODAL random-number generator.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.random
+|arity=1
+|p1=max
+|t1=integer
+|o1=required
+|returns=integer
+}}
+=== Arguments ===
+One integer argument, `max`.
+=== Returns ===
+One integer.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

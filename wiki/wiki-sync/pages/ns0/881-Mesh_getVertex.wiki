@@ -1,0 +1,45 @@
+Gets the properties of a vertex in the Mesh.
+
+In versions prior to 11.0, color and byte component values were within the range of 0 to 255 instead of 0 to 1.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+attributecomponent, ... = Mesh:getVertex( index )
+</source>
+=== Arguments ===
+{{param|number|index|The one-based index of the vertex you want to retrieve the information for.}}
+=== Returns ===
+{{param|number|attributecomponent|The first component of the first vertex attribute in the specified vertex.}}
+{{param|number|...|Additional components of all vertex attributes in the specified vertex.}}
+=== Notes ===
+The values are returned in the same order as the vertex attributes in the Mesh's [[Mesh:getVertexFormat|vertex format]]. A standard Mesh that wasn't [[love.graphics.newMesh|created]] with a custom vertex format will return two position numbers, two texture coordinate numbers, and four color components: x, y, u, v, r, g, b, a.
+
+== Function ==
+Gets the vertex components of a Mesh that wasn't [[love.graphics.newMesh|created]] with a custom vertex format.
+=== Synopsis ===
+<source lang="lua">
+x, y, u, v, r, g, b, a = Mesh:getVertex( index )
+</source>
+=== Arguments ===
+{{param|number|index|The index of the vertex you want to retrieve the information for.}}
+=== Returns ===
+{{param|number|x|The position of the vertex on the x-axis.}}
+{{param|number|y|The position of the vertex on the y-axis.}}
+{{param|number|u|The horizontal component of the texture coordinate.}}
+{{param|number|v|The vertical component of the texture coordinate.}}
+{{param|number|r|The red component of the vertex's color.}}
+{{param|number|g|The green component of the vertex's color.}}
+{{param|number|b|The blue component of the vertex's color.}}
+{{param|number|a|The alpha component of the vertex's color.}}
+
+== See Also ==
+* [[parent::Mesh]]
+* [[Mesh:setVertex]]
+* [[Mesh:getVertexCount]]
+* [[Mesh:getVertexAttribute]]
+* [[Mesh:getVertexFormat]]
+* [[love.graphics.newMesh]]
+[[Category:Functions]]
+{{#set:Description=Gets the properties of a vertex in the Mesh.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

@@ -1,0 +1,36 @@
+Drawable text.
+{{notice|Text may appear blurry if it's rendered at non-integer pixel locations.}}
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Text]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Text||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Drawable]]
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.graphics]]
+* [[Font]]
+* [[love.graphics.draw]]
+[[Category:Types]]
+{{#set:Description=Drawable text.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

@@ -1,0 +1,22 @@
+Returns the micro:bit serial number as a string.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serialNumber
+|arity=0
+|returns=string
+}}
+=== Arguments ===
+None.
+=== Returns ===
+One string containing the serial number.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

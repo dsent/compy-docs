@@ -1,0 +1,17 @@
+Gets glyph width.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+width = GlyphData:getWidth()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|width|Glyph width.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph width.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

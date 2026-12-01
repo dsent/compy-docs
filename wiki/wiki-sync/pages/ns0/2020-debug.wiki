@@ -1,0 +1,116 @@
+The <code>debug</code> library lets a program look at itself while it runs: which function called which, and where in a file a function is. Reach for it when you are hunting an error.
+
+It is available in Compy programs, and the micro:bit board does not have it.
+
+== How it works ==
+
+An error message names one line. <code>debug.traceback()</code> shows how the program got there: it returns a string that lists the function calls under way. A message given as its argument goes in front of the list.
+
+It is most useful with [https://www.lua.org/manual/5.1/manual.html#pdf-xpcall xpcall]. <code>xpcall(f, handler)</code> calls the function <code>f</code>, and if <code>f</code> fails, it calls <code>handler</code> with the error message and returns <code>false</code> and what the handler returned. With <code>debug.traceback</code> as the handler, that is the message followed by the list of calls.
+
+<code>debug.getinfo</code> returns a table of facts about one function. Give it the function, or a level number for a function that is running: 1 is the function that calls <code>getinfo</code>, and 2 is the function that called that one. A string as the second argument chooses the facts. <code>"S"</code> gives <code>short_src</code>, a short name for the file the function comes from, and <code>linedefined</code>, the line where it begins. <code>"l"</code> gives <code>currentline</code>, the line it is running.
+
+The rest of the library is made for building debuggers. Its functions can change the local variables of other functions and get around other rules that Lua programs rely on, and they can be slow. The table lists them.
+
+== Examples ==
+
+=== An error with its list of calls ===
+
+<syntaxhighlight lang="lua">
+local function inner()
+  error("missing key")
+end
+
+local function outer()
+  inner()
+end
+
+local ok, result = xpcall(outer, debug.traceback)
+if not ok then
+  print(result)
+end
+</syntaxhighlight>
+
+When <code>inner</code> fails, <code>xpcall</code> returns <code>false</code> and the text that <code>debug.traceback</code> made: the error message, then one line for each call under way. The program carries on after the <code>if</code> block.
+
+=== Notes with line numbers ===
+
+<syntaxhighlight lang="lua">
+local function note(text)
+  local line = debug.getinfo(2, "l").currentline
+  print("line " .. line .. ": " .. text)
+end
+
+note("starting")
+note("still running")
+</syntaxhighlight>
+
+Level 2 is whoever called <code>note</code>, so each note is printed with the number of the line it was written on.
+
+== Functions ==
+
+Each name links to its entry in the Lua 5.1 manual.
+
+{| class="wikitable"
+! Name
+! What it does
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.debug debug.debug]
+| Reads lines that the user types and runs each as Lua code, until a line with only the word <code>cont</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.getfenv debug.getfenv]
+| Returns the environment of the given object.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.gethook debug.gethook]
+| Returns the current hook settings: the hook function, its mask and its count.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.getinfo debug.getinfo]
+| Returns a table of facts about a function, given the function itself or its level in the chain of calls.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.getlocal debug.getlocal]
+| Returns the name and the value of one local variable of the function at the given level.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.getmetatable debug.getmetatable]
+| Returns the metatable of the given value, or <code>nil</code> when it has none.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.getregistry debug.getregistry]
+| Returns the registry, a table in which C code stores Lua values.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.getupvalue debug.getupvalue]
+| Returns the name and the value of one upvalue of a function, a variable the function uses from the code around it.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.setfenv debug.setfenv]
+| Sets the environment of the given object to a table and returns the object.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.sethook debug.sethook]
+| Sets a function that Lua calls at every function call, every return, every new line or after a number of instructions; without arguments it turns the hook off.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.setlocal debug.setlocal]
+| Gives a new value to one local variable of the function at the given level and returns the variable's name.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.setmetatable debug.setmetatable]
+| Sets the metatable of the given value to a table or to <code>nil</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.setupvalue debug.setupvalue]
+| Gives a new value to one upvalue of a function and returns the upvalue's name.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-debug.traceback debug.traceback]
+| Returns a string that lists the function calls under way, after the message if one is given.
+|}
+
+== Things to watch for ==
+
+* '''Pass <code>debug.traceback</code> without parentheses.''' <code>xpcall(f, debug.traceback)</code> hands over the function, and <code>debug.traceback()</code> would hand over a string.
+* '''<code>xpcall</code> calls the function without arguments.''' Wrap a call that needs some: <code>xpcall(function() return area(3, 4) end, debug.traceback)</code>.
+* '''A level can be too deep.''' <code>debug.getinfo</code> returns <code>nil</code> when the level is larger than the number of calls under way. Test the result before you read a field.
+
+== See also ==
+
+* [[Create and run Compy projects]] — <code>pause()</code> returns to the console with the program's variables kept
+
+== Sources ==
+
+'''Background.''' This original overview draws on “[https://www.lua.org/manual/5.1/manual.html#5.9 The Debug Library]” in the Lua 5.1 Reference Manual. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/package.lua Compy API reference] lists the libraries available to Compy programs.
+
+[[Category:Lua]]
+[[Category:Introductions|debug]]

@@ -1,0 +1,49 @@
+Graphics features that can be checked for with [[love.graphics.getSupported]].
+== Constants ==
+;clampzero: Whether the "clampzero" [[WrapMode]] is supported.
+;lighten: Whether the "lighten" and "darken" [[BlendMode]]s are supported.
+;multicanvasformats: Whether multiple [[Canvas]]es with different [[CanvasFormat|formats]] can be used in the same [[love.graphics.setCanvas]] call.
+
+=== Notes ===
+<code>clampzero</code> is supported on all desktop systems, but only some mobile devices. If it's not supported and it's attempted to be set, the "clamp" wrap mode will automatically be used instead.
+
+<code>lighten</code> is supported on all desktop systems, and OpenGL ES 3-capable mobile devices.
+
+<code>multicanvasformats</code> is supported on OpenGL 3-capable desktop systems, and OpenGL ES 3-capable mobile devices.
+
+;glsl3: Whether GLSL 3 [[Shader]]s can be used.
+;instancing: Whether [[love.graphics.drawInstanced|mesh instancing]] is supported.
+;fullnpot: Whether textures with non-power-of-two dimensions can use [[Texture:setMipmapFilter|mipmapping]] and the 'repeat' [[WrapMode]].
+;pixelshaderhighp: Whether pixel shaders can use "highp" 32 bit floating point numbers (as opposed to just 16 bit or lower precision).
+;shaderderivatives: Whether shaders can use the <code>dFdx</code>, <code>dFdy</code>, and <code>fwidth</code> functions for computing derivatives.
+
+=== Notes ===
+<code>glsl3</code> and <code>instancing</code> are supported on OpenGL 3 and OpenGL ES 3-capable systems.
+
+<code>instancing</code> is also supported on some older systems that don't support GLSL 3, but [[Mesh:attachAttribute|vertex attribute-based]] instancing must be used in that case (instead of <code>love_InstanceID</code> in a GLSL 3 shader).
+
+<code>fullnpot</code>, <code>pixelshaderhighp</code>, and <code>shaderderivatives</code> are supported on all desktop systems and most mobile systems, except for some older OpenGL ES 2 devices.
+
+=== Notes ===
+[[Canvas]]es, [[Shader]]s, mipmaps, npot textures, and the subtract [[BlendMode]] are always supported in version 0.10.0 and newer (due to its system requirements.)
+
+For previous versions:
+
+<code>subtractive</code>, <code>mipmap</code>, and <code>dxt</code> are supported on nearly every system.
+
+<code>canvas</code>, <code>multicanvas</code>, <code>npot</code>, and <code>shader</code> have roughly the same minimum requirements for support: a DirectX 9.0c+ capable graphics card with drivers that support ~OpenGL 2.1+.
+
+<code>hdrcanvas</code>, <code>bc5</code>, and <code>srgb</code> all share mostly the same minimum requirements for support as well: a DirectX 10+ capable graphics card with drivers that support ~OpenGL 3+.
+
+
+DirectX 9.0c+ capable graphics cards include the nvidia GeForce 5000-series (2003) and newer, the ATI Radeon 9000-series and newer, and the Intel GMA x3100 GPU and newer.
+
+DirectX 10+ capable graphics cards include the nvidia GeForce 8000-series (2006) and newer, the ATI/AMD HD 2000-series and newer, and the Intel HD 2000/3000 GPUs and newer.
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getSupported]]
+[[Category:Enums]]
+{{#set:Description=Graphics features that can be checked for with [[love.graphics.getSupported]].}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

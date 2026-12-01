@@ -1,0 +1,4 @@
+== Summary ==
+vertical safe area on Android
+
+License CC0

@@ -1,0 +1,47 @@
+Provides an interface to the user's mouse.
+
+== Introduction ==
+New to this module? Read [[Handle mouse input]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.mouse]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.mouse]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::love.mouse]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== See Also ==
+* [[parent::love]]
+* [[love.mousepressed]]
+* [[love.mousereleased]]
+* [[love.mousemoved]]
+* [[love.wheelmoved]]
+[[Category:Modules]]
+{{#set:Description=Provides an interface to the user's mouse.}}
+{{#set:Since=000}}

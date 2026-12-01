@@ -1,0 +1,30 @@
+Superclass for all things that can be drawn on screen. This is an abstract type that can't be created directly.
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== Subtypes ==
+{{#ask: [[Category:Types]] [[parent::Drawable]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== See Also ==
+* [[parent::love.graphics]]
+[[Category:Types]]
+{{#set:Description=Superclass for all things that can be drawn on screen.}}
+{{#set:Since=000}}

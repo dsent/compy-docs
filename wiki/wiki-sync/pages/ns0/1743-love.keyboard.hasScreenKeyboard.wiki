@@ -1,0 +1,16 @@
+Gets whether screen keyboard is supported.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+supported = love.keyboard.hasScreenKeyboard( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|supported|Whether screen keyboard is supported.}}
+== See Also ==
+* [[parent::love.keyboard]]
+[[Category:Functions]]
+{{#set:Description=Gets whether screen keyboard is supported.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

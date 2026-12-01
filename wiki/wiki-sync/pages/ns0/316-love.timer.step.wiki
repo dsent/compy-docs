@@ -1,0 +1,16 @@
+Measures the time between two frames.
+Calling this changes the return value of [[love.timer.getDelta]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+dt = love.timer.step( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|dt|The time passed (in seconds).}}
+== See Also ==
+* [[parent::love.timer]]
+[[Category:Functions]]
+{{#set:Description=Measures the time between two frames.}}
+{{#set:Since=000}}

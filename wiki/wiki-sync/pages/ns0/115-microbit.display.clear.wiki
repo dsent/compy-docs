@@ -1,0 +1,22 @@
+Clear the LED matrix.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.clear
+|arity=0
+|returns=none
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

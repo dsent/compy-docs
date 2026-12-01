@@ -1,0 +1,20 @@
+Gets the current Cursor.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+cursor = love.mouse.getCursor( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Cursor|cursor (nil)|The current cursor, or nil if no cursor is set.}}
+
+== See Also ==
+* [[parent::love.mouse]]
+* [[love.mouse.setCursor]]
+* [[love.mouse.getSystemCursor]]
+[[Category:Functions]]
+{{#set:Description=Gets the current Cursor.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

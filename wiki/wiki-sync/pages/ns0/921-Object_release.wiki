@@ -1,0 +1,21 @@
+Destroys the object's Lua reference. The object will be completely deleted if it's not referenced by any other LÖVE object or thread.
+
+This method can be used to immediately clean up resources without waiting for Lua's garbage collector.
+
+{{notice|After this method has been called, attempting to call any other method on the object or using the object as an argument in another LÖVE API will cause an error.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = Object:release( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|success|True if the object was released by this call, false if it had been previously released.}}
+== See Also ==
+* [[parent::Object]]
+
+[[Category:Functions]]
+{{#set:Description=Immediately destroys the object's Lua reference.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

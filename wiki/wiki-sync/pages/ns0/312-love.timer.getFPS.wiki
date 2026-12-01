@@ -1,0 +1,32 @@
+Returns the current number of frames per second.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+fps = love.timer.getFPS( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|fps|The current FPS.}}
+=== Notes ===
+The returned value is the number of frames rendered during the last second, rounded to the nearest integer value.
+
+It is one divided by what [[love.timer.getAverageDelta]] returns, otherwise known as the reciprocal, or multiplicative inverse of it.
+
+To get instantaneous frame rate values, use <code>1.0 / love.timer.getDelta()</code>, or <code>1.0 / dt</code> if in [[love.update]], with <code>dt</code> given as the parameter.
+
+== Examples ==
+Display text at the top left of the screen showing the current FPS.
+<source lang="lua">
+function love.draw()
+   love.graphics.print("Current FPS: "..tostring(love.timer.getFPS( )), 10, 10)
+end 
+</source>
+== See Also ==
+* [[parent::love.timer]]
+[[Category:Functions]]
+{{#set:Description=Returns the current frames per second.}}
+{{#set:Since=000}}
+{{#set:Since=021}}
+{{#set:PrettySince=0.2.1}}

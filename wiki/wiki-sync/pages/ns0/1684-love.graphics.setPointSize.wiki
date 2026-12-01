@@ -1,0 +1,29 @@
+Sets the [[love.graphics.points|point]] size.
+
+{{notice|The sizes of points are not affected by [[love.graphics.scale]] – they're always in pixels, or since 11.0, in [[love.graphics.getDPIScale|DPI-scaled units]].}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setPointSize( size )
+</source>
+=== Arguments ===
+{{param|number|size|The new point size.}}
+=== Returns ===
+Nothing.
+== Examples ==
+Increase the point size by 1, by using [[love.graphics.getPointSize]].
+<source lang="lua">
+function love.draw()
+    local s = love.graphics.getPointSize() + 1
+    love.graphics.setPointSize(s)
+    love.graphics.points(100, 100)
+end
+</source>
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.points]]
+* [[love.graphics.getPointSize]]
+[[Category:Functions]]
+{{#set:Description=Sets the [[love.graphics.points|point]] size.}}
+{{#set:Since=000}}
+{{#set:Sub-Category=State}}

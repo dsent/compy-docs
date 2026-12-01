@@ -1,0 +1,50 @@
+<noinclude>'''An 'i18n' box used to display inter-language links. See [[Help:i18n]].'''
+
+Shamelessly stolen from the [http://wiki.archlinux.org/index.php/Template:I18n Arch Linux wiki].
+
+====Usage====
+
+This template should be added at the beginning of every article (ideally below category markers but above any other content).
+
+<pre>{{i18n|Template:i18n}}</pre>
+
+The argument should be modified to match the English title of the article (i.e. without any language tag).
+
+Inter-language links are sorted alphabetically via JavaScript; see the language table ([[Help:i18n#Languages]]) and [[Wikipedia:Help:Sorting]] for details.
+
+====Example====
+
+{{i18n|Template:i18n}}</noinclude><includeonly><div class="i18n">
+{{Lang|{{{1}}}|Dansk}}
+{{Lang|{{{1}}}|Deutsch}}
+[[{{{2|{{{1}}}}}}|English]]&nbsp;&ndash; <!-- English is special -->
+{{Lang|{{{1}}}|Español}}
+{{Lang|{{{1}}}|Français}}
+{{Lang|{{{1}}}|Indonesia}}
+{{Lang|{{{1}}}|Italiano}}
+{{Lang|{{{1}}}|Lietuviškai}}
+{{Lang|{{{1}}}|Magyar}}
+{{Lang|{{{1}}}|Nederlands}}
+{{Lang|{{{1}}}|Polski}}
+{{Lang|{{{1}}}|Português}}
+{{Lang|{{{1}}}|Română}}
+{{Lang|{{{1}}}|Slovenský}}
+{{Lang|{{{1}}}|Suomi}}
+{{Lang|{{{1}}}|Svenska}}
+{{Lang|{{{1}}}|Türkçe}}
+{{Lang|{{{1}}}|Česky}}
+{{Lang|{{{1}}}|Ελληνικά}}
+{{Lang|{{{1}}}|Български}}
+{{Lang|{{{1}}}|Русский}}
+{{Lang|{{{1}}}|Српски}}
+{{Lang|{{{1}}}|Українська}}
+{{Lang|{{{1}}}|עברית}}
+{{Lang|{{{1}}}|ไทย}}
+{{Lang|{{{1}}}|日本語}}
+{{Lang|{{{1}}}|正體中文}}
+{{Lang|{{{1}}}|简体中文}}
+{{Lang|{{{1}}}|Tiếng Việt}}
+[[{{{1}}} (한국어)|한국어]] <!-- last entry is special (don't display trailing dash) -->
+<br/>
+<span style="text-align:right;">''[[Help:i18n|More info]]''</span>
+</div></includeonly>

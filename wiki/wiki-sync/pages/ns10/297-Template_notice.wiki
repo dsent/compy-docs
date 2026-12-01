@@ -1,0 +1,11 @@
+<includeonly>{|class='notice' bgcolor='gold' style='border-style:solid;border-width:1px;-moz-border-radius:3px;border-radius:3px;' align='center' width='80%'
+|width='1'| [[Image:{{{icon|O.png}}}]]
+|textalign='right'|{{{1}}}
+|width='1'|&nbsp;
+|}<br></includeonly><noinclude>
+{{documentation}}
+[[Category:Templates]]
+
+== Other Languages ==
+{{i18n|Template:notice}}
+</noinclude>

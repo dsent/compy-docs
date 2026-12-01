@@ -1,0 +1,11 @@
+<includeonly>{|class='removed-section' bgcolor='#ffacac' style='margin-top: 1em; padding: 3px; border-radius:5px; -moz-border-radius:5px;' data-oldin='{{{1}}}'
+|'' '''Removed in LÖVE {{{1}}}''' ''
+|-
+| <small>{{#if: {{{text|}}} |{{{text}}}|{{#if: {{{type|}}} |{{#if: {{{plural|}}} |These|This}} {{{type}}} |It}} {{#if: {{{plural|}}}|are|is}} not supported in that and later versions}}.</small>
+|}
+{{#switch: {{{type}}} | callback | module | enum | function | method | type = {{#if: {{{2|}}}|{{#set:Removed={{{2}}}}}}}{{#if: {{{1|}}}|{{#set:PrettyRemoved={{{1}}}}}}}|}}</includeonly><noinclude>
+{{documentation}}
+[[Category:Templates]]
+== Other Languages ==
+{{i18n|Template:oldin}}
+</noinclude>

@@ -1,0 +1,18 @@
+Gets number of glyphs in font.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+count = Rasterizer:getGlyphCount()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|count|Glyphs count.}}
+
+== See Also ==
+* [[parent::Rasterizer]]
+* [[GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets number of glyphs in font.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

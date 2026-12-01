@@ -1,0 +1,28 @@
+Gets the filter mode for an image.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, mag = Image:getFilter( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|FilterMode|min|Filter mode used when minifying the image.}}
+{{param|FilterMode|mag|Filter mode used when magnifying the image.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, mag, anisotropy = Image:getFilter( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|FilterMode|min|Filter mode used when minifying the image.}}
+{{param|FilterMode|mag|Filter mode used when magnifying the image.}}
+{{param|number|anisotropy|Maximum amount of anisotropic filtering used.}}
+== See Also ==
+* [[parent::Image]]
+* [[FilterMode]]
+[[Category:Functions]]
+{{#set:Description=Gets the filter mode for an image.}}
+{{#set:Since=000}}

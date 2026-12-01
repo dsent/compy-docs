@@ -1,0 +1,183 @@
+This reference follows where your program runs. Start with Compy, or choose the micro:bit part for programs that run on the board. Browse [[Introductions]] by topic.
+
+<div class="reference-contents">
+
+== Programming a Compy ==
+
+=== Projects, files, and the console ===
+* [[Quick start]]
+* [[Create and run Compy projects]]
+** [[Console commands]]
+
+=== Lua and Compy's helpers ===
+* [[Lua Reference]]
+* [[Types]]
+* [[nil]]
+* [[boolean]]
+* [[number]]
+* [[function]]
+* [[any]]
+* [[variable]]
+* [[sequence]]
+* [[flat table]]
+* [[cdata]]
+* [[light userdata]]
+* [[Search, cut, and format strings]]
+** [[string]]
+*** [[String]]
+* [[Build and sort lists in Lua]]
+** [[table]]
+* [[utf8|Work with UTF-8 characters]] (<code>utf8</code>)
+* [[math|Calculate with numbers and angles]] (<code>math</code>)
+* [[coroutine|Pause and resume a Lua function]] (<code>coroutine</code>)
+* [[package|Load Lua code from other files]] (<code>package</code>)
+* [[require]]
+* [[io|Use files and console output]] (<code>io</code>)
+* [[os|Read dates and times]] (<code>os</code>)
+* [[debug|Trace calls in a program]] (<code>debug</code>)
+* [[Compy helpers|Work with text, tables, and numbers]] (<code>Compy helpers</code>)
+
+=== Compy's modules ===
+* [[Ask for text and check answers]]
+** [[compy]]
+** [[compy.input]]
+** [[compy.key]]
+** [[compy.char]]
+* [[Print text at a row and column]]
+** [[compy.terminal]]
+* [[Switch between text and graphics]]
+** [[compy.screen]]
+* [[Draw with Compy's shapes and fonts]]
+** [[compy.graphics]]
+*** [[compy.graphics.shape2d]]
+** [[compy.fonts]]
+** [[compy.color]]
+* [[Play built-in sound effects]]
+** [[compy.audio]]
+* [[Talk to a micro:bit from Compy]]
+** [[compy.serial]]
+** [[compy.microbit]]
+
+=== Libraries of shipped projects ===
+* [[Install firmware and run micro:bit code]]
+** [[micro:bit tools]]
+** [[hex]]
+* [[Easy library|Make a collecting game]] (<code>Easy library</code>)
+* [[shapes library|Build pictures on a grid]] (<code>shapes library</code>)
+* [[tixy|Animate a grid of dots]] (<code>tixy</code>)
+
+=== LÖVE on Compy ===
+* [[Run a LÖVE program on Compy]]
+** [[love]]
+*** [[Object]]
+* [[Handle events and quit a program]]
+** [[love.event]]
+* [[Measure time and frame rate]]
+** [[love.timer]]
+* [[Draw shapes, text, and images]]
+** [[love.graphics]]
+*** [[Image]]
+*** [[Texture]]
+*** [[Drawable]]
+*** [[BlendMode Formulas]]
+*** [[Shader Variables]]
+*** [[mat4]]
+*** [[vec2]]
+*** [[vec4]]
+* [[Read and change image pixels]]
+** [[love.image]]
+*** [[PixelFormat]]
+*** [[Image Formats]]
+* [[Choose a font and measure text]]
+** [[love.font]]
+*** [[ImageFontFormat]]
+* [[Play sounds and music]]
+** [[love.audio]]
+*** [[Audio Formats]]
+** [[love.sound]]
+* [[Play video clips]]
+** [[love.video]]
+* [[Handle keyboard input]]
+** [[love.keyboard]]
+* [[Handle mouse input]]
+** [[love.mouse]]
+* [[Track fingers on a touchscreen]]
+** [[love.touch]]
+* [[Pack, encode, and compress data]]
+** [[love.data]]
+*** [[Data]]
+* [[Read and write files]]
+** [[love.filesystem]]
+*** [[zip]]
+* [[Generate random numbers and noise]]
+** [[love.math]]
+*** [[MatrixLayout]]
+* [[Read device information]]
+** [[love.system]]
+* [[love.thread|Run work in a separate thread]] (<code>love.thread</code>)
+* [[Read window and display settings]]
+** [[love.window]]
+
+'''Bundled networking libraries'''
+* [[lua-enet]]
+* [[socket]]
+
+== Programming a micro:bit ==
+
+=== Programs, time, events, and the board ===
+* [[Program a micro:bit in Lua]]
+** [[microbit]]
+
+=== Display, sensors, sound, and pins ===
+* [[microbit.display|Show text and pictures on the LEDs]] (<code>microbit.display</code>)
+* [[Detect tilt and motion]]
+** [[microbit.accelerometer]]
+* [[Find north and detect magnets]]
+** [[microbit.compass]]
+* [[Read the micro:bit temperature]]
+** [[microbit.thermometer]]
+* [[Play sounds and notes on a micro:bit]]
+** [[microbit.audio]]
+* [[Read and write micro:bit pins]]
+** [[microbit.io]]
+
+=== Serial, radio, Bluetooth, and I²C ===
+* [[Exchange serial data on a micro:bit]]
+** [[microbit.serial]]
+* [[Send radio messages between micro:bits]]
+** [[microbit.radio]]
+* [[Exchange text over Bluetooth]]
+** [[microbit.ble.uart]]
+* [[Talk to I²C accessories]]
+** [[microbit.i2c]]
+
+=== Robots and accessories ===
+* [[Drive a robot and steer by compass]]
+** [[robot]]
+* [[Drive a TPBot Classic]]
+** [[tpbot]]
+*** [[tpbot.echo]]
+*** [[tpbot.get distance|tpbot.getDistance]]
+*** [[tpbot.getLine]]
+*** [[tpbot.onLineChange]]
+*** [[tpbot.watchLine]]
+* [[Drive a TPBot Edu]]
+** [[tpbot2]]
+*** [[tpbot2.info]]
+* [[Control Nezha Pro smart motors]]
+** [[nezha2]]
+* [[Use PlanetX sensors and lights]]
+** [[planetx]]
+* [[Use the Joystick:bit controller]]
+** [[joystick]]
+
+=== Lua available on the board ===
+The board has Lua's base functions and the coroutine, string, table, and math libraries. See [[Lua Reference]], [[Search, cut, and format strings]], [[Build and sort lists in Lua]], [[math]], and [[coroutine]] in the Compy part.
+
+=== Credits and notices ===
+* [[Credits]]
+
+</div>
+
+== Connecting the board from Compy ==
+To send programs and firmware, see [[Install firmware and run micro:bit code]] and [[Talk to a micro:bit from Compy]] in the Compy part.

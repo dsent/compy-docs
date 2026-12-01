@@ -1,0 +1,36 @@
+Sets the brightness value of one display pixel.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.setPixelValue
+|arity=3
+|p1=x
+|t1=number
+|o1=required
+|s1=number
+|p2=y
+|t2=number
+|o2=required
+|s2=number
+|p3=value
+|t3=number
+|o3=required
+|s3=number
+|returns=boolean
+}}
+=== Arguments ===
+* `x` — A Lua number.
+* `y` — A Lua number.
+* `value` — A Lua number.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

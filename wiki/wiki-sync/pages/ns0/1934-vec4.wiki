@@ -1,0 +1,20 @@
+A vector with 4 floating-point number components. These can be accessed with <code>.r/g/b/a</code>, <code>.x/y/z/w</code>, or <code>[0/1/2/3]</code>.
+<source lang="glsl">
+vec4 example = vec4(0.333, 0.666, 0.999, 1.0);
+
+float r = example.r;
+float g = example.g;
+float b = example.b;
+float a = example.a;
+</source>
+
+Read more:
+* [https://www.khronos.org/opengl/wiki/Data_Type_(GLSL)#Vectors Vectors on the OpenGL Wiki]
+* [https://thebookofshaders.com/glossary/?search=vec4 vec4 on The Book of Shaders]
+
+== See Also ==
+* [[vec2]]
+* [[Shader]]
+
+[[Category:GLSL]]
+{{#set:Description=Vector made of 4 floats.}}

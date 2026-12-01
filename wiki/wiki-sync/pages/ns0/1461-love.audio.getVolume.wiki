@@ -1,0 +1,15 @@
+Returns the master volume.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+volume = love.audio.getVolume( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|volume|The current master volume}}
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Returns the master volume.}}
+{{#set:Since=000}}

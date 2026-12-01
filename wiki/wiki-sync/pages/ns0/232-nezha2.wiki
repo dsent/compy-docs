@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=nezha2
+|kind=module
+|name=nezha2
+}}Support for the [https://wiki.elecfreaks.com/en/microbit/planetx-series/expansion-board/nezha-v2 Nezha Pro] breakout board
+
+== Introduction ==
+New to this module? Read [[Control Nezha Pro smart motors]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::nezha2]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

@@ -1,0 +1,14 @@
+Forcefully disconnects [[enet.peer | peer]]. The [[enet.peer | peer]] is not notified of the disconnection.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+peer:reset()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::lua-enet]]
+* [[enet.peer]]

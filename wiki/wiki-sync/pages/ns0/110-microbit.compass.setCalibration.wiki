@@ -1,0 +1,58 @@
+Set Calibration.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.compass.setCalibration
+|arity=7
+|p1=centreX
+|t1=number
+|o1=optional
+|s1=number
+|p2=centreY
+|t2=number
+|o2=optional
+|s2=number
+|p3=centreZ
+|t3=number
+|o3=optional
+|s3=number
+|p4=scaleX
+|t4=number
+|o4=optional
+|s4=number
+|p5=scaleY
+|t5=number
+|o5=optional
+|s5=number
+|p6=scaleZ
+|t6=number
+|o6=optional
+|s6=number
+|p7=radius
+|t7=number
+|o7=optional
+|s7=number
+|shown-args=[number [, number [, number [, number [, number [, number [, number]]]]]]
+|returns=none
+|note=The published synopsis has seven opening brackets and six closing brackets.
+}}
+=== Arguments ===
+* `centreX` — A Lua number. Optional.
+* `centreY` — A Lua number. Optional.
+* `centreZ` — A Lua number. Optional.
+* `scaleX` — A Lua number. Optional.
+* `scaleY` — A Lua number. Optional.
+* `scaleZ` — A Lua number. Optional.
+* `radius` — A Lua number. Optional.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.compass]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

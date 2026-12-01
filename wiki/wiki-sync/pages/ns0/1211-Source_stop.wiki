@@ -1,0 +1,16 @@
+Stops a Source.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Source:stop()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Stops a source.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

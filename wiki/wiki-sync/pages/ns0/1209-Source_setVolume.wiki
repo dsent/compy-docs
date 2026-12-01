@@ -1,0 +1,38 @@
+Sets the current volume of the Source.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Source:setVolume( volume )
+</source>
+=== Arguments ===
+{{param|number|volume|The volume for a Source, where 1.0 is normal volume. Volume cannot be raised above 1.0.}}
+=== Returns ===
+Nothing.
+== Examples ==
+Make a sound quieter or completely silent.
+<source lang="lua">
+sound = love.audio.newSource("sound.wav", "static")
+
+-- Note that this code, as-is, will set the volume to 1.0, as per the last line, and that's how sound:play() will play it back.
+sound:setVolume(0.5) -- 50% volume
+sound:setVolume(0) -- No sound
+sound:setVolume(1) -- Reset to maximum volume.
+</source>
+Set different volumes depending on the sound type.
+<source lang="lua">
+effect = love.audio.newSource("soundeffect.wav", "static")
+music = love.audio.newSource("music.mp3", "stream")
+
+masterVolume = 0.5 -- Maximum volume for all sounds
+effectVolume = 0.75
+musicVolume = 1
+
+effect:setVolume(masterVolume * effectVolume)
+music:setVolume(masterVolume * musicVolume)
+</source>
+
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Sets the current volume of the Source.}}
+{{#set:Since=000}}

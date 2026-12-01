@@ -1,0 +1,15 @@
+Resets the particle emitter, removing any existing particles and resetting the lifetime counter.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:reset( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Resets the particle emitter, removing existing particles and resetting the lifetime counter.}}
+{{#set:Since=000}}

@@ -1,0 +1,29 @@
+Writes a byte string to an I2C address. Unsuccessful writes cause a runtime error to be caught using <code>pcall</code>.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.i2c.write
+|arity=2
+|p1=address
+|t1=number
+|o1=required
+|p2=data
+|t2=string
+|o2=required
+|returns=none
+}}
+=== Arguments ===
+* `address` — A number indicating the '''8-bit''' I2C address. It is twice the value of the 7-bit address.
+* `data` — A string containing the bytes to be sent.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.i2c]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

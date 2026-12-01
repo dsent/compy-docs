@@ -1,0 +1,21 @@
+Gets the layer specified by [[Quad:setLayer]].
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+layerindex = Quad:getLayer( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|layerindex|Layer index used by the Quad for [[TextureType|Array Textures]].}}
+
+== See Also ==
+* [[parent::Quad]]
+* [[Quad:setLayer]]
+* [[love.graphics.drawLayer]]
+
+[[Category:Functions]]
+{{#set:Description=Gets the layer specified by [[Quad:setLayer]].}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

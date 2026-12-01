@@ -1,0 +1,17 @@
+Gets glyph advance.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+advance = GlyphData:getAdvance()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|advance|Glyph advance.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph advance.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

@@ -1,0 +1,17 @@
+Gets glyph string.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+glyph = GlyphData:getGlyphString()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|glyph|Glyph string.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph string.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

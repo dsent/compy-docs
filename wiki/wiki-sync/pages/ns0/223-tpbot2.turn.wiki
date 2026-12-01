@@ -1,0 +1,26 @@
+Commands the TPBot 2 to turn the specified number of degrees.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot2
+|kind=function
+|name=tpbot2.turn
+|arity=1
+|p1=degrees
+|t1=number
+|o1=required
+|s1=number
+|returns=none
+}}
+=== Arguments ===
+* `degrees` — A Lua number.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::tpbot2]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

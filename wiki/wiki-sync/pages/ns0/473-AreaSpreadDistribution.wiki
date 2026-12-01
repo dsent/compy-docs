@@ -1,0 +1,16 @@
+Types of particle area spread distribution.
+== Constants ==
+;uniform: Uniform distribution.
+;normal: Normal (gaussian) distribution.
+;ellipse: Uniform distribution in an ellipse.
+;borderellipse: Distribution in an ellipse with particles spawning at the edges of the ellipse.
+;borderrectangle: Distribution in a rectangle with particles spawning at the edges of the rectangle.
+;none: No distribution - area spread is disabled.
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:setEmissionArea]]
+* [[ParticleSystem:getEmissionArea]]
+[[Category:Enums]]
+{{#set:Description=Types of particle area spread distribution.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

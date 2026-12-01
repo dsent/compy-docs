@@ -1,0 +1,56 @@
+Represents byte data compressed using a specific algorithm.
+
+[[love.data.decompress]] can be used to de-compress the data (or [[love.math.decompress]] in 0.10.2 or earlier).
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::CompressedData]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::CompressedData||Data||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::CompressedData]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+
+== Supertypes ==
+* [[parent::Data]]
+* [[parent::Object]]
+
+== See Also ==
+* [[parent::love.data]]
+* [[parent::love.data.decompress]]
+* [[love.math]] (deprecated since 11.0)
+* [[love.math.decompress]] (deprecated since 11.0)
+[[Category:Types]]
+{{#set:Description=Byte data compressed using a specific algorithm.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

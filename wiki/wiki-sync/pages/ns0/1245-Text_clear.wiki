@@ -1,0 +1,18 @@
+Clears the contents of the Text object.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Text:clear( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::Text]]
+[[Category:Functions]]
+{{#set:Description=Clears the contents of the Text object.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

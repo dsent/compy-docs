@@ -1,0 +1,36 @@
+Gets the current depth of the transform / state stack (the number of [[love.graphics.push|pushes]] without corresponding [[love.graphics.pop|pops]]).
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+depth = love.graphics.getStackDepth( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|depth|The current depth of the transform and state love.graphics stack.}}
+
+== Examples ==
+<source lang="lua">
+local function popWholeStack()
+	for i = 1, love.graphics.getStackDepth() do
+		love.graphics.pop()
+	end
+end
+
+function love.draw()
+	love.graphics.push() ; love.graphics.push() ; love.graphics.push()
+	popWholeStack()
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.push]]
+* [[love.graphics.pop]]
+
+[[Category:Functions]]
+{{#set:Sub-Category=State}}
+{{#set:Description=Gets the current depth of the transform / state stack (the number of [[love.graphics.push|pushes]] without corresponding [[love.graphics.pop|pops]]).}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

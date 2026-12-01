@@ -1,0 +1,22 @@
+Reads the hue, saturation and value of the light seen by a PlanetX color sensor (such as [https://wiki.elecfreaks.com/en/microbit/sensor/planet-x-sensors/Plant_X_EF05006/ EF05006]), taken relative to a white LEGO brick.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=planetx
+|kind=function
+|name=planetx.colorHSV
+|arity=0
+|returns=number,number,number
+}}
+=== Returns ===
+Three numbers: hue in degrees from 0 to 360, saturation from 0 to 1, and value, 1 for a white LEGO brick 1 to 2 cm away. An error is raised if no sensor answers.
+
+== See Also ==
+* [[Package::planetx]]
+* [[planetx.color]]
+* [[planetx.colorRGB]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

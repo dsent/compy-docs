@@ -1,0 +1,35 @@
+Creates a new BMFont Rasterizer.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newBMFontRasterizer( imageData, glyphs, dpiscale )
+</source>
+=== Arguments ===
+{{param|ImageData|imageData|The image data containing the drawable pictures of font glyphs.}}
+{{param|string|glyphs|The sequence of glyphs in the ImageData.}}
+{{param|number|dpiscale (1)|DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newBMFontRasterizer( fileName, glyphs, dpiscale )
+</source>
+=== Arguments ===
+{{param|string|fileName|The path to file containing the drawable pictures of font glyphs.}}
+{{param|string|glyphs|The sequence of glyphs in the ImageData.}}
+{{param|number|dpiscale (1)|DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== See Also ==
+* [[parent::love.font]]
+* [[love.font.newRasterizer]]
+* [[love.font.newTrueTypeRasterizer]]
+* [[love.font.newImageRasterizer]]
+* [[Constructs::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Creates a new BMFont Rasterizer.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

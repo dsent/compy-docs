@@ -1,0 +1,20 @@
+Restores the size and position of the window if it was [[love.window.minimize|minimized]] or [[love.window.maximize|maximized]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.window.restore( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.minimize]]
+* [[love.window.maximize]]
+* [[love.window.isMinimized]]
+* [[love.window.isMaximized]]
+[[Category:Functions]]
+{{#set:Description=Restores the size and position of the window if it was [[love.window.minimize|minimized]] or [[love.window.maximize|maximized]].}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

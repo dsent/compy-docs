@@ -1,0 +1,42 @@
+Converts a number from pixels to density-independent units.
+
+The pixel density inside the window might be greater (or smaller) than the "size" of the window. For example on a retina screen in Mac OS X with the <code>highdpi</code> [[love.window.setMode|window flag]] enabled, the window may take up the same physical size as an 800x600 window, but the area inside the window uses 1600x1200 pixels. <code>love.window.fromPixels(1600)</code> would return <code>800</code> in that case.
+
+This function converts coordinates from pixels to the size users are expecting them to display at onscreen. [[love.window.toPixels]] does the opposite. The <code>highdpi</code> window flag must be enabled to use the full pixel density of a Retina screen on Mac OS X and iOS. The flag currently does nothing on Windows and Linux, and on Android it is effectively always enabled.
+
+Most LÖVE functions return values and expect arguments in terms of pixels rather than density-independent units.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+value = love.window.fromPixels( pixelvalue )
+</source>
+=== Arguments ===
+{{param|number|pixelvalue|A number in pixels to convert to density-independent units.}}
+=== Returns ===
+{{param|number|value|The converted number, in density-independent units.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+x, y = love.window.fromPixels( px, py )
+</source>
+=== Arguments ===
+{{param|number|px|The x-axis value of a coordinate in pixels.}}
+{{param|number|py|The y-axis value of a coordinate in pixels.}}
+=== Returns ===
+{{param|number|x|The converted x-axis value of the coordinate, in density-independent units.}}
+{{param|number|y|The converted y-axis value of the coordinate, in density-independent units.}}
+
+== Notes ==
+The units of [[love.graphics.getWidth]], [[love.graphics.getHeight]], [[love.mouse.getPosition]], mouse events, [[love.touch.getPosition]], and touch events are always in terms of pixels.
+
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.toPixels]]
+* [[love.window.setMode]]
+
+[[Category:Functions]]
+{{#set:Description=Converts a number from pixels to density-independent units.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

@@ -1,0 +1,41 @@
+Vibrates the '''Joystick:bit''' for the given amount of time, or 1 second, if no time is given.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=joystick
+|kind=function
+|name=joystick.vibrate
+|case=case1
+|arity=1
+|p1=ms
+|t1=integer
+|o1=required
+|returns=none
+}}
+=== Arguments ===
+One integer argument, `ms`, the duration of vibration in milliseconds.
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=joystick
+|kind=function
+|name=joystick.vibrate
+|case=case2
+|arity=0
+|returns=none
+}}
+=== Arguments ===
+none.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::joystick]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

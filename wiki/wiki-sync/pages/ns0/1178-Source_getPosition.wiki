@@ -1,0 +1,18 @@
+Gets the position of the Source.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+x, y, z = Source:getPosition( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|x|The X position of the Source.}}
+{{param|number|y|The Y position of the Source.}}
+{{param|number|z|The Z position of the Source.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Gets the position of the Source.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

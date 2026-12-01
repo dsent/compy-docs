@@ -1,0 +1,16 @@
+Gets the format of the CompressedImageData.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+format = CompressedImageData:getFormat( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|CompressedImageFormat|format|The format of the CompressedImageData.}}
+== See Also ==
+* [[parent::CompressedImageData]]
+[[Category:Functions]]
+{{#set:Description=Gets the format of the CompressedImageData.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

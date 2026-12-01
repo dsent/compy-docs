@@ -1,0 +1,74 @@
+Sets the color used for drawing.
+
+In versions prior to 11.0, color component values were within the range of 0 to 255 instead of 0 to 1.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setColor( red, green, blue, alpha )
+</source>
+=== Arguments ===
+{{param|number|red|The amount of red.}}
+{{param|number|green|The amount of green.}}
+{{param|number|blue|The amount of blue.}}
+{{param|number|alpha (1)|The amount of alpha.  The alpha value will be applied to all subsequent draw operations, even the drawing of an image.}}
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setColor( rgba )
+</source>
+=== Arguments ===
+{{param|table|rgba|A numerical indexed table with the red, green, blue and alpha values as [[number]]s. The alpha is optional and defaults to 1 if it is left out.}}
+=== Returns ===
+Nothing.
+== Examples ==
+=== Set the color from r, g, b bytes ===
+Using [[love.math.colorFromBytes]] we can specify color components in the range 0..255.
+<source lang="lua">
+love.graphics.setColor(love.math.colorFromBytes(128, 234, 255))
+</source>
+
+=== Draw a red, blue and green circle ===
+<source lang="lua">
+function love.draw()
+	love.graphics.setColor(1, 0, 0)
+	love.graphics.circle("fill", 50,50, 20)
+
+	love.graphics.setColor(0, 0, 1)
+	love.graphics.circle("fill", 50,100, 20)
+
+	local myColor = {0, 1, 0, 1}
+	love.graphics.setColor(myColor)
+	love.graphics.circle("fill", 50,150, 20)
+end
+</source>
+
+=== Display a Venn diagram ===
+<source lang="lua">
+love.graphics.setBackgroundColor(1, 1, 1)
+
+function love.draw()
+	local baseX   = love.graphics.getWidth()/2
+	local baseY   = 400
+	local radius  = 100
+	local offsetY = radius/2 * math.sqrt(3)
+
+	love.graphics.setBlendMode("multiply", "premultiplied")
+	love.graphics.setColor(1, .6, .6)
+	love.graphics.circle("fill", baseX-radius/2, baseY, radius)
+	love.graphics.setColor(.6, 1, .6)
+	love.graphics.circle("fill", baseX, baseY-offsetY, radius)
+	love.graphics.setColor(.6, .6, 1)
+	love.graphics.circle("fill", baseX+radius/2, baseY, radius)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.math.colorFromBytes]]
+[[Category:Functions]]
+{{#set:Description=Sets the color used for drawing.}}
+{{#set:Since=000}}
+{{#set:Sub-Category=State}}

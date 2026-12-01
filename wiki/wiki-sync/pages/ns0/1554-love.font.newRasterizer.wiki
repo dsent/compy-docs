@@ -1,0 +1,99 @@
+Creates a new Rasterizer.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newRasterizer( filename )
+</source>
+=== Arguments ===
+{{param|string|filename|The font file.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newRasterizer( data )
+</source>
+=== Arguments ===
+{{param|FileData|data|The FileData of the font file.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+Create a TrueTypeRasterizer with the default font.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newRasterizer( size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|number|size (12)|The font size.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.window.getDPIScale]]())|The font DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+Create a TrueTypeRasterizer with custom font.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newRasterizer( fileName, size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|string|fileName|Path to font file.}}
+{{param|number|size (12)|The font size.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.window.getDPIScale]]())|The font DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+Create a TrueTypeRasterizer with custom font.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newRasterizer( fileData, size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|FileData|fileData|File data containing font.}}
+{{param|number|size (12)|The font size.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.window.getDPIScale]]())|The font DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+Creates a new BMFont Rasterizer.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newRasterizer( imageData, glyphs, dpiscale )
+</source>
+=== Arguments ===
+{{param|ImageData|imageData|The image data containing the drawable pictures of font glyphs.}}
+{{param|string|glyphs|The sequence of glyphs in the ImageData.}}
+{{param|number|dpiscale (1)|DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== Function ==
+Creates a new BMFont Rasterizer.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newRasterizer( fileName, glyphs, dpiscale )
+</source>
+=== Arguments ===
+{{param|string|fileName|The path to file containing the drawable pictures of font glyphs.}}
+{{param|string|glyphs|The sequence of glyphs in the ImageData.}}
+{{param|number|dpiscale (1)|DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== See Also ==
+* [[parent::love.font]]
+* [[love.font.newTrueTypeRasterizer]]
+* [[love.font.newBMFontRasterizer]]
+* [[love.font.newImageRasterizer]]
+* [[Constructs::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Creates a new Rasterizer.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

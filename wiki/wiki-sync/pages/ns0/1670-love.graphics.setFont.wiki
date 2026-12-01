@@ -1,0 +1,44 @@
+Set an already-loaded [[Font]] as the current font or create and load a new one from the file and size.
+
+It's recommended that [[Font]] objects are created with [[love.graphics.newFont]] in the loading stage and then passed to this function in the drawing stage.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setFont( font )
+</source>
+=== Arguments ===
+{{param|Font|font|The Font object to use.}}
+=== Returns ===
+Nothing.
+
+== Examples ==
+=== Draw some text with default font, 18px ===
+<source lang="lua">
+font = love.graphics.newFont(18)
+
+function love.draw()
+	love.graphics.setFont(font)
+	love.graphics.print("Hello, World!", 200, 100)
+end
+</source>
+
+=== Draw some text with custom font, 18px ===
+<source lang="lua">
+font = love.graphics.newFont("MyFont.ttf", 18)
+
+function love.draw()
+	love.graphics.setFont(font)
+	love.graphics.print("Hello, World!", 200, 100)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.newFont]]
+* [[love.graphics.getFont]]
+* [[love.graphics.setNewFont]]
+[[Category:Functions]]
+{{#set:Description=Set an already-loaded Font as the current font.}}
+{{#set:Since=000}}
+{{#set:Sub-Category=State}}

@@ -1,0 +1,17 @@
+Gets the current working directory.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+cwd = love.filesystem.getWorkingDirectory( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|cwd|The current working directory.}}
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Functions]]
+{{#set:Description=Gets the current working directory.}}
+{{#set:Since=050}}
+{{#set:PrettySince=0.5.0}}

@@ -1,0 +1,33 @@
+Set headlight color and intensity.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.set_car_light
+|arity=3
+|p1=red
+|t1=number
+|o1=required
+|p2=green
+|t2=number
+|o2=required
+|p3=blue
+|t3=number
+|o3=required
+|returns=none
+}}
+=== Arguments ===
+* `red` — A Lua number between 0 (dark) and 255 (bright red).
+* `green` — A Lua number between 0 (dark) and 255 (bright green).
+* `blue` — A Lua number between 0 (dark) and 255 (bright blue).
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::tpbot]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,2 @@
+== Summary ==
+An image of the earth suitable for use with [[love.graphics.newCubeImage]], in the side-cross layout.

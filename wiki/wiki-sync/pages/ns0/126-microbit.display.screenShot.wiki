@@ -1,0 +1,23 @@
+Returns a screenshot of the display.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.screenShot
+|arity=0
+|returns=one-unknown
+|note=The wiki specifies one result without naming its type.
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A value.
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

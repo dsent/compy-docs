@@ -1,0 +1,18 @@
+Gets the direction of the Source.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+x, y, z = Source:getDirection( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|x|The X part of the direction vector.}}
+{{param|number|y|The Y part of the direction vector.}}
+{{param|number|z|The Z part of the direction vector.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Gets the direction of the Source.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

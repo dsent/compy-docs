@@ -1,0 +1,17 @@
+Gets whether the file is open.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+open = File:isOpen( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|open|True if the file is currently open, false otherwise.}}
+== See Also ==
+* [[parent::File]]
+* [[(File):open|File:open]]
+[[Category:Functions]]
+{{#set:Description=Gets whether the file is open.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

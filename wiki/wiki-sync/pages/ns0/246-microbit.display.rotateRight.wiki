@@ -1,0 +1,25 @@
+Adjust the display for rotating the micro:bit 90 degrees to the right. The actual image is rotated to the left.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.rotateRight
+|arity=0
+|returns=none
+|lang=Lua
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.display]]
+* [[microbit.display.rotateLeft]]
+* [[microbit.display.rotateDown]]
+* [[microbit.display.rotateUp]]
+
+[[Category:Functions]]
+[[Category:Microbit]]

@@ -1,0 +1,36 @@
+Provides access to information about the user's system.
+
+== Introduction ==
+New to this module? Read [[Read device information]].
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.system]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::love.system]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== See Also ==
+* [[parent::love]]
+[[Category:Modules]]
+{{#set:Description=Provides access to information about the user's system.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

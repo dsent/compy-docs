@@ -1,0 +1,133 @@
+Captures drawing operations to a [[Canvas]].
+== Function ==
+Sets the render target to a specified [[Canvas]]. All drawing operations until the next ''love.graphics.setCanvas'' call will be redirected to the [[Canvas]] and not shown on the screen.
+
+When using a [[love.graphics.stencil|stencil]] or [[love.graphics.setDepthMode|depth testing]] with an active Canvas, the stencil buffer or depth buffer must be explicitly enabled in setCanvas via the variants below.
+
+Note that no canvas should be active when ''[[love.graphics.present]]'' is called. ''love.graphics.present'' is called at the end of [[love.draw]] in the default ''love.run'' loop, hence if you activate a canvas using this function, you normally need to deactivate it at some point before ''love.draw'' finishes.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setCanvas( canvas, mipmap )
+</source>
+=== Arguments ===
+{{param|Canvas|canvas|The new target.}}
+{{param|number|mipmap (1)|The mipmap level to render to, for Canvases with [[Texture:getMipmapCount|mipmaps]].}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Resets the render target to the screen, i.e. re-enables drawing to the screen.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setCanvas( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== Function ==
+Sets the render target to multiple simultaneous [[TextureType|2D]] [[Canvas]]es. All drawing operations until the next ''love.graphics.setCanvas'' call will be redirected to the specified canvases and not shown on the screen.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setCanvas( canvas1, canvas2, ... )
+</source>
+=== Arguments ===
+{{param|Canvas|canvas1|The first render target.}}
+{{param|Canvas|canvas2|The second render target.}}
+{{param|Canvas|...|More canvases.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+Normally all drawing operations will draw only to the first canvas passed to the function, but that can be changed if a [[Shader|pixel shader]] is used with the [[love.graphics.newShader#Pixel_Shader_Function|<code>void effect</code> function]] instead of the regular <code>vec4 effect</code>.
+
+All canvas arguments must have the same widths and heights and the same [[TextureType|texture type]]. Not all graphics devices support multiple render targets; [[love.graphics.getSystemLimits|love.graphics.getSystemLimits().multicanvas]] returns the maximum number of canvases that can be active at the same time (typically 1, 4, or 8).
+
+== Function ==
+Sets the render target to the specified [[TextureType|layer/slice]] and [[Texture:getMipmapCount|mipmap level]] of the given non-2D [[Canvas]]. All drawing operations until the next ''love.graphics.setCanvas'' call will be redirected to the [[Canvas]] and not shown on the screen.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setCanvas( canvas, slice, mipmap )
+</source>
+=== Arguments ===
+{{param|Canvas|canvas|The new render target.}}
+{{param|number|slice|For cubemaps this is the cube face index to render to (between 1 and 6). For Array textures this is the [[Texture:getLayerCount|array layer]]. For volume textures this is the depth slice. 2D canvases should use a value of 1.}}
+{{param|number|mipmap (1)|The mipmap level to render to, for Canvases with [[Texture:getMipmapCount|mipmaps]].}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Sets the active render target(s) and active stencil and depth buffers based on the specified setup information. All drawing operations until the next ''love.graphics.setCanvas'' call will be redirected to the specified [[Canvas]]es and not shown on the screen.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setCanvas( setup )
+</source>
+=== Arguments ===
+{{param|table|setup|A table specifying the active Canvas(es), their mipmap levels and active layers if applicable, and whether to use a stencil and/or depth buffer.}}
+{{subparam|RenderTargetSetup|[1]|The Canvas to render to.|link=no}}
+{{subparam|RenderTargetSetup|[2] (nil)|An additional Canvas to render to, if multiple simultaneous render targets are wanted.|link=no}}
+{{subparam|RenderTargetSetup|...|Additional Canvases to render to, if multiple simultaneous render targets are wanted.|link=no}}
+{{subparam|boolean|stencil (false)|Whether an internally managed stencil buffer should be used, if the <code>depthstencil</code> field isn't set.}}
+{{subparam|boolean|depth (false)|Whether an internally managed depth buffer should be used, if the <code>depthstencil</code> field isn't set.}}
+{{subparam|RenderTargetSetup|depthstencil (nil)|An optional custom depth/stencil [[PixelFormat|formatted]] Canvas to use for the depth and/or stencil buffer.|link=no}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The <code>RenderTargetSetup</code> parameters can either be a [[Canvas]] object, or a table in the following format: <code>{canvas, mipmap=#, layer=#, face=#}</code>
+{{param|Canvas|[1]|The Canvas to use for this active render target.}}
+{{param|number|mipmap (1)|The mipmap level to render to, for Canvases with [[Texture:getMipmapCount|mipmaps]].}}
+{{param|number|layer (1)|Only used for [[TextureType|Volume and Array]]-type Canvases. For Array textures this is the [[Texture:getLayerCount|array layer]] to render to. For volume textures this is the depth slice.}}
+{{param|number|face (1)|Only used for [[TextureType|Cubemap]]-type Canvases. The cube face index to render to (between 1 and 6)}}
+
+== Examples ==
+=== Drawing to a canvas ===
+<source lang="lua">
+-- create canvas
+canvas = love.graphics.newCanvas()
+
+-- direct drawing operations to the canvas
+love.graphics.setCanvas(canvas)
+
+-- draw colored square to canvas
+love.graphics.setColor(0.8, 0.9, 0.4)
+love.graphics.rectangle("fill", 0, 0, 100, 100)
+
+-- re-enable drawing to the main screen
+love.graphics.setCanvas()
+
+function love.draw()
+    -- draw scaled canvas to screen
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(canvas, 200, 100, 0, 0.5, 0.5)
+end
+</source>
+
+
+=== Advanced setup with the table variant of love.graphics.setCanvas ===
+<source lang="lua">
+-- Allow love.graphics.stencil calls when drawing to the given Canvas.
+love.graphics.setCanvas({canvas, stencil=true})
+
+-- Use multiple simultaneous render targets when drawing to several canvases of the Array Texture type,
+-- and use a custom depth buffer as well.
+canvas1 = love.graphics.newCanvas(128, 128, 4, {type="array"})
+canvas2 = love.graphics.newCanvas(128, 128, 8, {type="array"})
+depthcanvas = love.graphics.newCanvas(128, 128, {format="depth24", readable=true})
+
+love.graphics.setCanvas({
+    {canvas1, layer = 3},
+    {canvas2, layer = 1},
+    depthstencil = depthcanvas,
+})
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getCanvas]]
+* [[Canvas]]
+* [[Canvas:renderTo]]
+[[Category:Functions]]
+{{#set:Description=Captures drawing operations to a [[Canvas]]}}
+{{#set:Sub-Category=State}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

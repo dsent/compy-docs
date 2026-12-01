@@ -1,0 +1,18 @@
+Gets whether love.filesystem follows symbolic links.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+enabled = love.filesystem.areSymlinksEnabled( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|enable|Whether love.filesystem follows symbolic links.}}
+== See Also ==
+* [[parent::love.filesystem]]
+* [[love.filesystem.setSymlinksEnabled]]
+* [[love.filesystem.isSymlink]]
+[[Category:Functions]]
+{{#set:Description=Gets whether love.filesystem follows symbolic links.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

@@ -1,0 +1,21 @@
+Gets the size in bytes of a file.
+
+Deprecated in LÖVE 11.0; replaced by [[love.filesystem.getInfo]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+size, errormsg = love.filesystem.getSize( filename )
+</source>
+=== Arguments ===
+{{param|string|filename|The path and name to a file.}}
+=== Returns ===
+{{param|number|size|The size in bytes of the file, or nil on failure.}}
+{{param|string|errormsg (nil)|The error message on failure.}}
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Functions]]
+{{#set:Description=Gets the size in bytes of a file.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

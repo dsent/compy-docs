@@ -1,0 +1,19 @@
+Gets the total number of vertices in the Mesh.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+count = Mesh:getVertexCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|count|The total number of vertices in the mesh.}}
+== See Also ==
+* [[parent::Mesh]]
+* [[Mesh:getVertex]]
+* [[Mesh:setVertex]]
+[[Category:Functions]]
+{{#set:Description=Gets the total number of vertices in the Mesh.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

@@ -1,0 +1,29 @@
+Gets the [[FilterMode|filter mode]] of the [[Canvas]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, mag = Canvas:getFilter( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|FilterMode|min|Filter mode used when minifying the canvas.}}
+{{param|FilterMode|mag|Filter mode used when magnifying the canvas.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, mag, anisotropy = Canvas:getFilter( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|FilterMode|min|Filter mode used when minifying the canvas.}}
+{{param|FilterMode|mag|Filter mode used when magnifying the canvas.}}
+{{param|number|anisotropy|Maximum amount of anisotropic filtering used.}}
+== See Also ==
+* [[parent::Canvas]]
+* [[Canvas:setFilter]]
+[[Category:Functions]]
+{{#set:Description=Gets the [[FilterMode|filter mode]] of the [[Canvas]].}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

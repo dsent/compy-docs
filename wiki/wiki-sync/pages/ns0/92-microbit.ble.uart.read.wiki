@@ -1,0 +1,26 @@
+Read.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.ble.uart.read
+|arity=1
+|p1=size
+|t1=number
+|o1=required
+|s1=number
+|returns=string+nil
+}}
+=== Arguments ===
+* `size` — A Lua number.
+=== Returns ===
+A string, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.ble.uart]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

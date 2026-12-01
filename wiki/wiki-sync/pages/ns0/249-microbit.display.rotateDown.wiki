@@ -1,0 +1,25 @@
+Adjust the orientation of the display for the edge connector pointing upwards, i.e. the micro:bit being turned upside down.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.rotateDown
+|arity=0
+|returns=none
+|lang=Lua
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.display]]
+* [[microbit.display.rotateLeft]]
+* [[microbit.display.rotateRight]]
+* [[microbit.display.rotateUp]]
+
+[[Category:Functions]]
+[[Category:Microbit]]

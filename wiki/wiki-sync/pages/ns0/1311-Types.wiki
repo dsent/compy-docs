@@ -1,0 +1,72 @@
+These are the data types that are used by this wiki; some of them are wiki-specific aggregates for clearer documentation reasons.
+
+== Types ==
+=== Lua Types ===
+You can use the '''type''' function to get the type of a variable.
+{{param|nil||Denotes the lack of a value. Only 'nil' has the type 'nil'.}}
+{{param|boolean||Denotes a logical value. Can be 'true' or 'false'.}}
+{{param|number||Denotes a double-precision floating-point value. Includes infinities and not-a-numbers.}}
+{{param|string||Denotes an array of characters; immutable.}}
+{{param|table||Denotes a combined numerical-array and hash-table.}}
+{{param|function||Denotes a callable function.}}
+* <code>userdata</code> — Denotes arbitrary C data (see [[light userdata]]).
+* <code>thread</code> — Denotes [[coroutine|coroutines]].
+=== LÖVE Types ===
+{{param|Object||Superclass of all LÖVE-specific types below.}}
+
+Data
+{{param|Data||Superclass of the below types.}}
+{{param|CompressedData||Holds arbitrary compressed data.}}
+{{param|CompressedImageData||Holds compressed image data.}}
+{{param|FileData||Holds file data.}}
+{{param|GlyphData||Holds glyph data.}}
+{{param|ImageData||Holds image data.}}
+{{param|SoundData||Holds sound data.}}
+
+Math
+{{param|BezierCurve||}}
+{{param|RandomGenerator||}}
+{{param|Transform||}}
+
+Thread
+{{param|Channel||}}
+{{param|Thread||}}
+
+Graphics
+{{param|Cursor||}}
+{{param|Shader||}}
+{{param|Quad||}}
+
+{{param|Drawable||}}
+{{param|Texture||}}
+{{param|Canvas||}}
+{{param|Image||}}
+
+{{param|Mesh||}}
+{{param|ParticleSystem||}}
+{{param|SpriteBatch||}}
+{{param|Text||}}
+{{param|Video||}}
+
+Sound
+{{param|Decoder||}}
+{{param|Source||}}
+
+Filesystem
+{{param|File||}}
+
+Fonts
+{{param|Font||}}
+{{param|Rasterizer||}}
+
+Video
+{{param|VideoStream||}}
+
+=== Semantic (Wiki) Types ===
+{{param|table|flat table|Denotes a combined numerical-array and hash-table that does not have any table values inside it.}}
+{{param|Variant||Can be a flat table, a boolean, a number, a string, or a LÖVE userdata.}}
+
+=== Other ===
+Enet
+{{param|enet.host||}}
+{{param|enet.peer||}}

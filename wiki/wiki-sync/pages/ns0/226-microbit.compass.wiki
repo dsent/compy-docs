@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.compass
+}}Support for the onboard magnetometer of micro:bit
+
+== Introduction ==
+New to this module? Read [[Find north and detect magnets]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.compass]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

@@ -1,0 +1,27 @@
+Clears the currently stored calibration data, and sets the calibration flag (as returned by [[microbit.compass.isCalibrated]]) to false.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.compass.clearCalibration
+|arity=0
+|returns=none
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.compass]]
+* [[microbit.compass.calibrate]]
+* [[microbit.compass.isCalibrated]]
+* [[microbit.compass.getCalibration]]
+* [[microbit.compass.setCalibration]]
+
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

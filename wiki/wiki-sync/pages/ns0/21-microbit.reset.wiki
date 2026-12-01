@@ -1,0 +1,22 @@
+Resets the micro:bit.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.reset
+|arity=0
+|returns=never
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Does not return.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,19 @@
+Checks whether the Transform is an affine transformation.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+affine = Transform:isAffine2DTransform()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|affine|<code>true</code> if the transform object is an affine transformation, <code>false</code> otherwise.}}
+
+== See Also ==
+* [[parent::Transform]]
+
+[[Category:Functions]]
+{{#set:Description=Checks whether the Transform is an affine transformation.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

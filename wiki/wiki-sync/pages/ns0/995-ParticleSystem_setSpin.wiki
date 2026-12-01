@@ -1,0 +1,16 @@
+Sets the spin of the sprite.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setSpin( min, max )
+</source>
+=== Arguments ===
+{{param|number|min|The minimum spin (radians per second).}}
+{{param|number|max (min)|The maximum spin (radians per second).}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Sets the spin of the sprite.}}
+{{#set:Since=000}}

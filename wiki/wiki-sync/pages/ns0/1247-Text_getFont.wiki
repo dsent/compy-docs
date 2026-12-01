@@ -1,0 +1,19 @@
+Gets the [[Font]] used with the [[Text]] object.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+font = Text:getFont( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Font|font|The font used with this Text object.}}
+
+== See Also ==
+* [[parent::Text]]
+* [[Text:setFont]]
+[[Category:Functions]]
+{{#set:Description=Gets the [[Font]] used with the [[Text]] object.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

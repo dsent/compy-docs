@@ -1,0 +1,5 @@
+<includeonly>
+;<span style="color:#3333aa;font-weight:bold">{{{1}}}</span>: {{{2}}}</includeonly><noinclude>
+{{documentation}}
+[[Category:Templates]]
+</noinclude>

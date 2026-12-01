@@ -1,0 +1,118 @@
+The <code>os</code> library tells the date and the time and measures how long a calculation takes.
+
+It is available in Compy programs, and the micro:bit board does not have it.
+
+== How it works ==
+
+<code>os.time()</code> returns the present moment as one number, on most systems a count of seconds from a fixed starting date. Hand that number to <code>os.date</code>, or compare two of them with <code>os.difftime(later, earlier)</code>, which returns the seconds between them. Given a table with the fields <code>year</code>, <code>month</code> and <code>day</code>, <code>os.time</code> returns the number for that date.
+
+<code>os.date(format, time)</code> turns a time into text, and without a time it uses the present moment. The format is text with codes in it: <code>%Y</code> is the year, <code>%m</code> the month, <code>%d</code> the day, <code>%H</code> the hour, <code>%M</code> the minute and <code>%S</code> the second. With the format <code>"*t"</code> it returns a table with the fields <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>min</code>, <code>sec</code>, <code>wday</code> (the day of the week), <code>yday</code> (the day of the year) and <code>isdst</code> (whether daylight saving time applies).
+
+<code>os.clock()</code> returns the processor time the program has used, in seconds. The difference between two readings tells you how long the code in between took to compute. For the time that passes in a game, such as a countdown, use [[love.timer.getTime]], which [[Measure time and frame rate]] explains.
+
+The remaining functions, listed in the table, work on files and on the operating system. For the files of a Compy project and for ending a program, use the commands on [[Console commands]].
+
+== Examples ==
+
+=== Today's date ===
+
+<syntaxhighlight lang="lua">
+print(os.date("%Y-%m-%d %H:%M"))
+
+local now = os.date("*t")
+print(now.day, now.month, now.year)
+if now.wday == 1 or now.wday == 7 then
+  print("It is the weekend")
+end
+</syntaxhighlight>
+
+The first line prints the date and time as text. The table from <code>"*t"</code> gives the parts as numbers, and <code>wday</code> is 1 on a Sunday and 7 on a Saturday.
+
+=== Days until the new year ===
+
+<syntaxhighlight lang="lua">
+local now = os.time()
+local year = os.date("*t").year
+local newYear = os.time({ year = year + 1, month = 1, day = 1, hour = 0 })
+
+local days = os.difftime(newYear, now) / (24 * 60 * 60)
+print(math.floor(days) .. " full days to go")
+</syntaxhighlight>
+
+<code>os.time</code> with a table makes the number for midnight on January 1 of next year. <code>os.difftime</code> returns the seconds until then, and dividing by the seconds in a day gives days.
+
+=== Timing a loop ===
+
+<syntaxhighlight lang="lua">
+local start = os.clock()
+
+local sum = 0
+for i = 1, 5000000 do
+  sum = sum + i
+end
+
+print("The loop took " .. os.clock() - start .. " seconds")
+</syntaxhighlight>
+
+The difference between the reading before the loop and the one after it is the processor time the loop used.
+
+== Functions ==
+
+Each name links to its entry in the Lua 5.1 manual.
+
+{| class="wikitable"
+! Name
+! What it does
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.clock os.clock]
+| Returns roughly how much processor time the program has used, in seconds.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.date os.date]
+| Returns a time, by default the present one, as text in the given format or, with the format <code>"*t"</code>, as a table of fields; a <code>"!"</code> at the start of the format asks for Coordinated Universal Time.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.difftime os.difftime]
+| Returns the number of seconds from the time given second to the time given first.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.execute os.execute]
+| Passes a command to the shell of the operating system and returns a status code that depends on the system; without a command it tells whether a shell is available.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.exit os.exit]
+| Ends the host program, with an exit code if one is given.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.getenv os.getenv]
+| Returns the value of an environment variable of the process, or <code>nil</code> when the variable is not defined.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.remove os.remove]
+| Deletes the file or the empty directory with the given name; returns <code>nil</code> and an error message when it fails.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.rename os.rename]
+| Gives a file or directory a new name; returns <code>nil</code> and an error message when it fails.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.setlocale os.setlocale]
+| Sets the program's locale (its regional conventions) and returns the locale's name, or <code>nil</code> when the request cannot be met; with <code>nil</code> as the locale it reports the current one.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.time os.time]
+| Returns the present time as a number, or the time that a table of date fields describes.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-os.tmpname os.tmpname]
+| Returns a file name that can be used for a temporary file.
+|}
+
+== Things to watch for ==
+
+* '''<code>%m</code> is the month and <code>%M</code> the minute.''' Capital and small letters are different codes in a date format.
+* '''Sunday is day 1.''' In the table from <code>"*t"</code>, <code>wday</code> runs from 1 for Sunday to 7 for Saturday, and <code>month</code> from 1 to 12.
+* '''<code>os.clock</code> counts computing time.''' Time that a program spends waiting adds little to it. To measure time as a person watching sees it, use [[love.timer.getTime]].
+
+== See also ==
+
+* [[Measure time and frame rate]] — time in a LÖVE program
+* [[Console commands]] — <code>stop</code>, <code>quit</code> and the commands for the files of a project
+* [[io]] — reading and writing files
+
+== Sources ==
+
+'''Background.''' This original overview draws on “[https://www.lua.org/manual/5.1/manual.html#5.8 Operating System Facilities]” in the Lua 5.1 Reference Manual. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/package.lua Compy API reference] lists the libraries available to Compy programs.
+
+[[Category:Lua]]
+[[Category:Introductions|os]]

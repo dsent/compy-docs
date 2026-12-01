@@ -1,0 +1,31 @@
+Retrieves the value of a Channel message and removes it from the message queue.
+
+It waits until a message is in the queue then returns the message value.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+value = Channel:demand( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Variant|value|The contents of the message.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+value = Channel:demand( timeout )
+</source>
+=== Arguments ===
+{{param|number|timeout|The maximum amount of time to wait, in seconds. Given as a decimal, accurate to the millisecond.}}
+
+=== Returns ===
+{{param|Variant|value|The contents of the message or nil if the timeout expired.}}
+== See Also ==
+* [[parent::Channel]]
+* [[Channel:supply]]
+* [[Channel:pop]]
+[[Category:Functions]]
+{{#set:Description=Wait for and retrieve the value of a Channel message.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

@@ -1,0 +1,46 @@
+A [http://en.wikipedia.org/wiki/Polygon_mesh polygon mesh] used for drawing arbitrary textured shapes.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Mesh]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Mesh||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::Mesh||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Drawable]]
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.draw]]
+* [[SpriteBatch:attachAttribute]]
+[[Category:Types]]
+{{#set:Description=A 2D polygon mesh used for drawing arbitrary textured shapes.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

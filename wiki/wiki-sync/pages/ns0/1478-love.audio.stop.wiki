@@ -1,0 +1,40 @@
+Stops specific or all currently played [[Source|sources]].
+== Function ==
+This function will stop all currently active [[Source|sources]].
+=== Synopsis ===
+<source lang="lua">
+love.audio.stop( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== Function ==
+Stops one or multiple [[Source]]s simultaneously.
+=== Synopsis ===
+<source lang="lua">
+love.audio.stop( source, ... )
+</source>
+=== Arguments ===
+{{param|Source|source|The first Source to stop.}}
+{{param|Source|...|Additional Sources to stop.}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Stops a list of [[Source]]s simultaneously.
+=== Synopsis ===
+<source lang="lua">
+love.audio.stop( sources )
+</source>
+=== Arguments ===
+{{param|table|sources|A table containing a list of Sources to stop.}}
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Stops currently played [[Source|sources]].}}
+{{#set:Since=000}}

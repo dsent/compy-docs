@@ -1,0 +1,18 @@
+Gets whether [[love.textinput|text input]] events are enabled.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+enabled = love.keyboard.hasTextInput( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|enabled|Whether text input events are enabled.}}
+== See Also ==
+* [[parent::love.keyboard]]
+* [[love.keyboard.setTextInput]]
+* [[love.textinput]]
+[[Category:Functions]]
+{{#set:Description=Gets whether [[love.textinput|text input]] events are enabled.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

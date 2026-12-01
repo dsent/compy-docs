@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.thermometer
+}}Support for the temperature sensor of the micro:bit's processor
+
+== Introduction ==
+New to this module? Read [[Read the micro:bit temperature]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.thermometer]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

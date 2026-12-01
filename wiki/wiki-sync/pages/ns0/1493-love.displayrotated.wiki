@@ -1,0 +1,33 @@
+{{newin|[[11.3]]|113|type=callback}}
+Called when the device display orientation changed, for example, user rotated their phone 180 degrees.
+{{notice|Prior to [[11.4]], the orientation value was boolean instead of one of valid [[DisplayOrientation]] values! See below for workaround.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.displayrotated( index, orientation )
+</source>
+=== Arguments ===
+{{param|number|index|The index of the display that changed orientation.}}
+{{param|DisplayOrientation|orientation|The new orientation.}}
+=== Returns ===
+Nothing.
+
+== Workaround ==
+Due to a bug in LOVE 11.3, the orientation value is boolean <code>true</code> instead. A workaround is as follows:
+<source lang="lua">
+function love.displayrotated(index, orientation)
+    orientation = love.window.getDisplayOrientation(index)
+    -- The rest of your code goes here.
+end
+</source>
+
+== See Also ==
+* [[parent::love]]
+* [[love.window.getDisplayOrientation]]
+
+[[Category:Callbacks]]
+{{#set:Description=Called when the device display orientation changed.}}
+{{#set:Subcategory=Window}}
+== Other Languages ==
+{{i18n|love.displayrotated}}

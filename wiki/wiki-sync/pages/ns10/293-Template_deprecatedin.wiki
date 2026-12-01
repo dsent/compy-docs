@@ -1,0 +1,9 @@
+<includeonly>{|bgcolor='#ffc7ac' style='margin-top: 1em; padding: 3px; border-radius:5px; -moz-border-radius:5px;'
+|'' '''Deprecated in LÖVE {{{1}}}''' ''
+|-
+| <small>{{#if: {{{text|}}} |{{{text}}}|{{#if: {{{type|}}} |{{#if: {{{plural|}}} |These|This}} {{{type}}} |It}} {{#if: {{{plural|}}}|are|is}} deprecated and will be removed in a future version}}.</small>
+|}
+{{#switch: {{{type}}} | callback | module | enum | function | method | type = {{#if: {{{2|}}}|{{#set:Deprecated={{{2}}}}}}}{{#if: {{{1|}}}|{{#set:PrettyDeprecated={{{1}}}}}}}|}}</includeonly><noinclude>
+{{documentation}}
+[[Category:Templates]]
+</noinclude>

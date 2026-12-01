@@ -1,0 +1,21 @@
+Gets current device display orientation.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+orientation = love.window.getDisplayOrientation( displayindex )
+</source>
+=== Arguments ===
+{{param|number|displayindex (nil)|Display index to get its display orientation, or nil for default display index.}}
+=== Returns ===
+{{param|DisplayOrientation|orientation|Current device display orientation.}}
+
+== See Also ==
+* [[parent::love.window]]
+* [[DisplayOrientation]]
+* [[love.displayrotated]]
+
+[[Category:Functions]]
+{{#set:Description=Gets current device display orientation.}}
+{{#set:Since=113}}
+{{#set:PrettySince=11.3}}

@@ -1,0 +1,22 @@
+Gets current vertical synchronization (vsync).
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+vsync = love.window.getVSync( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|vsync|Current vsync status. 1 if enabled, 0 if disabled, and -1 for adaptive vsync.}}
+== Notes ==
+This can be less expensive alternative to [[love.window.getMode]] if you want to get current vsync status.
+
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.setVSync]]
+
+[[Category:Functions]]
+{{#set:Description=Gets current vsync value.}}
+{{#set:Since=113}}
+{{#set:PrettySince=11.3}}

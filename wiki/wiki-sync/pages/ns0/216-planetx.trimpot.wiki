@@ -1,0 +1,27 @@
+Reads a PlanetX trimpot (such as [https://wiki.elecfreaks.com/en/microbit/sensor/planet-x-sensors/Plant_X_EF05018/ EF05018]) value as a number between 0 and 1, or nil if the reading is outside the valid range.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=planetx
+|kind=function
+|name=planetx.trimpot
+|arity=1
+|p1=pin
+|t1=pin
+|o1=required
+|returns=number+nil
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `pin` — A pin value returned by [[microbit.io.getPin]].
+=== Returns ===
+A number, or nil if no value is available.
+
+== See Also ==
+* [[Package::planetx]]
+* [[microbit.io.getPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,12 @@
+Image flags.
+
+This needs more documentation!
+
+== Constants ==
+;linear:
+;mipmaps:
+
+== See Also ==
+* [[parent::love.graphics]]
+[[Category:Enums]]
+{{#set:Description=Image flags.}}

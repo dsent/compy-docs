@@ -1,0 +1,55 @@
+Callback function triggered when the mouse is moved.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.mousemoved( x, y, dx, dy, istouch )
+</source>
+=== Arguments ===
+{{param|number|x|The mouse position on the x-axis.}}
+{{param|number|y|The mouse position on the y-axis.}}
+{{param|number|dx|The amount moved along the x-axis since the last time love.mousemoved was called.}}
+{{param|number|dy|The amount moved along the y-axis since the last time love.mousemoved was called.}}
+{{param|boolean|istouch|True if the mouse button press originated from a touchscreen touch-press.}}
+=== Returns ===
+Nothing.
+== Notes ==
+If [[love.mouse.setRelativeMode|Relative Mode]] is enabled for the mouse, the '''dx''' and '''dy''' arguments of this callback will update but '''x''' and '''y''' are not guaranteed to.
+
+
+== Examples ==
+Position a string ("Text") wherever the mouse, also the delta x and y.
+<source lang="lua">
+printx = 0
+printy = 0
+printdx = 0
+printdy = 0
+
+function love.draw()
+	love.graphics.print("Text", printx, printy)
+	love.graphics.print('dx: '..printdx .. ' dy: '.. printdy, 0, 0)
+end
+
+function love.mousemoved( x, y, dx, dy, istouch )
+	printx = x
+	printy = y
+	printdx = dx
+	printdy = dy
+end
+</source>
+
+== See Also ==
+* [[parent::love]]
+* [[love.mouse]]
+* [[love.mousepressed]]
+* [[love.mousereleased]]
+* [[love.mouse.setPosition]]
+* [[love.mouse.getPosition]]
+* [[love.mouse.setRelativeMode]]
+* [[love.mouse.getRelativeMode]]
+* [[love.mouse.isDown]]
+[[Category:Callbacks]]
+{{#set:Description=Callback function triggered when the mouse is moved.}}
+{{#set:Subcategory=Mouse}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}
+{{#set:Since=100}}

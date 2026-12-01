@@ -1,0 +1,18 @@
+Gets the amount of linear damping (constant deceleration) for particles.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, max = ParticleSystem:getLinearDamping( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|min|The minimum amount of linear damping applied to particles.}}
+{{param|number|max|The maximum amount of linear damping applied to particles.}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:setLinearDamping]]
+[[Category:Functions]]
+{{#set:Description=Gets the amount of linear damping (constant deceleration) for particles.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

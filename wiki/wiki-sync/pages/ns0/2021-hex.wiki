@@ -1,0 +1,38 @@
+Reads and writes Intel HEX firmware files, and reads and replaces the Lua script inside a micro:bit firmware file. The library comes with the <code>microbit</code> project and loads with <code>local hex = require("hex")</code>.
+
+New here? Read [[Install firmware and run micro:bit code]].
+
+== Functions ==
+
+A block is a table with two fields: <code>addr</code>, the address of its first byte, and <code>data</code>, a string of the bytes stored from there. <code>blocks</code> is a list of blocks, as <code>hex.parse</code> returns it.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>hex.parse(text)</code> || Turn the text of an Intel HEX file into a list of blocks; raises an error when a line of the text is damaged.
+|-
+| <code>hex.at(blocks, addr)</code> || Find the block that holds the address <code>addr</code> and return it with the position of that byte in its <code>data</code>, counted from 1, or return <code>nil</code> when no block holds it.
+|-
+| <code>hex.meta(blocks)</code> || Find the firmware's record of its Lua script and return the record's address and a table with <code>start</code> and <code>stop</code> (the script's addresses), <code>size</code> (its length in bytes) and <code>space</code> (the bytes set aside for it), or return <code>nil</code> when there is no record.
+|-
+| <code>hex.write(blocks)</code> || Turn a list of blocks back into the text of an Intel HEX file.
+|-
+| <code>hex.script(blocks)</code> || Return the Lua script inside the firmware as a string; raises an error when the firmware has no script record.
+|-
+| <code>hex.room(addr, meta)</code> || Return the largest size in bytes a script may have, given the two values <code>hex.meta</code> returned.
+|-
+| <code>hex.embed(blocks, script)</code> || Replace the Lua script inside <code>blocks</code> with the string <code>script</code>, changing <code>blocks</code> itself; raises an error when there is no script record or the script is larger than <code>hex.room</code> allows.
+|-
+| <code>hex.version(blocks)</code> || Return the firmware's version as a string, or <code>nil</code> when the firmware names none.
+|}
+
+== See also ==
+* [[micro:bit tools]], whose <code>hexMap</code>, <code>extract</code>, <code>embed</code> and <code>upload</code> commands use this library
+* [[compy.microbit]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-hex.d.lua Compy API reference] defines the commands for reading and writing firmware files described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

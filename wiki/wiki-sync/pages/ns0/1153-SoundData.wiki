@@ -1,0 +1,36 @@
+Contains raw audio samples.
+You can not play SoundData back directly. You must wrap a [[Source]] object around it.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::SoundData]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::SoundData||Data||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Supertypes ==
+* [[parent::Data]]
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.sound]]
+* [[love.audio]]
+* [[Source]]
+[[Category:Types]]
+{{#set:Description=Contains raw audio samples.}}
+{{#set:Since=000}}

@@ -1,0 +1,22 @@
+Returns the position of a Nezha 2 motor in degrees.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=nezha2
+|kind=function
+|name=nezha2.motor_position
+|arity=0
+|returns=number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number.
+
+== See Also ==
+* [[Package::nezha2]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

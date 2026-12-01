@@ -1,0 +1,18 @@
+Returns the distance attenuation model.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+model = love.audio.getDistanceModel( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|DistanceModel|model|The current distance model. The default is 'inverseclamped'.}}
+
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Returns the distance attenuation model.}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

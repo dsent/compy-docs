@@ -1,0 +1,27 @@
+Gets the [[love.graphics.points|point]] size.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+size = love.graphics.getPointSize( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|size|The current point size.}}
+== Examples ==
+Increase the point size by 1 by using [[love.graphics.setPointSize]].
+<source lang="lua">
+function love.draw()
+    local s = love.graphics.getPointSize() + 1;
+    love.graphics.setPointSize(s);
+    love.graphics.points(100, 100);
+end
+</source>
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.points]]
+* [[love.graphics.setPointSize]]
+[[Category:Functions]]
+{{#set:Description=Gets the [[love.graphics.points|point]] size.}}
+{{#set:Since=000}}
+{{#set:Sub-Category=State}}

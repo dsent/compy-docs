@@ -1,0 +1,22 @@
+Is Readable.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.ble.uart.isReadable
+|arity=0
+|returns=boolean
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.ble.uart]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

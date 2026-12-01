@@ -1,0 +1,77 @@
+The [[love.image]] module holds a picture as a grid of pixels that your program can read and change. Reach for it to build a picture pixel by pixel, to look up the color of one pixel, or to change every pixel at once.
+
+== How it works ==
+
+An [[ImageData]] is the grid of pixels in memory. [[love.image.newImageData]] makes one from a width and a height. You can read and change its pixels, but you cannot draw it.
+
+An [[Image]] is what appears on the screen. [[love.graphics.newImage]] makes one from an <code>ImageData</code>, and [[love.graphics.draw]] draws it.
+
+Every pixel has a position and a color. The position is <code>x</code> and <code>y</code>, both counted from 0. The color is four numbers from 0 to 1: red, green, blue and alpha, where alpha 0 is fully transparent and alpha 1 is solid.
+
+* [[ImageData:setPixel]] takes <code>x</code>, <code>y</code> and the four color numbers.
+* [[ImageData:getPixel]] takes <code>x</code> and <code>y</code> and returns the four color numbers.
+* [[ImageData:mapPixel]] takes a function and calls it for every pixel with <code>x, y, r, g, b, a</code>. The four numbers the function returns become the pixel's new color.
+
+To keep a picture, [[ImageData:encode]] turns it into a PNG or TGA file. Give the format first and a file name second, as in <code>data:encode("png", "tile.png")</code>, and LÖVE writes the file to its save directory, which the [[love.filesystem]] page describes.
+
+== A first program ==
+
+This program builds a square of blended colors one pixel at a time and draws it. Press Space to turn every color into its opposite.
+
+<syntaxhighlight lang="lua">
+local size = 128
+local data = love.image.newImageData(size, size)
+
+for y = 0, size - 1 do
+  for x = 0, size - 1 do
+    data:setPixel(x, y, x / (size - 1), y / (size - 1), 0.5, 1)
+  end
+end
+
+local picture = love.graphics.newImage(data)
+
+local function invert(x, y, r, g, b, a)
+  return 1 - r, 1 - g, 1 - b, a
+end
+
+function love.keypressed(key)
+  if key == "space" then
+    data:mapPixel(invert)
+    picture:replacePixels(data)
+  end
+end
+
+function love.draw()
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(picture, 40, 40)
+end
+</syntaxhighlight>
+
+The two loops visit every pixel. Red grows from 0 to 1 across the square and green grows from 0 to 1 down it. This runs once, at the top of the file, and [[love.draw]] draws the finished <code>Image</code> in every frame.
+
+When you press Space, <code>mapPixel</code> runs <code>invert</code> on every pixel of <code>data</code>. The screen shows the <code>Image</code>, so [[(Image):replacePixels|Image:replacePixels]] then copies the changed pixels into it.
+
+== Things to watch for ==
+
+* '''Counting starts at 0.''' The last column of a picture 128 pixels wide is 127.
+* '''New pixels are transparent.''' A new <code>ImageData</code> has every number of every pixel at 0, alpha included. Give alpha 1 to the pixels you want to see.
+* '''Color numbers run from 0 to 1.''' Examples written for LÖVE before version 11 use 0 to 255. Divide each of their numbers by 255.
+* '''Changing the data does not change the picture.''' An <code>Image</code> made earlier shows the old pixels until you call <code>replacePixels</code> or make a new <code>Image</code>.
+
+== Reference ==
+
+* [[love.image]] — the module page
+* [[love.image.newImageData]] — make a grid of pixels
+* [[ImageData]] — the grid of pixels
+* [[ImageData:setPixel]] — set the color of one pixel
+* [[ImageData:mapPixel]] — change every pixel with a function
+* [[love.graphics.newImage]] — make an image you can draw
+* [[(Image):replacePixels|Image:replacePixels]] — copy changed pixels into an image
+* [[Draw shapes, text, and images]] — drawing shapes, text and images
+* [[Read and write files]] — reading and writing files
+
+== Sources ==
+
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.image love.image] and [https://love2d.org/wiki/ImageData ImageData] describe images and their pixel data. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/love-compy.d.lua Compy graphics reference] describes how drawing an image affects the picture on a Compy.
+
+[[Category:Introductions|love.image]]

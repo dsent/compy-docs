@@ -1,0 +1,18 @@
+Returns the volume limits of the source.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, max = Source:getVolumeLimits( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|min|The minimum volume.}}
+{{param|number|max|The maximum volume.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Returns the volume limits of the source.}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

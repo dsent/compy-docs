@@ -1,0 +1,27 @@
+Waits for a board to connect and returns the connecting board’s friendly name.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.radio.listen
+|arity=1
+|p1=friendlyName
+|t1=string
+|o1=optional
+|s1=string
+|shown-args=[string]
+|returns=string
+}}
+=== Arguments ===
+* `friendlyName` — A string. Optional.
+=== Returns ===
+A string.
+
+== See Also ==
+* [[Package::microbit.radio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

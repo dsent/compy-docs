@@ -1,0 +1,25 @@
+Commands the TPBot EDU to run the specified distance in millimeters.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot2
+|kind=function
+|name=tpbot2.run_distance
+|arity=1
+|p1=millimeters
+|t1=number
+|o1=required
+|returns=none
+}}
+=== Arguments ===
+* `millimeters` — A Lua number. Positive for rolling forward, negative for rolling backward.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::tpbot2]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]
