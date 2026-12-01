@@ -1,0 +1,50 @@
+In addition to [[CompressedImageFormat|compressed image formats]], the following formats are supported:
+
+{| class="wikitable"
+! Format Name
+! Common Extension
+! Can Decode
+! [[ImageData:encode|Can Encode]]
+! Note(s)
+|-
+|Joint Photographic Experts Group / JPEG
+|.jpg, .jpeg
+|Yes
+|
+|
+|-
+|Portable Network Graphics / PNG
+|.png
+|Yes
+|Yes
+|
+|-
+|Bitmap image file / BMP
+|.bmp
+|Yes
+|
+|
+|-
+|Truevision TGA / TARGA
+|.tga
+|Yes
+|Yes
+|
+|-
+|Radiance HDR / RGBE
+|.hdr, .pic
+|Yes
+|
+|
+|-
+|OpenEXR
+|.exr
+|Yes
+|
+|
+|}
+
+== See Also ==
+* [[love.image]]
+* [[love.graphics]]
+* [[ImageEncodeFormat]]

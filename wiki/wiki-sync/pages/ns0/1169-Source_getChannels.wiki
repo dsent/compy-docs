@@ -1,0 +1,20 @@
+Gets the number of channels in the Source. Only 1-channel (mono) Sources can use directional and positional effects.
+
+Deprecated in LÖVE 11.0; renamed to [[Source:getChannelCount]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+channels = Source:getChannels( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|channels|1 for mono, 2 for stereo.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of channels in the Source.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

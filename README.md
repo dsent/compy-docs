@@ -1,5 +1,8 @@
 # Become a Wizard
 
+The [wiki sources](wiki/README.md) include the quick start, programming
+guides, API references, and illustrations.
+
 *This is the manual to Compy computer, a project dedicated 
 to Steve Vickers, the author of the manual and the firmware 
 for the ZX Spectrum computer.*

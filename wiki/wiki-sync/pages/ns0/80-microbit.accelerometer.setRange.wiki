@@ -1,0 +1,26 @@
+Attempts to set the sample range of the accelerometer’s readings, in G. If the requested range is not available on the hardware, the next lowest possible range will be selected.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.accelerometer.setRange
+|arity=1
+|p1=range
+|t1=?
+|o1=required
+|returns=boolean
+|note=Sample range in G; the Lua type is unspecified.
+}}
+=== Arguments ===
+* `range` — The new range (in G) of samples.
+=== Returns ===
+A boolean value. True on success.
+
+== See Also ==
+* [[Package::microbit.accelerometer]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

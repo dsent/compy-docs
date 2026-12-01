@@ -1,0 +1,15 @@
+Returns the path of the user's directory
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+path = love.filesystem.getUserDirectory( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|path|The path of the user's directory}}
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Functions]]
+{{#set:Description=Returns the path of the user's directory}}
+{{#set:Since=000}}

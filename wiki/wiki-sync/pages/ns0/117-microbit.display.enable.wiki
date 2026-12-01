@@ -1,0 +1,22 @@
+Enable.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.enable
+|arity=0
+|returns=none
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

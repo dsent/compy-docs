@@ -1,0 +1,14 @@
+This list is automatically generated, and you can not add libraries here directly. If you want your library to appear here, see [[Guidelines#Libraries|Guidelines]].
+
+This page is cached, which means that your newly added library won't appear here unless the page is [http://love2d.org/wiki/Category:Libraries?action=purge refreshed].
+== All Libraries ==
+{{#ask: [[Category:Libraries]]
+| headers=show
+| mainlabel=Name
+| limit=1000
+| sort=LOVE Version,
+| order=descending,ascending
+| ?Description
+| ?LOVE_Version
+| ?Keyword
+}}

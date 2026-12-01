@@ -1,0 +1,53 @@
+Creates a new [[ImageData]] object.
+{{newobjectnotice}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+imageData = love.image.newImageData( width, height, format, rawdata )
+</source>
+=== Arguments ===
+{{param|number|width|The width of the ImageData.}}
+{{param|number|height|The height of the ImageData.}}
+{{param|PixelFormat|format ("rgba8")|The pixel format of the ImageData.}}
+{{param|string or Data|rawdata (nil)|Optional raw byte data to load into the ImageData, in the format specified by ''format''.|link=no}}
+=== Returns ===
+{{param|ImageData|imageData|The new ImageData object. If data isn't supplied, each pixel's color values (including the alpha values!) will be set to zero.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+imageData = love.image.newImageData( filename )
+</source>
+=== Arguments ===
+{{param|string|filename|The filename of the image file.}}
+=== Returns ===
+{{param|ImageData|imageData|The new ImageData object.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+imageData = love.image.newImageData( filedata )
+</source>
+=== Arguments ===
+{{param|FileData|filedata|The encoded file data to decode into image data.}}
+=== Returns ===
+{{param|ImageData|imageData|The new ImageData object.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+imageData = love.image.newImageData( encodeddata )
+</source>
+=== Arguments ===
+{{param|Data|encodeddata|The encoded data to load into the ImageData.}}
+=== Returns ===
+{{param|ImageData|imageData|The new ImageData object.}}
+
+== See Also ==
+* [[parent::love.image]]
+* [[Constructs::ImageData]]
+* [[love.graphics.newImage]]
+[[Category:Functions]]
+{{#set:Description=Creates a new ImageData object.}}
+{{#set:Since=000}}
+{{#set:Since=110}}

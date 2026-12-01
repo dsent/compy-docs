@@ -1,0 +1,199 @@
+Draws formatted text, with word wrap and alignment.
+
+See additional notes in [[love.graphics.print]].
+
+The word wrap limit is applied before any scaling, rotation, and other coordinate transformations. Therefore the amount of text per line stays constant given the same wrap limit, even if the scale arguments change.
+
+In version 0.9.2 and earlier, wrapping was implemented by breaking up words by spaces and putting them back together to make sure things fit nicely within the limit provided. However, due to the way this is done, extra spaces between words would end up missing when printed on the screen, and some lines could overflow past the provided wrap limit. In version 0.10.0 and newer this is no longer the case.
+
+In versions prior to 11.0, color and byte component values were within the range of 0 to 255 instead of 0 to 1.
+
+{{notice|Aligning does not work as one might expect! It doesn't align to the x/y coordinates given, but in a rectangle, where the limit is the width.}}
+{{notice|Text may appear blurry if it's rendered at non-integer pixel locations.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( text, x, y, limit, align, r, sx, sy, ox, oy, kx, ky )
+</source>
+=== Arguments ===
+{{param|string|text|A text string.}}
+{{param|number|x|The position on the x-axis.}}
+{{param|number|y|The position on the y-axis.}}
+{{param|number|limit|Wrap the line after this many horizontal pixels.}}
+{{param|AlignMode|align ("left")|The alignment.}}
+{{param|number|r (0)|Orientation (radians).}}
+{{param|number|sx (1)|Scale factor (x-axis).}}
+{{param|number|sy (sx)|Scale factor (y-axis).}}
+{{param|number|ox (0)|Origin offset (x-axis).}}
+{{param|number|oy (0)|Origin offset (y-axis).}}
+{{param|number|kx (0)|Shearing factor (x-axis).}}
+{{param|number|ky (0)|Shearing factor (y-axis).}}
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( text, font, x, y, limit, align, r, sx, sy, ox, oy, kx, ky )
+</source>
+=== Arguments ===
+{{param|string|text|A text string.}}
+{{param|Font|font|The Font object to use.}}
+{{param|number|x|The position on the x-axis.}}
+{{param|number|y|The position on the y-axis.}}
+{{param|number|limit|Wrap the line after this many horizontal pixels.}}
+{{param|AlignMode|align ("left")|The alignment.}}
+{{param|number|r (0)|Orientation (radians).}}
+{{param|number|sx (1)|Scale factor (x-axis).}}
+{{param|number|sy (sx)|Scale factor (y-axis).}}
+{{param|number|ox (0)|Origin offset (x-axis).}}
+{{param|number|oy (0)|Origin offset (y-axis).}}
+{{param|number|kx (0)|Shearing factor (x-axis).}}
+{{param|number|ky (0)|Shearing factor (y-axis).}}
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( text, transform, limit, align )
+</source>
+=== Arguments ===
+{{param|string|text|A text string.}}
+{{param|Transform|transform|Transformation object.}}
+{{param|number|limit|Wrap the line after this many horizontal pixels.}}
+{{param|AlignMode|align ("left")|The alignment.}}
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( text, font, transform, limit, align )
+</source>
+=== Arguments ===
+{{param|string|text|A text string.}}
+{{param|Font|font|The Font object to use.}}
+{{param|Transform|transform|Transformation object.}}
+{{param|number|limit|Wrap the line after this many horizontal pixels.}}
+{{param|AlignMode|align ("left")|The alignment.}}
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( coloredtext, x, y, limit, align, angle, sx, sy, ox, oy, kx, ky )
+</source>
+=== Arguments ===
+{{param|table|coloredtext|A table containing colors and strings to add to the object, in the form of <code>{color1, string1, color2, string2, ...}</code>.}}
+{{subparam|table|color1|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string1|A string of text which has a color specified by the previous color.}}
+{{subparam|table|color2|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string2|A string of text which has a color specified by the previous color.}}
+{{subparam|tables and strings|...|Additional colors and strings.|link=no}}
+{{param|number|x|The position of the text (x-axis).}}
+{{param|number|y|The position of the text (y-axis).}}
+{{param|number|limit|The maximum width in pixels of the text before it gets automatically wrapped to a new line.}}
+{{param|AlignMode|align|The alignment of the text.}}
+{{param|number|angle (0)|Orientation (radians).}}
+{{param|number|sx (1)|Scale factor (x-axis).}}
+{{param|number|sy (sx)|Scale factor (y-axis).}}
+{{param|number|ox (0)|Origin offset (x-axis).}}
+{{param|number|oy (0)|Origin offset (y-axis).}}
+{{param|number|kx (0)|Shearing / skew factor (x-axis).}}
+{{param|number|ky (0)|Shearing / skew factor (y-axis).}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The color set by [[love.graphics.setColor]] will be combined (multiplied) with the colors of the text.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( coloredtext, font, x, y, limit, align, angle, sx, sy, ox, oy, kx, ky )
+</source>
+=== Arguments ===
+{{param|table|coloredtext|A table containing colors and strings to add to the object, in the form of <code>{color1, string1, color2, string2, ...}</code>.}}
+{{subparam|table|color1|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string1|A string of text which has a color specified by the previous color.}}
+{{subparam|table|color2|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string2|A string of text which has a color specified by the previous color.}}
+{{subparam|tables and strings|...|Additional colors and strings.|link=no}}
+{{param|Font|font|The Font object to use.}}
+{{param|number|x|The position on the x-axis.}}
+{{param|number|y|The position on the y-axis.}}
+{{param|number|limit|Wrap the line after this many horizontal pixels.}}
+{{param|AlignMode|align ("left")|The alignment.}}
+{{param|number|angle (0)|Orientation (radians).}}
+{{param|number|sx (1)|Scale factor (x-axis).}}
+{{param|number|sy (sx)|Scale factor (y-axis).}}
+{{param|number|ox (0)|Origin offset (x-axis).}}
+{{param|number|oy (0)|Origin offset (y-axis).}}
+{{param|number|kx (0)|Shearing factor (x-axis).}}
+{{param|number|ky (0)|Shearing factor (y-axis).}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The color set by [[love.graphics.setColor]] will be combined (multiplied) with the colors of the text.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( coloredtext, transform, limit, align )
+</source>
+=== Arguments ===
+{{param|table|coloredtext|A table containing colors and strings to add to the object, in the form of <code>{color1, string1, color2, string2, ...}</code>.}}
+{{subparam|table|color1|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string1|A string of text which has a color specified by the previous color.}}
+{{subparam|table|color2|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string2|A string of text which has a color specified by the previous color.}}
+{{subparam|tables and strings|...|Additional colors and strings.|link=no}}
+{{param|Transform|transform|Transformation object.}}
+{{param|number|limit|Wrap the line after this many horizontal pixels.}}
+{{param|AlignMode|align ("left")|The alignment.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The color set by [[love.graphics.setColor]] will be combined (multiplied) with the colors of the text.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.printf( coloredtext, font, transform, limit, align )
+</source>
+=== Arguments ===
+{{param|table|coloredtext|A table containing colors and strings to add to the object, in the form of <code>{color1, string1, color2, string2, ...}</code>.}}
+{{subparam|table|color1|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string1|A string of text which has a color specified by the previous color.}}
+{{subparam|table|color2|A table containing red, green, blue, and optional alpha components to use as a color for the next string in the table, in the form of <code>{red, green, blue, alpha}</code>.}}
+{{subparam|string|string2|A string of text which has a color specified by the previous color.}}
+{{subparam|tables and strings|...|Additional colors and strings.|link=no}}
+{{param|Font|font|The Font object to use.}}
+{{param|Transform|transform|Transformation object.}}
+{{param|number|limit|Wrap the line after this many horizontal pixels.}}
+{{param|AlignMode|align ("left")|The alignment.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The color set by [[love.graphics.setColor]] will be combined (multiplied) with the colors of the text.
+
+== Examples ==
+Draw text to the screen with right alignment and a horizontal limit of 125.
+<source lang="lua">
+love.graphics.printf("This text is aligned right, and wraps when it gets too big.", 25, 25, 125, "right")
+</source>
+== Notes ==
+Note that the limit argument affects the position of your text for 'center' and 'right' alignment.
+<source lang="lua">
+love.graphics.printf("This text is aligned center",100, 100, 200,"center") -- center your text around x = 200/2 + 100 = 200
+love.graphics.printf("This text is aligned right",100, 100, 200,"right") -- align right to x = 100 + 200 = 300
+</source>
+== See Also ==
+* [[love.graphics.print]]
+* [[parent::love.graphics]]
+* [[Font:getWrap]]
+[[Category:Functions]]
+[[Sub-Category::Drawing| ]]
+{{#set:Description=Draws formatted text, with word wrap and alignment.}}
+{{#set:Since=000}}

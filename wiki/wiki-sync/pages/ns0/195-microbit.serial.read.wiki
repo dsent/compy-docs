@@ -1,0 +1,26 @@
+Read.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.read
+|arity=1
+|p1=size
+|t1=number
+|o1=required
+|s1=number
+|returns=string
+}}
+=== Arguments ===
+* `size` — A Lua number.
+=== Returns ===
+A string.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

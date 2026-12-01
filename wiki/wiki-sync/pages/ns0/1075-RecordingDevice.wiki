@@ -1,0 +1,34 @@
+Represents an audio input device capable of recording sounds.
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::RecordingDevice]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::RecordingDevice||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Types]]
+{{#set:Description=Represents an audio input device capable of recording sounds.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

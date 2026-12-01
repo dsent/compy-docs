@@ -1,0 +1,119 @@
+The <code>compy.input</code> module controls the input field a program shows for typing, and lets a program handle keys, mouse and touch itself.
+
+Every key, mouse and touch event goes first to Compy's own keys (such as '''Ctrl+Q''' and '''F12'''), then to <code>compy.input.shortcuts</code>, then to <code>compy.input.hooks</code>, and last to the input field when it is showing. A shortcut or hook that returns <code>true</code> keeps the event; one that returns nothing passes it on.
+
+New here? Read [[Introduction to compy.input]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.input.show([config])</code> || Shows the input field with the settings in the table <code>config</code>. Warns and does nothing when the field is already showing, unless <code>config</code> has <code>force = true</code>.
+|-
+| <code>compy.input.hide()</code> || Hides the field and keeps its text, cursor and settings for the next <code>show</code>.
+|-
+| <code>compy.input.configure([config])</code> || Changes settings, whether the field is showing or hidden.
+|-
+| <code>compy.input.clear()</code> || Empties the field and moves the cursor to line 1, column 1. Does nothing while the field is hidden.
+|-
+| <code>compy.input.isVisible()</code> || Returns <code>true</code> while the field is showing.
+|-
+| <code>compy.input.getText()</code> || Returns the text in the field as one string, with lines joined by <code>"\n"</code>, or <code>nil</code> while the field is hidden.
+|-
+| <code>compy.input.setText([text[, keepCursor]])</code> || Replaces the text with a string or a table of lines and moves the cursor to the end, or leaves the cursor in place when <code>keepCursor</code> is <code>true</code>. Does nothing while the field is hidden.
+|-
+| <code>compy.input.getCursor()</code> || Returns the line and the column of the cursor, both counted from 1, or <code>nil</code> while the field is hidden.
+|-
+| <code>compy.input.setCursor(line, col)</code> || Moves the cursor to a line and a column, both counted from 1. Does nothing while the field is hidden.
+|-
+| <code>compy.input.fn.ignoreRepeat(fn)</code> || Wraps a <code>keypressed</code> handler so that the repeats of a held key do not call it.
+|-
+| <code>compy.input.fn.stopHere([fn])</code> || Wraps a handler so that the event always stops there. With no <code>fn</code>, the result only stops the event.
+|-
+| <code>compy.input.fn.sideRun([fn])</code> || Wraps a handler so that the event always goes on to the next handler.
+|}
+
+== Settings ==
+The keys of the <code>config</code> table. All are optional, and a setting stays until you change it. <code>text</code>, <code>cursor</code> and <code>force</code> are for <code>show</code> only.
+
+{| class="wikitable"
+! Key !! Starts as !! Meaning
+|-
+| <code>prompt</code> || || The label shown with the field.
+|-
+| <code>maxrows</code> || <code>14</code> || The most rows the field shows, from 1 to 14.
+|-
+| <code>highlighter</code> || none || A function that colors the text; see Callbacks.
+|-
+| <code>validator</code> || none || A function that accepts or refuses the text; see Callbacks.
+|-
+| <code>textsubmitted</code> || none || A function that receives the accepted text; see Callbacks.
+|-
+| <code>limitreached</code> || does nothing || A function called when the cursor reaches an edge; see Callbacks.
+|-
+| <code>clearonsubmit</code> || <code>true</code> || Empty the field after an accepted '''Enter'''.
+|-
+| <code>hideonsubmit</code> || <code>false</code> || Hide the field after an accepted '''Enter'''.
+|-
+| <code>clearoncancel</code> || <code>false</code> || Empty the field on '''Esc'''.
+|-
+| <code>hideoncancel</code> || <code>false</code> || Hide the field on '''Esc'''.
+|-
+| <code>text</code> || || The text the field starts with: a string or a table of lines. Without it, text typed earlier stays.
+|-
+| <code>cursor</code> || || Where the cursor starts, as <code>{ line, col }</code>.
+|-
+| <code>force</code> || <code>false</code> || Apply the settings to a field that is already showing.
+|}
+
+== Callbacks ==
+Functions the input field calls. Assign them in the table <code>compy.input.callbacks</code>; the first four can also be given to <code>show</code> or <code>configure</code>.
+
+On '''Enter''' the field calls <code>beforesubmit</code>, checks that there is some text, calls <code>validator</code>, empties or hides itself as the settings say, and then calls <code>textsubmitted</code> and <code>aftersubmit</code>. On '''Esc''' it calls <code>beforecancel</code>, empties or hides itself as the settings say, and then calls <code>aftercancel</code>.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.input.callbacks.textsubmitted(text)</code> || Called with the text after '''Enter''', once the validator has accepted it.
+|-
+| <code>compy.input.callbacks.limitreached(dir, scope)</code> || Called when the cursor cannot move further. <code>dir</code> is <code>"up"</code>, <code>"down"</code>, <code>"left"</code> or <code>"right"</code>, and <code>scope</code> is <code>"line"</code> or <code>"input"</code>.
+|-
+| <code>compy.input.callbacks.validator(lines)</code> || Called on '''Enter''' with a table of the lines. Return <code>true</code> to accept the text, or <code>false</code> and a list of errors to keep it in the field and show the first error. An error is a table with a message <code>msg</code> and, optionally, a line <code>l</code> and a column <code>c</code>.
+|-
+| <code>compy.input.callbacks.highlighter(lines)</code> || Called with a table of the lines. Returns, for each line, a table with one [[compy.color]] number from 0 to 63 for each character.
+|-
+| <code>compy.input.callbacks.beforesubmit(text)</code> || Called first on '''Enter'''. Return <code>true</code> to stop the text from being submitted.
+|-
+| <code>compy.input.callbacks.aftersubmit(text)</code> || Called last after an accepted '''Enter'''.
+|-
+| <code>compy.input.callbacks.beforecancel(text)</code> || Called first on '''Esc'''. Return <code>true</code> to leave the field as it is.
+|-
+| <code>compy.input.callbacks.aftercancel(text)</code> || Called after '''Esc''' with the text that was in the field.
+|}
+
+== Values ==
+{| class="wikitable"
+! Name !! Value or type !! Meaning
+|-
+| <code>compy.input.callbacks</code> || table, or <code>nil</code> || The callbacks above. <code>nil</code> when no program is running.
+|-
+| <code>compy.input.hooks</code> || table || One handler for each kind of event: <code>keypressed</code>, <code>keyreleased</code>, <code>textinput</code>, <code>mousepressed</code>, <code>mousereleased</code>, <code>mousemoved</code>, <code>wheelmoved</code>, <code>touchpressed</code>, <code>touchreleased</code>, <code>touchmoved</code>, <code>singleclick</code> and <code>doubleclick</code>. When a program starts, a hook you have not set is filled with the program's <code>love</code> callback of the same name, and a handler copied this way always keeps the event.
+|-
+| <code>compy.input.shortcuts</code> || table || One table for each of the same twelve kinds of event, holding handlers by key combination, as in <code>compy.input.shortcuts.keypressed["ctrl+s"]</code>. A name such as <code>"alt+*"</code> stands for any key with that modifier, and an exact combination wins over it.
+|-
+| <code>compy.input.fn</code> || table || The three wrappers <code>ignoreRepeat</code>, <code>stopHere</code> and <code>sideRun</code>.
+|}
+
+== See also ==
+* [[Introduction to compy.input]]
+* [[compy]]
+* [[compy.key]]
+* [[compy.char]]
+* [[Compy helpers]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-input.d.lua Compy API reference] defines the input fields, hooks and callbacks described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

@@ -1,0 +1,38 @@
+A drawable video.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Video]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Video||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Supertypes ==
+* [[parent::Drawable]]
+* [[parent::Object]]
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.draw]]
+* [[VideoStream]]
+[[Category:Types]]
+{{#set:Description=A drawable video.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

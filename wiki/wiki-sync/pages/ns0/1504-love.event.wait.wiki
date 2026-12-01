@@ -1,0 +1,26 @@
+Like <code>[[love.event.poll]]()</code>, but blocks until there is an event in the queue.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+n, a, b, c, d, e, f, ... = love.event.wait( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Event|n (nil)|The name of event, or nil if the event is unrecognized.}}
+{{param|Variant|a|First event argument.}}
+{{param|Variant|b|Second event argument.}}
+{{param|Variant|c|Third event argument.}}
+{{param|Variant|d|Fourth event argument.}}
+{{param|Variant|e|Fifth event argument.}}
+{{param|Variant|f|Sixth event argument.}}
+{{param|Variant|...|Further event arguments may follow.}}
+
+== See Also ==
+* [[parent::love.event]]
+* [[love.event.poll]]
+[[Category:Functions]]
+{{#set:Description=Like love.event.poll(), but blocks until there is an event in the queue.}}
+{{#set:Since=000}}
+{{#set:Since=060}}
+{{#set:PrettySince=0.6.0}}

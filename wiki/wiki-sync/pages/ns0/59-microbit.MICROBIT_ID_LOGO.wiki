@@ -1,0 +1,20 @@
+The CODAL event source ID for the micro:bit logo touch sensor.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=microbit.MICROBIT_ID_LOGO
+|type=integer
+|value=?
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]
+
+[[Category:Microbit]]

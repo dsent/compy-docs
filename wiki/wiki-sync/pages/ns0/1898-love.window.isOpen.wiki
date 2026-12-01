@@ -1,0 +1,16 @@
+Checks if the window is open.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+open = love.window.isOpen( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|open|True if the window is open, false otherwise.}}
+== See Also ==
+* [[parent::love.window]]
+[[Category:Functions]]
+{{#set:Description=Checks if the window is open.}}
+{{#set:Since=0100}}
+{{#set:PrettySince=0.10.0}}

@@ -1,0 +1,13 @@
+Units that represent time.
+== Constants ==
+;seconds: Regular seconds.
+;samples: Audio samples.
+== See Also ==
+* [[parent::love.audio]]
+* [[Source:getDuration]]
+* [[Source:seek]]
+* [[Source:tell]]
+[[Category:Enums]]
+{{#set:Description=Units that represent time.}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

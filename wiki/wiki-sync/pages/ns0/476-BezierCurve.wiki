@@ -1,0 +1,45 @@
+A Bézier curve object that can evaluate and render Bézier curves of arbitrary degree.
+For more information on Bézier curves check [https://en.wikipedia.org/wiki/B%C3%A9zier_curve this great article on Wikipedia].
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::BezierCurve]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::BezierCurve||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Supertypes ==
+* [[parent::Object]]
+
+== Examples ==
+=== Draw a Bézier curve ===
+<source lang="lua">
+local curve = love.math.newBezierCurve({25,25, 25,125, 75,25, 125,25})
+function love.draw()
+	love.graphics.line(curve:render())
+end
+</source>
+
+== See Also ==
+* [[parent::love.math]]
+[[Category:Types]]
+{{#set:Description=A Bézier curve object that can evaluate and render Bézier curves of arbitrary degree.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

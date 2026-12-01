@@ -1,0 +1,18 @@
+A vector with 2 floating-point number components. These can be accessed with <code>.r/g</code>, <code>.x/y</code>, or <code>[0/1]</code>.
+<source lang="glsl">
+vec2 example = vec2(0.5, 1.0);
+
+float x = example.x;
+float y = example.y;
+</source>
+
+Read more:
+* [https://www.khronos.org/opengl/wiki/Data_Type_(GLSL)#Vectors Vectors on the OpenGL Wiki]
+* [https://thebookofshaders.com/glossary/?search=vec2 vec2 on The Book of Shaders]
+
+== See Also ==
+* [[vec4]]
+* [[Shader]]
+
+[[Category:GLSL]]
+{{#set:Description=Vector made of 2 floats.}}

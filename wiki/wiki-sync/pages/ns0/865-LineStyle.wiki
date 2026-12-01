@@ -1,0 +1,11 @@
+The styles in which lines are drawn.
+== Constants ==
+;rough: Draw rough/aliased lines.
+;smooth: Draw smooth/anti-aliased lines.
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.setLineStyle]]
+[[Category:Enums]]
+{{#set:Description=The styles in which lines are drawn.}}
+{{#set:Since=000}}

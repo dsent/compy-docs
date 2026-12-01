@@ -1,0 +1,9 @@
+<includeonly>{{mbox
+| type  =notice
+| image =[[File:Edit-copy green.png|40px]]
+| text  ='''This is a documentation subpage for {{{1|{{tl|{{#rel2abs:{{PAGENAME}}/..}}<!--{{BASEPAGENAME}}-->}}}}}.'''<br />It contains usage information, categories, interlanguage links and other content that is not part of the original template page.
+}}
+[[Category:Template documentation|{{PAGENAME}}]]</includeonly><noinclude>
+{{documentation}}
+<!-- Add categories and interwikis to the /doc subpage, not here! -->
+</noinclude>

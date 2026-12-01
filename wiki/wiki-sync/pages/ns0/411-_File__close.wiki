@@ -1,0 +1,15 @@
+Closes a [[File]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = File:close( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|success|Whether closing was successful.}}
+== See Also ==
+* [[parent::File]]
+[[Category:Functions]]
+{{#set:Description=Closes a [[File]].}}
+{{#set:Since=000}}

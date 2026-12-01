@@ -1,0 +1,40 @@
+{{notice|This page is still incomplete.}}
+TODO
+== Function ==
+TODO
+=== Synopsis ===
+<source lang="lua">
+VideoStream:setSync( source )
+</source>
+=== Arguments ===
+{{param|Source|source|TODO}}
+=== Returns ===
+Nothing.
+
+== Function ==
+TODO
+=== Synopsis ===
+<source lang="lua">
+VideoStream:setSync( source )
+</source>
+=== Arguments ===
+{{param|VideoStream|source|TODO}}
+=== Returns ===
+Nothing.
+== Function ==
+TODO
+=== Synopsis ===
+<source lang="lua">
+VideoStream:setSync(  )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::VideoStream]]
+[[Category:Functions]]
+{{#set:Description=TODO}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

@@ -1,0 +1,18 @@
+Gets the height of the Video in pixels.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+height = Video:getHeight( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|height|The height of the Video.}}
+== See Also ==
+* [[parent::Video]]
+* [[Video:getWidth]]
+* [[Video:getDimensions]]
+[[Category:Functions]]
+{{#set:Description=Gets the height of the Video.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

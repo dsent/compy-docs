@@ -1,0 +1,20 @@
+Accelerometer event value indicating a tilt-right gesture.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=microbit.ACCELEROMETER_EVT_TILT_RIGHT
+|type=integer
+|value=?
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]
+
+[[Category:Microbit]]

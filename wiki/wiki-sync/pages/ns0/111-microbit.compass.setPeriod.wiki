@@ -1,0 +1,26 @@
+Set Period.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.compass.setPeriod
+|arity=1
+|p1=period
+|t1=number
+|o1=required
+|s1=number
+|returns=boolean
+}}
+=== Arguments ===
+* `period` — A Lua number.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.compass]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

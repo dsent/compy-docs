@@ -1,0 +1,31 @@
+Plays specific [[Source|Sources]].
+
+== Function ==
+Starts playing one or multiple Sources simultaneously.
+=== Synopsis ===
+<source lang="lua">
+success = love.audio.play( source, ... )
+</source>
+=== Arguments ===
+{{param|Source|source|The first Source to play.}}
+{{param|Source|...|Additional Sources to play.}}
+=== Returns ===
+{{param|boolean|success|Whether the Sources were able to successfully start playing.}}
+
+== Function ==
+Starts playing a list of Sources simultaneously.
+=== Synopsis ===
+<source lang="lua">
+success = love.audio.play( sources )
+</source>
+=== Arguments ===
+{{param|table|sources|Table containing a list of Sources to play.}}
+=== Returns ===
+{{param|boolean|success|Whether the Sources were able to successfully start playing.}}
+
+== See Also ==
+* [[parent::love.audio]]
+* [[Source:play]]
+[[Category:Functions]]
+{{#set:Description=Plays the specified Source.}}
+{{#set:Since=000}}

@@ -1,0 +1,85 @@
+The [[love.mouse]] module tells you where the pointer is and which mouse buttons are held down. Together with the mouse callbacks, it lets a program react to clicks, drags and the wheel.
+
+== How it works ==
+
+The position of the pointer is given in pixels, in the same coordinates you draw with: <code>(0, 0)</code> is the top left corner, <code>x</code> grows to the right and <code>y</code> grows downward. Buttons are numbers. Button 1 is the primary (left) button, 2 is the secondary (right) button and 3 is the middle button.
+
+As with the keyboard, there are two ways to read the mouse.
+
+'''Ask.''' [[love.mouse.getPosition]] returns the <code>x</code> and <code>y</code> of the pointer at this moment, and [[love.mouse.isDown]] takes a button number and returns <code>true</code> while that button is held. Call them in [[love.update]] or [[love.draw]].
+
+'''React.''' Define a callback and it is called when something happens. The page [[love]] explains callbacks.
+
+* <code>love.mousepressed(x, y, button, istouch, presses)</code> is called when a button goes down, and [[love.mousereleased]] with the same arguments when it comes up. <code>presses</code> counts quick presses in one place, so it is 2 for the second press of a double click.
+* <code>love.mousemoved(x, y, dx, dy, istouch)</code> is called when the pointer moves. <code>dx</code> and <code>dy</code> give how far it moved since the last call.
+* <code>love.wheelmoved(x, y)</code> is called when the wheel turns. A positive <code>y</code> means the wheel moved up.
+
+On a Compy, two more callbacks tell a single click from a double click:
+
+* <code>love.singleclick(x, y)</code> is called when a press and its release stay within 2.5 pixels of each other, both across and down, and no second click arrives within 0.4 seconds.
+* <code>love.doubleclick(x, y)</code> is called when two such clicks happen within 0.4 seconds, the second within 2.5 pixels, across and down, of where the first was released.
+
+Moving the pointer 2.5 pixels or more while the button is held cancels the click. Clicks in different places stay single clicks.
+
+[[love.mouse.setVisible]] hides the pointer when given <code>false</code>, for a program that draws a pointer of its own, and shows it again when given <code>true</code>. On a Compy the pointer comes back when the program stops.
+
+== A first program ==
+
+This program draws a dot that follows the pointer. The primary button leaves a yellow mark, and the secondary button removes all marks.
+
+<syntaxhighlight lang="lua">
+local marks = {}
+
+function love.mousepressed(x, y, button)
+  if button == 1 then
+    table.insert(marks, { x = x, y = y })
+  elseif button == 2 then
+    marks = {}
+  end
+end
+
+function love.draw()
+  love.graphics.setColor(1, 0.8, 0.2)
+  for _, m in ipairs(marks) do
+    love.graphics.circle("fill", m.x, m.y, 6)
+  end
+
+  local mx, my = love.mouse.getPosition()
+  if love.mouse.isDown(1) then
+    love.graphics.setColor(0.2, 1, 0.5)
+  else
+    love.graphics.setColor(0.3, 0.7, 1)
+  end
+  love.graphics.circle("fill", mx, my, 8)
+end
+</syntaxhighlight>
+
+[[love.mousepressed]] reacts once to each press: it stores the position of a press of button 1 in the table <code>marks</code> and empties the table on button 2. [[love.draw]] draws every stored mark, then asks for the pointer's position and draws the dot there. The dot is green while button 1 is held and blue otherwise, which <code>love.mouse.isDown(1)</code> decides in every frame.
+
+== Things to watch for ==
+
+* '''Buttons are numbers.''' Examples written for LÖVE versions before 0.10 use <code>"l"</code> and <code>"r"</code>. Use <code>1</code> and <code>2</code>.
+* '''The wheel has its own callback.''' <code>love.mouse.isDown</code> and <code>love.mousepressed</code> report buttons only. Wheel movement arrives through [[love.wheelmoved]].
+* '''<code>love.singleclick</code> arrives late.''' Compy waits up to 0.4 seconds after the release to see whether a second click follows. Moving the pointer 2.5 pixels or more after the release ends the wait at once. For an immediate reaction, use <code>love.mousepressed</code>.
+* '''Mouse callbacks take the click from an input field.''' While your program shows an input field, a <code>love.mousepressed</code>, <code>love.singleclick</code> or <code>love.doubleclick</code> it defines takes every such event before the field sees it. [[Introduction to compy.input]] shows how to share clicks with the field.
+
+== Reference ==
+
+* [[love.mouse]] — the module page, with every function
+* [[love.mouse.getPosition]] — the position of the pointer
+* [[love.mouse.isDown]] — whether a button is held down
+* [[love.mouse.setVisible]] — hide or show the pointer
+* [[love.mousepressed]] — the callback for a button going down
+* [[love.mousereleased]] — the callback for a button coming up
+* [[love.mousemoved]] — the callback for pointer movement
+* [[love.wheelmoved]] — the callback for the wheel
+* [[Introduction to LÖVE on Compy]] — how a LÖVE program runs on a Compy
+* [[Introduction to compy.input]] — the input field, hooks and shortcuts
+* [[Introduction to love.keyboard]] — held keys and key presses
+* [[Introduction to love.touch]] — fingers on a touchscreen
+
+== Sources ==
+
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.mouse love.mouse] and [https://love2d.org/wiki/love.mouse.getPosition love.mouse.getPosition] describe pointer positions and buttons. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/love-compy.d.lua Compy click reference] describes how Compy recognizes single and double clicks.
+
+[[Category:Introductions|love.mouse]]

@@ -1,0 +1,16 @@
+Determines the maximum width (accounting for newlines) taken by the given string.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+width = font:getWidth( text )
+</source>
+=== Arguments ===
+{{param|string|text|A string.}}
+=== Returns ===
+{{param|number|width|The width of the text.}}
+== See Also ==
+* [[parent::Font]]
+* [[Font:getHeight]]
+[[Category:Functions]]
+{{#set:Description=Determines the width of the given text. }}
+{{#set:Since=000}}

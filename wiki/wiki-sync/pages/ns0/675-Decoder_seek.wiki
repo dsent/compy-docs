@@ -1,0 +1,17 @@
+Sets the currently playing position of the Decoder.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Decoder:seek( offset )
+</source>
+=== Arguments ===
+{{param|number|offset|The position to seek to, in seconds.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::Decoder]]
+* [[Source:seek]]
+[[Category:Functions]]
+{{#set:Description=Sets the currently playing position of the Decoder.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

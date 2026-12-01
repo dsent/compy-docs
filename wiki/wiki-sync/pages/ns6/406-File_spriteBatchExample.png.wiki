@@ -1,0 +1,2 @@
+== Summary ==
+Sprite sheet for SpriteBatch example. Made by me (ReFreezed), placed in the public domain.

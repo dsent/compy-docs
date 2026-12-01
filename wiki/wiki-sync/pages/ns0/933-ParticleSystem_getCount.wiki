@@ -1,0 +1,17 @@
+Gets the number of particles that are currently in the system.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+count = ParticleSystem:getCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|count|The current number of live particles.}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:getBufferSize]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of particles that are currently in the system.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

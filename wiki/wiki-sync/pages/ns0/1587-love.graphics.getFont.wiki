@@ -1,0 +1,26 @@
+Gets the current Font object.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+font = love.graphics.getFont( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Font|font|The current Font. Automatically creates and sets the default font, if none is set yet.}}
+=== Notes ===
+On version before 0.9.0, nil is returned if there are no fonts set beforehand.
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.setFont]]
+* [[Font:getHeight]]
+* [[Font:getWidth]]
+* [[love.graphics.print]]
+
+[[Category:Functions]]
+{{#set:Description=Gets the current Font object.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}
+{{#set:Sub-Category=State}}

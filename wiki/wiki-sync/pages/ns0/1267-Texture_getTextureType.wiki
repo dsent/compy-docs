@@ -1,0 +1,16 @@
+Gets the [[TextureType|type]] of the Texture.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+texturetype = Texture:getTextureType( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|TextureType|texturetype|The type of the Texture.}}
+== See Also ==
+* [[parent::Texture]]
+[[Category:Functions]]
+{{#set:Description=Gets the [[TextureType|type]] of the Texture.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

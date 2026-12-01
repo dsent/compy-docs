@@ -1,0 +1,90 @@
+[[compy.serial]] lets a program on your Compy talk to a micro:bit over the USB cable: the program sends text to the board and receives what the board answers. [[compy.microbit]] finds the board and puts a firmware file on it. Their short names are <code>serial</code> and <code>ubit</code>.
+
+== How it works ==
+
+The cable has two ends. Your program runs on the Compy and uses <code>compy.serial</code>. The micro:bit runs Lua of its own, as [[Introduction to micro:bit programming]] describes, and its end of the cable is the board module [[microbit.serial]]; see [[Introduction to microbit.serial]].
+
+A board with Compy's firmware shows a Lua prompt on the cable. Your program talks to it by sending Lua source, one instruction per line, with a carriage return, <code>"\r"</code>, at the end of each line. The board runs the line and sends back what it prints.
+
+<code>serial.send(line)</code> sends, and returns <code>true</code>, or <code>nil</code> and a reason when no board is connected. <code>serial.isConnected()</code> tells you whether a board is there.
+
+To receive, you assign functions to fields of <code>serial</code>, and Compy calls them:
+
+* <code>serial.linereceived(line)</code> gets each complete line from the board, without its line ending.
+* <code>serial.bytesreceived(chunk)</code> gets the bytes as they arrive, before they are put together into lines.
+* <code>serial.update(dt)</code> runs on every frame with the seconds since the frame before, so a program that waits on the board can tell when it has stopped answering.
+* <code>serial.connected(info)</code> runs when a board is plugged in, and <code>serial.disconnected()</code> when it is unplugged or stops answering.
+
+A program with one of these functions keeps running after its last line, until you stop it with '''Ctrl+Q'''. While it runs, the console stops showing what the board sends, so each answer arrives once, at your functions.
+
+== A first program ==
+
+This program scrolls a word on the board, asks the board for an accelerometer reading, and prints every line that comes back. Put it in the <code>main.lua</code> of a project and run it with a board plugged in:
+
+<syntaxhighlight lang="lua">
+serial.linereceived = function(line)
+  print("board: " .. line)
+end
+
+local function board(code)
+  local ok, err = serial.send(code .. "\r")
+  if not ok then
+    print(err)
+  end
+end
+
+if serial.isConnected() then
+  board('microbit.display.scroll("Hi")')
+  board("print(microbit.accelerometer.getSample())")
+else
+  print("Plug in a micro:bit and run the program again.")
+end
+</syntaxhighlight>
+
+The strings handed to <code>board</code> are Lua for the micro:bit. The helper adds the carriage return and prints the reason when a line cannot be sent.
+
+== Restarting and flashing ==
+
+<code>serial.reset()</code> restarts the board, as its reset button does. <code>ubit.detect()</code> looks for a board and returns a string that identifies it, or <code>nil</code> when there is none.
+
+<code>ubit.flash(content[, on])</code> puts firmware on the board. <code>content</code> is the whole text of an Intel HEX firmware file, and the optional table <code>on</code> holds functions that Compy calls as the work goes on. In a project that holds <code>MICROBIT.hex</code>, this sends that file:
+
+<syntaxhighlight lang="lua">
+local ok, err = ubit.flash(readFile("MICROBIT.hex"), {
+  took = function()
+    print("The board has the firmware.")
+  end,
+})
+if not ok and err then
+  print(err)
+end
+</syntaxhighlight>
+
+<code>ubit.flash</code> returns <code>true</code> as soon as the flash has started, or <code>nil</code> and a reason when it cannot start. The flash then goes on in the background, and the console shows its progress. Compy calls <code>on.read(image)</code> once the file has passed its checks, <code>on.sending()</code> when the transfer begins, and <code>on.took()</code> after the board has accepted the file and restarted. Until the flash is over, <code>serial.isFlashing()</code> returns <code>true</code>, and <code>serial.send</code> and <code>serial.reset</code> return <code>nil</code> and a reason.
+
+The console command <code>upload</code> does all of this for you; see [[Introduction to micro:bit project tools]].
+
+At the console, with no program running, <code>serial.setEcho(true)</code> shows what the board sends and <code>serial.setEcho(false)</code> hides it again.
+
+== Things to watch for ==
+
+* '''<code>serial.send</code> adds nothing to the text.''' The carriage return is yours to add.
+* '''The board echoes what it receives.''' The lines that come back include your own instruction before its answer.
+* '''Send a long list one line at a time.''' What arrives while the board runs a line waits in room for 254 characters, and the rest is lost. For more than a few short lines, send each one once the board's prompt, <code>&gt;</code>, has come back for the one before. The prompt ends no line, so look for it in <code>serial.bytesreceived</code>.
+* '''A misspelled field is an error.''' <code>compy.serial</code> accepts only its own names, and assigning to any other field raises an error on that line.
+* '''One program at a time on the cable.''' Your program, the terminal and the micro:bit tools each take it. Restart Compy with '''Ctrl+Esc''' before you hand it to another.
+
+== Reference ==
+
+* [[compy.serial]] — the module page, with every function and callback
+* [[compy.microbit]] — <code>detect</code> and <code>flash</code>
+* [[compy]] — the Compy namespace and its short names
+* [[Introduction to micro:bit programming]] — the program on the board's side
+* [[Introduction to microbit.serial]] — the board's end of the cable
+* [[Introduction to micro:bit project tools]] — console commands that send files and firmware for you
+
+== Sources ==
+
+'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/microbit.md Using the micro:bit] describes connecting the board. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-serial.d.lua Compy serial and micro:bit reference] defines the USB and firmware commands.
+
+[[Category:Introductions|compy.serial]]

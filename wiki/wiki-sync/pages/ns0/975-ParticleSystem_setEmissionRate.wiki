@@ -1,0 +1,15 @@
+Sets the amount of particles emitted per second.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setEmissionRate( rate )
+</source>
+=== Arguments ===
+{{param|number|rate|The amount of particles per second.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Sets the amount of particles emitted per second.}}
+{{#set:Since=000}}

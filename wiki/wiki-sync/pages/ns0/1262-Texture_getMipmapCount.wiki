@@ -1,0 +1,19 @@
+Gets the number of mipmaps contained in the Texture. If the texture was not created with mipmaps, it will return 1.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+mipmaps = Texture:getMipmapCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|mipmaps|The number of mipmaps in the Texture.}}
+== See Also ==
+* [[parent::Texture]]
+* [[Texture:setMipmapFilter]]
+* [[love.graphics.newImage]]
+* [[love.graphics.newCanvas]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of mipmaps contained in the Texture.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

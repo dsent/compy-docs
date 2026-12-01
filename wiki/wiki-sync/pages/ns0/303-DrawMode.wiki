@@ -1,0 +1,9 @@
+Controls whether shapes are drawn as an outline, or filled.
+== Constants ==
+;fill: Draw filled shape.
+;line: Draw outlined shape.
+== See Also ==
+* [[parent::love.graphics]]
+[[Category:Enums]]
+{{#set:Description=Controls whether shapes are drawn as an outline, or filled.}}
+{{#set:Since=000}}

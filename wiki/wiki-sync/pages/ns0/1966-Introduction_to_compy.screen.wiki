@@ -1,0 +1,84 @@
+A Compy program writes text to the console and draws on a picture of its own. The [[compy.screen]] module chooses which of the two the screen shows, or both at once, and it can show a short notice above the status line.
+
+== How it works ==
+
+What a program prints with <code>print</code> and <code>io.write</code> goes to the console's text, which [[Introduction to compy.terminal]] describes. What it draws with [[love.graphics]], or <code>gfx</code> for short, goes to its picture. The two are kept apart, and a screen mode decides what you see:
+
+* <code>"text"</code> shows the console text, the status line and the input field.
+* <code>"combined"</code> shows the console text over the picture.
+* <code>"picture"</code> shows the picture alone on the whole screen.
+
+A Compy changes the mode by itself at these moments:
+
+* A program starts in text mode, with an empty picture.
+* The program's first drawing call switches to picture mode.
+* A drawing call typed at the console switches to combined mode, so that you still see what you type.
+* <code>pause()</code> switches to text mode, and <code>continue()</code> brings back the mode the program had.
+* <code>stop()</code> returns to text mode. The last picture is kept until the next <code>run()</code> or <code>reset()</code>.
+* A program that has drawn and then ends by itself leaves its picture on the screen.
+
+A program chooses a mode with <code>compy.screen.show(mode)</code>. Once it has chosen, its first drawing call leaves the mode as it is. <code>compy.screen.getMode()</code> returns the mode that is showing now.
+
+The '''F12''' key steps to the next mode: text, combined, picture, and text again. It works at the console whether a program is running, is paused or has stopped, so you can look at the picture a stopped program left behind. While the picture fills the screen and no program is running, any key or mouse button brings the text back.
+
+[[love.graphics.getDimensions]] returns the width and height of the drawing area. Ask for them once at the top of the file and work out positions from them, as [[Introduction to love.window]] explains.
+
+<code>compy.screen.showNotice(text)</code> shows a short message in the notice band, right above the status line. A new notice replaces the one before, the next key press dismisses it, and <code>compy.screen.showNotice("")</code> clears the band.
+
+== A first program ==
+
+This program shows text and a circle together. The '''T''' key hides the text and brings it back.
+
+<syntaxhighlight lang="lua">
+local w, h = gfx.getDimensions()
+
+compy.screen.show("combined")
+print("The drawing area is " .. w .. " by " .. h .. ".")
+print("Press T to hide or show this text.")
+
+function love.draw()
+  gfx.setColor(0.2, 0.6, 0.9)
+  gfx.circle("fill", w / 2, h / 2, 90)
+end
+
+function love.keypressed(key)
+  if key == "t" then
+    if compy.screen.getMode() == "combined" then
+      compy.screen.show("picture")
+    else
+      compy.screen.show("combined")
+      compy.screen.showNotice("Text and picture together")
+    end
+  end
+end
+</syntaxhighlight>
+
+The program chooses combined mode at the top of the file, before anything is drawn, so the two printed lines stay on the screen over the circle. Without that call, the first <code>gfx.circle</code> in [[love.draw]] would switch to picture mode and hide them.
+
+In [[love.keypressed]], <code>compy.screen.getMode()</code> tells the program what is showing. From combined mode it switches to the picture alone. From any other mode it switches back to combined mode and shows a notice, which stays until the next key press.
+
+== Things to watch for ==
+
+* '''Printed text disappears at the first drawing call.''' The screen switches to picture mode. Call <code>compy.screen.show("combined")</code> or <code>compy.screen.show("text")</code> to go on reading what the program prints.
+* '''Mode names are exact.''' <code>"text"</code>, <code>"combined"</code> and <code>"picture"</code> are the three values <code>show</code> accepts, in lowercase. Any other value raises an error.
+* '''<code>showNotice</code> takes one string.''' A number raises an error. Join it to some text first, as in <code>"Score: " .. score</code>.
+* '''A notice needs the console.''' The notice band and the status line are hidden in picture mode, so a notice appears in text mode and combined mode only.
+* '''Your program never receives F12.''' The Compy keeps that key for itself, and the person at the keyboard can change the mode while the program runs. Call <code>getMode</code> when the program needs to know what is showing.
+
+== Reference ==
+
+* [[compy.screen]] — the module page, with its three functions
+* [[love.graphics.getDimensions]] — the width and height of the drawing area
+* [[love.draw]] — the callback that draws each frame
+* [[love.keypressed]] — the callback for a key press
+* [[Console commands]] — <code>run</code>, <code>pause</code>, <code>continue</code>, <code>stop</code> and <code>reset</code>
+* [[Introduction to love.graphics]] — drawing on the picture
+* [[Introduction to compy.terminal]] — placing text on the console
+* [[Introduction to love.window]] — what a program can read about its window
+* [[Introduction to LÖVE on Compy]] — how a LÖVE program runs on a Compy
+
+== Sources ==
+
+'''Background.''' The [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/usage.md Compy usage reference] describes the screen and status line. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua screen API reference] defines the calls for choosing a display mode and showing a notice.
+
+[[Category:Introductions|compy.screen]]

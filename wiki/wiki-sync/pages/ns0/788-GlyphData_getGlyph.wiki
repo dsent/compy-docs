@@ -1,0 +1,17 @@
+Gets glyph number.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+glyph = GlyphData:getGlyph()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|glyph|Glyph number.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph number.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

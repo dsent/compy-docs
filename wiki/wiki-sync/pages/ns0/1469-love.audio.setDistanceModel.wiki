@@ -1,0 +1,17 @@
+Sets the distance attenuation model.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.audio.setDistanceModel( model )
+</source>
+=== Arguments ===
+{{param|DistanceModel|model|The new distance model.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Sets the distance attenuation model.}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

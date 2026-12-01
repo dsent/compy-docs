@@ -1,0 +1,23 @@
+Sets the default scaling filters used with [[Image]]s, [[Canvas]]es, and [[Font]]s.
+{{notice|This function does not apply retroactively to loaded images. Existing objects retain their current scaling filters.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setDefaultFilter( min, mag, anisotropy )
+</source>
+=== Arguments ===
+{{param|FilterMode|min|Filter mode used when scaling the image down.}}
+{{param|FilterMode|mag (min)|Filter mode used when scaling the image up.}}
+{{param|number|anisotropy (1)|Maximum amount of Anisotropic Filtering used.}}
+
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getDefaultFilter]]
+* [[FilterMode]]
+[[Category:Functions]]
+{{#set:Description=Sets the default scaling filters used with [[Image]]s, [[Canvas]]es, and [[Font]]s.}}
+{{#set:Since=090}}
+{{#set:Sub-Category=State}}
+{{#set:PrettySince=0.9.0}}

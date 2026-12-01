@@ -1,0 +1,128 @@
+A coroutine is a function that can pause in the middle and later carry on from the same line, with its local variables as they were. The Lua <code>coroutine</code> library creates coroutines and runs them. Reach for one when something happens in steps over time, such as a scripted scene in a game, and you want to write the steps from top to bottom as ordinary code.
+
+It is available in Compy programs and on the micro:bit board.
+
+== How it works ==
+
+<code>coroutine.create(f)</code> makes a coroutine from the function <code>f</code> and returns it without running anything. <code>coroutine.resume(co)</code> runs it. The coroutine then runs until its function calls <code>coroutine.yield()</code>, which pauses it, or until the function ends. Either way <code>resume</code> returns and your program carries on. The next <code>resume</code> continues the coroutine right after the <code>yield</code> where it paused.
+
+Values travel both ways. Extra arguments of the first <code>resume</code> become the arguments of the function, and extra arguments of a later <code>resume</code> become what the paused <code>yield</code> returns. In the other direction, <code>resume</code> returns <code>true</code> followed by the values given to <code>yield</code>, or by the values the function returns when it ends.
+
+<code>coroutine.status(co)</code> tells you where a coroutine stands: <code>"suspended"</code> before its first run and while it is paused, <code>"running"</code> while its code runs, and <code>"dead"</code> once its function has ended or failed.
+
+<code>coroutine.wrap(f)</code> is a shorter way to the same thing. It makes the coroutine and returns a plain function. Each call of that function resumes the coroutine and returns the values without the leading <code>true</code>.
+
+== Examples ==
+
+=== Values in both directions ===
+
+<syntaxhighlight lang="lua">
+local co = coroutine.create(function(a)
+  print("started with", a)
+  local b = coroutine.yield(a * 2)
+  print("continued with", b)
+  return a + b
+end)
+
+print(coroutine.status(co))
+print(coroutine.resume(co, 10))
+print(coroutine.resume(co, 5))
+print(coroutine.status(co))
+print(coroutine.resume(co))
+</syntaxhighlight>
+
+Before the first <code>resume</code> the status is <code>"suspended"</code>. The first <code>resume</code> passes 10 in as <code>a</code>; the coroutine runs to the <code>yield</code>, and <code>resume</code> returns <code>true</code> and 20. The second <code>resume</code> passes 5, which <code>yield</code> returns into <code>b</code>; the function ends, and <code>resume</code> returns <code>true</code> and 15. The coroutine is now <code>"dead"</code>, so the last <code>resume</code> returns <code>false</code> and the message <code>cannot resume dead coroutine</code>.
+
+=== A loop made with coroutine.wrap ===
+
+<syntaxhighlight lang="lua">
+local function countdown(from)
+  return coroutine.wrap(function()
+    for n = from, 1, -1 do
+      coroutine.yield(n)
+    end
+  end)
+end
+
+for n in countdown(3) do
+  print(n)
+end
+</syntaxhighlight>
+
+The <code>for</code> loop calls the wrapped function again and again and gets 3, 2 and 1. When the coroutine's function ends, the call returns nothing and the loop stops.
+
+=== A scene that waits between steps ===
+
+<syntaxhighlight lang="lua">
+local function wait(seconds)
+  while seconds > 0 do
+    local dt = coroutine.yield()
+    seconds = seconds - dt
+  end
+end
+
+local scene = coroutine.create(function()
+  print("The door opens")
+  wait(1)
+  print("The boss walks in")
+  wait(0.5)
+  print("The fight begins")
+end)
+
+for frame = 1, 5 do
+  if coroutine.status(scene) ~= "dead" then
+    assert(coroutine.resume(scene, 0.5))
+  end
+end
+</syntaxhighlight>
+
+The scene reads from top to bottom, and <code>wait</code> does the pausing: it yields again and again until the times handed in by <code>resume</code> add up to the wait. Here a loop plays five frames of half a second each. <code>assert</code> stops the program with the error message if the scene fails.
+
+In a LÖVE program on a Compy, put the <code>if</code> block into [[love.update]] and pass its <code>dt</code> in place of 0.5. The scene then moves on a little every frame while the rest of the game keeps running.
+
+== Functions ==
+
+Each name links to its entry in the Lua 5.1 manual.
+
+{| class="wikitable"
+! Name
+! What it does
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-coroutine.create coroutine.create]
+| Makes a coroutine from a function and returns it without running it.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-coroutine.resume coroutine.resume]
+| Starts a coroutine or continues it after a yield; returns <code>true</code> and the values passed out, or <code>false</code> and an error message.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-coroutine.running coroutine.running]
+| Returns the coroutine that is running now, or <code>nil</code> in the main program.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-coroutine.status coroutine.status]
+| Returns the state of a coroutine: <code>"running"</code>, <code>"suspended"</code>, <code>"dead"</code>, or <code>"normal"</code> while it waits for another coroutine that it resumed.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-coroutine.wrap coroutine.wrap]
+| Makes a coroutine and returns a function that resumes it at every call.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-coroutine.yield coroutine.yield]
+| Pauses the coroutine that calls it and passes its arguments to the waiting <code>resume</code>.
+|}
+
+== Things to watch for ==
+
+* '''Nothing runs in the background.''' A coroutine runs only between a <code>resume</code> and the next <code>yield</code>, and the rest of the program waits meanwhile. A loop inside it that never yields stops everything.
+* '''The first <code>resume</code> starts the function.''' Its extra arguments become the function's arguments. Only the arguments of later calls come out of <code>yield</code>.
+* '''Errors stay quiet.''' When the code in a coroutine fails, <code>coroutine.resume</code> returns <code>false</code> and the error message, and the program carries on. Test the first result, or put the call inside <code>assert</code>.
+* '''A finished coroutine cannot start again.''' Resuming a <code>"dead"</code> coroutine returns <code>false</code>, and calling a finished function from <code>coroutine.wrap</code> raises an error. Make a new coroutine for a new run.
+
+== See also ==
+
+* [[love.update]] — the callback that runs once per frame
+* [[Introduction to love.timer]] — the time between frames
+* [https://www.lua.org/manual/5.1/manual.html#2.11 Coroutines in the Lua 5.1 manual] — the full description
+
+== Sources ==
+
+'''Background.''' This original overview draws on “[https://www.lua.org/manual/5.1/manual.html#5.2 Coroutine Manipulation]” in the Lua 5.1 Reference Manual. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/package.lua Compy API reference] lists the libraries available to Compy programs.
+
+[[Category:Lua]]
+[[Category:Introductions|coroutine]]

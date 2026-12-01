@@ -1,0 +1,17 @@
+Gets the number of samples per second currently being recorded.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+rate = RecordingDevice:getSampleRate( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|rate|The number of samples being recorded per second (sample rate).}}
+== See Also ==
+* [[parent::RecordingDevice]]
+* [[RecordingDevice:start]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of samples per second currently being recorded.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

@@ -1,0 +1,19 @@
+Resets the Transform to an identity state. All previously applied transformations are erased.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+transform = Transform:reset( )
+</source>
+=== Arguments ===
+None.
+
+=== Returns ===
+{{param|Transform|transform|The Transform object the method was called on. Allows easily chaining Transform methods.}}
+
+== See Also ==
+* [[parent::Transform]]
+[[Category:Functions]]
+{{#set:Description=Resets the Transform to an identity state.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

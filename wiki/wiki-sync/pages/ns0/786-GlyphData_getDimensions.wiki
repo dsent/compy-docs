@@ -1,0 +1,18 @@
+Gets glyph dimensions.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+width, height = GlyphData:getDimensions()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|width|Glyph width.}}
+{{param|number|height|Glyph height.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph dimensions.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

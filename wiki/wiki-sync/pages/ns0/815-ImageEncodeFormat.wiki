@@ -1,0 +1,11 @@
+Image file formats supported by [[ImageData:encode]]. See [[Image Formats]] for supported decode formats.
+== Constants ==
+;tga: Targa image format.
+;png: PNG image format.
+== See Also ==
+* [[parent::love.image]]
+* [[parent::ImageData]]
+* [[ImageData:encode]]
+[[Category:Enums]]
+{{#set:Description=Image file formats supported by [[ImageData:encode]].}}
+{{#set:Since=000}}

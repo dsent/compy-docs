@@ -1,0 +1,26 @@
+Attempts to set the sample rate of the accelerometer to the given millisecond period. If the requested rate is not available on the hardware, the next lowest rate will be selected.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.accelerometer.setPeriod
+|arity=1
+|p1=period
+|t1=?
+|o1=required
+|returns=boolean
+|note=Period in milliseconds; the Lua type is unspecified.
+}}
+=== Arguments ===
+* `period` — The new period (in milliseconds) between samples.
+=== Returns ===
+A boolean value. True on success.
+
+== See Also ==
+* [[Package::microbit.accelerometer]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

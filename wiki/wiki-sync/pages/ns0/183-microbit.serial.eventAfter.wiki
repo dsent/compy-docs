@@ -1,0 +1,26 @@
+Event After.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.eventAfter
+|arity=1
+|p1=milliseconds
+|t1=number
+|o1=required
+|s1=number
+|returns=none
+}}
+=== Arguments ===
+* `milliseconds` — A Lua number.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

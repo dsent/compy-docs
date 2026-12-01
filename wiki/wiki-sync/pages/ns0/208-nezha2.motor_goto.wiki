@@ -1,0 +1,36 @@
+Motor goto.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=nezha2
+|kind=function
+|name=nezha2.motor_goto
+|arity=3
+|p1=motor
+|t1=number
+|o1=required
+|s1=number
+|p2=mode
+|t2=number
+|o2=required
+|s2=number
+|p3=angle
+|t3=number
+|o3=required
+|s3=number
+|returns=none
+}}
+=== Arguments ===
+* `motor` — A Lua number.
+* `mode` — A Lua number.
+* `angle` — A Lua number.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::nezha2]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

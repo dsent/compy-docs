@@ -1,0 +1,23 @@
+Returns the current sample range for the accelerometer.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.accelerometer.getRange
+|arity=0
+|returns=one-unknown
+|note=One sample range in G; the Lua type is unspecified.
+}}
+=== Arguments ===
+None.
+=== Returns ===
+The current sample range, in G.
+
+== See Also ==
+* [[Package::microbit.accelerometer]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

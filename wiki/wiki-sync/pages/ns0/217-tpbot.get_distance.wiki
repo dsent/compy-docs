@@ -1,0 +1,52 @@
+{{Compy API v1
+|surface=tpbot2
+|kind=function
+|name=tpbot2.get_distance
+|display=none
+|arity=?
+|returns=?
+|note=Listed as a TPBot2 function; the shared article gives TPBot call forms.
+}}Measures the distance reported by the TPBot ultrasonic sensor: the time of one echo times half the speed of sound.
+ 
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.get_distance
+|case=case1
+|arity=0
+|returns=number+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number. The distance in millimeters (with the speed of sound taken as 343 m/s), or nil when nothing within about 4 m echoes back.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.get_distance
+|case=case2
+|arity=1
+|p1=vs
+|t1=number
+|o1=required
+|returns=number+nil
+}}
+=== Arguments ===
+* `vs` — A number. The speed of sound in m/s.
+=== Returns ===
+A number. The distance in millimeters, or nil when nothing within about 4 m echoes back.
+ 
+== See Also ==
+* [[Package::tpbot]]
+* [[Package::tpbot2]]
+* [[tpbot2.get_distance]]
+* [[tpbot.echo]]
+ 
+[[Category:Functions]]
+ 
+[[Category:Microbit]

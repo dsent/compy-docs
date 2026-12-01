@@ -1,0 +1,22 @@
+Data Ready.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.radio.dataReady
+|arity=0
+|returns=number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number.
+
+== See Also ==
+* [[Package::microbit.radio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

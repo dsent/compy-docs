@@ -1,0 +1,96 @@
+The [[microbit.compass]] module reads the magnetometer built into the micro:bit. Use it to find out which way the board points, in degrees from north, or to notice a magnet nearby.
+
+== How it works ==
+
+A magnetometer measures the magnetic field around the board along three axes. The Earth has a magnetic field of its own, and that field lets the board work as a compass.
+
+[[microbit.compass.heading]] returns the direction that the top edge of the board, the one with the USB socket, points. The heading is a whole number of degrees from 0 to 359: 0 is magnetic north, 90 is east, 180 is south and 270 is west. The board uses its accelerometer to correct for tilt, so the heading holds when the board is not level.
+
+Before it can give a heading, the compass must be '''calibrated'''. The board's own parts add a magnetic field to the Earth's, and calibration measures that extra field so that the board can leave it out. [[microbit.compass.calibrate]] starts the calibration, and <code>heading</code> starts it by itself on a board that has not been calibrated. The display scrolls <code>TILT TO FILL SCREEN</code>. Tilt and turn the board until all 25 lights are on, and a smiley shows that the calibration is done.
+
+Two more calls read the field directly, without calibration. [[microbit.compass.getFieldStrength]] returns the overall strength of the field as one number, and [[microbit.compass.getSample]] returns the raw reading on each of the three axes.
+
+== A first program ==
+
+This program shows <code>N</code>, <code>E</code>, <code>S</code> or <code>W</code> for the direction the board points. Save it in a file and run it on the board with <code>exec</code>, as [[Introduction to micro:bit programming]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local compass = require("microbit.compass")
+local display = require("microbit.display")
+
+local function letter(h)
+  if h < 45 or h >= 315 then
+    return "N"
+  elseif h < 135 then
+    return "E"
+  elseif h < 225 then
+    return "S"
+  end
+  return "W"
+end
+
+if not compass.isCalibrated() then
+  compass.calibrate()
+end
+
+while true do
+  local h = compass.heading()
+  if h then
+    display.print(letter(h))
+  end
+  microbit.sleep(100)
+end
+</syntaxhighlight>
+
+[[microbit.compass.isCalibrated]] tells the program whether the compass still needs calibrating. Each letter covers a quarter of the circle, so north runs from 315 through 0 to 44 degrees. <code>heading</code> returns <code>nil</code> while a calibration is running, which is why the program tests <code>h</code> before passing it to <code>letter</code>. [[microbit.display.print]] shows one letter and returns at once, and [[microbit.sleep]] waits a tenth of a second before the next reading.
+
+== Finding a magnet ==
+
+A magnet held near the board changes the field strength a great deal. This program remembers the strength at the start and shows <code>M</code> while the reading differs from it by more than half. Run it the same way as the first one.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local compass = require("microbit.compass")
+local display = require("microbit.display")
+
+local base = compass.getFieldStrength()
+
+while true do
+  local strength = compass.getFieldStrength()
+  if math.abs(strength - base) > base / 2 then
+    display.print("M")
+  else
+    display.clear()
+  end
+  microbit.sleep(100)
+end
+</syntaxhighlight>
+
+Start it with no magnet near the board, so that <code>base</code> holds the strength of the room.
+
+== Things to watch for ==
+
+* '''Load the module first.''' The board's prompt starts without the compass. Until <code>require("microbit.compass")</code> has run, <code>microbit.compass</code> is <code>nil</code> there.
+* '''Calibration takes over the board.''' While it runs, the display belongs to the calibration and your program waits. A first <code>heading</code> on a board that has not been calibrated returns only after you have filled the screen.
+* '''Magnets and metal pull the heading off.''' Keep the board away from magnets, motors, and iron or steel. This matters on a robot, where the motors are close by. [[Introduction to robot]] shows how the robot module finds north there.
+* '''Calibrate again when you mount the board on something.''' A calibration accounts for whatever is fixed to the board when you run it. After you put the board on a robot, or take it off again, run <code>calibrate</code> once more.
+
+== Reference ==
+
+* [[microbit.compass]] — the module page, with every member
+* [[microbit.compass.heading]] — the direction the board points, in degrees
+* [[microbit.compass.calibrate]], [[microbit.compass.isCalibrated]] — run the calibration and check for it
+* [[microbit.compass.getFieldStrength]] — the overall strength of the magnetic field
+* [[microbit.compass.getSample]] — the raw reading on the three axes
+* [[microbit.compass.getCalibration]], [[microbit.compass.setCalibration]], [[microbit.compass.clearCalibration]] — read, set or clear the calibration values
+* [[microbit.display.print]] — show a letter on the display
+* [[Introduction to micro:bit programming]] — how programs reach the board
+* [[Introduction to microbit.accelerometer]] — tilt, movement and gestures
+* [[Introduction to robot]] — holding a compass heading while driving
+
+== Sources ==
+
+'''Background.''' Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/compass/ compass guide] explains magnetic bearings and calibration. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/microbit-compass.d.lua Lua firmware reference] defines the calls used here.
+
+[[Category:Introductions|microbit.compass]]

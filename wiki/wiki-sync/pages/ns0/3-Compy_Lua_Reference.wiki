@@ -1,0 +1,46 @@
+== Lua API for Compy ==
+
+Compy's own modules are available in every Compy program and at the console. New to them? Start with [[Introduction to Compy projects]] or pick a topic from [[Introductions]].
+
+=== Modules ===
+
+* [[compy]] — questions for the person at the keyboard, and the home of the modules below
+* [[compy.input]] — the input line: checking, coloring and hooks
+* [[compy.key]] — names of keys
+* [[compy.char]] — tests on single characters
+* [[compy.terminal]] — the text screen and its cursor
+* [[compy.screen]] — screen modes and notices
+* [[compy.graphics]] — drawing helpers
+* [[compy.graphics.shape2d]] — filling and stroking paths
+* [[compy.fonts]] — the fonts a Compy ships
+* [[compy.color]] — the color palette
+* [[compy.audio]] — built-in sounds
+* [[compy.serial]] — the serial cable to a micro:bit
+* [[compy.microbit]] — putting firmware on a micro:bit
+
+=== Commands and helpers ===
+
+* [[Console commands]] — projects, files and running programs
+* [[Compy helpers]] — extra functions in <code>string</code>, <code>table</code> and <code>math</code>
+
+=== Libraries of shipped projects ===
+
+* [[micro:bit tools]] and [[hex]] — the <code>microbit</code> project
+* [[Easy library]] — the <code>easy</code> and <code>mygame</code> projects
+* [[shapes library]] — the <code>shapesticker</code> project
+
+=== Introductions ===
+
+* [[Introduction to Compy projects]]
+* [[Introduction to compy.input]]
+* [[Introduction to compy.terminal]]
+* [[Introduction to compy.screen]]
+* [[Introduction to compy.graphics and compy.fonts]]
+* [[Introduction to compy.audio]]
+* [[Introduction to compy.serial and compy.microbit]]
+* [[Introduction to micro:bit project tools]]
+
+=== See also ===
+
+* [[Introduction to LÖVE on Compy]] — the LÖVE framework in a Compy program
+* [[Lua Reference]] — the Lua libraries

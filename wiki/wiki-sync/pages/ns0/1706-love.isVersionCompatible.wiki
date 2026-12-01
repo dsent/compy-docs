@@ -1,0 +1,35 @@
+Gets whether the given version is compatible with the current running version of LÖVE.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+compatible = love.isVersionCompatible( version )
+</source>
+=== Arguments ===
+{{param|string|version|The version to check (for example <code>'11.3'</code> or <code>'0.10.2'</code>).}}
+
+=== Returns ===
+
+{{param|boolean|compatible|Whether the given version is compatible with the current running version of LÖVE.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+compatible = love.isVersionCompatible( major, minor, revision )
+</source>
+=== Arguments ===
+{{param|number|major|The major version to check (for example <code>11</code> for 11.3 or <code>0</code> for 0.10.2).}}
+{{param|number|minor|The minor version to check (for example <code>3</code> for 11.3 or <code>10</code> for 0.10.2).}}
+{{param|number|revision|The revision of version to check (for example <code>0</code> for 11.3 or <code>2</code> for 0.10.2).}}
+
+=== Returns ===
+
+{{param|boolean|compatible|Whether the given version is compatible with the current running version of LÖVE.}}
+
+== See Also ==
+* [[parent::love]]
+* [[love.getVersion]]
+[[Category:Functions]]
+{{#set:Description=Gets whether the given version is compatible with the current running version of LÖVE.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

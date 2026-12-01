@@ -1,0 +1,18 @@
+Checks if font contains specified glyphs.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+hasGlyphs = Rasterizer:hasGlyphs( glyph1, glyph2, ... )
+</source>
+=== Arguments ===
+{{param|string or number|glyph1|Glyph|link=no}}
+{{param|string or number|glyph2|Glyph|link=no}}
+{{param|string or number|...|Additional glyphs|link=no}}
+=== Returns ===
+{{param|boolean|hasGlyphs|Whatever font contains specified glyphs.}}
+== See Also ==
+* [[parent::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Checks if font contains specified glyphs.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

@@ -1,0 +1,107 @@
+The shapes library builds pictures out of a few filled shapes, such as circles, triangles and squares, that you place on a grid like the one on grid paper. It belongs to the <code>shapesticker</code> project of Classroom Pack 1, where <code>require("shapes")</code> loads it.
+
+== How it works ==
+
+Open the project with <code>project("shapesticker")</code>. After <code>require("shapes")</code> you can call the library's ten words and use its constant <code>BRIGHT</code>, at the console or in a file of the project.
+
+<code>clear()</code> wipes the console and the picture and sets up the grid. The point <code>(0, 0)</code> is the top left corner, <code>x</code> grows to the right and <code>y</code> grows downward. One unit of the grid is 12.5 pixels.
+
+Every shape is filled with the current color and covers whatever was drawn before it, so draw the back of the picture first. <code>color("green")</code> chooses a color by its name, and it stays until you choose another.
+
+You describe each shape by points on the grid. A circle takes its left, right and top edges. A square takes two neighboring corners, a brick the two ends of a long side, a half circle the two ends of its straight edge, and a quarter circle its corner and one tip. For these four, travel from the first point to the second: the shape is on your right.
+
+To see the grid, put <code>dofile("paper.lua")</code> directly after <code>clear()</code>. It draws numbered grid lines, 0 to 48 across and 0 to 24 down, and enlarges your drawing by a factor of 1.6. Take the line out when the picture is finished.
+
+== A first picture ==
+
+Open a new file with <code>edit("house.lua")</code> and type:
+
+<syntaxhighlight lang="lua">
+require("shapes")
+clear()
+color("yellow")
+circle(18, 22, 2)
+color("orange")
+square(6, 10, 14, 10)
+color("red")
+triangle(5, 10, 15, 10, 10, 5)
+color("brown")
+brick(11, 18, 11, 14)
+color(BRIGHT .. "cyan")
+square(7, 12, 9, 12)
+color("green")
+line(2, 18, 24, 18)
+</syntaxhighlight>
+
+Back at the console, <code>dofile("house.lua")</code> draws the picture.
+
+* The sun is a circle 4 units wide, with its left and right edges at 18 and 22 and its top at 2.
+* The wall is a square. Its first side runs to the right, from <code>(6, 10)</code> to <code>(14, 10)</code>, so the square lies below that side.
+* The door is a brick. Its long side runs upward, from <code>(11, 18)</code> to <code>(11, 14)</code>, so the brick lies to the right of that side, 2 units wide and 4 units tall.
+
+== Words ==
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>BRIGHT</code> || The text <code>"bright "</code>, with a space at its end. Put it in front of a color name, as in <code>color(BRIGHT .. "white")</code>.
+|-
+| <code>clear()</code> || Clears the console and the picture and sets up the grid: <code>(0, 0)</code> at the top left, 12.5 pixels per unit, and lines 0.25 units wide with mitered joins. The current color stays.
+|-
+| <code>line(ax, ay, bx, by[, ...])</code><br><code>line(points)</code> || Draws straight lines through two or more points, given as numbers or as one table of numbers. It is [[love.graphics.line]] under another name.
+|-
+| <code>dot(x, y)</code> || Draws a small filled circle, half a unit across, with its center at <code>(x, y)</code>.
+|-
+| <code>quarter(cx, cy, tx, ty)</code> || Draws a filled quarter circle with its corner at <code>(cx, cy)</code> and one tip at <code>(tx, ty)</code>. The curve runs clockwise from that tip.
+|-
+| <code>half(ax, ay, bx, by)</code> || Draws a filled half circle whose straight edge runs from <code>(ax, ay)</code> to <code>(bx, by)</code>. The round side is on the right of that edge.
+|-
+| <code>circle(l, r, t)</code> || Draws a filled circle with its left edge at <code>x = l</code>, its right edge at <code>x = r</code> and its top edge at <code>y = t</code>.
+|-
+| <code>triangle(ax, ay, bx, by, cx, cy)</code> || Draws a filled triangle with its corners at the three points.
+|-
+| <code>square(ax, ay, bx, by)</code> || Draws a filled square. Its first side runs from <code>(ax, ay)</code> to <code>(bx, by)</code>, and the square lies on the right of that side.
+|-
+| <code>brick(ax, ay, bx, by)</code> || Draws a filled rectangle twice as long as it is wide. One long side runs from <code>(ax, ay)</code> to <code>(bx, by)</code>, and the brick lies on the right of that side.
+|-
+| <code>color(n)</code> || Chooses the color for the shapes drawn next. <code>n</code> is one of the color names below.
+|}
+
+== Color names ==
+
+<code>color</code> accepts the 32 color names of [[compy.color]], written in lowercase, and a bright form of each.
+
+{| class="wikitable"
+! Palette numbers !! Names
+|-
+| 0 to 7 || <code>"black"</code>, <code>"blue"</code>, <code>"red"</code>, <code>"magenta"</code>, <code>"green"</code>, <code>"cyan"</code>, <code>"yellow"</code>, <code>"white"</code>
+|-
+| 16 to 23 || <code>"orange"</code>, <code>"brown"</code>, <code>"tan"</code>, <code>"yellowgreen"</code>, <code>"skyblue"</code>, <code>"purple"</code>, <code>"pink"</code>, <code>"gray"</code>
+|-
+| 32 to 39 || <code>"coral"</code>, <code>"gold"</code>, <code>"limegreen"</code>, <code>"springgreen"</code>, <code>"turquoise"</code>, <code>"azure"</code>, <code>"slateblue"</code>, <code>"crimson"</code>
+|-
+| 48 to 55 || <code>"khaki"</code>, <code>"salmon"</code>, <code>"mint"</code>, <code>"powderblue"</code>, <code>"lavender"</code>, <code>"orchid"</code>, <code>"royalblue"</code>, <code>"slategray"</code>
+|}
+
+For the bright form, eight palette numbers higher, put <code>"bright "</code> in front of the name, as in <code>"bright green"</code>. The spellings <code>"bright"</code> and <code>"bright bright"</code> are accepted too, for the palette numbers 8 and 16.
+
+== Things to watch for ==
+
+* '''The order of the two points decides the side.''' Swap them, and the shape appears on the other side of the line between them.
+* '''<code>circle</code> takes edges.''' Its three numbers are the left, right and top edges, where [[love.graphics.circle]] takes a center and a radius. Choose a right edge at or beyond the left one.
+* '''Color names are exact.''' They use lowercase letters, with one space after <code>bright</code>. <code>color("Green")</code> or a misspelled name raises an error.
+* '''Draw a file with <code>dofile</code>.''' <code>run()</code> runs the project's <code>main.lua</code>, which only prints a few hints.
+
+== See also ==
+* [[compy.color]]
+* [[Introduction to love.graphics]]
+* [[Introduction to Compy projects]]
+* [[Easy library]]
+* [[Console commands]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy.classroom-pack.1/blob/45b5b7ff92c967ee999991c3486a27122892d7ed/shapesticker/README.md shapesticker guide] describes drawing on the numbered grid. The [https://github.com/dsent/compy.classroom-pack.1/blob/45b5b7ff92c967ee999991c3486a27122892d7ed/api/shapes.d.lua shapes reference] defines the shapes, their dimensions and their colors.
+
+[[Category:Compy]]
+[[Category:Introductions|shapes]]

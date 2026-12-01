@@ -1,0 +1,34 @@
+[[Data]] representing the contents of a file.
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::FileData]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::FileData||Data||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Data]]
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.filesystem]]
+* [[File]]
+[[Category:Types]]
+{{#set:Description=[[Data]] representing the contents of a file.}}
+{{#set:Since=070}}

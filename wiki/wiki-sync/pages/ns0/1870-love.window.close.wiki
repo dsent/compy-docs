@@ -1,0 +1,24 @@
+Closes the window. It can be reopened with [[love.window.setMode]].
+
+{{notice|[[love.graphics]] functions and objects will cause a hard crash of LÖVE if used while the window is closed.}}
+{{notice|This function does not quit the program. Use [[love.event.quit]] to do that.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.window.close( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== Notes ==
+This only closes the window and leaves LÖVE running in the background. If you want to stop the program, consider [[love.event.quit]].
+
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.setMode]]
+* [[love.graphics.isActive]]
+[[Category:Functions]]
+{{#set:Description=Closes the window.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

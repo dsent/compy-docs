@@ -1,0 +1,46 @@
+{{Compy API v1
+|surface=tpbot2
+|kind=callback
+|name=tpbot2.onLineChange
+|display=none
+|arity=2
+|p1=state
+|t1=number
+|o1=required
+|p2=time
+|t2=number
+|o2=required
+|returns=none
+|note=The opening paragraph names the TPBot2 form of this callback.
+}}Called by the firmware, if the script has defined it, on each change of the line sensors while tpbot.watchLine(true) is on. With tpbot2 it is tpbot2.onLineChange, called while tpbot2.watchLine(true) is on.
+ 
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=callback
+|name=tpbot.onLineChange
+|arity=2
+|p1=state
+|t1=number
+|o1=required
+|p2=time
+|t2=number
+|o2=required
+|returns=none
+}}
+=== Arguments ===
+* `state` — A number. The line sensors, 0 to 3, as tpbot.getLine returns them.
+* `time` — A number. Microseconds since watching began, taken when the sensor changed.
+=== Returns ===
+Nothing.
+ 
+== See Also ==
+* [[Package::tpbot]]
+* [[Package::tpbot2]]
+* [[tpbot2.onLineChange]]
+* [[tpbot.watchLine]]
+ 
+[[Category:Functions]]
+ 
+[[Category:Microbit]]

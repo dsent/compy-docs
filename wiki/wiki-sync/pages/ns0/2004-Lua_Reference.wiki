@@ -1,0 +1,28 @@
+Compy programs are written in Lua 5.1. This page lists the pages about the language's libraries and value types. The complete definition of the language is the [https://www.lua.org/manual/5.1/ Lua 5.1 Reference Manual] on lua.org.
+
+== Libraries ==
+
+* [[Introduction to the string library]] — <code>string</code>: cutting, searching and formatting text
+* [[Introduction to the table library]] — <code>table</code>: lists, inserting, removing and sorting
+* [[utf8]] — characters beyond the English alphabet
+* [[math]] — rounding, powers, trigonometry and random numbers
+* [[coroutine]] — functions that pause and continue
+* [[package]] — splitting a program into files with [[require]]
+* [[io]] — reading and writing files
+* [[os]] — dates, times and clocks
+* [[debug]] — looking inside a running program
+
+A Compy program has all of these. On a micro:bit, Lua has the base functions and the <code>coroutine</code>, <code>string</code>, <code>table</code> and <code>math</code> libraries.
+
+Compy adds functions of its own to <code>string</code>, <code>table</code> and <code>math</code>; see [[Compy helpers]].
+
+== Value types ==
+
+* [[nil]]
+* [[boolean]]
+* [[number]]
+* [[string]]
+* [[table]]
+* [[function]]
+
+[[Category:Lua]]

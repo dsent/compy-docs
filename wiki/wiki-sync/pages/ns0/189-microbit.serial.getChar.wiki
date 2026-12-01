@@ -1,0 +1,22 @@
+Get Char.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.getChar
+|arity=0
+|returns=string
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A string.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,48 @@
+Checks whether a certain mouse button is down.
+
+This function does not detect mouse wheel scrolling; you must use the [[love.wheelmoved]] (or [[love.mousepressed]] in version 0.9.2 and older) callback for that. 
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+down = love.mouse.isDown( button, ... )
+</source>
+=== Arguments ===
+{{param|number|button|The index of a button to check. 1 is the primary mouse button, 2 is the secondary mouse button and 3 is the middle button. Further buttons are mouse dependant.}}
+{{param|number|...|Additional button numbers to check.}}
+
+=== Returns ===
+{{param|boolean|down|True if any specified button is down.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+down = love.mouse.isDown({ button, ... })
+</source>
+=== Arguments ===
+{{param|table|buttons|Table containing indexes of mouse buttons to check.}}
+{{subparam|table|button|The index of a button to check. 1 is the primary mouse button, 2 is the secondary mouse button and 3 is the middle button. Further buttons are mouse dependant.}}
+{{subparam|number|...|Additional button numbers to check.}}
+
+=== Returns ===
+{{param|boolean|down|True if any specified button is down.}}
+
+== Example ==
+=== Increase a value while the right mouse button is held ===
+<source lang="lua">
+val = 0   -- establish a variable for later use
+function love.update(dt)
+	if love.mouse.isDown(2) then
+		val = val + dt   -- we will increase the variable by 1 for every second the button is held down
+	end	
+end
+</source>
+
+== See Also ==
+* [[parent::love.mouse]]
+* [[love.mousepressed]]
+* [[love.mousereleased]]
+* [[love.keyboard.isDown]]
+[[Category:Functions]]
+{{#set:Description=Checks whether a certain button is down.}}
+{{#set:Since=000}}

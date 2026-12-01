@@ -1,0 +1,24 @@
+Sets whether triangles with clockwise- or counterclockwise-ordered vertices are considered front-facing.
+
+This is designed for use in combination with [[love.graphics.setMeshCullMode|Mesh face culling]]. Other love.graphics shapes, lines, and sprites are not guaranteed to have a specific winding order to their internal vertices.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setFrontFaceWinding( winding )
+</source>
+=== Arguments ===
+{{param|VertexWinding|winding|The winding mode to use. The default winding is counterclockwise ("ccw").}}
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getFrontFaceWinding]]
+* [[love.graphics.setMeshCullMode]]
+* [[Mesh]]
+[[Category:Functions]]
+{{#set:Description=Sets whether triangles with clockwise- or counterclockwise-ordered vertices are considered front-facing.}}
+{{#set:Sub-Category=State}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

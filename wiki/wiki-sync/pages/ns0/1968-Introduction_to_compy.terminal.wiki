@@ -1,0 +1,68 @@
+The [[compy.terminal]] module, <code>tty</code> for short, moves the cursor on the console's grid of text, so that a program can write at a column and row of its choice. It also switches the echo of typed console lines on and off.
+
+== How it works ==
+
+The console shows its text on a grid of character cells, 64 columns wide and 16 rows high. Columns and rows are counted from 1, and <code>(1, 1)</code> is the top left cell. While a program runs with no input field on the screen, the grid has a 17th row where the field would be.
+
+The grid has a cursor: the cell where the next character will be written. Two functions write there, and both are listed on [[Console commands]]:
+
+* <code>print</code> writes its values, separated by tabs, and then moves the cursor to the start of the next row.
+* <code>io.write</code> writes strings and numbers and leaves the cursor right after them, so the next piece of text continues on the same row.
+
+<code>compy.terminal.gotoXY(x, y)</code> moves the cursor to column <code>x</code> and row <code>y</code>. A number with a fraction is rounded down, and a position outside the grid is moved to the nearest edge. <code>cls()</code> clears the grid and puts the cursor back at <code>(1, 1)</code>.
+
+When you type a line at the console and press '''Enter''', the Compy first repeats the line in the output and then runs it. That repeat is the echo. <code>compy.terminal.setEcho(false)</code> switches it off and <code>compy.terminal.setEcho(true)</code> switches it on again. Every time a program starts or stops, the echo is on again.
+
+The grid holds text only. What a program draws goes to its picture, and [[Introduction to compy.screen]] explains how the text and the picture share the screen.
+
+== A first program ==
+
+This program clears the grid and writes a small table of scores, with each column at a fixed position.
+
+<syntaxhighlight lang="lua">
+local scores = {
+  { "Ana", 120 },
+  { "Ben", 95 },
+  { "Lin", 145 },
+}
+
+cls()
+tty.gotoXY(2, 1)
+io.write("Player")
+tty.gotoXY(14, 1)
+io.write("Score")
+
+for i, entry in ipairs(scores) do
+  local row = i + 2
+  tty.gotoXY(2, row)
+  io.write(entry[1])
+  tty.gotoXY(14, row)
+  io.write(entry[2])
+end
+
+tty.gotoXY(1, #scores + 4)
+</syntaxhighlight>
+
+<code>cls()</code> empties the grid. Each <code>tty.gotoXY</code> call puts the cursor in column 2 or column 14 of a row, and <code>io.write</code> writes a name or a number there and stays on that row. The headings go on row 1 and the scores on rows 3 to 5, because the loop uses <code>i + 2</code> as the row. The last call moves the cursor below the table, where the next output starts.
+
+== Things to watch for ==
+
+* '''The column comes first.''' <code>gotoXY(x, y)</code> takes the column and then the row, and both start at 1.
+* '''A position outside the grid moves to the edge.''' <code>tty.gotoXY(70, 20)</code> puts the cursor in the last column of the last row. A value that is not a number raises an error.
+* '''<code>print</code> on the last row scrolls the grid.''' Everything moves up one row, including the text you placed. Use <code>io.write</code> for text that has to stay where it is.
+* '''<code>setEcho</code> works from the next line.''' The line that calls <code>tty.setEcho(false)</code> is still echoed. The function takes <code>true</code> or <code>false</code>, and any other value raises an error.
+* '''<code>cls()</code> keeps the rows that scrolled off the top.''' You can still scroll back to them. '''Ctrl+L''' clears those rows too.
+
+== Reference ==
+
+* [[compy.terminal]] — the module page, with both functions
+* [[Console commands]] — <code>print</code>, <code>io.write</code> and <code>cls</code>
+* [[io]] — the Lua library that <code>io.write</code> belongs to
+* [[Introduction to compy.screen]] — how the text and the picture share the screen
+* [[Introduction to Compy projects]] — projects, the console and running a program
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/doc/development/internals/console.md Compy console guide] describes the text grid and scrollback. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua terminal API reference] defines the cursor and echo controls.
+
+[[Category:Introductions|compy.terminal]]

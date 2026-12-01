@@ -1,0 +1,25 @@
+Finds a micro:bit plugged into the Compy and puts a firmware file on it (shorthand <code>ubit</code>).
+
+New here? Read [[Introduction to compy.serial and compy.microbit]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.microbit.flash(content[, on])</code> || Put the Intel HEX firmware file whose whole text is <code>content</code> on the connected board; returns <code>true</code> once the flash has started, or <code>nil</code> and a reason when it cannot start. The optional table <code>on</code> may hold three functions: <code>read(image)</code>, called once the file has passed its checks, <code>sending()</code>, called when the transfer to the board begins, and <code>took()</code>, called after the board has accepted the file and restarted.
+|-
+| <code>compy.microbit.detect()</code> || Look for a connected board and return a string that identifies it, or <code>nil</code> when there is none.
+|}
+
+== See also ==
+* [[compy.serial]]
+* [[micro:bit tools]], whose <code>upload</code> command flashes a file from the console
+* [[hex]]
+* [[compy]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-serial.d.lua Compy API reference] defines the commands for detecting and flashing a board described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

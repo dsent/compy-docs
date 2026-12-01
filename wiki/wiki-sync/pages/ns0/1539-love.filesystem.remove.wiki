@@ -1,0 +1,37 @@
+Removes a file or empty directory.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = love.filesystem.remove( name )
+</source>
+=== Arguments ===
+{{param|string|name|The file or directory to remove.}}
+=== Returns ===
+{{param|boolean|success|True if the file/directory was removed, false otherwise.}}
+== Notes ==
+The directory must be empty before removal or else it will fail. Simply remove all files and folders in the directory beforehand.
+
+If the file exists in the .love but not in the save directory, it returns <code>false</code> as well.
+
+An opened [[File]] prevents removal of the underlying file. Simply close the [[File]] to remove it.
+
+== Examples ==
+Create a new empty directory in the shared save folder only if it does not already exist, then remove only what this run created.
+<source lang="lua">
+local dir = "remove_example_dir"
+local created = false
+
+if not love.filesystem.getInfo(dir) then
+    created = love.filesystem.createDirectory(dir)
+end
+
+if created then
+    love.filesystem.remove(dir)
+end
+</source>
+
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Functions]]
+{{#set:Description=Removes a file (or directory).}}
+{{#set:Since=000}}

@@ -1,0 +1,20 @@
+Creates an identical copy of the Source in the stopped state.
+
+Static Sources will use significantly less memory and take much less time to be created if [[Source:clone]] is used to create them instead of [[love.audio.newSource]], so this method should be preferred when making multiple Sources which play the same sound.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+source = Source:clone( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Source|source|The new identical copy of this Source.}}
+== Notes ==
+Cloned Sources inherit all the set-able state of the original Source, but they are initialized stopped.
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Creates an identical copy of the Source in the stopped state.}}
+{{#set:Since=091}}
+{{#set:PrettySince=0.9.1}}

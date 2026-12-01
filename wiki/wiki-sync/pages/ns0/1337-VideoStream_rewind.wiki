@@ -1,0 +1,20 @@
+Rewinds video stream. Synonym to <code>VideoStream:seek(0)</code>
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+VideoStream:rewind( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::VideoStream]]
+* [[VideoStream:seek]]
+* [[VideoStream:tell]]
+[[Category:Functions]]
+{{#set:Description=Rewinds video stream.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

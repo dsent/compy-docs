@@ -1,0 +1,106 @@
+The robot words are five short commands for driving a TPBot car from the board's prompt: <code>move</code>, <code>turn</code>, <code>go</code>, <code>light</code> and <code>distance</code>. The [[robot]] module keeps the car pointing one way by steering with the micro:bit's compass.
+
+== How it works ==
+
+Both run on the micro:bit that sits in the car. A robot word sets the wheels, and the car ends up wherever the floor and its motors take it. With <code>robot</code> you name a compass direction, and the module corrects the wheels 20 times a second to keep the car on it.
+
+=== The robot words ===
+
+The robot words exist on the board after the script <code>tpbot.lua</code> or <code>tpbot-radio.lua</code> from the <code>microbit</code> project is uploaded to it with <code>upload("tpbot.lua")</code>; see [[Introduction to micro:bit project tools]]. You type them at the board's prompt.
+
+* <code>move(left, right, seconds)</code> turns the two wheels at the given powers for some seconds, then stops them. Powers run from -100 to 100; a negative one turns its wheel backward.
+* <code>light(r, g, b)</code> sets the headlights to red, green and blue, each from 0 to 255.
+* <code>distance()</code> returns the distance to the nearest obstacle ahead in millimeters, or <code>nil</code> when nothing is within about 4 meters.
+* <code>go(steps)</code> drives straight by steps of 14.5 centimeters, backward for a negative number.
+* <code>turn(hours)</code> spins the car on the spot by hours on a clock face, 30 degrees each: <code>turn(3)</code> is a quarter turn to the right, <code>turn(-3)</code> to the left.
+
+<code>go</code> and <code>turn</code> need a TPBot Edu.
+
+=== Holding a heading ===
+
+Load the module with <code>require("robot")</code>. It works out a speed for each wheel and hands the two numbers to a function you write, which passes them to the car.
+
+Before a hold, the compass has to find north. <code>vertical</code> in [[microbit.accelerometer]] measures which way is up while the car stands still. <code>track</code> in [[microbit.compass]] then fits a circle to the compass readings while the car spins through a full turn, and calls <code>compass.found</code> when it has one.
+
+A hold uses three functions and two callbacks, which you assign and the module calls:
+
+* <code>robot.pid(kp, ki, kd)</code> sets the three gains of the steering controller. They start at 0, which steers nothing. <code>robot.pid(100, 30, 5)</code> suits a TPBot Classic, and another car needs gains of its own.
+* <code>robot.hold(fx, fy, fz, c, s, speed, ms)</code> turns the car to a heading, holds it, and returns as soon as the hold starts. <code>fx, fy, fz</code> is the car's forward direction as the micro:bit sees it: <code>0, 0, -1</code> in a TPBot. <code>c, s</code> are the cosine and sine of the heading, clockwise from magnetic north: <code>1, 0</code> is north, <code>0, 1</code> east, <code>-1, 0</code> south and <code>0, -1</code> west. <code>speed</code> is the mean wheel speed, from -100 to 100. <code>ms</code> is the time in milliseconds; 0 holds until you stop it.
+* <code>robot.stop()</code> ends a hold early.
+* The callback <code>robot.drive(left, right)</code> is that function. It receives the wheel speeds to apply, whole numbers from -100 to 100, and <code>0, 0</code> when the hold ends, pauses because the compass is off its circle, or is stopped with <code>robot.stop</code>.
+* The callback <code>robot.done(lost)</code> is called when a hold ends on its own, after the last <code>robot.drive(0, 0)</code>. <code>lost</code> is <code>false</code> when the time ran out and <code>true</code> when the compass circle was lost. <code>robot.stop</code> does not call it.
+
+== A first program ==
+
+With <code>tpbot.lua</code> on the board and the car switched on, type these lines at the board's prompt, one at a time.
+
+<syntaxhighlight lang="lua">
+light(0, 200, 0)
+move(50, 50, 1)
+move(50, -50, 0.5)
+print(distance())
+light(0, 0, 0)
+</syntaxhighlight>
+
+The car shows green headlights, drives forward for one second and spins on the spot for half a second. Then it prints the distance to the nearest obstacle and switches the headlights off.
+
+== Driving north ==
+
+This program makes a TPBot Classic find north and drive toward it for three seconds. Stand the car on a clear floor. Save the program in a file and run it on the board with <code>exec</code>, as [[Introduction to micro:bit programming]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local accel = require("microbit.accelerometer")
+local compass = require("microbit.compass")
+local tpbot = require("tpbot")
+local robot = require("robot")
+
+if not microbit.handler then
+  microbit.handler = {}
+  function eventreceived(source, value, timestamp)
+    local handle = microbit.handler[source]
+    if handle then handle(value, timestamp) end
+  end
+end
+
+local ready, finished = false, false
+function compass.found() ready = true end
+function robot.drive(left, right) tpbot.setMotorsSpeed(left, right) end
+function robot.done(lost) finished = true end
+
+local ux, uy, uz = accel.vertical()
+assert(ux, "keep the car still at the start")
+compass.track(ux, uy, uz, 0.05)
+tpbot.setMotorsSpeed(45, -45)
+while not ready do microbit.sleep(50) end
+tpbot.setMotorsSpeed(0, 0)
+
+robot.pid(100, 30, 5)
+robot.hold(0, 0, -1, 1, 0, 50, 3000)
+while not finished do microbit.sleep(50) end
+</syntaxhighlight>
+
+The callbacks arrive through the table <code>microbit.handler</code>. A file uploaded as the board's own script starts without it, so the <code>if</code> block at the top creates the table and passes events to it.
+
+The car spins until <code>compass.found</code> reports the circle, then stops. <code>robot.hold</code> takes over: north (<code>1, 0</code>) at speed 50 for 3000 milliseconds. Both waiting loops pause in [[microbit.sleep]], which is when the callbacks run.
+
+== Things to watch for ==
+
+* '''A robot word cannot be interrupted.''' No key stops a <code>move</code>, <code>go</code> or <code>turn</code> on its way. Lift the car off the floor and double-press its power button to switch it off.
+* '''A long call freezes the steering.''' Scrolling text on the display, for example, holds up the callbacks while the wheels keep their last speeds.
+* '''Iron and magnets disturb the compass.''' Near them the starting spin may never end. During a hold the wheels stop while the compass is off its circle, and after 3 seconds the hold ends with <code>robot.done(true)</code>.
+
+== Reference ==
+
+* [[robot]] — the module page, with every member
+* [[tpbot.set motors speed|tpbot.setMotorsSpeed]] — <code>tpbot.setMotorsSpeed(left, right)</code> sets the speed of the two wheels, each from -255 to 255
+* [[microbit.sleep]] — pause the program
+* [[Introduction to tpbot]] and [[Introduction to tpbot2]] — the two cars
+* [[Introduction to microbit.compass]] — the compass
+* [[Introduction to micro:bit programming]] — how programs reach the board
+
+== Sources ==
+
+'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/robot.md robot guide] describes the driving setup. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/robot.d.lua steering reference] describes how the board holds a compass heading. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-robot.d.lua robot commands reference] defines the words for driving a TPBot.
+
+[[Category:Introductions|robot]]

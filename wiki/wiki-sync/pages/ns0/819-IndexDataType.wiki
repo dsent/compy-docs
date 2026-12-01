@@ -1,0 +1,15 @@
+Vertex map datatype for [[Data]] variant of [[Mesh:setVertexMap]].
+
+== Constants ==
+;uint16: The vertex map is array of unsigned word (16-bit).
+;uint32: The vertex map is array of unsigned dword (32-bit).
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[Mesh:setVertexMap]]
+* [[parent::Mesh]]
+
+[[Category:Enums]]
+{{#set:Description=Vertex map datatype.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

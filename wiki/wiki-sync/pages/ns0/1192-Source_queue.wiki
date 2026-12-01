@@ -1,0 +1,53 @@
+Queues SoundData for playback in a [[love.audio.newQueueableSource|queueable Source]].
+
+This method requires the Source to be created via [[love.audio.newQueueableSource]].
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = Source:queue( soundData, length )
+</source>
+=== Arguments ===
+{{param|SoundData|soundData|The data to queue. The SoundData's sample rate, bit depth, and channel count must match the Source's.}}
+{{param|number|length ([[Data:getSize|sounddata:getSize()]])|Length in bytes to queue.}}
+=== Returns ===
+{{param|boolean|success|True if the data was successfully queued for playback, false if there were no [[Source:getFreeBufferCount|available buffers]] to use for queueing.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = Source:queue( soundData, offset, length )
+</source>
+=== Arguments ===
+{{param|SoundData|soundData|The data to queue. The SoundData's sample rate, bit depth, and channel count must match the Source's.}}
+{{param|number|offset|Starting position in bytes to queue.}}
+{{param|number|length|Length in bytes to queue starting from specified offset.}}
+=== Returns ===
+{{param|boolean|success|True if the data was successfully queued for playback, false if there were no [[Source:getFreeBufferCount|available buffers]] to use for queueing.}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = Source:queue( rawData, offset, length, sampleRate, bitDepth, channels )
+</source>
+=== Arguments ===
+{{param|light userdata|rawData|A pointer returns from Data:getPointer}}
+{{param|number|offset|Starting position in bytes to queue.}}
+{{param|number|length|Length in bytes to queue starting from specified offset.}}
+{{param|number|sampleRate|Sample rate.}}
+{{param|number|bitDepth|Bit depth.}}
+{{param|number|channels|Channel count.}}
+=== Returns ===
+{{param|boolean|success|True if the data was successfully queued for playback, false if there were no [[Source:getFreeBufferCount|available buffers]] to use for queueing.}}
+
+== Notes ==
+To convert sample unit to bytes, multiply the sample unit by <code>SoundData:getChannelCount() * SoundData:getBitDepth() / 8</code>.
+
+== See Also ==
+* [[parent::Source]]
+* [[love.audio.newQueueableSource]]
+* [[SourceType]]
+[[Category:Functions]]
+{{#set:Description=Queues SoundData for playback in a [[love.audio.newQueueableSource|queueable Source]].}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

@@ -1,0 +1,21 @@
+Gets the [[BlendMode|blending mode]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+mode, alphamode = love.graphics.getBlendMode( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|BlendMode|mode|The current blend mode.}}
+{{param|BlendAlphaMode|alphamode|The current blend alpha mode – it determines how the alpha of drawn objects affects blending.}}
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.setBlendMode]]
+* [[BlendMode]]
+[[Category:Functions]]
+{{#set:Description=Gets the blending mode.}}
+{{#set:Sub-Category=State}}
+{{#set:Since=020}}
+{{#set:PrettySince=0.2.0}}

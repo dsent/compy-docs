@@ -1,0 +1,53 @@
+Represents compressed image data designed to stay compressed in RAM.
+
+CompressedImageData encompasses standard compressed texture formats such as [http://renderingpipeline.com/2012/07/texture-compression/  DXT1, DXT5, and BC5 / 3Dc].
+
+You can't draw CompressedImageData directly to the screen. See [[Image]] for that.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::CompressedImageData]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::CompressedImageData||Data||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::CompressedImageData]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Supertypes ==
+* [[parent::Data]]
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.image]]
+* [[love.image.newCompressedData]]
+* [[love.image.isCompressed]]
+* [[Image]]
+[[Category:Types]]
+{{#set:Description=Compressed image data designed to stay compressed in RAM and on the GPU.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

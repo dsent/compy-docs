@@ -1,0 +1,16 @@
+Gets the number of channels in the Source. Only 1-channel (mono) Sources can use directional and positional effects.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+channels = Source:getChannelCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|channels|1 for mono, 2 for stereo.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of channels in the Source.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

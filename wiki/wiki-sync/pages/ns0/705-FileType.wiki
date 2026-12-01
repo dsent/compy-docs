@@ -1,0 +1,13 @@
+The type of a file.
+== Constants ==
+;file: Regular file.
+;directory: Directory.
+;symlink: Symbolic link.
+;other: Something completely different like a device.
+== See Also ==
+* [[parent::love.filesystem]]
+* [[love.filesystem.getInfo]]
+[[Category:Enums]]
+{{#set:Description=The type of a file.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

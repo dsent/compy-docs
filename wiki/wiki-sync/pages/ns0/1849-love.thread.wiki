@@ -1,0 +1,89 @@
+Allows you to work with threads.
+
+Threads are separate Lua environments, running in parallel to the main code. As their code runs separately, they can be used to compute complex operations without adversely affecting the frame rate of the main thread. However, as they are separate environments, they cannot access the variables and functions of the main thread, and communication between threads is limited.
+
+All LÖVE objects (userdata) are shared among threads so you'll only have to send their references across threads. You may run into concurrency issues if you manipulate an object or global love state on multiple threads at the same time.
+
+
+When a [[Thread]] is started, it only loads [[love.data]], [[love.filesystem]], and love.thread module. Every other module has to be loaded with [[require]].
+
+
+LÖVE provides a default implementation of the [[love.threaderror]] callback in order to see errors from threads. It can be overwritten and customized, and [[Thread:getError]] can also be used.
+
+
+{{notice|The [[love.graphics]], [[love.window]], [[love.keyboard]], [[love.mouse]], and [[love.touch]] modules have several restrictions and therefore can only be used in the main thread.}}
+{{notice|If LÖVE is programmatically [[love.event.quit|restarted]], all active threads must stop their work and the main thread must [[Thread:wait|wait]] for them to finish, otherwise LOVE may fail to start again.}}
+
+== On a Compy ==
+A Compy does not call <code>love.load</code>, so the example under Examples never starts its thread as written. Put the two statements of its <code>love.load</code>, <code>thread = love.thread.newThread( threadCode )</code> and <code>thread:start( 99, 1000 )</code>, at the top of the file, after the line <code>local timer = 0</code>, and leave <code>love.load</code> out. [[Introduction to LÖVE on Compy]] explains how a Compy runs a LÖVE program.
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.thread]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.thread]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+[[Category:Modules]]
+{{#set:Description=Allows you to work with threads.}}
+{{#set:Since=070}}
+== Examples ==
+A simple example showing the general usage of a thread and using channels for communication.
+<source lang="lua">
+-- This is the code that's going to run on the our thread. It should be moved
+-- to its own dedicated Lua file, but for simplicity's sake we'll create it
+-- here.
+local threadCode = [[
+-- Receive values sent via thread:start
+local min, max = ...
+
+for i = min, max do
+    -- The Channel is used to handle communication between our main thread and
+    -- this thread. On each iteration of the loop will push a message to it which
+    -- we can then pop / receive in the main thread.
+    love.thread.getChannel( 'info' ):push( i )
+end
+]]
+
+local thread -- Our thread object.
+local timer = 0  -- A timer used to animate our circle.
+
+thread = love.thread.newThread( threadCode )
+thread:start( 99, 1000 )
+
+function love.update( dt )
+    timer = timer + dt
+end
+
+function love.draw()
+    -- Get the info channel and pop the next message from it.
+    local info = love.thread.getChannel( 'info' ):pop()
+    if info then
+        love.graphics.print( info, 10, 10 )
+    end
+
+    -- We smoothly animate a circle to show that the thread isn't blocking our main thread.
+    love.graphics.circle( 'line', 100 + math.sin( timer ) * 20, 100 + math.cos( timer ) * 20, 20 )
+end
+</source>
+
+== See Also ==
+* [[parent::love]]
+* [[love.threaderror]]
+{{#set:PrettySince=0.7.0}}

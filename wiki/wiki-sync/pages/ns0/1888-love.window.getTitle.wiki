@@ -1,0 +1,19 @@
+ 
+
+Gets the window title.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+title = love.window.getTitle( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|title|The current window title.}}
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.setTitle]]
+[[Category:Functions]]
+{{#set:Description=Gets the window title.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

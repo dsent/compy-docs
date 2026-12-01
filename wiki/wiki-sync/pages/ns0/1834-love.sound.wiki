@@ -1,0 +1,36 @@
+This module is responsible for decoding sound files. 
+It can't play the sounds, see [[love.audio]] for that.
+
+== Introduction ==
+New to this module? Read [[Introduction to love.audio and love.sound]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.sound]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.sound]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+[[Category:Modules]]
+{{#set:Description=This module is responsible for decoding sound files.}} 
+{{#set:Since=000}}
+== See Also ==
+* [[parent::love]]
+* [[Audio Formats]]

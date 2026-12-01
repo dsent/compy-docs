@@ -1,0 +1,23 @@
+{{Compy API v1
+|surface=tpbot2
+|kind=module
+|name=tpbot2
+}}Support for the [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/microbit-tpbot-edu/ TPBot Edu] robot car. These functions ''do not'' work with [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/microbit-tpbot/ TPBot].
+
+== Introduction ==
+New to this module? Read [[Introduction to tpbot2]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::tpbot2]]
+|format=ul
+}}
+
+== See Also ==
+* [[tpbot]]
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

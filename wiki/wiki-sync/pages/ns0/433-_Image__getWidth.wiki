@@ -1,0 +1,16 @@
+Gets the width of the Image.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+width = Image:getWidth( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|width|The width of the Image, in pixels.}}
+== See Also ==
+* [[parent::Image]]
+* [[(Image):getHeight]]
+[[Category:Functions]]
+{{#set:Description=Gets the width of the Image.}}
+{{#set:Since=000}}

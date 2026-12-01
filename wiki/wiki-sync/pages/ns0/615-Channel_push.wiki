@@ -1,0 +1,21 @@
+Send a message to the thread Channel.
+
+See [[Variant]] for the list of supported types.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+id = Channel:push( value )
+</source>
+=== Arguments ===
+{{param|Variant|value|The contents of the message.}}
+=== Returns ===
+{{param|number|id|Identifier which can be supplied to [[Channel:hasRead]]}}
+== See Also ==
+* [[parent::Channel]]
+* [[Channel:pop]]
+* [[Channel:supply]]
+[[Category:Functions]]
+{{#set:Description=Send a message to a thread Channel.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}
+{{#set:Since=110}}

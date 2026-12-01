@@ -1,0 +1,18 @@
+Gets the system-dependent maximum values for love.graphics features.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+limits = love.graphics.getSystemLimits( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|table|limits|A table containing [[GraphicsLimit]] keys, and number values.}}
+== See Also ==
+* [[parent::love.graphics]]
+* [[GraphicsLimit]]
+[[Category:Functions]]
+{{#set:Description=Gets the system-dependent maximum values for love.graphics features.}}
+{{#set:Sub-Category=SystemInfo}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

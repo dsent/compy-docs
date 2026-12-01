@@ -1,0 +1,26 @@
+Set audio volume.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.audio.setVolume
+|arity=1
+|p1=volume
+|t1=number
+|o1=required
+|returns=boolean
+}}
+=== Arguments ===
+* `volume` — A number between 0 (silent) and 255 (loudest).
+=== Returns ===
+A boolean value. True on success.
+
+== See Also ==
+* [[Package::microbit.audio]]
+* [[microbit.audio.getVolume]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

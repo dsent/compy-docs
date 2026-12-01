@@ -1,0 +1,9 @@
+#REDIRECT[[tpbot.get_distance]]
+
+== See Also ==
+* [[Package::tpbot2]]
+* [[tpbot.get_distance]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

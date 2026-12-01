@@ -1,0 +1,18 @@
+Types of device display orientation.
+
+== Constants ==
+;unknown: Orientation cannot be determined.
+;landscape: Landscape orientation.
+;landscapeflipped: Landscape orientation (flipped).
+;portrait: Portrait orientation.
+;portraitflipped: Portrait orientation (flipped).
+
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.getDisplayOrientation]]
+* [[love.displayrotated]]
+
+[[Category:Enums]]
+{{#set:Description=Types of device display orientation.}}
+{{#set:Since=113}}
+{{#set:PrettySince=11.3}}

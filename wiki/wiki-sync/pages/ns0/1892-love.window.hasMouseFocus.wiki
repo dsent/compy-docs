@@ -1,0 +1,16 @@
+Checks if the game window has mouse focus.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+focus = love.window.hasMouseFocus( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|focus|True if the window has mouse focus or false if not.}}
+== See Also ==
+* [[parent::love.window]]
+[[Category:Functions]]
+{{#set:Description=Checks if the game window has mouse focus.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

@@ -1,0 +1,22 @@
+Get Byte Async.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.getByteAsync
+|arity=0
+|returns=number+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

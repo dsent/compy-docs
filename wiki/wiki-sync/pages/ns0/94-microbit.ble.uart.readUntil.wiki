@@ -1,0 +1,26 @@
+Read Until.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.ble.uart.readUntil
+|arity=1
+|p1=delimiters
+|t1=string
+|o1=required
+|s1=string
+|returns=string+nil
+}}
+=== Arguments ===
+* `delimiters` — A string.
+=== Returns ===
+A string, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.ble.uart]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

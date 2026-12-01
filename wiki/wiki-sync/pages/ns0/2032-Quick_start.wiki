@@ -1,0 +1,95 @@
+With Compy switched off, put your project SD card in its slot. Hold '''Power''' for a few seconds. When the dark gray bar says <code>console</code>, you can type a command in the field below it. Try this one and press '''Enter'''.
+
+<syntaxhighlight lang="lua">
+print(6 * 7)
+</syntaxhighlight>
+
+Compy prints <code>42</code>. You just ran a line of Lua, the language you’ll use to draw a picture of your own.
+
+== Run something from your card ==
+
+Type <code>ps()</code> and press '''Enter''' to see the names of the projects on your card. Look for <code>clock</code>. Type the next command and press '''Enter'''. The quotes tell Compy the name of the project.
+
+<syntaxhighlight lang="lua">
+run("clock")
+</syntaxhighlight>
+
+Watch the seconds change on the clock, then hold '''Ctrl''' and press '''Q'''. You’re back at the console. If your card has different projects, use a name from your list between the quotes. '''Ctrl+Q''' brings you back from a running program.
+
+== Draw a circle ==
+
+Give your picture a project of its own. Pick a name that wasn’t in your list, such as <code>moon</code>. This command creates the project and opens it. If you picked another name, use it between the quotes.
+
+<syntaxhighlight lang="lua">
+project("moon")
+</syntaxhighlight>
+
+Press '''Enter'''. When the console bar shows your project name, type this command and press '''Enter''' again.
+
+<syntaxhighlight lang="lua">
+edit()
+</syntaxhighlight>
+
+The bar turns blue and says <code>main.lua</code>. You’re in the editor. Your program is above the bar, and the field where you type is below it. The file opens at its end, just after the starter line that prints <code>Hello world!</code>. Leave that line in place.
+
+In the empty field, type the line below and press '''Enter'''. Look for it above the blue bar. Compy has accepted that piece of code, called a ''block'', and saved it on your card.
+
+<syntaxhighlight lang="lua">
+local radius = 24
+</syntaxhighlight>
+
+Now tell Compy what to draw. The three lines below belong to ''one block''. Type the first line and press '''Shift+Enter''' to keep writing in the field. Type the second line and press '''Shift+Enter''' again. Type <code>end</code> and press '''Enter''' to accept the whole block.
+
+<syntaxhighlight lang="lua">
+function love.draw()
+  love.graphics.circle("fill", 160, 120, radius)
+end
+</syntaxhighlight>
+
+With the field empty, press '''Ctrl+T''' to run your picture. Look for a solid circle near the top left. Its center is 160 pixels from the left edge and 120 from the top. The distance from its center to its edge is 24 pixels. Compy calls <code>love.draw</code> each time it draws the picture.
+
+== Make it bigger ==
+
+Press '''Ctrl+T''' while the circle is showing to return to the editor. Use '''↑''' or '''↓''' until the line <code>local radius = 24</code> is highlighted in white. Press '''F2'''. The line turns yellow and its text appears in the field. Change <code>24</code> to <code>48</code> there and press '''Enter'''. The saved line above the bar now has your new number.
+
+Press '''Ctrl+T''' to see your change. The circle is twice as wide and its center is in the same place. Press '''Ctrl+T''' again to go back to the file.
+
+If you make a typing slip, you can fix it in the field. '''Esc''' drops the draft. '''Ctrl+Z''' undoes a change, even after you’ve accepted it, while the file is still open. When the blue bar says <code>browsing</code>, '''Esc''' takes you from this file back to the console.
+
+== Try growing it with a key ==
+
+If you left the editor, type <code>edit()</code> at the console and press '''Enter'''. In the editor with the field empty, press '''End''' ('''Fn+→''') to go to the end of the file. Add this block below your drawing code. Use '''Shift+Enter''' between lines, then '''Enter''' after the final <code>end</code>.
+
+<syntaxhighlight lang="lua">
+function love.keypressed(key)
+  if key == "space" then
+    radius = radius + 5
+  end
+end
+</syntaxhighlight>
+
+Press '''Ctrl+T''' to run it. Tap the space bar a few times. Each press adds five pixels to the radius, and the next drawing shows the bigger circle. '''Ctrl+Q''' stops the program and returns you to the console. To run your open project again, type <code>run()</code> and press '''Enter'''. It starts at the size you saved in the file.
+
+== What would you like to make next? ==
+
+{| class="wikitable"
+! Try this !! Start here
+|-
+| Draw shapes in color || [[Introduction to love.graphics]]
+|-
+| Steer with keys or ask for a name || [[Introduction to love.keyboard]] and [[Introduction to compy.input]]
+|-
+| Give a game a jump sound || [[Introduction to compy.audio]]
+|-
+| Change text or sort a list of scores || [[Introduction to the string library]] and [[Introduction to the table library]]
+|-
+| Save a score for the next run || [[Introduction to love.filesystem]]
+|-
+| Light up a micro:bit || [[Introduction to micro:bit programming]]. You write the code on Compy and send it to the board. The board runs it and controls its own lights.
+|}
+
+== Sources ==
+
+'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/getting-started.md Getting started] covers the card and power button. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/basics.md The basics] and the [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/usage.md usage reference] describe entering and editing blocks. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/first-program.md A first program] explains when Compy calls <code>love.draw</code>. [[Introduction to love.graphics]] and [[Introduction to love.keyboard]] document the circle and key press.
+
+[[Category:Introductions|Quick start]]

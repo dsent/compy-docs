@@ -1,0 +1,20 @@
+Button event value indicating that a button was pressed down.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=microbit.DEVICE_BUTTON_EVT_DOWN
+|type=integer
+|value=?
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]
+
+[[Category:Microbit]]

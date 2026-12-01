@@ -1,0 +1,17 @@
+Gets the width and height of the ImageData in pixels.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+width, height = ImageData:getDimensions( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|width|The width of the [[ImageData]] in pixels.}}
+{{param|number|height|The height of the [[ImageData]] in pixels.}}
+== See Also ==
+* [[parent::ImageData]]
+[[Category:Functions]]
+{{#set:Description=Gets the width and height of the ImageData in pixels.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

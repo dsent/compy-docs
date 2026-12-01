@@ -1,0 +1,19 @@
+Rewinds the Video to the beginning.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Video:rewind( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::Video]]
+* [[Video:play]]
+* [[Video:seek]]
+* [[Video:tell]]
+[[Category:Functions]]
+{{#set:Description=Rewinds the Video to the beginning.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

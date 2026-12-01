@@ -1,0 +1,17 @@
+Sets the lifetime of the particles.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setParticleLifetime( min, max )
+</source>
+=== Arguments ===
+{{param|number|min|The minimum life of the particles (in seconds).}}
+{{param|number|max (min)|The maximum life of the particles (in seconds).}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Sets the lifetime of the particles.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

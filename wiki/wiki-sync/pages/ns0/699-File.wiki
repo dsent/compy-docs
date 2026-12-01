@@ -1,0 +1,43 @@
+Represents a file on the filesystem. A function that takes a file path can also take a File.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::File]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+These functions have parentheses in odd places. This is because the ''File:'' namespace is reserved in Mediawiki.
+{{#ask: [[Category:Functions]] [[parent::File||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::File]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Types]]
+{{#set:Description=Represents a file on the filesystem.}}
+{{#set:Since=000}}

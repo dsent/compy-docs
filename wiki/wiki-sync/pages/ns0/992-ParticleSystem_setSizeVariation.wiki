@@ -1,0 +1,15 @@
+Sets the amount of size variation (0 meaning no variation and 1 meaning full variation between start and end).
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setSizeVariation( variation )
+</source>
+=== Arguments ===
+{{param|number|variation|The amount of variation (0 meaning no variation and 1 meaning full variation between start and end).}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Sets the amount of size variation.}}
+{{#set:Since=000}}

@@ -1,0 +1,50 @@
+The <code>robot</code> module keeps a two-wheeled robot on a compass heading; this page also lists the robot words, five short commands for driving a TPBot from the board's prompt.
+
+New to this module? Read [[Introduction to robot]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>robot.pid(kp, ki, kd)</code> || Sets the proportional, integral and derivative gains of the steering controller, which all start at 0.
+|-
+| <code>robot.hold(fx, fy, fz, c, s, speed, ms)</code> || Turns the robot to the heading with cosine <code>c</code> and sine <code>s</code>, clockwise from magnetic north, and holds it at mean wheel speed <code>speed</code> (-100 to 100) for <code>ms</code> milliseconds (0 holds until stopped); <code>fx, fy, fz</code> is the robot's forward direction in the micro:bit's axes.
+|-
+| <code>robot.stop()</code> || Ends the hold and asks for one last <code>robot.drive(0, 0)</code>, without calling <code>robot.done</code>.
+|}
+
+== Callbacks ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>robot.drive(left, right)</code> || A function you assign, called with the left and right wheel speeds to apply (whole numbers from -100 to 100), and with <code>0, 0</code> when the hold ends, pauses off the compass circle or is stopped.
+|-
+| <code>robot.done(lost)</code> || A function you assign, called when a hold ends on its own, with <code>false</code> when the time ran out and <code>true</code> when the compass circle was lost.
+|}
+
+== Robot words ==
+The robot words are global functions on the board after the script <code>tpbot.lua</code> or <code>tpbot-radio.lua</code> from the <code>microbit</code> project is uploaded to it. You type them at the board's prompt.
+
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>move(left, right, seconds)</code> || Drives the left and right wheels at the given power (-255 to 255, with -100 to 100 recommended; negative is backward) for <code>seconds</code> seconds (0 to 3600), then stops both wheels.
+|-
+| <code>turn(hours)</code> || Spins a TPBot Edu on the spot by <code>hours</code> hours on a clock face (30 degrees each, clockwise for a positive number), taking the shorter way round, and waits until the turn is finished.
+|-
+| <code>go(steps)</code> || Drives a TPBot Edu straight by <code>steps</code> steps of 14.5 centimeters, backward for a negative number, and waits until the move is finished.
+|-
+| <code>light(r, g, b)</code> || Sets the headlights to red, green and blue, each from 0 to 255.
+|-
+| <code>distance()</code> || Returns the distance to the nearest obstacle ahead in millimeters, or <code>nil</code> when nothing answers within about 4 meters.
+|}
+
+== See also ==
+* [[tpbot]], [[tpbot2]], [[microbit.compass]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/robot.d.lua steering reference] describes how the board holds a compass heading. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-robot.d.lua robot commands reference] defines the words for driving a TPBot.
+
+[[Category:Modules]]
+[[Category:Microbit]]

@@ -1,0 +1,20 @@
+Gets the current playback position of video stream.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+seconds = VideoStream:tell( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|seconds|The seconds since the beginning of the video.}}
+
+== See Also ==
+* [[parent::VideoStream]]
+* [[VideoStream:seek]]
+* [[VideoStream:rewind]]
+[[Category:Functions]]
+{{#set:Description=Gets the current playback position of video stream.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

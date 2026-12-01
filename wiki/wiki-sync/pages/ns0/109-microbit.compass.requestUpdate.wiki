@@ -1,0 +1,22 @@
+Request Update.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.compass.requestUpdate
+|arity=0
+|returns=boolean
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.compass]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

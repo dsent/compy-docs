@@ -1,0 +1,16 @@
+Returns the number of channels in the stream.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+channels = Decoder:getChannelCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|channels|1 for mono, 2 for stereo.}}
+== See Also ==
+* [[parent::Decoder]]
+[[Category:Functions]]
+{{#set:Description=Returns the number of channels in the stream.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

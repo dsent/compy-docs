@@ -1,0 +1,17 @@
+Sets the velocity of the listener.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.audio.setVelocity( x, y, z )
+</source>
+=== Arguments ===
+{{param|number|x|The X velocity of the listener.}}
+{{param|number|y|The Y velocity of the listener.}}
+{{param|number|z|The Z velocity of the listener.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Sets the velocity of the listener.}}
+{{#set:Since=000}}

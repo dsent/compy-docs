@@ -1,0 +1,15 @@
+Gets the width of the ImageData in pixels.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+width = ImageData:getWidth( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|width|The width of the [[ImageData]] in pixels.}}
+== See Also ==
+* [[parent::ImageData]]
+[[Category:Functions]]
+{{#set:Description=Gets the width of the ImageData in pixels.}}
+{{#set:Since=000}}

@@ -1,0 +1,24 @@
+Gets whether a filepath is actually a symbolic link.
+
+If symbolic links are not enabled (via [[love.filesystem.setSymlinksEnabled]]), this function will always return false.
+
+Deprecated in LÖVE 11.0; replaced by [[love.filesystem.getInfo]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+symlink = love.filesystem.isSymlink( path )
+</source>
+=== Arguments ===
+{{param|string|path|The file or directory path to check.}}
+=== Returns ===
+{{param|boolean|symlink|True if the path is a symbolic link, false otherwise.}}
+== See Also ==
+* [[parent::love.filesystem]]
+* [[love.filesystem.setSymlinksEnabled]]
+* [[love.filesystem.areSymlinksEnabled]]
+[[Category:Functions]]
+{{#set:Description=Gets whether a filepath is actually a symbolic link.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

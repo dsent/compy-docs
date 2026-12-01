@@ -1,0 +1,14 @@
+Request a disconnection from [[enet.peer | peer]], but only after all queued outgoing packets are sent.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+peer:disconnect_later(data)
+</source>
+=== Arguments ===
+{{param|number|data|Optional integer value to be associated with the disconnect.}}
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::lua-enet]]
+* [[enet.peer]]

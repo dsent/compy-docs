@@ -1,0 +1,16 @@
+Gets line height of a font.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+height = Rasterizer:getLineHeight()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|height|Line height of a font.}}
+== See Also ==
+* [[parent::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Gets line height of a font.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

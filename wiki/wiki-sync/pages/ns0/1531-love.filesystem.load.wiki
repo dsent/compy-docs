@@ -1,0 +1,59 @@
+Loads a Lua file (but does not run it).
+
+This is equivalent to [https://www.lua.org/manual/5.1/manual.html#pdf-loadfile loadfile] except it operates on LÖVE filesystem paths.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+chunk, errormsg = love.filesystem.load( name )
+</source>
+=== Arguments ===
+{{param|string|name|The name (and path) of the file.}}
+=== Returns ===
+{{param|function|chunk|The loaded chunk.}}
+{{param|string|errormsg (nil)|The error message if file could not be opened.}}
+== Examples ==
+It is important to note that love.filesystem.load does '''not''' invoke the code, it just creates a function (a 'chunk') that will contain the contents of the file inside it. In order to execute the chunk, you have to put () behind it.
+
+Also, it is worth noting that loaded files can return values. For example, the following file:
+
+<source lang="lua">
+return 1+1, "foo"
+</source>
+
+Will return 2 and "foo", when called like this:
+
+<source lang="lua">
+local chunk = love.filesystem.load("someFolder/myFile.lua") -- load the chunk
+local result1, result2 = chunk() -- execute the chunk
+print("Results: "..tostring(result1)..", "..tostring(result2)) -- prints 'Results: 2, foo'
+</source>
+
+This raises an error if there's a syntax error in the loaded file. If you want your game to continue if the file isn't valid (for example if you expect it to be written by users), you can protect the loading and calling of the file with [https://www.lua.org/manual/5.1/manual.html#pdf-pcall '''pcall''']:
+
+<source lang="lua">
+-- success, valueOrErrormsg = runFile( name )
+local function runFile(name)
+	local ok, chunk, err = pcall(love.filesystem.load, name) -- load the chunk safely
+	if not ok    then  return false, "Failed loading code: "..chunk  end
+	if not chunk then  return false, "Failed reading file: "..err    end
+
+	local ok, value = pcall(chunk) -- execute the chunk safely
+	if not ok then  return false, "Failed calling chunk: "..tostring(value)  end
+
+	return true, value -- success!
+end
+
+print(runFile("goodFile.lua"))
+print(runFile("fileWithRuntimeError.lua"))
+print(runFile("fileWithSyntaxError.lua"))
+print(runFile("nonexistentFile.lua"))
+</source>
+
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Functions]]
+{{#set:Description=Loads a Lua file (but does not run it).}}
+{{#set:Since=000}}
+{{#set:Since=050}}
+{{#set:PrettySince=0.5.0}}

@@ -1,0 +1,16 @@
+Starts playing the Source.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+success = Source:play()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|success|Whether the Source was able to successfully start playing.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Plays a source.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

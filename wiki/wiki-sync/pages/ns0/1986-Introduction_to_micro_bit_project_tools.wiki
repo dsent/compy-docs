@@ -1,0 +1,85 @@
+The [[micro:bit tools]] are console commands for working with a BBC micro:bit V2 plugged into your Compy. They put the firmware on the board, run your Lua files on it, and make a file the board's own program.
+
+== How it works ==
+
+The <code>microbit</code> project holds the firmware file <code>MICROBIT.hex</code>, the tools, the [[hex]] library the tools use, and two ready-made board programs for robots. Open the project and type <code>require("tools")</code> at the console. The tools become console commands, and their list is printed. <code>help()</code> prints it again.
+
+The tools work on the files of the project that is open. Four of them are for everyday work:
+
+* <code>upload([filename])</code> puts a firmware file on the board. With no name it sends <code>MICROBIT.hex</code>, Compy's firmware with the Lua prompt, which a board needs once. With a Lua file, such as <code>upload("blink.lua")</code>, it checks the file, builds <code>blink.hex</code> with your file as the board's program, and sends that.
+* <code>exec(filename)</code> runs a file on the board as one piece. It shows what the program prints and says how the program ended.
+* <code>send(filename)</code> sends a file one line at a time, as if you had typed it at the board's prompt, and shows each line with the board's answer.
+* <code>resetSerial()</code> restarts the board, as its reset button does. It is the way back when the board no longer answers, and it stops a <code>send</code> or <code>exec</code> that is still going.
+
+[[Introduction to micro:bit programming]] explains how to write the files these commands send. The tools are built on [[compy.serial]] and [[compy.microbit]], which a program of your own can use too; see [[Introduction to compy.serial and compy.microbit]].
+
+== A first session ==
+
+Plug the board in. At the console, make a copy of the project for your own files, load the tools, and put the firmware on the board:
+
+<syntaxhighlight lang="lua">
+clone("microbit", "myboard")
+project("myboard")
+require("tools")
+upload()
+</syntaxhighlight>
+
+The copy has everything the tools need, and <code>microbit</code> stays as it came. <code>upload()</code> takes about ten seconds, and the Compy says whether the board took the file. Then the board restarts and scrolls its five-letter name.
+
+Write a board program with <code>edit("blink.lua")</code>:
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local display = require("microbit.display")
+
+for x = 0, 4 do
+  display.clear()
+  display.setPixelValue(x, 2, 255)
+  microbit.sleep(200)
+end
+</syntaxhighlight>
+
+<code>exec("blink.lua")</code> runs it: a dot crosses the middle row of the display, and <code>exec</code> reports that the program has ended. <code>upload("blink.lua")</code> makes it the board's own program, which runs every time the board gets power.
+
+== Firmware files ==
+
+<code>MICROBIT.hex</code> is an Intel HEX file: text that lists the bytes of a program together with the memory addresses they belong at. Compy's firmware keeps one Lua script inside the file, the program the board runs when it starts. In <code>MICROBIT.hex</code> that script is the prompt.
+
+Three commands work on these files:
+
+* <code>hexMap([filename])</code> prints what a firmware file holds: its memory regions, where the script sits and how much room it has, and the beginning of the script.
+* <code>extract([hexName[, luaName]])</code> writes the script out to a Lua file. With no names it reads <code>MICROBIT.hex</code> and writes <code>MICROBIT.lua</code>.
+* <code>embed(hexName[, luaName])</code> checks a Lua file and writes a new firmware file with that file as its script. <code>upload</code> with a Lua file does this and then sends the result.
+
+A program in the same project can load the [[hex]] library too. This one prints the firmware's version, the size of its script in bytes, and the room there is for a script:
+
+<syntaxhighlight lang="lua">
+local hex = require("hex")
+
+local blocks = hex.parse(readFile("MICROBIT.hex"))
+local addr, meta = hex.meta(blocks)
+print(hex.version(blocks), meta.size, hex.room(addr, meta))
+</syntaxhighlight>
+
+<code>hex.parse</code> turns the text of the file into a list of memory blocks, <code>hex.embed</code> puts a new script into them, and <code>hex.write</code> turns them back into text.
+
+== Things to watch for ==
+
+* '''Uploading a Lua file replaces the prompt.''' From then on <code>exec</code>, <code>send</code> and the terminal get no answer. <code>upload()</code> puts the prompt back.
+* '''<code>MICROBIT.hex</code> is never written to.''' <code>extract</code> and <code>embed</code> refuse to write a file of that name, and <code>upload("MICROBIT.lua")</code> refuses because the file it builds would have that name. Copy the script under another name first.
+* '''<code>upload</code> and <code>embed</code> check the Lua file before anything is sent.''' They refuse a file that is empty, has a mistake in how it is written, begins with a <code>#</code> line, or does not fit in the firmware.
+* '''One transfer at a time.''' <code>send</code>, <code>exec</code> and <code>upload</code> refuse to start while another one is running.
+
+== Reference ==
+
+* [[micro:bit tools]] — the eight console commands
+* [[hex]] — the library for reading and writing firmware files
+* [[Console commands]] — <code>project</code>, <code>clone</code>, <code>edit</code> and the other commands of the Compy console
+* [[Introduction to micro:bit programming]] — how to write a program for the board
+* [[Introduction to compy.serial and compy.microbit]] — sending to the board and flashing it from a Compy program
+
+== Sources ==
+
+'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/microbit.md Using the micro:bit] describes sending a program to the board. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-tools.d.lua project tools reference] and [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-hex.d.lua HEX file reference] define the commands that run a file or build firmware.
+
+[[Category:Introductions|microbit tools]]

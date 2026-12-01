@@ -1,0 +1,17 @@
+[[File:tixy.png|thumb|r = y - x]]
+
+A minimalist coding environment, inspired by [https://tixy.land/ tixy.land]. Control 16x16 points with a single Lua expression.
+
+Enter a valid Lua assignment in the form
+<syntaxhighlight lang="Lua">
+r = f(t, i, x, y)
+</syntaxhighlight>
+
+Where <code>t</code> is the time in seconds, <code>i</code> is the index from 0 to 255, <code>x</code> and <code>y</code> are horizontal and vertical coordinates increasing to the left and down, respectively, from 0 to 15. By definition, <code>i == 16 * y + x</code>.
+
+If <code>r</code> is zero, nothing is drawn at the corresponding point. If it is between 0 and 1, a ''white'' circular disc is drawn with a radius proportional to the value. If <code>r > 1</code>, a white circular disc of maximal radius is drawn. If the value is negative, a ''red'' circular disc is drawn, of the size corresponding to <code>-r</code>.
+
+== Controls ==
+Change the expression in the editor line and press '''Enter'''.
+
+[[Category:Projects]]

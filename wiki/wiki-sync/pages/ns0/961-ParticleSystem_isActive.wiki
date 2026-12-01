@@ -1,0 +1,17 @@
+Checks whether the particle system is actively emitting particles.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+active = ParticleSystem:isActive( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|active|True if system is active, false otherwise.}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:isPaused]]
+* [[ParticleSystem:isStopped]]
+[[Category:Functions]]
+{{#set:Description=Checks whether the particle system is actively emitting particles.}}
+{{#set:Since=000}}

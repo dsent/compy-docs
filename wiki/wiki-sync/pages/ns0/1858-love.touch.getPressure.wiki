@@ -1,0 +1,21 @@
+Gets the current pressure of the specified touch-press.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+pressure = love.touch.getPressure( id )
+</source>
+=== Arguments ===
+{{param|light userdata|id|The identifier of the touch-press. Use [[love.touch.getTouches]], [[love.touchpressed]], or [[love.touchmoved]] to obtain touch id values.}}
+=== Returns ===
+{{param|number|pressure|The pressure of the touch-press. Most touch screens aren't pressure sensitive, in which case the pressure will be 1.}}
+
+== See Also ==
+* [[parent::love.touch]]
+* [[love.touch.getTouches]]
+* [[love.touchpressed]]
+* [[love.touchmoved]]
+[[Category:Functions]]
+{{#set:Description=Gets the current pressure of the specified touch-press.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

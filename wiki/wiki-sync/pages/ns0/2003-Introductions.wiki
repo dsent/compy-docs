@@ -1,0 +1,75 @@
+An introduction explains what one part of the API is for and how to think about it, shows a first program, and links to the reference pages for the details. Pick the part you want to use.
+
+For a list of every module and library, see the [[Module index]].
+
+== Compy ==
+
+* [[Introduction to Compy projects]] — projects, the console, files, and running and stopping programs
+* [[Introduction to compy.input]] — asking questions and reading answers and keys
+* [[Introduction to compy.terminal]] — printing text at a place of your choice
+* [[Introduction to compy.screen]] — the text screen, the picture, and switching between them
+* [[Introduction to compy.graphics and compy.fonts]] — Compy's drawing helpers, colors and fonts
+* [[Introduction to compy.audio]] — the built-in sounds
+* [[Introduction to compy.serial and compy.microbit]] — talking to a micro:bit from a Compy program
+* [[Introduction to micro:bit project tools]] — sending programs to a micro:bit from the console
+* [[Compy helpers]] — extra functions for text, tables and numbers
+* [[Easy library]] — a first game in five words
+* [[shapes library]] — pictures on a grid
+
+== LÖVE ==
+
+* [[Introduction to LÖVE on Compy]] — how a program with <code>love.update</code> and <code>love.draw</code> runs on a Compy
+* [[love]] — the callbacks of desktop LÖVE
+* [[Introduction to love.graphics]] — shapes, colors, text and images
+* [[Introduction to love.audio and love.sound]] — playing sound effects and music
+* [[Introduction to love.image]] — pictures as grids of pixels
+* [[Introduction to love.font]] — fonts and measuring text
+* [[Introduction to love.video]] — playing a video
+* [[Introduction to love.window]] — the display a program draws on
+* [[Introduction to love.keyboard]] — keys
+* [[Introduction to love.mouse]] — the pointer, buttons and clicks
+* [[Introduction to love.touch]] — fingers on a touch screen
+* [[Introduction to love.timer]] — time, frames and steady movement
+* [[Introduction to love.event]] — the event queue
+* [[Introduction to love.system]] — facts about the device
+* [[Introduction to love.filesystem]] — reading and writing files
+* [[Introduction to love.data]] — bytes, packing and encoding
+* [[Introduction to love.math]] — random numbers, noise and geometry
+* [[love.thread]] — running work beside the main program
+
+== micro:bit ==
+
+* [[Introduction to micro:bit programming]] — where the code runs, buttons, events and time
+* [[microbit.display]] — the 25 LEDs
+* [[Introduction to microbit.accelerometer]] — tilt, movement and gestures
+* [[Introduction to microbit.compass]] — magnetic field and heading
+* [[Introduction to microbit.thermometer]] — temperature
+* [[Introduction to microbit.audio]] — the speaker
+* [[Introduction to microbit.io]] — the pins on the edge connector
+* [[Introduction to microbit.i2c]] — chips on the I²C bus
+* [[Introduction to microbit.serial]] — bytes over the cable
+* [[Introduction to microbit.radio]] — messages between boards
+* [[Introduction to microbit.ble.uart]] — a serial link over Bluetooth
+
+== Robots and accessories ==
+
+* [[Introduction to robot]] — the robot words and holding a heading
+* [[Introduction to tpbot]] — the TPBot Classic car
+* [[Introduction to tpbot2]] — the TPBot Edu car
+* [[Introduction to nezha2]] — smart motors on the Nezha Pro board
+* [[Introduction to planetx]] — PlanetX sensors and lights
+* [[Introduction to joystick]] — the Joystick:bit handle
+
+== Lua ==
+
+* [[Introduction to the string library]] — working with text
+* [[Introduction to the table library]] — lists and sorting
+* [[utf8]] — characters beyond the English alphabet
+* [[math]] — numbers
+* [[coroutine]] — functions that pause and continue
+* [[package]] — splitting a program into files with <code>require</code>
+* [[io]] — reading and writing files
+* [[os]] — dates and clocks
+* [[debug]] — looking inside a running program
+
+[[Category:Introductions| ]]

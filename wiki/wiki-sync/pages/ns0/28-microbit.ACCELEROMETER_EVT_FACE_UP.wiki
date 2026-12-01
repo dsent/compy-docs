@@ -1,0 +1,20 @@
+Accelerometer event value indicating that the micro:bit is face up.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=microbit.ACCELEROMETER_EVT_FACE_UP
+|type=integer
+|value=?
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]
+
+[[Category:Microbit]]

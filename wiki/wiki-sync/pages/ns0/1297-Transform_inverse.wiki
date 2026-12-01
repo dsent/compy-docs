@@ -1,0 +1,19 @@
+Creates a new Transform containing the inverse of this Transform.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+inverse = Transform:inverse( )
+</source>
+=== Arguments ===
+None.
+
+=== Returns ===
+{{param|Transform|inverse|A new Transform object representing the inverse of this Transform's matrix.}}
+
+== See Also ==
+* [[parent::Transform]]
+[[Category:Functions]]
+{{#set:Description=Creates a new Transform containing the inverse of this Transform.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

@@ -1,0 +1,7 @@
+These pages are about types and functions that are part of the [http://lua.org/ PUC-Rio Lua standard implementation].
+
+{{#ask: [[Category:Lua]]
+| headers=hide
+| limit=100
+| ?Description
+}}

@@ -1,0 +1,37 @@
+Data object containing arbitrary bytes in an contiguous memory.
+
+There are currently no LÖVE functions provided for manipulating the contents of a ByteData, but [[Data:getFFIPointer]] can be used with LuaJIT's FFI to access and write to the contents directly.
+Used primarily for creating [[ImageData]], [[Image]], also [[love.filesystem.mount]] etc.
+
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::ByteData]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::ByteData||Data||Object]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+* [[parent::Data]]
+== See Also ==
+* [[parent::love.data]]
+[[Category:Types]]
+{{#set:Description=Data object containing arbitrary bytes in an contiguous memory.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

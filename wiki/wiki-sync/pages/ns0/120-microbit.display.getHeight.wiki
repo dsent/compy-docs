@@ -1,0 +1,22 @@
+Returns the display height in pixels.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.getHeight
+|arity=0
+|returns=number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number.
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

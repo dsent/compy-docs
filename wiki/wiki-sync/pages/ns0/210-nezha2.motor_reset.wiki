@@ -1,0 +1,26 @@
+Motor reset.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=nezha2
+|kind=function
+|name=nezha2.motor_reset
+|arity=1
+|p1=motor
+|t1=number
+|o1=required
+|s1=number
+|returns=none
+}}
+=== Arguments ===
+* `motor` — A Lua number.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::nezha2]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

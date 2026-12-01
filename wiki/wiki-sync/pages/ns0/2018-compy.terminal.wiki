@@ -1,0 +1,25 @@
+The <code>compy.terminal</code> table moves the cursor on the console's grid of text and switches the echo of typed console lines on and off. Its shorthand is <code>tty</code>.
+
+New here? Read [[Introduction to compy.terminal]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.terminal.gotoXY(x, y)</code> || Moves the cursor of the text grid to column <code>x</code> and row <code>y</code>, both counted from 1; a position outside the grid goes to the nearest edge.
+|-
+| <code>compy.terminal.setEcho(on)</code> || Switches the echo of lines typed at the console on (<code>true</code>) or off (<code>false</code>), starting with the next line.
+|}
+
+== See also ==
+* [[Introduction to compy.terminal]]
+* [[Console commands]]
+* [[compy.screen]]
+* [[compy]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua Compy API reference] defines the cursor and echo controls described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

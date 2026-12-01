@@ -1,0 +1,17 @@
+Creates a new copy of the Data object.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+clone = Data:clone( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Data|clone|The new copy.}}
+== See Also ==
+* [[parent::Data]]
+
+[[Category:Functions]]
+{{#set:Description=Creates a new copy of the Data object.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

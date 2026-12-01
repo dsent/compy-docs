@@ -1,0 +1,22 @@
+Returns the compass calibration centre, scale and radius values.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.compass.getCalibration
+|arity=0
+|returns=number,number,number,number,number,number,number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Seven numbers.
+
+== See Also ==
+* [[Package::microbit.compass]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

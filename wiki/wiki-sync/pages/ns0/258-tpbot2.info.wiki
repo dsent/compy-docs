@@ -1,0 +1,35 @@
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.info
+|display=none
+|arity=?
+|returns=?
+|note=Listed as a TPBot function; the shared article gives a TPBot2 call form.
+}}Detects whether or not the robot is connected to the 
+micro:bit (and turned on). If so, also reports the type 
+of the robot.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot2
+|kind=function
+|name=tpbot2.info
+|arity=0
+|returns=boolean,string+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+* A boolean that is `true`, if the robot is connected and turned on, `false` otherwise.
+* A string indicating the type of the robot, if so, `nil` otherwise.
+
+== See Also ==
+* [[Package::tpbot2]]
+* [[Package::tpbot]]
+* [[tpbot.info]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

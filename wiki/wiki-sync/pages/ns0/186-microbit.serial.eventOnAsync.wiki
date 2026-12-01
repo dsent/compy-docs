@@ -1,0 +1,26 @@
+Event On Async.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.eventOnAsync
+|arity=1
+|p1=match
+|t1=string
+|o1=required
+|s1=string
+|returns=none
+}}
+=== Arguments ===
+* `match` — A string.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

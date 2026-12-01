@@ -1,0 +1,12 @@
+Text alignment.
+== Constants ==
+;center: Align text center.
+;left: Align text left.
+;right: Align text right.
+;justify: Align text both left and right.
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.printf]]
+[[Category:Enums]]
+{{#set:Description=Text alignment.}}
+{{#set:Since=000}}

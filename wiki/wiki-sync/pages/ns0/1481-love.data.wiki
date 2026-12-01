@@ -1,0 +1,44 @@
+Provides functionality for creating and transforming data.
+
+== Introduction ==
+New to this module? Read [[Introduction to love.data]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.data]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.data]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::love.data]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== See Also ==
+* [[parent::love]]
+[[Category:Modules]]
+{{#set:Description=Provides functionality for creating and transforming data.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

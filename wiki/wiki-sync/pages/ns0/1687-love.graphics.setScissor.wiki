@@ -1,0 +1,54 @@
+Sets or disables scissor.
+
+The scissor limits the drawing area to a specified rectangle. This affects all graphics calls, including [[love.graphics.clear]]. 
+
+The dimensions of the scissor are unaffected by graphical transformations (translate, scale, ...), and it operates on whole pixels rather than having sub-pixel precision.
+
+== Function ==
+Limits the drawing area to a specified rectangle. 
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setScissor( x, y, width, height )
+</source>
+=== Arguments ===
+{{param|number|x|The x-coordinate of the upper left corner of the clipping rectangle.}}
+{{param|number|y|The y-coordinate of the upper left corner of the clipping rectangle.}}
+{{param|number|width|The width of the clipping rectangle.}}
+{{param|number|height|The height of the clipping rectangle.}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Disables scissor.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.setScissor( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== Examples ==
+=== Only draw on the left side of the screen ===
+<source lang="lua">
+function love.draw()
+	local windowWidth, windowHeight = love.graphics.getDimensions()
+
+	love.graphics.setScissor(0,0, windowWidth/2,windowHeight)
+	love.graphics.clear(0, 0, .5)
+	love.graphics.circle("fill", windowWidth/2,windowHeight/2, 100)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getScissor]]
+* [[love.graphics.intersectScissor]]
+* [[love.graphics.stencil]]
+
+[[Category:Functions]]
+{{#set:Description=Sets or disables scissor.}}
+{{#set:Sub-Category=State}}
+{{#set:Since=040}}
+{{#set:PrettySince=0.4.0}}

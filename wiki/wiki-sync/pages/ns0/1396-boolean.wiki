@@ -1,0 +1,5 @@
+From the Lua 5.1 [http://www.lua.org/manual/5.1/manual.html#2.2 reference manual §2.2]:
+
+Boolean is the type of the values false and true. Both [[nil]] and false make a condition false; ''any'' other value makes it true.
+
+[[Category:Lua]]

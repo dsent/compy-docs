@@ -1,0 +1,38 @@
+Encodes the ImageData to a file format and optionally writes it to the [[love.filesystem|save directory]].
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+filedata = ImageData:encode( format, filename )
+</source>
+=== Arguments ===
+{{param|ImageEncodeFormat|format|The format to encode the image as.}}
+{{param|string|filename (nil)|The filename to write the file to. If nil, no file will be written but the FileData will still be returned.}}
+=== Returns ===
+{{param|FileData|filedata|The encoded image as a new FileData object.}}
+
+== Examples ==
+=== Draw a circle to a canvas and save it to a file ===
+<source lang="lua">
+canvas = love.graphics.newCanvas(800, 600)
+
+love.graphics.setCanvas(canvas)
+love.graphics.circle("fill", 200,200, 100)
+love.graphics.setCanvas() -- The canvas must not be active when we call canvas:newImageData().
+
+local imagedata = canvas:newImageData()
+imagedata:encode("tga", "test.tga")
+
+function love.draw()
+    love.graphics.draw(canvas) -- Draw canvas on screen.
+end
+</source>
+
+== User Notes ==
+* If you want the file to have an extension when saved add it in the file name. Example : <source lang="lua">image:encode("png","aPngImage.png")</source>
+
+== See Also ==
+* [[parent::ImageData]]
+[[Category:Functions]]
+{{#set:Description=Encodes the ImageData to a file format and optionally writes it to the [[love.filesystem|save directory]].}}
+{{#set:Since=000}}

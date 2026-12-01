@@ -1,0 +1,72 @@
+{{Compy API v1
+|surface=tpbot2
+|kind=function
+|name=tpbot2.echo
+|display=none
+|arity=?
+|returns=?
+|note=Listed as a TPBot2 function; the shared article gives TPBot call forms.
+}}Times the echo of the TPBot ultrasonic sensor, once or as a robust mean of several echoes. With several, it returns after a predictable time however many echoes came.
+ 
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.echo
+|case=case1
+|arity=0
+|returns=number+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number. The time of one echo in microseconds, or nil if none came.
+ 
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.echo
+|case=case2
+|arity=1
+|p1=n
+|t1=number
+|o1=required
+|returns=number+nil
+}}
+=== Arguments ===
+* `n` — A number. How many echoes to time, one every 60 ms.
+=== Returns ===
+A number. The mean, in microseconds, of the echoes within 25 microseconds (one period of the sensor's sound) of their median, or nil if none came.
+ 
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.echo
+|case=case3
+|arity=2
+|p1=n
+|t1=number
+|o1=required
+|p2=interval
+|t2=number
+|o2=required
+|returns=number+nil
+}}
+=== Arguments ===
+* `n` — A number. How many echoes to time.
+* `interval` — A number. The time between them in milliseconds.
+=== Returns ===
+A number. The mean, in microseconds, of the echoes within 25 microseconds of their median, or nil if none came.
+ 
+== See Also ==
+* [[Package::tpbot]]
+* [[Package::tpbot2]]
+* [[tpbot2.echo]]
+* [[tpbot.get_distance]]
+ 
+[[Category:Functions]]
+ 
+[[Category:Microbit]]

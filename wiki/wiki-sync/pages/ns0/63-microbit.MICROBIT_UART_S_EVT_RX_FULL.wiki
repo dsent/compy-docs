@@ -1,0 +1,20 @@
+BLE UART event value indicating that the receive buffer is full. This constant is available when BLE support is enabled.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=microbit.MICROBIT_UART_S_EVT_RX_FULL
+|type=integer
+|value=?
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]
+
+[[Category:Microbit]]

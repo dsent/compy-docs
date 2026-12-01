@@ -1,0 +1,49 @@
+{{Compy API v1
+|surface=tpbot2
+|kind=function
+|name=tpbot2.watchLine
+|display=none
+|arity=1
+|p1=?
+|t1=boolean
+|o1=required
+|returns=?
+|note=The tpbot.onLineChange article shows tpbot2.watchLine(true); the argument name and returns are unspecified.
+}}Turns on or off the calls of tpbot.onLineChange on each change of the line sensors.
+ 
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=tpbot
+|kind=function
+|name=tpbot.watchLine
+|arity=1
+|p1=on
+|t1=boolean
+|o1=required
+|returns=none
+}}
+=== Arguments ===
+* `on` — A boolean. True to start watching, false to stop.
+=== Returns ===
+Nothing.
+ 
+== Example ==
+<syntaxhighlight lang="lua">
+require("tpbot")
+function tpbot.onLineChange(state, time)
+  print(state, time)
+end
+tpbot.watchLine(true)
+</syntaxhighlight>
+ 
+== See Also ==
+* [[Package::tpbot]]
+* [[Package::tpbot2]]
+* [[tpbot2.watchLine]]
+* [[tpbot.getLine]]
+* [[tpbot.onLineChange]]
+ 
+[[Category:Functions]]
+ 
+[[Category:Microbit]]

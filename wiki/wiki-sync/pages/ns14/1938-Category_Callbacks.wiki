@@ -1,0 +1,10 @@
+== All Callbacks ==
+{{#ask: [[Category:Callbacks]] [[parent::love]]
+| headers=hide
+| ?Description
+}}
+
+== Other Languages ==
+{{i18n|:Category:Callbacks}}
+
+[[Category:Documentation]]

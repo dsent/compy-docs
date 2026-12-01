@@ -1,0 +1,32 @@
+Callback function triggered when a keyboard key is released.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.keyreleased( key, scancode )
+</source>
+=== Arguments ===
+{{param|KeyConstant|key|Character of the released key.}}
+{{param|Scancode|scancode|The scancode representing the released key.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+[[Scancode]]s are keyboard layout-independent, so the scancode "w" will be used if the key in the same place as the "w" key on an [https://en.wikipedia.org/wiki/British_and_American_keyboards#/media/File:KB_United_States-NoAltGr.svg American keyboard] is released, no matter what the key is labelled or what the user's operating system settings are.
+
+== Examples ==
+Exit the game when the player releases the Escape key, using [[love.event.quit]]. 
+<source lang="lua">
+function love.keyreleased(key)
+   if key == "escape" then
+      love.event.quit()
+   end
+end
+</source>
+== See Also ==
+* [[parent::love]]
+* [[love.keypressed]] 
+* [[love.keyboard.isDown]]
+[[Category:Callbacks]]
+{{#set:Description=Callback function triggered when a keyboard key is released.}}
+{{#set:Subcategory=Keyboard}}
+{{#set:Since=000}}

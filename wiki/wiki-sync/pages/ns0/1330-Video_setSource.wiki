@@ -1,0 +1,18 @@
+Sets the audio [[Source]] used for playing back the video's audio. The audio Source also controls playback speed and synchronization.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Video:setSource( source )
+</source>
+=== Arguments ===
+{{param|Source|source (nil)|The audio Source used for audio playback, or nil to disable audio synchronization.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::Video]]
+* [[Video:getSource]]
+* [[Source]]
+[[Category:Functions]]
+{{#set:Description=Sets the audio [[Source]] used for playing back the video's audio. }}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

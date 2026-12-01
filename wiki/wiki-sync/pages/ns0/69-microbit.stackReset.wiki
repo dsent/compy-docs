@@ -1,0 +1,22 @@
+Resets the stack-usage probe by repainting the stack.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.stackReset
+|arity=0
+|returns=none
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,26 @@
+Sets the current visibility of the cursor.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.mouse.setVisible( visible )
+</source>
+=== Arguments ===
+{{param|boolean|visible|True to set the cursor to visible, false to hide the cursor.}}
+=== Returns ===
+Nothing.
+== Examples ==
+Toggle mouse visibility by pressing tab.
+<source lang="lua">
+function love.keypressed(key)
+   if key == "tab" then
+      local state = not love.mouse.isVisible()   -- the opposite of whatever it currently is
+      love.mouse.setVisible(state)
+   end
+end
+</source>
+== See Also ==
+* [[parent::love.mouse]]
+* [[love.mouse.isVisible]]
+[[Category:Functions]]
+{{#set:Description=Sets the current visibility of the cursor.}}
+{{#set:Since=000}}

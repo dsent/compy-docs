@@ -1,0 +1,22 @@
+{{Compy API v1
+|surface=joystick
+|kind=module
+|name=joystick
+}}Support for the [https://wiki.elecfreaks.com/en/microbit/expansion-board/joystick-bit-v2/ Joystick:bit] game controller
+
+== Introduction ==
+New to this module? Read [[Introduction to joystick]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::joystick]]
+|format=ul
+}}
+
+== See Also ==
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

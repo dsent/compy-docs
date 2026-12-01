@@ -1,0 +1,113 @@
+Every program on a Compy lives in a '''project''': a folder of files with a <code>main.lua</code> that runs first. You make, open and run projects by typing [[Console commands|console commands]], and a program can call the same commands.
+
+== How it works ==
+
+The console is the screen a Compy starts on, and every line you type there is Lua. That is why names go in quotes: <code>project("clock")</code> passes the text <code>clock</code>, and <code>project(clock)</code> looks for a variable called <code>clock</code>.
+
+One project is open at a time, and the commands act on it. A Compy starts with the project <code>scratchpad</code> open.
+
+=== Projects ===
+
+* <code>ps()</code> prints the name of every project, and <code>projects()</code> returns the names as a table.
+* <code>project("drawings")</code> opens the project <code>drawings</code>, or creates it with a starter <code>main.lua</code> when no project has that name. With no name, <code>project()</code> prints and returns the name of the open project. <code>prj</code> is a shorter name for <code>project</code>.
+* <code>clone("clock", "myclock")</code> copies a project under a new name.
+
+=== Files ===
+
+* <code>fs()</code> prints the names of the files in the open project, and <code>files()</code> returns them as a table.
+* <code>edit()</code> opens <code>main.lua</code> in the editor, and <code>edit("helpers.lua")</code> opens another file or starts a new one.
+* <code>readFile(name)</code> returns a file's text as one string, and <code>readLines(name)</code> returns a table of lines. Both return <code>nil</code> when the file cannot be read. <code>writeFile(name, content)</code> writes a string or a table of lines, replacing what was there.
+
+=== Running and stopping ===
+
+<code>run()</code> runs the open project, and <code>run("clock")</code> opens and runs another one. Every run starts clean, with no variables from the run before and a blank picture.
+
+* '''Ctrl+Q''' or <code>stop()</code> stops the program and returns to the console. The project stays open.
+* '''Ctrl+Pause''' or <code>pause()</code> returns to the console with the program's variables kept, and <code>continue()</code> carries on.
+* <code>reset()</code> stops the program and clears its variables, the picture and the console text. Files are kept.
+* <code>quit()</code> asks Compy to quit. A running program that updates or draws, shows an input field, or set a mouse or touch handler as it started is stopped, and the console returns. A paused program, and one that only waits with key hooks, shortcuts or serial handlers, closes the Compy app, as does <code>quit()</code> typed at an idle console. Use <code>stop()</code> when you want the console back.
+
+=== The life of a program ===
+
+A run executes <code>main.lua</code> from top to bottom, once. Setup code goes at the top level of the file, because a Compy never calls <code>love.load</code>.
+
+A program that defined [[love.update]] or [[love.draw]], handles keys or the mouse, or is showing an input field then keeps running, and Compy calls its functions as frames and events come. A program with nothing left to do ends after its last line.
+
+When a program ends or is stopped, Compy calls [[love.quit]] if the program defined it, while its variables still exist. It is the place to save something with <code>writeFile</code>. The stop goes ahead whatever <code>love.quit</code> returns, and <code>love.quit</code> is skipped when the top-level code fails with an error.
+
+=== Commands that end the line ===
+
+<code>project(name)</code>, <code>run()</code>, <code>stop()</code> and <code>reset()</code> end the console line or callback that called them. In <code>project("drawings"); fs()</code>, Compy opens <code>drawings</code> and never reaches <code>fs()</code>. Type the next command at the next prompt.
+
+=== More than one file ===
+
+<code>[[require]]("greet")</code> runs <code>greet.lua</code> from the open project, once in each run, and returns what the file returns. <code>dofile("greet.lua")</code> runs the file every time it is called.
+
+== A first session ==
+
+Make a project. The command goes on a line of its own, because it ends the line:
+
+<syntaxhighlight lang="lua">
+project("greeter")
+</syntaxhighlight>
+
+Open a new file in the editor:
+
+<syntaxhighlight lang="lua">
+edit("greet.lua")
+</syntaxhighlight>
+
+Type this module one block at a time, pressing '''Enter''' after each block. Compy saves every block as it is added.
+
+<syntaxhighlight lang="lua">
+local M = {}
+
+function M.line(count)
+  return "Hello from run " .. count
+end
+
+return M
+</syntaxhighlight>
+
+Press '''Esc''' with the field empty to return to the console, and open <code>main.lua</code> with <code>edit()</code>. It already holds one line, <code>print('Hello world!')</code>. Add these blocks below it:
+
+<syntaxhighlight lang="lua">
+local greet = require("greet")
+local count = (tonumber(readFile("runs.txt", true)) or 0) + 1
+
+print(greet.line(count))
+
+function love.quit()
+  writeFile("runs.txt", tostring(count))
+end
+</syntaxhighlight>
+
+Leave the editor with '''Esc''' and run the project:
+
+<syntaxhighlight lang="lua">
+run()
+</syntaxhighlight>
+
+The program prints the starter line and then <code>Hello from run 1</code>. <code>readFile</code> found no <code>runs.txt</code> and returned <code>nil</code>; its second argument, <code>true</code>, keeps it from printing a message about that. After the last line the program had nothing left to do, so it ended and Compy called <code>love.quit</code>, where <code>writeFile</code> saved the count and reported <code>runs.txt written</code>. Run it again and the count is 2.
+
+== Things to watch for ==
+
+* '''Quote names.''' <code>run("clock")</code> names the project <code>clock</code>. Without the quotes, <code>clock</code> is a variable, and Lua looks up what it holds.
+* '''<code>project</code> makes what it cannot find.''' A misspelled name in <code>project("clok")</code> creates a new project called <code>clok</code>. <code>run("clok")</code> refuses a name no project has.
+* '''The rest of the line is skipped.''' Nothing runs after <code>project(name)</code>, <code>run()</code>, <code>stop()</code> or <code>reset()</code> on the same console line or in the same callback.
+* '''Names have limits.''' A project or file name can be up to 60 characters long and cannot contain <code>/</code> or <code>..</code>.
+
+== Reference ==
+
+* [[Console commands]] — every command, with its arguments and return values
+* [[require]] — load another Lua file
+* [[love.quit]] — called when a program ends or is stopped
+* [[Introduction to LÖVE on Compy]] — how a program draws and reacts
+* [[Introduction to compy.screen]] — console text, the picture, and '''F12'''
+* [[Introduction to compy.input]] — asking questions and handling keys
+
+== Sources ==
+
+'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/first-program.md A first program] describes editing and running a project. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/console.d.lua console command reference] defines the project and file commands.
+
+[[Category:Introductions|compy projects]]

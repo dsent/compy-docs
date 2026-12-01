@@ -1,0 +1,9 @@
+#REDIRECT[[tpbot.getLine]]
+
+== See Also ==
+* [[Package::tpbot2]]
+* [[tpbot.echo]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

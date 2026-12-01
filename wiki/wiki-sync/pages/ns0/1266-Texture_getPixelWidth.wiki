@@ -1,0 +1,21 @@
+Gets the width in pixels of the Texture.
+
+[[Texture:getWidth]] gets the width of the texture in units scaled by the texture's [[Texture:getDPIScale|DPI scale factor]], rather than pixels. Use getWidth for calculations related to drawing the texture (calculating an origin offset, for example), and getPixelWidth only when dealing specifically with pixels, for example when using [[Canvas:newImageData]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+pixelwidth = Texture:getPixelWidth( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|pixelwidth|The width of the Texture, in pixels.}}
+== See Also ==
+* [[parent::Texture]]
+* [[Texture:getDPIScale]]
+* [[Texture:getPixelHeight]]
+* [[Texture:getPixelDimensions]]
+[[Category:Functions]]
+{{#set:Description=Gets the width in pixels of the Texture.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

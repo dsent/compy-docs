@@ -1,0 +1,62 @@
+Gets performance-related rendering statistics. 
+
+
+{{notice|The per-frame metrics (drawcalls, canvasswitches, shaderswitches) are reset by [[love.graphics.present]], which in the default <code>love.run</code> loop is called right after the execution of [[love.draw]]. Therefore this function should probably be called at the end of [[love.draw]].}}
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+stats = love.graphics.getStats( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|table|stats|A table with the following fields:}}
+{{subparam|number|drawcalls|The number of draw calls made so far during the current frame.}}
+{{subparam|number|canvasswitches|The number of times the active [[Canvas]] has been switched so far during the current frame.}}
+{{subparam|number|texturememory|The estimated total size in bytes of video memory used by all loaded [[Image]]s, [[Canvas]]es, and [[Font]]s.}}
+{{subparam|number|images|The number of [[Image]] objects currently loaded.}}
+{{subparam|number|canvases|The number of [[Canvas]] objects currently loaded.}}
+{{subparam|number|fonts|The number of [[Font]] objects currently loaded.}}
+{{subparam|number|shaderswitches|The number of times the active [[Shader]] has been changed so far during the current frame.}}{{subparam|number|drawcallsbatched|The number of draw calls that were saved by LÖVE's automatic batching, since the start of the frame.}}
+
+== Function ==
+This variant accepts an existing table to fill in, instead of creating a new one.
+=== Synopsis ===
+<source lang="lua">
+stats = love.graphics.getStats( stats )
+</source>
+=== Arguments ===
+{{param|table|stats|A table which will be filled in with the stat fields below.}}
+=== Returns ===
+{{param|table|stats|The table that was passed in above, now containing the following fields:}}
+{{subparam|number|drawcalls|The number of draw calls made so far during the current frame.}}
+{{subparam|number|canvasswitches|The number of times the active [[Canvas]] has been switched so far during the current frame.}}
+{{subparam|number|texturememory|The estimated total size in bytes of video memory used by all loaded [[Image]]s, [[Canvas]]es, and [[Font]]s.}}
+{{subparam|number|images|The number of [[Image]] objects currently loaded.}}
+{{subparam|number|canvases|The number of [[Canvas]] objects currently loaded.}}
+{{subparam|number|fonts|The number of [[Font]] objects currently loaded.}}
+{{subparam|number|shaderswitches|The number of times the active [[Shader]] has been changed so far during the current frame.}}
+{{subparam|number|drawcallsbatched|The number of draw calls that were saved by LÖVE's automatic batching, since the start of the frame.}}
+
+== Examples ==
+=== display the estimated amount of video memory used for textures ===
+<source lang="lua">
+love.graphics.setNewFont(24)
+
+function love.draw()
+    -- some drawing code here --
+
+    local stats = love.graphics.getStats()
+
+    local str = string.format("Estimated amount of texture memory used: %.2f MB", stats.texturememory / 1024 / 1024)
+    love.graphics.print(str, 10, 10)
+end
+</source>
+== See Also ==
+* [[parent::love.graphics]]
+[[Category:Functions]]
+{{#set:Sub-Category=SystemInfo}}
+{{#set:Description=Gets performance-related rendering statistics.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

@@ -1,0 +1,15 @@
+Types of filters for Sources.
+
+== Constants ==
+;lowpass: Low-pass filter. High frequency sounds are attenuated.
+;highpass: High-pass filter. Low frequency sounds are attenuated.
+;bandpass: Band-pass filter. Both high and low frequency sounds are attenuated based on the given parameters.
+
+== See Also ==
+* [[parent::Source]]
+* [[Source:setFilter]]
+* [[Source:getFilter]]
+[[Category:Enums]]
+{{#set:Description=Types of filters for Sources.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

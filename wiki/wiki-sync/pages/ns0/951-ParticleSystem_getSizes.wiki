@@ -1,0 +1,19 @@
+Gets the series of sizes by which the sprite is scaled. 1.0 is normal size. The particle system will interpolate between each size evenly over the particle's lifetime.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+size1, size1, ..., size8 = ParticleSystem:getSizes( )
+</source>
+=== Arguments ===
+Nothing.
+=== Returns ===
+{{param|number|size1|The first size.}}
+{{param|number|size2|The second size.}}
+{{param|number|size8|The eighth size.}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:setSizes]]
+[[Category:Functions]]
+{{#set:Description=Gets the sizes of the particle over its lifetime.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

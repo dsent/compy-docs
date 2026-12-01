@@ -1,0 +1,41 @@
+Pauses specific or all currently played [[Source|Sources]].
+
+== Function ==
+Pauses all currently active [[Source]]s and returns them.
+=== Synopsis ===
+<source lang="lua">
+sources = love.audio.pause( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|table|Sources|A table containing a list of Sources that were paused by this call.}}
+
+== Function ==
+Pauses the given [[Source]]s.
+=== Synopsis ===
+<source lang="lua">
+love.audio.pause( source, ... )
+</source>
+=== Arguments ===
+{{param|Source|source|The first Source to pause.}}
+{{param|Source|...|Additional Sources to pause.}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Pauses the given [[Source]]s.
+=== Synopsis ===
+<source lang="lua">
+love.audio.pause( sources )
+</source>
+=== Arguments ===
+{{param|table|sources|A table containing a list of Sources to pause.}}
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Pauses specific or all currently played [[Source|Sources]].}}
+{{#set:Since=000}}

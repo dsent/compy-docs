@@ -1,0 +1,18 @@
+Gets the type of the Source.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+sourcetype = Source:getType( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|SourceType|sourcetype|The type of the source.}}
+== See Also ==
+* [[parent::Source]]
+* [[love.audio.newSource]]
+* [[SourceType]]
+[[Category:Functions]]
+{{#set:Description=Gets the type of the Source.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

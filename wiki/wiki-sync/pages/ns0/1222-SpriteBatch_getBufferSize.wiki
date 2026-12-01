@@ -1,0 +1,18 @@
+Gets the maximum number of sprites the SpriteBatch can hold.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+size = SpriteBatch:getBufferSize( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|size|The maximum number of sprites the batch can hold.}}
+== See Also ==
+* [[parent::SpriteBatch]]
+* [[SpriteBatch:getCount]]
+[[Category:Functions]]
+{{#set:Description=Gets the maximum number of sprites the SpriteBatch can hold.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

@@ -1,0 +1,18 @@
+Gets whether key repeat is enabled.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+enabled = love.keyboard.hasKeyRepeat( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|enabled|Whether key repeat is enabled.}}
+== See Also ==
+* [[parent::love.keyboard]]
+* [[love.keyboard.setKeyRepeat]]
+* [[love.keypressed]]
+[[Category:Functions]]
+{{#set:Description=Gets whether key repeat is enabled.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

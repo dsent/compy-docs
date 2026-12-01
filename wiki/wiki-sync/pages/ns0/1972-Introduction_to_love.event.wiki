@@ -1,0 +1,62 @@
+The [[love.event]] module holds the queue of events: the key presses, mouse clicks and other things that have happened since the last frame. Most programs use one function from it, [[love.event.quit]], which ends the program from inside.
+
+== How it works ==
+
+Whatever happens while a program runs is first put in a queue as an ''event'' with a name, such as <code>keypressed</code> or <code>mousepressed</code>. Before each frame the events are taken out one by one, and the callback that matches each one is called: a <code>keypressed</code> event becomes a call to [[love.keypressed]]. The page [[love]] explains callbacks, and [[Event]] lists the event names.
+
+So a program rarely touches the queue. It defines callbacks, and they are called.
+
+[[love.event.quit]] puts a <code>quit</code> event in the queue; the console command <code>quit()</code> calls it too. On a desktop computer that closes the LÖVE window. On a Compy, [[love.quit]] is called first for a live program that defines it, while the program's variables still exist. What follows depends on the program. A running program that updates or draws, shows an input field, or set a mouse or touch handler as it started is stopped, and you are back at the console. A paused program, and one that only waits with key hooks, shortcuts or serial handlers, closes the Compy app instead, and so does the call when no program is running. To stop a program and always return to the console, call <code>stop()</code> or press '''Ctrl+Q'''.
+
+[[love.event.push]] puts an event in the queue by its name, followed by the event's arguments. <code>love.event.push("quit")</code> does the same as <code>love.event.quit()</code>.
+
+== A first program ==
+
+This program counts how often you press Space. '''Esc''' ends it, and the final count appears in the console.
+
+<syntaxhighlight lang="lua">
+local count = 0
+
+function love.keypressed(key, scancode, isrepeat)
+  if key == "escape" then
+    love.event.quit()
+  elseif key == "space" and not isrepeat then
+    count = count + 1
+  end
+end
+
+function love.quit()
+  print("Final count: " .. count)
+end
+
+function love.draw()
+  love.graphics.print("Space pressed: " .. count, 20, 20)
+  love.graphics.print("Esc ends the program", 20, 45)
+end
+</syntaxhighlight>
+
+[[love.keypressed]] receives the name of each key. For <code>"escape"</code> it calls [[love.event.quit]], and the program stops when the <code>quit</code> event is taken out of the queue, before the next frame. [[love.quit]] runs first. There <code>count</code> still holds its value, and <code>print</code> writes the line to the console.
+
+== Things to watch for ==
+
+* '''The program stops a moment later.''' [[love.event.quit]] only adds the event, so the rest of the callback that called it still runs. <code>stop()</code>, described in [[Console commands]], ends the callback at once.
+* '''[[love.quit]] cannot cancel the stop.''' On a desktop computer, a <code>love.quit</code> that returns <code>true</code> keeps the program running. A Compy ignores what it returns.
+* '''Push only the events LÖVE knows.''' A Compy does not call a handler that a program adds to <code>love.handlers</code>, so push only the names on the [[Event]] page.
+* '''Leave reading the queue to Compy.''' [[love.event.poll]], [[love.event.wait]] and [[love.event.clear]] take events out of the queue. A program that calls them takes away key presses and the <code>quit</code> event before they are delivered.
+
+== Reference ==
+
+* [[love.event]] — the module page
+* [[love.event.quit]] — end the program
+* [[love.event.push]] — put an event in the queue
+* [[Event]] — the event names
+* [[love.quit]] — the callback that runs before a program ends
+* [[Introduction to LÖVE on Compy]] — how a program starts, runs and stops on a Compy
+* [[Console commands]] — <code>stop()</code> and the other commands
+* [[Introduction to love.keyboard]] — reading the keyboard
+
+== Sources ==
+
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.event love.event] and [https://love2d.org/wiki/love.event.quit love.event.quit] describe the event queue and quit requests. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/love-compy.d.lua Compy event reference] describes how a quit request ends a Compy program.
+
+[[Category:Introductions|love.event]]

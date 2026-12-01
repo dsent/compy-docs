@@ -1,0 +1,26 @@
+Configures the accelerometer hardware to reflect the sample rate and sample range currently set. Once complete, the corresponding variables are updated to reflect the changes made (requested ranges or periods may have been rounded down due to lack of hardware support).
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.accelerometer.configure
+|arity=0
+|returns=boolean
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A boolean value. True, if configuration was successful.
+
+== See Also ==
+* [[microbit.accelerometer.setRange]]
+* [[microbit.accelerometer.getRange]]
+* [[microbit.accelerometer.setPeriod]]
+* [[microbit.accelerometer.getPeriod]]
+* [[Package::microbit.accelerometer]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

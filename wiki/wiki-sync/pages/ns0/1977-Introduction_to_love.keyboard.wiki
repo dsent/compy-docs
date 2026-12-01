@@ -1,0 +1,75 @@
+The [[love.keyboard]] module tells you which keys are held down. Together with the key callbacks [[love.keypressed]] and [[love.keyreleased]], it is how a program is steered from the keyboard.
+
+== How it works ==
+
+There are two ways to read keys, and most programs use both.
+
+'''Ask whether a key is down.''' [[love.keyboard.isDown]] takes the name of a key and returns <code>true</code> while that key is held. Call it in [[love.update]] for anything that lasts as long as the key is held, such as moving a character. Given several names, as in <code>love.keyboard.isDown("left", "a")</code>, it returns <code>true</code> when any of them is down.
+
+'''React to a press.''' Define <code>love.keypressed(key, scancode, isrepeat)</code> and it is called when a key goes down. <code>love.keyreleased(key, scancode)</code> is called when the key comes up. Use them for things that happen once for each press, such as a jump or a shot. The page [[love]] explains callbacks.
+
+Keys have names. A [[KeyConstant]] is a string such as <code>"a"</code>, <code>"space"</code>, <code>"up"</code>, <code>"return"</code> or <code>"lshift"</code>, and it names the key by what the keyboard layout puts on it. A [[Scancode]] names the key by its place on an American keyboard, whatever is printed on it. Use scancodes when the position matters more than the letter: [[love.keyboard.isScancodeDown]] asks about a position, and the callbacks receive the scancode as their second argument.
+
+A key that stays down repeats. Each repeat calls <code>love.keypressed</code> again with <code>isrepeat</code> set to <code>true</code>. Desktop LÖVE starts with key repeat off; on a Compy it is on when a program starts. [[love.keyboard.setKeyRepeat]] switches it.
+
+Typed text arrives through [[love.textinput]], which receives the characters as a string. Holding Shift and pressing 2 on an American layout calls <code>love.keypressed</code> for each of the two keys and <code>love.textinput</code> with <code>"@"</code>. To ask a question and get a typed answer, use <code>compy.ask</code>, described in [[Introduction to compy.input]].
+
+== A first program ==
+
+This program moves a square while you hold the arrow keys and changes its color each time you press Space.
+
+<syntaxhighlight lang="lua">
+local x, y = 200, 150
+local speed = 180
+local color = { 0.2, 0.7, 1 }
+
+function love.update(dt)
+  if love.keyboard.isDown("left") then x = x - speed * dt end
+  if love.keyboard.isDown("right") then x = x + speed * dt end
+  if love.keyboard.isDown("up") then y = y - speed * dt end
+  if love.keyboard.isDown("down") then y = y + speed * dt end
+end
+
+function love.keypressed(key, scancode, isrepeat)
+  if isrepeat then return end
+  if key == "space" then
+    color = { color[3], color[1], color[2] }
+  end
+end
+
+function love.draw()
+  love.graphics.setColor(color)
+  love.graphics.rectangle("fill", x, y, 40, 40)
+end
+</syntaxhighlight>
+
+<code>love.update</code> asks about each arrow key in every frame and moves the square 180 pixels a second in that direction. The four tests are separate, so two arrows held together move it diagonally. <code>love.keypressed</code> returns early for a repeat, so holding Space changes the color once. For a fresh press of Space it moves each of the three color numbers one place along, which gives a new color. [[love.draw]] draws the square in the current color.
+
+== Things to watch for ==
+
+* '''Some keys belong to the Compy.''' '''Ctrl+Q''', '''Ctrl+R''', '''Ctrl+T''', '''Ctrl+Pause''', '''Ctrl+Esc''' and '''F12''' never reach your program. Neither do '''F3''', '''F4''', '''F7''' and '''F8''', the keyboard's own volume and brightness keys.
+* '''A held key repeats.''' Test <code>isrepeat</code> in <code>love.keypressed</code>, or call <code>love.keyboard.setKeyRepeat(false)</code>, when a held key should count once.
+* '''<code>love.keypressed</code> takes every key.''' When a program defines it, <code>compy.ask</code> raises an error, and an input field the program shows receives no key presses. [[Introduction to compy.input]] shows how a program handles keys and takes typed answers at the same time.
+* '''Left and right Shift are two keys.''' Their names are <code>"lshift"</code> and <code>"rshift"</code>, and Ctrl and Alt come in pairs the same way. Pass both names to <code>love.keyboard.isDown</code>, or call <code>compy.key.shift()</code> from [[compy.key]], which answers for either.
+
+== Reference ==
+
+* [[love.keyboard]] — the module page, with every function
+* [[love.keyboard.isDown]] — whether a key is held down
+* [[love.keyboard.isScancodeDown]] — whether the key at a position is held down
+* [[love.keyboard.setKeyRepeat]] — switch key repeat on or off
+* [[love.keypressed]] — the callback for a key going down
+* [[love.keyreleased]] — the callback for a key coming up
+* [[love.textinput]] — the callback for typed text
+* [[KeyConstant]] — the names of the keys
+* [[Scancode]] — the names of the key positions
+* [[compy.key]] — Compy's helpers for Shift, Ctrl, Alt and key combinations
+* [[Introduction to LÖVE on Compy]] — how a LÖVE program runs on a Compy
+* [[Introduction to compy.input]] — asking typed questions and sharing keys with the input field
+* [[Introduction to love.mouse]] — the pointer, the buttons and the wheel
+
+== Sources ==
+
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.keyboard love.keyboard] and [https://love2d.org/wiki/love.keypressed love.keypressed] describe held keys and key presses. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/doc/input_api.md Compy input guide] describes how Compy routes key presses.
+
+[[Category:Introductions|love.keyboard]]

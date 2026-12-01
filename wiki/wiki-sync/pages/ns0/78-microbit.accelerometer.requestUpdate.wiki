@@ -1,0 +1,22 @@
+Polls the hardware to check if new sample data is available. If so, update the stored sample data.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.accelerometer.requestUpdate
+|arity=0
+|returns=boolean
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A boolean value. True on success.
+
+== See Also ==
+* [[Package::microbit.accelerometer]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

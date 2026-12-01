@@ -1,0 +1,95 @@
+The [[love.filesystem]] module reads and writes files. A program uses it to keep something from one run to the next, such as a high score or a saved picture.
+
+== How it works ==
+
+LÖVE gives a program one folder that it may write to, called the ''save directory''. Every file the program writes goes there. A file is named by its path inside that folder, with forward slashes between the parts, as in <code>"levels/first.txt"</code>. Drive letters and full paths are never used.
+
+When a program reads a file, LÖVE looks in the save directory first and then among the files the program came with. The [[love.filesystem]] page lists where the save directory is on each system.
+
+* [[love.filesystem.write]] takes a name and a string and makes the file, replacing a file that had the same name. It returns <code>true</code>, or <code>false</code> and a message when the file could not be written.
+* [[love.filesystem.read]] takes a name and returns the contents of the file as a string, followed by their size in bytes. When the file cannot be read, it returns <code>nil</code> and a message.
+* [[love.filesystem.append]] adds a string to the end of a file.
+* [[love.filesystem.lines]] goes through a file line by line in a <code>for</code> loop.
+* [[love.filesystem.getInfo]] returns a table with the type, the size and the time of the last change of a file or folder, or <code>nil</code> when nothing has that name.
+* [[love.filesystem.getDirectoryItems]] returns the names of the files and folders in a folder.
+* [[love.filesystem.createDirectory]] makes a folder in the save directory. Make the folder before you write a file into it.
+
+== Files on a Compy ==
+
+On a Compy the save directory belongs to the Compy app as a whole: every program you run reads and writes the same one, whichever project it comes from. The files a program came with are those of the Compy app, such as its built-in sounds. [[love.filesystem.getSaveDirectory]] returns the full path of the save directory.
+
+The files of your project are in a different place, the project's folder, and Compy has its own functions for them. <code>readFile(name)</code> returns the text of a file, <code>readLines(name)</code> returns its lines as a table, and <code>writeFile(name, content)</code> writes a string or a table of lines. [[Console commands]] describes all three, and [[Introduction to Compy projects]] explains projects.
+
+A file in the project is listed by <code>fs()</code>, and <code>edit(name)</code> opens it in the editor. Use the save directory for what a program keeps for itself, and the project for files you want to look at or change.
+
+== A first program ==
+
+This program counts how often you press Space and remembers the highest count from earlier runs.
+
+<syntaxhighlight lang="lua">
+local file = "spacecount-best.txt"
+local best = 0
+local score = 0
+
+local saved = love.filesystem.read(file)
+if saved then
+  best = tonumber(saved) or 0
+end
+
+function love.keypressed(key, scancode, isrepeat)
+  if key == "space" and not isrepeat then
+    score = score + 1
+    if score > best then
+      best = score
+      love.filesystem.write(file, tostring(best))
+    end
+  end
+end
+
+function love.draw()
+  love.graphics.print("Score: " .. score, 20, 20)
+  love.graphics.print("Best: " .. best, 20, 45)
+  love.graphics.print("Press Space to score", 20, 80)
+end
+</syntaxhighlight>
+
+On the first run no file exists, so [[love.filesystem.read]] returns <code>nil</code> and <code>best</code> stays 0. A later run gets the text that an earlier run wrote, and <code>tonumber</code> turns it into a number again. Each time the score passes the best, [[love.filesystem.write]] replaces the file with the new number, which <code>tostring</code> has turned into text.
+
+== The same score in the project ==
+
+To keep the score in a file of the open project, read it with <code>readFile</code> and write it with <code>writeFile</code>. These two lines replace the <code>love.filesystem</code> calls:
+
+<syntaxhighlight lang="lua">
+local saved = readFile("best.txt", true)
+
+writeFile("best.txt", tostring(best))
+</syntaxhighlight>
+
+The second argument, <code>true</code>, keeps <code>readFile</code> from printing a message while the file does not exist yet. <code>writeFile</code> prints <code>best.txt written</code> in the console each time it saves.
+
+== Things to watch for ==
+
+* '''Every Compy program shares the save directory.''' Two programs that both write <code>best.txt</code> with [[love.filesystem.write]] write the same file. Put the name of the program in the file name.
+* '''[[love.filesystem.read]] returns two values.''' In <code>tonumber(love.filesystem.read(file))</code> the size becomes the second argument of <code>tonumber</code>, and the result is wrong. Keep the contents in a variable first, as the example does.
+* '''Writing replaces the whole file.''' To add to what is there, use [[love.filesystem.append]].
+
+== Reference ==
+
+* [[love.filesystem]] — the module page, with every function and the place of the save directory on each system
+* [[love.filesystem.write]] — write a file
+* [[love.filesystem.read]] — read a file
+* [[love.filesystem.append]] — add to the end of a file
+* [[love.filesystem.lines]] — go through a file line by line
+* [[love.filesystem.getInfo]] — find out whether a file or folder exists
+* [[love.filesystem.getDirectoryItems]] — list the names in a folder
+* [[love.filesystem.createDirectory]] — make a folder
+* [[love.filesystem.getSaveDirectory]] — the full path of the save directory
+* [[Console commands]] — <code>readFile</code>, <code>readLines</code> and <code>writeFile</code>
+* [[Introduction to Compy projects]] — projects and their files
+* [[Introduction to love.data]] — packing and encoding data before you save it
+
+== Sources ==
+
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.filesystem love.filesystem] and [https://love2d.org/wiki/love.filesystem.getSaveDirectory love.filesystem.getSaveDirectory] describe LÖVE’s save directory and file access. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/console.d.lua Compy file command reference] describes how to read and write files in an open project.
+
+[[Category:Introductions|love.filesystem]]

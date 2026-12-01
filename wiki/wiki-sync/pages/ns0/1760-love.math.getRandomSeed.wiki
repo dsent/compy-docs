@@ -1,0 +1,20 @@
+Gets the seed of the random number generator.
+
+The seed is split into two numbers due to Lua's use of [http://en.wikipedia.org/wiki/Double-precision_floating-point_format doubles] for all number values - doubles can't accurately represent integer  values above 2^53, but the seed can be an integer value up to 2^64.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+low, high = love.math.getRandomSeed( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|low|Integer number representing the lower 32 bits of the random number generator's 64 bit seed value.}}
+{{param|number|high|Integer number representing the higher 32 bits of the random number generator's 64 bit seed value.}}
+== See Also ==
+* [[parent::love.math]]
+* [[love.math.setRandomSeed]]
+[[Category:Functions]]
+{{#set:Description=Gets the seed of the random number generator.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

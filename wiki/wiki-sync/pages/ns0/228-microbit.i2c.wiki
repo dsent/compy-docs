@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.i2c
+}}Support for i2c peripherials
+
+== Introduction ==
+New to this module? Read [[Introduction to microbit.i2c]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.i2c]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

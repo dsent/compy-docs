@@ -1,0 +1,26 @@
+''Upcoming API documentation, imported from the reviewed Compy API reference. It describes the planned API and does not assert compatibility with every installed firmware build.''
+
+<syntaxhighlight lang="text">function microbit.version() -> version: string</syntaxhighlight>
+Return the firmware build version string embedded at compile time (for example <code>&quot;86c8e16&quot;</code>, <code>&quot;v1.0-3-g86c8e16&quot;</code>, with <code>&quot;-drift&quot;</code> when built from a modified source tree, or <code>&quot;unknown&quot;</code> outside git).
+
+<syntaxhighlight lang="lua">print("Firmware:", microbit.version())</syntaxhighlight>
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>version</code>
+| <code>string</code>
+| Firmware version identifier.
+|}
+
+== Documentation source ==
+Reviewed repository API reference: <code>microbit-lua</code>, commit <code>a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4</code>; surface <code>board-prompt</code>, micro:bit v2 default and BLE profiles.
+
+== See Also ==
+* [[microbit]]

@@ -1,0 +1,18 @@
+Gets glyph bearing.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+bx, by = GlyphData:getBearing()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|bx|Glyph bearing X.}}
+{{param|number|by|Glyph bearing Y.}}
+
+== See Also ==
+* [[parent::GlyphData]]
+[[Category:Functions]]
+{{#set:Description=Gets glyph bearing.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

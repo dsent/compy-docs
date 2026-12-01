@@ -1,0 +1,47 @@
+Provides system-independent mathematical functions.
+
+== Introduction ==
+New to this module? Read [[Introduction to love.math]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.math]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.math]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Enums ==
+{{#ask: [[Category:Enums]] [[parent::love.math]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== See Also ==
+* [[parent::love]]
+[[Category:Modules]]
+{{#set:Description=Provides system-independent mathematical functions.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

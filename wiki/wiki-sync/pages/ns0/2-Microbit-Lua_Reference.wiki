@@ -1,0 +1,36 @@
+== Lua API for BBC micro:bit and its peripherials ==
+
+These modules run on the micro:bit itself. New to the board? Start with [[Introduction to micro:bit programming]].
+
+{{#ask:
+[[Category:Microbit]]
+[[Category:Modules]]
+|format=ul
+}}
+
+=== Introductions ===
+
+* [[Introduction to micro:bit programming]] — where the code runs, buttons, events and time
+* [[microbit.display]] — the 25 LEDs
+* [[Introduction to microbit.accelerometer]] — tilt, movement and gestures
+* [[Introduction to microbit.compass]] — magnetic field and heading
+* [[Introduction to microbit.thermometer]] — temperature
+* [[Introduction to microbit.audio]] — the speaker
+* [[Introduction to microbit.io]] — the pins on the edge connector
+* [[Introduction to microbit.i2c]] — chips on the I²C bus
+* [[Introduction to microbit.serial]] — bytes over the cable
+* [[Introduction to microbit.radio]] — messages between boards
+* [[Introduction to microbit.ble.uart]] — a serial link over Bluetooth
+* [[Introduction to robot]] — the robot words and holding a heading
+* [[Introduction to tpbot]] — the TPBot Classic car
+* [[Introduction to tpbot2]] — the TPBot Edu car
+* [[Introduction to nezha2]] — smart motors on the Nezha Pro board
+* [[Introduction to planetx]] — PlanetX sensors and lights
+* [[Introduction to joystick]] — the Joystick:bit handle
+
+=== From a Compy ===
+
+* [[Introduction to micro:bit project tools]] — sending programs to the board from the console
+* [[Introduction to compy.serial and compy.microbit]] — talking to the board from a Compy program
+
+[[Category:Microbit]]

@@ -1,0 +1,20 @@
+Gets the number of free buffer slots in a [[love.audio.newQueueableSource|queueable Source]]. If the queueable Source is playing, this value will increase up to the amount the Source was created with. If the queueable Source is stopped, it will process all of its internal buffers first, in which case this function will always return the amount it was created with.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+buffers = Source:getFreeBufferCount( )
+</source>
+
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|buffers|How many more SoundData objects can be queued up.}}
+
+== See Also ==
+* [[parent::Source]]
+* [[love.audio.newQueueableSource]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of free buffer slots of a queueable Source.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

@@ -1,0 +1,31 @@
+The superclass of all data.
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Data||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== Subtypes ==
+{{#ask: [[Category:Types]] [[parent::Data]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== See Also ==
+* [[parent::love]]
+* [[parent::love.data]]
+[[Category:Types]]
+{{#set:Description=The superclass of all data.}}
+{{#set:Since=000}}

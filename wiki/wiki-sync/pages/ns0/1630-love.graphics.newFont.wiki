@@ -1,0 +1,107 @@
+Creates a new [[Font]] from a TrueType font or [http://www.angelcode.com/products/bmfont/doc/file_format.html BMFont] file. OpenType fonts (.otf) work as well but some of its features may not be supported.
+
+Created fonts are not cached, in that calling this function with the same arguments will always create a new Font object.
+
+All variants which accept a filename can also accept a [[Data]] object instead.
+
+The default font in LÖVE is 'Bitstream Vera Sans' size 12 (before LÖVE 12.0) and 'Noto Sans' size 13 (after LÖVE 12.0).
+
+{{newobjectnotice}}
+
+== Function ==
+Create a new BMFont or TrueType font.
+=== Synopsis ===
+<source lang="lua">
+font = love.graphics.newFont( filename )
+</source>
+=== Arguments ===
+{{param|Variant|filename|The filepath or filedata to the font file. Types can be below:}}
+{{subparam|string|filename|The filepath to the font file. This can be TrueType or, since 0.10.0, BMFont.}}
+{{subparam|Data|filename|The filedata of the font file. This can be create by [[love.filesystem.newFileData]].}}
+
+=== Returns ===
+{{param|Font|font|A Font object which can be used to draw text on screen.}}
+=== Notes ===
+If the file is a TrueType font, it will be size 12. Use the variant below to create a TrueType font with a custom size.
+
+== Function ==
+Create a new TrueType font.
+=== Synopsis ===
+<source lang="lua">
+font = love.graphics.newFont( filename, size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|string|filename|The filepath to the TrueType font file.}}
+{{param|number|size|The size of the font in pixels.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.graphics.getDPIScale]]())|The [[Font:getDPIScale|DPI scale factor]] of the font.}}
+=== Returns ===
+{{param|Font|font|A Font object which can be used to draw text on screen.}}
+
+== Function ==
+Create a new BMFont.
+=== Synopsis ===
+<source lang="lua">
+font = love.graphics.newFont( filename, imagefilename )
+</source>
+=== Arguments ===
+{{param|string|filename|The filepath to the BMFont file.}}
+{{param|string|imagefilename|The filepath to the BMFont's image file. If this argument is omitted, the path specified inside the BMFont file will be used.}}
+=== Returns ===
+{{param|Font|font|A Font object which can be used to draw text on screen.}}
+
+== Function ==
+Create a new instance of the default font (Vera Sans) with a custom size.
+=== Synopsis ===
+<source lang="lua">
+font = love.graphics.newFont( size, hinting, dpiscale )
+</source>
+=== Arguments ===
+{{param|number|size (12)|The size of the font in pixels.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
+{{param|number|dpiscale ([[love.graphics.getDPIScale]]())|The [[Font:getDPIScale|DPI scale factor]] of the font.}}
+=== Returns ===
+{{param|Font|font|A Font object which can be used to draw text on screen.}}
+
+== Examples ==
+=== Use newFont to draw a custom styled text ===
+<source lang="lua">
+-- Create a ttf file font with a custom size of 20 pixels.
+mainFont = love.graphics.newFont("anyfont.ttf", 20)
+
+function love.draw() 
+	-- Setting the font so that it is used when drawning the string.
+	love.graphics.setFont(mainFont)
+
+	-- Draws "Hello world!" at position x: 100, y: 200 with the custom font applied.
+	love.graphics.print("Hello world!", 100, 200)
+end
+</source>
+
+
+=== Use newFont to draw pixelated text ===
+[[File:font_size_7.png|upright=2|thumb|right|top|Pixelated font size 7]]
+
+<source lang="lua">
+local font = love.graphics.newFont(7, "mono")
+font:setFilter("nearest")
+love.graphics.setFont(font)
+
+function love.draw()
+	love.graphics.scale(4)
+	love.graphics.print ("Hello World 0123", 2, 2)
+end
+</source>
+
+== See Also ==
+* [[Constructs::Font]]
+* [[parent::love.graphics]]
+* [[love.graphics.setFont]]
+* [[love.graphics.setNewFont]]
+* [[love.graphics.newImageFont]]
+[[Category:Functions]]
+[[Sub-Category::Object Creation| ]]
+{{#set:Description=Creates a new [[Font]] from a TrueType Font or BMFont file.}}
+{{#set:Since=000}}
+{{#set:Since=100}}
+{{#set:Since=110}}

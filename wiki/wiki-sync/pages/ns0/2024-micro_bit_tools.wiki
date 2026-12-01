@@ -1,0 +1,37 @@
+Console commands for a micro:bit plugged into the Compy: they run Lua files on the board, restart it, and build and send its firmware. They load with <code>require("tools")</code> in the <code>microbit</code> project.
+
+New here? Read [[Introduction to micro:bit project tools]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>help()</code> || Print the list of the tools, and what <code>upload()</code> sends with no file name and with the two robot scripts of the project.
+|-
+| <code>send(filename)</code> || Send a file of the open project to the board one line at a time, as if typed at the board's prompt, showing each line and the board's answer.
+|-
+| <code>exec(filename)</code> || Send a file of the open project to the board and run it there as one piece, showing what it prints and how it ended.
+|-
+| <code>resetSerial()</code> || Restart the board, as its reset button does, stop a <code>send</code> or <code>exec</code> that is still going, and turn the console's echo of the board back on, so that its greeting shows.
+|-
+| <code>hexMap([filename])</code> || Print what an Intel HEX firmware file holds: its memory regions, where its Lua script sits, the script's size and the room set aside for it, and the first 256 bytes of the script at most; <code>filename</code> defaults to <code>"MICROBIT.hex"</code>.
+|-
+| <code>extract([hexName[, luaName]])</code> || Write the Lua script inside the firmware file <code>hexName</code> to the file <code>luaName</code>; the names default to <code>"MICROBIT.hex"</code> and <code>"MICROBIT.lua"</code>, and <code>luaName</code> cannot be <code>"MICROBIT.hex"</code>.
+|-
+| <code>embed(hexName[, luaName])</code> || Check the Lua file <code>luaName</code> and write a copy of <code>MICROBIT.hex</code> with that file as its script to <code>hexName</code>; <code>luaName</code> defaults to <code>"MICROBIT.lua"</code>, and <code>hexName</code> cannot be <code>"MICROBIT.hex"</code>.
+|-
+| <code>upload([filename])</code> || Put a firmware file on the board; a file whose name ends in <code>.lua</code> is first checked and built into a firmware file of the same name ending in <code>.hex</code>, and <code>filename</code> defaults to <code>"MICROBIT.hex"</code>.
+|}
+
+== See also ==
+* [[hex]], the library the firmware commands use
+* [[compy.serial]] and [[compy.microbit]], which the tools are built on
+* [[Introduction to micro:bit programming]]
+* [[Console commands]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-tools.d.lua Compy API reference] defines the commands for running board programs and sending firmware described on this page.
+
+[[Category:Compy]]
+[[Category:Microbit]]

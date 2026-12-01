@@ -1,0 +1,27 @@
+Returns the PlanetX digital pin corresponding to the specified RJ11 connector. The analog pin number is the same as the RJ11 connector number and can be obtained by [[microbit.io.getPin]].
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=planetx
+|kind=function
+|name=planetx.getDigitalPin
+|arity=1
+|p1=number
+|t1=number
+|o1=required
+|returns=pin
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `number` — The RJ11 connector number between 1 and 4.
+=== Returns ===
+A pin.
+
+== See Also ==
+* [[Package::planetx]]
+* [[microbit.io.getPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

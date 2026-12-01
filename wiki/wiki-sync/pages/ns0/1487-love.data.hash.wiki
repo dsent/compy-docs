@@ -1,0 +1,33 @@
+Compute the message digest of a string using a specified hash algorithm.
+== Function ==
+=== Synopsis ===
+<source lang="lua">rawdigest = love.data.hash( hashFunction, string )</source>
+=== Arguments ===
+{{param|HashFunction|hashFunction|Hash algorithm to use.}}
+{{param|string|string|String to hash.}}
+=== Returns ===
+{{param|string|rawdigest|Raw message digest string.}}
+== Function ==
+=== Synopsis ===
+<source lang="lua">rawdigest = love.data.hash( hashFunction, data )</source>
+=== Arguments ===
+{{param|HashFunction|hashFunction|Hash algorithm to use.}}
+{{param|Data|data|Data to hash.}}
+=== Returns ===
+{{param|string|rawdigest|Raw message digest string.}}
+== Notes ==
+LOVE before 11.3 had a [https://github.com/love2d/love/issues/1458 bug] that gives wrong result for specific input length.
+
+
+To return the hex string representation of the hash, use [[love.data.encode]]
+<source lang="lua">
+hexDigestString = love.data.encode("string", "hex", love.data.hash(algo, data))
+</source>
+== See Also ==
+* [[parent::love.data]]
+* [[love.data.encode]]
+* [[HashFunction]]
+[[Category:Functions]]
+{{#set:Description=Compute message digest using specific hash algorithm.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

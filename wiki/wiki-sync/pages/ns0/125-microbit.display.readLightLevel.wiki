@@ -1,0 +1,22 @@
+Gives a representative figure of the light level of the environment.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.readLightLevel
+|arity=0
+|returns=number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number between 0 (dark) and 255 (very bright).
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

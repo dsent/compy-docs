@@ -1,0 +1,7 @@
+<onlyinclude>{{[[Template:{{{1}}}|{{{1}}}]]}}</onlyinclude><noinclude>
+
+==Documentation==
+Look [[Wikipedia:Template:Tl]].
+
+[[Category:Templates]]
+</noinclude>

@@ -1,0 +1,16 @@
+Gets the type of the Cursor.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ctype = Cursor:getType( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|CursorType|ctype|The type of the Cursor.}}
+== See Also ==
+* [[parent::Cursor]]
+[[Category:Functions]]
+{{#set:Description=Gets the type of the Cursor.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

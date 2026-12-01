@@ -1,0 +1,9 @@
+== All Types ==
+{{#ask: [[Category:Types]]
+| headers=hide
+| ?Description
+}}
+
+[[Category:Documentation]]
+== Other Languages ==
+{{i18n|:Category:Types }}

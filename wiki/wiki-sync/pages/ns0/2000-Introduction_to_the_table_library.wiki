@@ -1,0 +1,116 @@
+The Lua <code>table</code> library looks after lists: it adds and removes items, sorts them and joins them into one string. Reach for it when a program keeps a list that changes, such as the things in a bag, a high-score list or the enemies on the screen.
+
+It is available in Compy programs and on the micro:bit board. In a Compy program the library also holds Compy's own additions, described in [[Compy helpers]].
+
+== How it works ==
+
+A [[table]] stores values under keys. Used as a ''list'', its keys are the whole numbers 1, 2, 3 and so on with no gaps, as in <code>{"red", "green", "blue"}</code>. Used as a ''record'', its keys are names, as in <code>{x = 10, y = 20}</code>. One table can hold both kinds of keys. The functions of the <code>table</code> library work on the list.
+
+The operator <code>#t</code> gives the number of items in a list and takes no notice of named keys. It can be trusted only while the list has no gaps. Once an item in the middle is <code>nil</code>, the list has a hole, and <code>#t</code> may stop at the hole or count on past it. The library adds and removes items in a way that leaves no holes:
+
+* <code>table.insert(t, value)</code> adds a value at the end. <code>table.insert(t, pos, value)</code> puts it at position <code>pos</code> and moves the later items up by one.
+* <code>table.remove(t, pos)</code> takes out the item at <code>pos</code>, moves the later items down by one and returns the item it took out. <code>table.remove(t)</code> takes out the last item.
+* <code>table.concat(t, sep)</code> joins a list of strings or numbers into one string, with <code>sep</code> between the items.
+* <code>table.sort(t)</code> sorts a list of numbers or of strings, smallest first. <code>table.sort(t, comp)</code> uses your own function <code>comp(a, b)</code>, which returns <code>true</code> when <code>a</code> has to come before <code>b</code>.
+
+Three global functions go with the library. In a <code>for</code> loop, [https://www.lua.org/manual/5.1/manual.html#pdf-ipairs ipairs] gives each position of a list with its item, in order, from 1 up to the first missing position. [https://www.lua.org/manual/5.1/manual.html#pdf-pairs pairs] gives every key with its value, named keys included, in no particular order. [https://www.lua.org/manual/5.1/manual.html#pdf-unpack unpack] returns the items of a list as separate values. All three belong to Lua's basic functions, so they are written without <code>table.</code> in front.
+
+== Examples ==
+
+=== Adding, removing and joining ===
+
+<syntaxhighlight lang="lua">
+local bag = {"torch", "map"}
+table.insert(bag, "key")
+table.insert(bag, 1, "compass")
+
+local dropped = table.remove(bag, 2)
+print(dropped, #bag)
+print(table.concat(bag, ", "))
+
+for i, item in ipairs(bag) do
+  print(i, item)
+end
+</syntaxhighlight>
+
+After the two inserts the bag holds compass, torch, map and key. <code>table.remove(bag, 2)</code> returns <code>"torch"</code> and closes the gap, so three items are left and <code>table.concat</code> gives <code>compass, map, key</code>. The loop then prints each position with its item.
+
+=== Sorting records ===
+
+<syntaxhighlight lang="lua">
+local scores = {
+  {name = "Ada", points = 120},
+  {name = "Lin", points = 240},
+  {name = "Sam", points = 180},
+}
+
+table.sort(scores, function(a, b)
+  return a.points > b.points
+end)
+
+for place, entry in ipairs(scores) do
+  print(place, entry.name, entry.points)
+end
+</syntaxhighlight>
+
+Each item of this list is a record. <code>table.sort</code> hands the comparison function two items and asks whether <code>a</code> has to come before <code>b</code>. With <code>&gt;</code> on the points the highest score comes first: Lin, Sam, Ada. The sort rearranges <code>scores</code> itself and returns nothing.
+
+=== Named keys and separate values ===
+
+<syntaxhighlight lang="lua">
+local hero = {name = "Ada", level = 3, coins = 25}
+for key, value in pairs(hero) do
+  print(key, value)
+end
+
+local orange = {1, 0.5, 0}
+local r, g, b = unpack(orange)
+print(r, g, b)
+</syntaxhighlight>
+
+<code>pairs</code> visits all three fields of <code>hero</code>, and their order can differ from the order in which you wrote them. <code>unpack(orange)</code> returns the three numbers of the list, which land in <code>r</code>, <code>g</code> and <code>b</code>.
+
+== Functions ==
+
+Each name links to its entry in the Lua 5.1 manual.
+
+{| class="wikitable"
+! Name
+! What it does
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-table.concat table.concat]
+| Joins the strings or numbers of a list into one string, with an optional separator between them.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-table.insert table.insert]
+| Adds a value at the end of a list or at a given position, moving the later items up.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-table.maxn table.maxn]
+| Returns the largest positive number used as a key, or 0 when there is none.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-table.remove table.remove]
+| Takes the last item, or the item at a given position, out of a list, moves the later items down and returns the item.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-table.sort table.sort]
+| Sorts a list in place, smallest first or in the order that a comparison function gives.
+|}
+
+== Things to watch for ==
+
+* '''Setting an item to <code>nil</code> leaves a hole.''' After <code>t[2] = nil</code>, <code>#t</code> is unreliable and <code>ipairs</code> stops before the hole. Take an item out with <code>table.remove</code>.
+* '''<code>table.sort</code> changes the list itself.''' It returns nothing, so <code>t = table.sort(t)</code> loses the list. In a comparison function use <code>&lt;</code> or <code>&gt;</code>; with <code>&lt;=</code> or <code>&gt;=</code> the sort can stop with an error.
+* '''Removing inside a forward loop skips items.''' Each removal moves the later items down by one, and the loop steps over the item that moved into the free place. Loop from the end: <code>for i = #t, 1, -1 do</code>.
+* '''<code>pairs</code> has no fixed order.''' Use <code>ipairs</code> or a numeric <code>for</code> loop when the order matters.
+* '''Two variables can name one table.''' After <code>local b = a</code>, both names refer to the same table, so <code>table.insert(b, "key")</code> changes what <code>a</code> shows too.
+
+== See also ==
+
+* [[table]] — the table value type
+* [[Compy helpers]] — Compy's additions to <code>table</code>, <code>string</code> and <code>math</code>
+* [[Introduction to the string library]] — text, formatting and patterns
+
+== Sources ==
+
+'''Background.''' This original overview draws on “[https://www.lua.org/manual/5.1/manual.html#5.5 Table Manipulation]” in the Lua 5.1 Reference Manual. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/helpers.d.lua Compy helper reference] defines the extra table functions.
+
+[[Category:Lua]]
+[[Category:Introductions|table]]

@@ -1,0 +1,14 @@
+The different modes you can open a [[File]] in.
+== Constants ==
+;r: Open a file for read.
+;w: Open a file for write.
+;a: Open a file for append.
+;c: Do not open a file (represents a closed file.)
+== See Also ==
+* [[parent::File]]
+* [[(File):open|File:open]]
+* [[parent::love.filesystem]]
+* [[love.filesystem.newFile]]
+[[Category:Enums]]
+{{#set:Description=The different modes you can open a [[File]] in.}}
+{{#set:Since=000}}

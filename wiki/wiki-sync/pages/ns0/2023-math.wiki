@@ -1,0 +1,176 @@
+The Lua <code>math</code> library holds the number functions that go beyond the arithmetic operators: rounding, the smallest and largest of several numbers, square roots, angles and random numbers. It also holds two constants, <code>math.pi</code> and <code>math.huge</code>.
+
+It is available in Compy programs and on the micro:bit board. In a Compy program the library also holds one addition of Compy's own, described in [[Compy helpers]].
+
+== How it works ==
+
+'''Rounding and limits.''' <code>math.floor(x)</code> rounds down to a whole number and <code>math.ceil(x)</code> rounds up, so <code>math.floor(x + 0.5)</code> rounds to the nearest whole number. <code>math.min</code> and <code>math.max</code> return the smallest and the largest of their arguments, and <code>math.abs</code> removes the sign. <code>math.sqrt</code> is the square root. For a power, write <code>x ^ y</code>; <code>math.pow(x, y)</code> gives the same result. <code>math.modf(x)</code> splits a number into its whole part and its fraction, and <code>math.fmod(x, y)</code> gives the remainder of a division.
+
+'''Angles.''' Every function that takes or returns an angle works in radians. A full turn is <code>2 * math.pi</code> radians, so a half turn is <code>math.pi</code>. <code>math.rad</code> converts degrees to radians and <code>math.deg</code> converts back. For an angle, <code>math.cos</code> and <code>math.sin</code> give the x part and the y part of one step in that direction. <code>math.atan2(y, x)</code> goes the other way: it returns the angle of the direction from <code>(0, 0)</code> to <code>(x, y)</code>.
+
+'''Random numbers.''' <code>math.random()</code> returns a number from 0 up to, but never reaching, 1. <code>math.random(m)</code> returns a whole number from 1 through <code>m</code>, and <code>math.random(m, n)</code> one from <code>m</code> through <code>n</code>. The numbers are calculated from a starting value called the ''seed'', and the same seed gives the same numbers in the same order. <code>math.randomseed</code> sets the seed. In a LÖVE program on a Compy, prefer [[love.math.random]], which takes the same arguments and needs no seed; see [[Introduction to love.math]].
+
+== Examples ==
+
+=== Limits and rounding ===
+
+<syntaxhighlight lang="lua">
+local health = 135
+health = math.max(0, math.min(100, health))
+print(health)
+
+print(math.floor(3.7), math.ceil(3.2), math.floor(3.7 + 0.5))
+
+local best = math.huge
+for _, time in ipairs({18.2, 12.5, 25}) do
+  best = math.min(best, time)
+end
+print(best)
+</syntaxhighlight>
+
+<code>math.min(100, health)</code> cuts a value above 100 down to 100, and <code>math.max(0, ...)</code> lifts a negative one to 0, so <code>health</code> stays between 0 and 100 and prints as 100. The next line prints 3, 4 and 4. The loop keeps the smallest time it has seen. <code>math.huge</code> is larger than any time in the list, so the first one replaces it, and the result is 12.5.
+
+=== Distance and direction ===
+
+<syntaxhighlight lang="lua">
+local dx, dy = 3, 4
+local distance = math.sqrt(dx ^ 2 + dy ^ 2)
+local angle = math.atan2(dy, dx)
+
+print(distance, math.deg(angle))
+print(10 * math.cos(angle), 10 * math.sin(angle))
+</syntaxhighlight>
+
+<code>dx</code> and <code>dy</code> say how far one point lies from another along x and along y. The distance between the points is 5, and the direction from one to the other is about 53 degrees. Ten steps in that direction are 6 along x and 8 along y.
+
+=== Rolling a die ===
+
+<syntaxhighlight lang="lua">
+math.randomseed(os.time())
+
+for roll = 1, 4 do
+  print(math.random(1, 6))
+end
+</syntaxhighlight>
+
+<code>math.randomseed(os.time())</code> takes the seed from the clock, once, at the start, so a later run rolls other numbers. Each <code>math.random(1, 6)</code> is one roll. This example is for a Compy program: the micro:bit board has no <code>os</code> library.
+
+== Functions ==
+
+Each name links to its entry in the Lua 5.1 manual.
+
+{| class="wikitable"
+! Name
+! What it does
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.abs math.abs]
+| Returns <code>x</code> without its sign.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.acos math.acos]
+| Returns the angle, in radians, whose cosine is <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.asin math.asin]
+| Returns the angle, in radians, whose sine is <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.atan math.atan]
+| Returns the angle, in radians, whose tangent is <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.atan2 math.atan2]
+| <code>math.atan2(y, x)</code> returns the angle, in radians, of the direction from <code>(0, 0)</code> to <code>(x, y)</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.ceil math.ceil]
+| Rounds <code>x</code> up to a whole number.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.cos math.cos]
+| Returns the cosine of an angle given in radians.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.cosh math.cosh]
+| Returns the hyperbolic cosine of <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.deg math.deg]
+| Converts an angle from radians to degrees.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.exp math.exp]
+| Returns e to the power <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.floor math.floor]
+| Rounds <code>x</code> down to a whole number.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.fmod math.fmod]
+| <code>math.fmod(x, y)</code> returns the remainder of <code>x</code> divided by <code>y</code>, with the quotient rounded toward zero.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.frexp math.frexp]
+| Returns two numbers <code>m</code> and <code>e</code> such that <code>x</code> is <code>m</code> times 2 to the power <code>e</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.huge math.huge]
+| A constant at least as large as any other number.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.ldexp math.ldexp]
+| <code>math.ldexp(m, e)</code> returns <code>m</code> times 2 to the power <code>e</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.log math.log]
+| Returns the natural logarithm of <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.log10 math.log10]
+| Returns the base-10 logarithm of <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.max math.max]
+| Returns the largest of its arguments.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.min math.min]
+| Returns the smallest of its arguments.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.modf math.modf]
+| Returns two numbers: the whole part of <code>x</code> and its fraction.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.pi math.pi]
+| The constant π, the number of radians in a half turn.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.pow math.pow]
+| <code>math.pow(x, y)</code> returns <code>x</code> to the power <code>y</code>, the same as <code>x ^ y</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.rad math.rad]
+| Converts an angle from degrees to radians.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.random math.random]
+| Returns a random number: from 0 up to 1 with no argument, a whole number from 1 through <code>m</code> with one argument, or from <code>m</code> through <code>n</code> with two.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.randomseed math.randomseed]
+| Sets the seed of the random numbers; the same seed gives the same numbers.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.sin math.sin]
+| Returns the sine of an angle given in radians.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.sinh math.sinh]
+| Returns the hyperbolic sine of <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.sqrt math.sqrt]
+| Returns the square root of <code>x</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.tan math.tan]
+| Returns the tangent of an angle given in radians.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-math.tanh math.tanh]
+| Returns the hyperbolic tangent of <code>x</code>.
+|}
+
+== Things to watch for ==
+
+* '''Angles are in radians.''' <code>math.sin(90)</code> is the sine of 90 radians. For 90 degrees, write <code>math.sin(math.rad(90))</code>.
+* '''<code>math.atan2</code> takes <code>y</code> first.''' The call is <code>math.atan2(y, x)</code>.
+* '''Negative numbers round downward too.''' <code>math.floor(-3.7)</code> is -4. The operator <code>%</code> follows the same rule, so <code>-7 % 3</code> is 2, while <code>math.fmod(-7, 3)</code> is -1.
+* '''Seed once.''' Call <code>math.randomseed</code> one time, at the start of the program. Setting the same seed again starts the same numbers over.
+* '''Numbers on the micro:bit board are 32-bit floats.''' They keep about seven digits, and whole numbers are exact up to 16,777,216.
+
+== See also ==
+
+* [[Introduction to love.math]] — LÖVE's random numbers and other number helpers
+* [[love.math.random]] — random numbers that need no seed
+* [[Compy helpers]] — Compy's additions to <code>math</code>, <code>string</code> and <code>table</code>
+
+== Sources ==
+
+'''Background.''' This original overview draws on “[https://www.lua.org/manual/5.1/manual.html#5.6 Mathematical Functions]” in the Lua 5.1 Reference Manual. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/package.lua Compy API reference] lists the libraries available to Compy programs.
+
+[[Category:Lua]]
+[[Category:Introductions|math]]

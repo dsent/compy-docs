@@ -1,0 +1,3 @@
+== Summary ==
+Simple rocket image
+CC0 (no license)

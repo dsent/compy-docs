@@ -1,0 +1,21 @@
+Gets the height in pixels of the Texture.
+
+[[Texture:getHeight]] gets the height of the texture in units scaled by the texture's [[Texture:getDPIScale|DPI scale factor]], rather than pixels. Use getHeight for calculations related to drawing the texture (calculating an origin offset, for example), and getPixelHeight only when dealing specifically with pixels, for example when using [[Canvas:newImageData]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+pixelheight = Texture:getPixelHeight( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|pixelheight|The height of the Texture, in pixels.}}
+== See Also ==
+* [[parent::Texture]]
+* [[Texture:getDPIScale]]
+* [[Texture:getPixelWidth]]
+* [[Texture:getPixelDimensions]]
+[[Category:Functions]]
+{{#set:Description=Gets the height in pixels of the Texture.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

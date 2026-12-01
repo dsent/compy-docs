@@ -1,0 +1,80 @@
+The [[microbit.serial]] module sends and receives bytes over the micro:bit's serial line, which is the USB cable to your Compy unless you move it. Use it when a program on the board has something to tell the Compy, takes its orders from the Compy, or talks to a serial device wired to the board's pins.
+
+== How it works ==
+
+A serial line carries bytes one after another, in both directions. The board's line runs through the USB cable, and it is the same line that carries the board's prompt: what you type arrives at the board as serial bytes, and what the board prints leaves as serial bytes.
+
+Code that uses <code>microbit.serial</code> runs on the micro:bit. The Compy's end of the cable is [[compy.serial]], described in [[Introduction to compy.serial and compy.microbit]].
+
+[[microbit.serial.send]] sends a string. Bytes that arrive wait in a buffer on the board until the program reads them, and there are two kinds of read:
+
+* '''Blocking''' calls wait until the bytes are there. [[microbit.serial.readUntil]] reads up to the first of the characters you name, [[microbit.serial.read]] reads a number of bytes, and [[microbit.serial.getChar]] reads one character.
+* '''Async''' calls return at once with whatever is there. [[microbit.serial.readAsync]] returns up to the number of bytes you ask for, or an empty string, and [[microbit.serial.getCharAsync]] returns one character or <code>nil</code>.
+
+[[microbit.serial.redirect]] moves the line from the cable to two pins that you choose with [[microbit.io.getPin]], for a device wired to them. Both ends of a serial line must use the same speed, called the baud rate. [[microbit.serial.setBaud]] sets the board's speed in bits per second when such a device needs a different one.
+
+== A first program ==
+
+This program sends a line to the Compy every second. Save it in a file and run it on the board with <code>exec</code>, as [[Introduction to micro:bit programming]] shows.
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local serial = require("microbit.serial")
+
+local n = 0
+while true do
+  n = n + 1
+  serial.send("count " .. n .. "\r\n")
+  microbit.sleep(1000)
+end
+</syntaxhighlight>
+
+<code>send</code> adds nothing to the string, so the program ends each line itself with <code>"\r\n"</code>. That ending is what tells the Compy that a line is complete.
+
+== Reading a line ==
+
+This program waits for a line and sends it back.
+
+<syntaxhighlight lang="lua">
+local serial = require("microbit.serial")
+
+serial.send("ready\r\n")
+
+while true do
+  local line = serial.readUntil("\r\n")
+  if #line > 0 then
+    serial.send("You said: " .. line .. "\r\n")
+  end
+end
+</syntaxhighlight>
+
+<code>readUntil("\r\n")</code> waits for a carriage return or a newline, whichever comes first, and returns the text before it. A sender that ends its lines with both characters produces an empty string after every line, which the test <code>#line > 0</code> skips.
+
+The program needs something at the other end of the cable to send it lines. One way to try it is to make it the board's own program with <code>upload</code>, as [[Introduction to micro:bit project tools]] shows, and then type lines in the Compy's <code>terminal</code> program. The board has no prompt then, so every line you type reaches your program. <code>upload()</code> with no file name puts the prompt back.
+
+== Things to watch for ==
+
+* '''<code>print</code> needs the prompt.''' A program you upload as the board's own runs without the prompt, and <code>print</code> goes nowhere there. Use <code>send</code> for everything the Compy should see.
+* '''A blocking read stops everything else.''' While <code>readUntil</code> waits, the board handles no events. A program that also watches buttons or sensors reads with <code>readAsync</code> and pauses with [[microbit.sleep]] between tries.
+* '''The buffer holds 254 bytes.''' Bytes that arrive while it is full are lost, so read often when a lot is coming.
+* '''<code>redirect</code> takes the line away from the Compy.''' After the call the Compy hears nothing from the board, and the prompt leaves the cable too. Restarting the board puts the line back on the cable.
+
+== Reference ==
+
+* [[microbit.serial]] — the module page, with every member
+* [[microbit.serial.send]] — send a string
+* [[microbit.serial.readUntil]] — wait for text that ends in one of the given characters
+* [[microbit.serial.read]], [[microbit.serial.readAsync]] — read a number of bytes, waiting for them or taking what is there
+* [[microbit.serial.getChar]], [[microbit.serial.getCharAsync]] — read one character
+* [[microbit.serial.setBaud]] — set the speed of the line
+* [[microbit.serial.redirect]] — move the line to two pins
+* [[Introduction to micro:bit programming]] — how programs reach the board, and how events work
+* [[Introduction to compy.serial and compy.microbit]] — the Compy's end of the cable
+* [[Introduction to micro:bit project tools]] — <code>exec</code> and <code>upload</code>
+* [[Introduction to microbit.io]] — the board's pins
+
+== Sources ==
+
+'''Background.''' Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/serial/ serial guide] explains sending and receiving bytes. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/microbit-serial.d.lua Lua firmware reference] defines the calls used here.
+
+[[Category:Introductions|microbit.serial]]

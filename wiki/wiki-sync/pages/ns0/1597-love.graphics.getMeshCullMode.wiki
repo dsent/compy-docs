@@ -1,0 +1,25 @@
+Gets whether [[love.graphics.setFrontFaceWinding|back-facing]] triangles in a [[Mesh]] are culled.
+
+Mesh face culling is designed for use with low level custom hardware-accelerated 3D rendering via [[love.graphics.newMesh|custom vertex attributes]] on Meshes, custom [[love.graphics.newShader|vertex shaders]], and [[love.graphics.setDepthMode|depth testing]] with a [[PixelFormat|depth buffer]].
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+mode = love.graphics.getMeshCullMode( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|CullMode|mode|The Mesh face culling mode in use (whether to render everything, cull back-facing triangles, or cull front-facing triangles).}}
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.setMeshCullMode]]
+* [[love.graphics.setFrontFaceWinding]]
+* [[love.graphics.setDepthMode]]
+* [[Mesh]]
+[[Category:Functions]]
+{{#set:Description=Gets whether [[love.graphics.setFrontFaceWinding|back-facing]] triangles in a [[Mesh]] are culled.}}
+{{#set:Sub-Category=State}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

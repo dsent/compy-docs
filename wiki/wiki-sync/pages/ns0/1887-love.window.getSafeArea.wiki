@@ -1,0 +1,40 @@
+Gets area inside the window which is known to be unobstructed by a system title bar, the iPhone X notch, etc. Useful for making sure UI elements can be seen by the user.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+x, y, w, h = love.window.getSafeArea( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|x|Starting position of safe area (x-axis).}}
+{{param|number|y|Starting position of safe area (y-axis).}}
+{{param|number|w|Width of safe area.}}
+{{param|number|h|Height of safe area.}}
+
+== Notes ==
+Values returned are in DPI-scaled units (the same coordinate system as most other window-related APIs), not in pixels.
+
+=== Example ===
+[[File:safe-area-07.png|150px|thumb|right|Show safe area]]
+<source lang="lua">
+function love.draw()
+	local safeX, safeY, safeW, safeH = love.window.getSafeArea()
+
+	love.graphics.translate(safeX, safeY)
+	love.graphics.rectangle("line", 0, 0, safeW, safeH)
+	love.graphics.line(0, 0, safeW, safeH)
+	love.graphics.line(0, safeH, safeW, 0)
+	love.graphics.circle('line', safeW/2, safeH/2, safeW/2)
+	love.graphics.circle('line', safeW/2, safeH/2, safeH/2)
+end
+</source>
+
+== See Also ==
+* [[parent::love.window]]
+* [[love.graphics.translate]]
+[[Category:Functions]]
+{{#set:Description=Gets unobstructed area inside the window.}}
+{{#set:Since=113}}
+{{#set:PrettySince=11.3}}

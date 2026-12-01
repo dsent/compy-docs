@@ -1,0 +1,20 @@
+Gets the number of connected monitors.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+count = love.window.getDisplayCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|count|The number of currently connected displays.}}
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.setMode]]
+* [[love.window.getMode]]
+* [[love.window.getFullscreenModes]]
+* [[love.window.getDesktopDimensions]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of connected monitors.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

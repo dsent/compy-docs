@@ -1,0 +1,22 @@
+Provides high-resolution timing functionality.
+
+== Introduction ==
+New to this module? Read [[Introduction to love.timer]].
+
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.timer]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== See Also ==
+* [[parent::love]]
+[[Category:Modules]]
+{{#set:Description=Provides high-resolution timing functionality.}}
+{{#set:Since=000}}

@@ -1,0 +1,45 @@
+Sets a series of colors to apply to the particle sprite. The particle system will interpolate between each color evenly over the particle's lifetime.
+
+Arguments can be passed in groups of four, representing the components of the desired RGBA value, or as tables of RGBA component values, with a default alpha value of 1 if only three values are given. At least one color must be specified. A maximum of eight may be used.
+
+In versions prior to 11.0, color component values were within the range of 0 to 255 instead of 0 to 1.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setColors( r1, g1, b1, a1, r2, g2, b2, a2, ..., r8, g8, b8, a8 )
+</source>
+=== Arguments ===
+{{param|number|r1|First color, red component (0-1).}}
+{{param|number|g1|First color, green component (0-1).}}
+{{param|number|b1|First color, blue component (0-1).}}
+{{param|number|a1|First color, alpha component (0-1).}}
+{{param|number|r2|Second color, red component (0-1).}}
+{{param|number|g2|Second color, green component (0-1).}}
+{{param|number|b2|Second color, blue component (0-1).}}
+{{param|number|a2|Second color, alpha component (0-1).}}
+{{param|number|r8|Eighth color, red component (0-1).}}
+{{param|number|g8|Eighth color, green component (0-1).}}
+{{param|number|b8|Eighth color, blue component (0-1).}}
+{{param|number|a8|Eighth color, alpha component (0-1).}}
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setColors( rgba1, rgba2, ..., rgba8 )
+</source>
+=== Arguments ===
+{{param|table|rgba1|First color, a numerical indexed table with the red, green, blue and alpha values as numbers (0-1). The alpha is optional and defaults to 1 if it is left out.}}
+{{param|table|rgba2|Second color, a numerical indexed table with the red, green, blue and alpha values as numbers (0-1). The alpha is optional and defaults to 1 if it is left out.}}
+{{param|table|rgba8|Eighth color, a numerical indexed table with the red, green, blue and alpha values as numbers (0-1). The alpha is optional and defaults to 1 if it is left out.}}
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Sets the colors to apply to the particle sprite.}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

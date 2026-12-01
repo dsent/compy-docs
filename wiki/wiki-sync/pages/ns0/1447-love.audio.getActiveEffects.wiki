@@ -1,0 +1,20 @@
+Gets a list of the names of the currently enabled effects.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+effects = love.audio.getActiveEffects()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|table|effects|The list of the names of the currently enabled effects.}}
+
+== See Also ==
+* [[parent::love.audio]]
+* [[love.audio.setEffect]]
+
+[[Category:Functions]]
+{{#set:Description=Gets a list of the names of the currently enabled effects.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

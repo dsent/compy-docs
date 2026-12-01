@@ -1,0 +1,49 @@
+Applies an audio [[EffectType|effect]] to the Source.
+
+The effect must have been previously defined using [[love.audio.setEffect]].
+
+== Function ==
+Applies the given previously defined effect to this Source.
+=== Synopsis ===
+<source lang="lua">
+success = Source:setEffect( name, enable )
+</source>
+=== Arguments ===
+{{param|string|name|The name of the effect previously set up with [[love.audio.setEffect]].}}
+{{param|boolean|enable (true)|If false and the given effect name was previously enabled on this Source, disables the effect.}}
+=== Returns ===
+{{param|boolean|success|Whether the effect was successfully applied to this Source.}}
+
+== Function ==
+Applies the given previously defined effect to this Source, and applies a [[Source:setFilter|filter]] to the Source which affects the sound fed into the effect.
+=== Synopsis ===
+<source lang="lua">
+success = Source:setEffect( name, filtersettings )
+</source>
+=== Arguments ===
+{{param|string|name|The name of the effect previously set up with [[love.audio.setEffect]].}}
+{{param|table|filtersettings|The filter settings to apply prior to the effect, with the following fields:}}
+{{subparam|FilterType|type|The type of filter to use.}}
+{{subparam|number|volume|The overall audio input volume for the effect. Must be between 0 and 1. (Does not affect the dry audio output for the source.)}}
+{{subparam|number|highgain|Volume of high-frequency audio. Only applies to <code>lowpass</code> and <code>bandpass</code> filters. Must be between 0 and 1.}}
+{{subparam|number|lowgain|Volume of low-frequency audio. Only applies to <code>highpass</code> and <code>bandpass</code> filters. Must be between 0 and 1.}}
+
+=== Returns ===
+{{param|boolean|success|Whether the effect and filter were successfully applied to this Source.}}
+
+== Notes ==
+Audio effect functionality is not supported on iOS.
+
+Audio produced by effects are added on top of the normal dry sound from Sources. [[Source:setFilter]] can be used to change the volume of, or mute, the Source without affecting the effects.
+
+While the cutoff frequency for the filter cannot be set directly, changing high/lowgain has the effect of altering the cutoff. See it explained in [https://github.com/kcat/openal-soft/issues/164 this thread].
+
+== See Also ==
+* [[parent::Source]]
+* [[Source:getEffect]]
+* [[Source:setFilter]]
+* [[love.audio.setEffect]]
+[[Category:Functions]]
+{{#set:Description=Applies an audio [[EffectType|effect]] to the Source.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

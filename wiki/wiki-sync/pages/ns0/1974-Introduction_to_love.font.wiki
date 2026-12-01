@@ -1,0 +1,59 @@
+The [[love.font]] module reads font files and turns them into the shapes of single characters. You rarely call it yourself: to put text on the screen you use a [[Font]] from [[love.graphics]], so this page starts there.
+
+== How it works ==
+
+A <code>Font</code> is one typeface at one size. [[love.graphics.newFont]] makes one: <code>love.graphics.newFont(32)</code> gives LÖVE's default typeface at a size of 32 pixels, and <code>love.graphics.newFont(filename, 32)</code> reads the typeface from a font file.
+
+A Compy has four fonts built in. [[compy.fonts]] holds the paths of their files, so <code>love.graphics.newFont(compy.fonts.retro, 32)</code> makes a pixel-style font. The other three are <code>mono</code>, <code>sans</code> and <code>serif</code>.
+
+[[love.graphics.setFont]] chooses the font that [[love.graphics.print]] and [[love.graphics.printf]] draw with from then on. A Compy program starts with the Compy's own font chosen.
+
+A <code>Font</code> can measure text before you draw it. [[Font:getWidth]] returns the width of a string in pixels, and [[Font:getHeight]] returns the height of one line.
+
+<code>love.font</code> is the layer underneath. [[love.font.newRasterizer]] reads a font into a [[Rasterizer]], and [[Rasterizer:getGlyphData]] returns the [[GlyphData]] of one character, which holds the size of that character's shape. Use them when a program needs to look at single characters, for example to lay out text in its own way.
+
+== A first program ==
+
+This program makes a font, measures a message and draws it in the middle of the drawing area.
+
+<syntaxhighlight lang="lua">
+local font = love.graphics.newFont(32)
+local message = "Hello, Compy"
+
+function love.draw()
+  local width, height = love.graphics.getDimensions()
+  local x = math.floor((width - font:getWidth(message)) / 2)
+  local y = math.floor((height - font:getHeight()) / 2)
+
+  love.graphics.setFont(font)
+  love.graphics.print(message, x, y)
+end
+</syntaxhighlight>
+
+The font is made once, at the top of the file. In [[love.draw]], [[love.graphics.getDimensions]] returns the size of the drawing area. The space left over beside the text is the width of the area minus the width of the text, and half of it goes on the left. The same sum with the heights gives <code>y</code>.
+
+On a Compy, change the first line to <code>local font = love.graphics.newFont(compy.fonts.retro, 32)</code> to see a built-in font.
+
+== Things to watch for ==
+
+* '''Make each font once.''' Every call to <code>love.graphics.newFont</code> builds a new <code>Font</code>, even with the same arguments. Inside <code>love.draw</code> it would build one for every frame.
+* '''Draw text at whole pixels.''' Text at a position such as 100.5 can look blurry, which is why the program rounds with <code>math.floor</code>.
+* '''A font has one size.''' For text in another size, make another <code>Font</code>.
+
+== Reference ==
+
+* [[love.font]] — the module page
+* [[love.graphics.newFont]] — make a font at a size
+* [[love.graphics.setFont]] — choose the font for text drawn afterward
+* [[love.graphics.print]] — draw text
+* [[Font]] — the font object, with every function
+* [[Font:getWidth]] — the width of a string in pixels
+* [[Font:getHeight]] — the height of a line in pixels
+* [[Introduction to compy.graphics and compy.fonts]] — Compy's drawing helpers and fonts
+* [[Introduction to love.graphics]] — drawing shapes, text and images
+
+== Sources ==
+
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.font love.font] and [https://love2d.org/wiki/Rasterizer Rasterizer] describe font files and rasterizers. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua Compy font reference] describes where to find Compy’s built-in fonts.
+
+[[Category:Introductions|love.font]]

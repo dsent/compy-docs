@@ -1,0 +1,1 @@
+The ZIP file format is a data compression and archive format. A ZIP file contains one or more files that have been compressed to reduce file size, or stored as-is. <code>.love</code> archives are ZIP files, and [[love.filesystem.mount]] can mount ZIP archives so their files can be read through [[love.filesystem]].

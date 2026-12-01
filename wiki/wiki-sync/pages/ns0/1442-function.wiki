@@ -1,0 +1,6 @@
+[http://www.lua.org/manual/5.1/manual.html#2.5.8 Functions in lua].
+<source lang="lua">
+function foo()
+end
+</source>
+[[Category:Data Types]][[Category:Lua]]

@@ -1,0 +1,45 @@
+Creates a new [[FileData]] object from a file on disk, or from a string in memory.
+
+== Function ==
+Creates a new FileData object from a string in memory.
+=== Synopsis ===
+<source lang="lua">
+data = love.filesystem.newFileData( contents, name )
+</source>
+=== Arguments ===
+{{param|string|contents|The contents of the file in memory represented as a string.}}
+{{param|string|name|The name of the file. The extension may be parsed and used by LÖVE when passing the FileData object into [[love.audio.newSource]].}}
+=== Returns ===
+{{param|FileData|data|The new FileData.}}
+
+== Function ==
+Creates a new FileData object from a [[Data]] object in memory.
+=== Synopsis ===
+<source lang="lua">
+data = love.filesystem.newFileData( originaldata, name )
+</source>
+=== Arguments ===
+{{param|Data|originaldata|The Data object to copy into the new FileData object.}}
+{{param|string|name|The name of the file. The extension may be parsed and used by LÖVE when passing the FileData object into [[love.audio.newSource]].}}
+=== Returns ===
+{{param|FileData|data|The new FileData.}}
+
+== Function ==
+Creates a new [[FileData]] from a file on the storage device.
+=== Synopsis ===
+<source lang="lua">
+data, err = love.filesystem.newFileData( filepath )
+</source>
+=== Arguments ===
+{{param|string|filepath|Path to the file.}}
+=== Returns ===
+{{param|FileData|data|The new FileData, or [[nil]] if an error occurred.}}
+{{param|string|err|The error string, if an error occurred.}}
+
+== See Also ==
+* [[parent::love.filesystem]]
+* [[Constructs::FileData]]
+[[Category:Functions]]
+{{#set:Description=Creates a new [[FileData]] object from a file on disk, or from a string in memory.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

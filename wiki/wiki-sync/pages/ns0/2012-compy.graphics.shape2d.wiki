@@ -1,0 +1,54 @@
+The <code>compy.graphics.shape2d</code> table fills and strokes shapes made of straight lines and curves, drawing them with [[love.graphics]] in the current color. It also holds the functions that work on the points of such a shape.
+
+New here? Read [[Introduction to compy.graphics and compy.fonts]].
+
+== Paths ==
+A <code>path</code> is a list of commands. Each command is a table.
+
+{| class="wikitable"
+! Command !! What it does
+|-
+| <code>{ "M", x, y }</code> || Moves to <code>(x, y)</code> and makes it the starting point of the shape.
+|-
+| <code>{ "L", x, y }</code> || Adds a straight line to <code>(x, y)</code>.
+|-
+| <code>{ "C", cx1, cy1, cx2, cy2, x, y }</code> || Adds a cubic Bézier curve to <code>(x, y)</code>.
+|-
+| <code>{ "Z" }</code> || Closes the shape with a line back to the last <code>"M"</code> point.
+|}
+
+The fill and stroke functions work out the points of a path table the first time they draw it and use the same points every time after that. Like the drawing functions of [[love.graphics]], they count as drawing: the first one a program calls switches the screen to the picture, unless the program chose a screen mode itself with [[compy.screen]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.graphics.shape2d.convexFill(path)</code> || Fills <code>path</code> as one convex polygon with [[love.graphics.polygon]]. Does nothing when the path has fewer than 3 points.
+|-
+| <code>compy.graphics.shape2d.concaveFill(path)</code> || Fills <code>path</code>, which may have dents: splits it into triangles with [[love.math.triangulate]] and fills each one. When the shape cannot be split, it is filled as one polygon. Does nothing when the path has fewer than 3 points.
+|-
+| <code>compy.graphics.shape2d.selfxFill(path)</code> || Fills <code>path</code>, whose edges may cross: splits it into pieces without crossings and fills each piece. Does nothing when the path has fewer than 3 points.
+|-
+| <code>compy.graphics.shape2d.bezierStroke(path)</code> || Draws <code>path</code> as a line with [[love.graphics.line]]. Does nothing when the path has fewer than 2 points.
+|-
+| <code>compy.graphics.shape2d.flattenPath(path)</code> || Returns the points of <code>path</code> as a new array <code>{ x1, y1, x2, y2, ... }</code>, with every curve turned into points along it, and the number of coordinates in that array.
+|-
+| <code>compy.graphics.shape2d.boIsConvex(pts)</code> || Returns <code>true</code> when the polygon in the coordinate array <code>pts</code> is convex, and also when it has fewer than 3 points. Its answer can differ from that of [[love.math.isConvex]].
+|-
+| <code>compy.graphics.shape2d.boCountSelfx(pts, n)</code> || Returns the number of points where the edges of the closed polygon in <code>pts</code> cross each other. <code>n</code> is the number of coordinates in <code>pts</code> and must be even. Returns 0 when <code>n</code> is less than 8.
+|-
+| <code>compy.graphics.shape2d.boDecomposeClassified(pts, n)</code> || Splits the polygon in <code>pts</code>, whose edges may cross, into pieces without crossings and returns them as a list. Each piece is a table with the fields <code>pts</code>, its coordinate array, and <code>convex</code>, <code>true</code> when the piece is convex. A polygon without crossings comes back as a single piece.
+|}
+
+== See also ==
+* [[Introduction to compy.graphics and compy.fonts]]
+* [[compy.graphics]]
+* [[love.graphics.setColor]]
+* [[love.graphics.setLineWidth]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-graphics.d.lua Compy API reference] defines the path commands and drawing functions described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

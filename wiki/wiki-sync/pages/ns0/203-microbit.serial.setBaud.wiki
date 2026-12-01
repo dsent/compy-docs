@@ -1,0 +1,26 @@
+Set Baud.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.serial.setBaud
+|arity=1
+|p1=baudrate
+|t1=number
+|o1=required
+|s1=number
+|returns=boolean
+}}
+=== Arguments ===
+* `baudrate` — A Lua number.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.serial]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

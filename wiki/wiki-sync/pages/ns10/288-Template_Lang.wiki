@@ -1,0 +1,2 @@
+<noinclude>
+'''A helper template for use with [[Template:i18n]].'''</noinclude><includeonly>[[{{{1}}} ({{{2}}})|{{{2}}}]]&nbsp;&ndash;</includeonly>

@@ -1,0 +1,32 @@
+Returns the brightness value of one display pixel.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.getPixelValue
+|arity=2
+|p1=x
+|t1=number
+|o1=required
+|s1=number
+|p2=y
+|t2=number
+|o2=required
+|s2=number
+|returns=?
+|note=One number for valid coordinates and zero results otherwise.
+}}
+=== Arguments ===
+* `x` — A Lua number.
+* `y` — A Lua number.
+=== Returns ===
+A number when the coordinates are valid; otherwise no value is returned.
+
+== See Also ==
+* [[Package::microbit.display]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

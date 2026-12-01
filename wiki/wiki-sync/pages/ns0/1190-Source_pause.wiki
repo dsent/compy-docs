@@ -1,0 +1,16 @@
+Pauses the Source.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Source:pause()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Pauses a source.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

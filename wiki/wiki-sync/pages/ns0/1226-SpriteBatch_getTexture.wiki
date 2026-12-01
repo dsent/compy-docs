@@ -1,0 +1,19 @@
+Gets the texture ([[Image]] or [[Canvas]]) used by the SpriteBatch.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+texture = SpriteBatch:getTexture( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|Texture|texture|The Image or Canvas used by the SpriteBatch.}}
+
+== See Also ==
+* [[parent::SpriteBatch]]
+* [[SpriteBatch:setTexture]]
+[[Category:Functions]]
+{{#set:Description=Gets the texture ([[Image]] or [[Canvas]]) used by the SpriteBatch.}}
+{{#set:Since=091}}
+{{#set:PrettySince=0.9.1}}

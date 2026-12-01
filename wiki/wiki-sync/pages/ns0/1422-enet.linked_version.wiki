@@ -1,0 +1,15 @@
+Returns the included ENet's version as a string.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+version = enet.linked_version()
+</source>
+
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|version|ENet's version.}}
+
+== See Also ==
+* [[parent::lua-enet]]

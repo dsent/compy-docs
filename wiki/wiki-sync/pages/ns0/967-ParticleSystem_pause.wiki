@@ -1,0 +1,15 @@
+Pauses the particle emitter.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:pause( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Pauses the particle emitter.}}
+{{#set:Since=000}}

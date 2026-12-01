@@ -1,0 +1,23 @@
+Gets the area-based spawn parameters for the particles.
+
+Deprecated in LÖVE 11.0; renamed to [[ParticleSystem:getEmissionArea]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+distribution, dx, dy = ParticleSystem:getAreaSpread( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|AreaSpreadDistribution|distribution|The type of distribution for new particles.}}
+{{param|number|dx|The maximum spawn distance from the emitter along the x-axis for uniform distribution, or the standard deviation along the x-axis for normal distribution.}}
+{{param|number|dy|The maximum spawn distance from the emitter along the y-axis for uniform distribution, or the standard deviation along the y-axis for normal distribution.}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:setAreaSpread]]
+[[Category:Functions]]
+{{#set:Description=Gets the area-based spawn parameters for the particles.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

@@ -1,0 +1,46 @@
+Callback function triggered when a mouse button is released.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.mousereleased( x, y, button, istouch, presses )
+</source>
+=== Arguments ===
+{{param|number|x|Mouse x position, in pixels.}}
+{{param|number|y|Mouse y position, in pixels.}}
+{{param|number|button|The button index that was released. 1 is the primary mouse button, 2 is the secondary mouse button and 3 is the middle button. Further buttons are mouse dependent.}}
+{{param|boolean|istouch|True if the mouse button release originated from a touchscreen touch-release.}}
+{{param|number|presses|The number of presses in a short time frame and small area, used to simulate double, triple clicks}}
+=== Returns ===
+Nothing.
+
+== Examples ==
+Position a string ("Text") wherever the user releases the primary mouse button.
+<source lang="lua">
+printx = 0
+printy = 0
+
+function love.draw()
+   love.graphics.print("Text", printx, printy)
+end
+
+function love.mousereleased(x, y, button)
+   if button == 1 then
+      printx = x
+      printy = y
+   end
+end
+</source>
+
+== See Also ==
+* [[parent::love]]
+* [[love.mouse]]
+* [[love.mousepressed]]
+* [[love.mousemoved]]
+
+
+[[Category:Callbacks]]
+{{#set:Description=Callback function triggered when a mouse button is released.}}
+{{#set:Subcategory=Mouse}}
+{{#set:Since=000}}
+{{#set:Since=110}}

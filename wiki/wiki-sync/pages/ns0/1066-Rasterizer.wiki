@@ -1,0 +1,32 @@
+A Rasterizer handles font rendering, containing the font data (image or TrueType font) and drawable glyphs.
+== Constructors ==
+{{#ask: [[Category:Functions]] [[Constructs::Rasterizer]] [[Concept:Current]]
+| headers=hide
+| default=None.
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Rasterizer||Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Supertypes ==
+* [[parent::Object]]
+== See Also ==
+* [[parent::love.font]]
+[[Category:Types]]
+{{#set:Description=A Rasterizer represents font data and glyphs.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

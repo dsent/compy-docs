@@ -1,0 +1,29 @@
+The <code>compy.fonts</code> table holds the file paths of the four fonts built into a Compy. Give one to [[love.graphics.newFont]] with a size in pixels, as in <code>gfx.newFont(compy.fonts.mono, 32)</code>.
+
+New here? Read [[Introduction to compy.graphics and compy.fonts]].
+
+== Values ==
+{| class="wikitable"
+! Name !! Value !! Font
+|-
+| <code>compy.fonts.mono</code> || <code>"assets/fonts/ubuntu_mono_bold_nerd.ttf"</code> || Ubuntu Mono Bold Nerd.
+|-
+| <code>compy.fonts.retro</code> || <code>"assets/fonts/PressStart2P-Regular.ttf"</code> || Press Start 2P, a pixel font.
+|-
+| <code>compy.fonts.sans</code> || <code>"assets/fonts/FreeSansBold.ttf"</code> || FreeSans Bold.
+|-
+| <code>compy.fonts.serif</code> || <code>"assets/fonts/FreeSerifBold.ttf"</code> || FreeSerif Bold.
+|}
+
+== See also ==
+* [[Introduction to compy.graphics and compy.fonts]]
+* [[Introduction to love.font]]
+* [[love.graphics.setFont]]
+* [[compy]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua Compy API reference] defines the names and paths of the built-in fonts described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

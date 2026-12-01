@@ -1,0 +1,17 @@
+Retrieves the error string from the thread if it produced an error.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+err = Thread:getError( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|string|err (nil)|The error message, or nil if the Thread has not caused an error.}}
+== See Also ==
+* [[parent::Thread]]
+* [[love.threaderror]]
+[[Category:Functions]]
+{{#set:Description=Retrieves the error string from the thread.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

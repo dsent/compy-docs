@@ -1,0 +1,17 @@
+Gets font height.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+height = Rasterizer:getHeight()
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|height|Font height}}
+
+== See Also ==
+* [[parent::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Gets font height.}}
+{{#set:Since=070}}
+{{#set:PrettySince=0.7.0}}

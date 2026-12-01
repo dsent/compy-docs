@@ -1,0 +1,20 @@
+Gets the current number of simultaneously playing sources.
+
+Deprecated in LÖVE 11.0; renamed to [[love.audio.getActiveSourceCount]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+numSources = love.audio.getSourceCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|numSources|The current number of simultaneously playing sources.}}
+== See Also ==
+* [[parent::love.audio]]
+[[Category:Functions]]
+{{#set:Description=Gets the current number of simultaneously playing sources.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

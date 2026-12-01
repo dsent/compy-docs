@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=planetx
+|kind=module
+|name=planetx
+}}Support for the [https://wiki.elecfreaks.com/en/microbit/planetx-series/sensors/ PlanetX] peripherials.
+
+== Introduction ==
+New to this module? Read [[Introduction to planetx]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::planetx]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

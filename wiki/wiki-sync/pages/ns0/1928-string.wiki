@@ -1,0 +1,8 @@
+From the Lua 5.1 [http://www.lua.org/manual/5.1/manual.html#2.2 reference manual §2.2]:
+
+String represents arrays of characters. Lua is 8-bit clean: strings can contain any 8-bit character, including embedded zeros ('\0') (see [http://www.lua.org/manual/5.1/manual.html#2.1 §2.1]).
+
+== Introduction ==
+For the functions that work on strings, read [[Introduction to the string library]].
+
+[[Category:Lua]]

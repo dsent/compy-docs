@@ -1,0 +1,19 @@
+Returns the number of channels in the stream.
+
+Deprecated in LÖVE 11.0; renamed to [[Decoder:getChannelCount]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+channels = Decoder:getChannels( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|channels|1 for mono, 2 for stereo.}}
+== See Also ==
+* [[parent::Decoder]]
+[[Category:Functions]]
+{{#set:Description=Returns the number of channels in the stream.}}
+{{#set:Since=000}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

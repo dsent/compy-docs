@@ -1,0 +1,13 @@
+How Mesh geometry vertices are ordered.
+
+== Constants ==
+;cw: Clockwise
+;ccw: Counter-clockwise
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.getFrontFaceWinding]]
+[[Category:Enums]]
+{{#set:Description=Vertex winding.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

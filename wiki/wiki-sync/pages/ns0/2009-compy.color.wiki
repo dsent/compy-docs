@@ -1,0 +1,118 @@
+The <code>compy.color</code> table is Compy's palette of 64 colors, together with the names of the colors and three functions that work on colors. Its short name is <code>pal</code>.
+
+New here? Read [[Introduction to compy.graphics and compy.fonts]].
+
+== The palette ==
+The colors are numbered 0 to 63. <code>pal[n]</code> is color number <code>n</code> as a table <code>{ r, g, b, a }</code> with each part from 0 to 1, ready for [[love.graphics.setColor]]:
+
+<syntaxhighlight lang="lua">
+gfx.setColor(pal[pal.green + pal.bright])
+</syntaxhighlight>
+
+The colors come in four groups of sixteen: 0 to 15, 16 to 31, 32 to 47 and 48 to 63. Each group holds eight plain colors followed by their eight bright forms, so adding <code>pal.bright</code> to the number of a plain color gives the number of its bright form. A plain color has three quarters of the red, green and blue of its bright form: plain red is <code>#BF0000</code> and bright red is <code>#FF0000</code>. Black is <code>#000000</code>, and its bright form is the dark gray <code>#404040</code>.
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.color.valid(c)</code> || Returns <code>true</code> when <code>c</code> is a whole number from 0 to 63, <code>nil</code> when <code>c</code> is <code>nil</code>, and <code>false</code> for anything else.
+|-
+| <code>compy.color.withAlpha(color, alpha)</code> || Returns a new color table with the red, green and blue of <code>color</code> and the opacity <code>alpha</code>, from 0 to 1. <code>color</code> itself stays as it was. Returns <code>nil</code> when <code>color</code> is not a table.
+|-
+| <code>compy.color.toHex(r, g, b[, a])</code> || Returns the color as text in the form <code>"#RRGGBB"</code>, or <code>"#RRGGBBAA"</code> when <code>a</code> is given, in capital letters. Each argument is from 0 to 1: <code>pal.toHex(1, 0, 0)</code> is <code>"#FF0000"</code>.
+|-
+| <code>compy.color.toHex(color)</code> || The same for a color table of three or four parts: <code>pal.toHex(pal[pal.red + pal.bright])</code> is <code>"#FF0000FF"</code>.
+|}
+
+== Values ==
+{| class="wikitable"
+! Name !! Value or type !! Meaning
+|-
+| <code>compy.color[n]</code> || <code>{ r, g, b, a }</code> or <code>nil</code> || The color with the number <code>n</code>, or <code>nil</code> when <code>n</code> is not a whole number from 0 to 63.
+|-
+| <code>compy.color.bright</code> || <code>8</code> || The number to add to a plain color for its bright form.
+|}
+
+== Color names ==
+Each name holds the number of a plain color.
+
+{| class="wikitable"
+! Name !! Number !! Number of the bright form !! Color of the bright form
+|-
+| <code>compy.color.black</code> || 0 || 8 || <code>#404040</code>
+|-
+| <code>compy.color.blue</code> || 1 || 9 || <code>#0000FF</code>
+|-
+| <code>compy.color.red</code> || 2 || 10 || <code>#FF0000</code>
+|-
+| <code>compy.color.magenta</code> || 3 || 11 || <code>#FF00FF</code>
+|-
+| <code>compy.color.green</code> || 4 || 12 || <code>#00FF00</code>
+|-
+| <code>compy.color.cyan</code> || 5 || 13 || <code>#00FFFF</code>
+|-
+| <code>compy.color.yellow</code> || 6 || 14 || <code>#FFFF00</code>
+|-
+| <code>compy.color.white</code> || 7 || 15 || <code>#FFFFFF</code>
+|-
+| <code>compy.color.orange</code> || 16 || 24 || <code>#FFA500</code>
+|-
+| <code>compy.color.brown</code> || 17 || 25 || <code>#964B00</code>
+|-
+| <code>compy.color.tan</code> || 18 || 26 || <code>#FFCC99</code>
+|-
+| <code>compy.color.yellowgreen</code> || 19 || 27 || <code>#9ACD32</code>
+|-
+| <code>compy.color.skyblue</code> || 20 || 28 || <code>#00BFFF</code>
+|-
+| <code>compy.color.purple</code> || 21 || 29 || <code>#8A2BE2</code>
+|-
+| <code>compy.color.pink</code> || 22 || 30 || <code>#FF69B4</code>
+|-
+| <code>compy.color.gray</code> || 23 || 31 || <code>#999999</code>
+|-
+| <code>compy.color.coral</code> || 32 || 40 || <code>#FF7F50</code>
+|-
+| <code>compy.color.gold</code> || 33 || 41 || <code>#FFD700</code>
+|-
+| <code>compy.color.limegreen</code> || 34 || 42 || <code>#32CD32</code>
+|-
+| <code>compy.color.springgreen</code> || 35 || 43 || <code>#00FF80</code>
+|-
+| <code>compy.color.turquoise</code> || 36 || 44 || <code>#40E0D0</code>
+|-
+| <code>compy.color.azure</code> || 37 || 45 || <code>#0080FF</code>
+|-
+| <code>compy.color.slateblue</code> || 38 || 46 || <code>#6A5ACD</code>
+|-
+| <code>compy.color.crimson</code> || 39 || 47 || <code>#DC143C</code>
+|-
+| <code>compy.color.khaki</code> || 48 || 56 || <code>#F0E68C</code>
+|-
+| <code>compy.color.salmon</code> || 49 || 57 || <code>#FF8080</code>
+|-
+| <code>compy.color.mint</code> || 50 || 58 || <code>#99FFCC</code>
+|-
+| <code>compy.color.powderblue</code> || 51 || 59 || <code>#99DDFF</code>
+|-
+| <code>compy.color.lavender</code> || 52 || 60 || <code>#CC99FF</code>
+|-
+| <code>compy.color.orchid</code> || 53 || 61 || <code>#DA70D6</code>
+|-
+| <code>compy.color.royalblue</code> || 54 || 62 || <code>#4169E1</code>
+|-
+| <code>compy.color.slategray</code> || 55 || 63 || <code>#708090</code>
+|}
+
+== See also ==
+* [[Introduction to compy.graphics and compy.fonts]]
+* [[Introduction to love.graphics]]
+* [[love.graphics.setBackgroundColor]]
+* [[compy]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-color.d.lua Compy API reference] defines the palette, names and color functions described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

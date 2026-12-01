@@ -1,0 +1,22 @@
+Returns the current accelerometer sample as x, y and z values.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.accelerometer.getSample
+|arity=0
+|returns=number,number,number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Three numbers.
+
+== See Also ==
+* [[Package::microbit.accelerometer]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

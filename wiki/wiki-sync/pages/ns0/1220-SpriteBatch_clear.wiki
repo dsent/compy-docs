@@ -1,0 +1,15 @@
+Removes all sprites from the buffer.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+SpriteBatch:clear( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::SpriteBatch]]
+[[Category:Functions]]
+{{#set:Description=Removes all sprites from the buffer.}}
+{{#set:Since=000}}

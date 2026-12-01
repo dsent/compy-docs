@@ -1,0 +1,98 @@
+Display an animation on the LED matrix. This is a non-blocking function, returning immediately.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.animateAsync
+|case=case1
+|arity=3
+|p1=image
+|t1=table
+|o1=required
+|p2=delay
+|t2=number
+|o2=required
+|p3=stride
+|t3=number
+|o3=required
+|returns=boolean
+}}
+=== Arguments ===
+* `image` — An image table with `width`, `height` and `data` fields.
+* `delay` — A number. The delay between animation frames in milliseconds.
+* `stride` — The number of pixels by which the display window is moving across the image.
+=== Returns ===
+A boolean value. True on success.
+
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.animateAsync
+|case=case2
+|arity=4
+|p1=image
+|t1=table
+|o1=required
+|p2=delay
+|t2=number
+|o2=required
+|p3=stride
+|t3=number
+|o3=required
+|p4=startingPosition
+|t4=number
+|o4=required
+|returns=boolean
+}}
+=== Arguments ===
+* `image` — An image table with `width`, `height` and `data` fields.
+* `delay` — A number. The delay between animation frames in milliseconds.
+* `stride` — The number of pixels by which the display window is moving across the image.
+* `startingPosition` — The number of pixels to skip before starting the animation.
+=== Returns ===
+A boolean value. True on success.
+
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.animateAsync
+|case=case3
+|arity=5
+|p1=image
+|t1=table
+|o1=required
+|p2=delay
+|t2=number
+|o2=required
+|p3=stride
+|t3=number
+|o3=required
+|p4=startingPosition
+|t4=number
+|o4=required
+|p5=autoClear
+|t5=boolean
+|o5=required
+|returns=boolean
+}}
+=== Arguments ===
+* `image` — An image table with `width`, `height` and `data` fields.
+* `delay` — A number. The delay between animation frames in milliseconds.
+* `stride` — The number of pixels by which the display window is moving across the image.
+* `startingPosition` — The number of pixels to skip before starting the animation.
+* `autoClear` — A boolean value. True if the display is to be cleared after finishing the animation, false if the last frame is to be retained on the display.
+=== Returns ===
+A boolean value. True on success.
+
+== See Also ==
+* [[Package::microbit.display]]
+* [[microbit.display.animate]]
+* [[microbit.display.panAsync]]
+* [[microbit.display.showAsync]]
+
+[[Category:Functions]]
+[[Category:Microbit]]

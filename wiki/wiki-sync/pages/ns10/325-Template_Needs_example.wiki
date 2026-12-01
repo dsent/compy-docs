@@ -1,0 +1,5 @@
+{{notice|'''Script Example Missing'''
+'''''{{FULLPAGENAME}}''' needs a script example, help out by writing one.''|icon=Accessories-text-editor.png}}
+
+<includeonly>[[Category:Needs Example]]</includeonly>
+<noinclude>[[Category:Utility templates]]</noinclude>

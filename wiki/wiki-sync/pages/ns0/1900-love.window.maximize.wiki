@@ -1,0 +1,18 @@
+Makes the window as large as possible.
+
+This function has no effect if the window isn't [[love.window.setMode|resizable]], since it essentially programmatically presses the window's "maximize" button.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.window.maximize( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::love.window]]
+[[Category:Functions]]
+{{#set:Description=Makes the window as large as possible.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

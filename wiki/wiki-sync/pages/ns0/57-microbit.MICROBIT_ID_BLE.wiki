@@ -1,0 +1,20 @@
+The CODAL event source ID for Bluetooth Low Energy. This constant is available when BLE support is enabled.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=microbit.MICROBIT_ID_BLE
+|type=integer
+|value=?
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]
+
+[[Category:Microbit]]

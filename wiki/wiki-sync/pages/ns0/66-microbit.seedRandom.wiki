@@ -1,0 +1,41 @@
+Seeds the pseudo-random number generator. If no non-zero seed is supplied, the default CODAL seeding operation is used.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.seedRandom
+|case=case1
+|arity=1
+|p1=seed
+|t1=number
+|o1=required
+|returns=none
+}}
+=== Arguments ===
+`seed` -- a number.
+=== Returns ===
+Nothing.
+
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.seedRandom
+|case=case2
+|arity=0
+|returns=none
+}}
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

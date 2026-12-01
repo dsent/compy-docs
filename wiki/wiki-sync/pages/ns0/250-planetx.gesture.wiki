@@ -1,0 +1,33 @@
+Reads the gesture made over a PlanetX gesture sensor (such as [https://wiki.elecfreaks.com/en/microbit/sensor/planet-x-sensors/Plant_X_EF05020/ EF05020]) since the last call, as seen facing the sensor with its socket on the left, as a number from 1 to 9, or 0 if there was none.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=planetx
+|kind=function
+|name=planetx.gesture
+|arity=0
+|returns=number
+}}
+=== Returns ===
+A number corresponding to a gesture relative to the sensor as pictured below:
+# right,
+# left,
+# up,
+# down,
+# forward,
+# backward,
+# clockwise,
+# counter-clockwise,
+# wave,
+or 0, if no gesture has been detected since the last call. 
+[[File:05020 02.png|alt=Connector on the left, sensor facing the user|center|frameless]]
+
+An error is raised if no sensor answers.
+
+== See Also ==
+* [[Package::planetx]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

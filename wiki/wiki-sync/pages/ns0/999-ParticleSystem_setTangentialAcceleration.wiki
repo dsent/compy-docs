@@ -1,0 +1,16 @@
+Sets the tangential acceleration (acceleration perpendicular to the particle's direction).
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+ParticleSystem:setTangentialAcceleration( min, max )
+</source>
+=== Arguments ===
+{{param|number|min|The minimum acceleration.}}
+{{param|number|max (min)|The maximum acceleration.}}
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::ParticleSystem]]
+[[Category:Functions]]
+{{#set:Description=Sets the tangential acceleration (acceleration perpendicular to the particle's direction).}}
+{{#set:Since=000}}

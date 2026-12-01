@@ -1,0 +1,183 @@
+This reference follows where your program runs. Start with Compy, or choose the micro:bit part for programs that run on the board. For the introductions on their own, see [[Introductions]].
+
+<div class="reference-contents">
+
+== Programming a Compy ==
+
+=== Projects, files, and the console ===
+* [[Quick start]]
+* [[Introduction to Compy projects]]
+* [[Console commands]]
+
+=== Lua and Compy's helpers ===
+* [[Lua Reference]]
+* [[Types]]
+* [[nil]]
+* [[boolean]]
+* [[number]]
+* [[string]]
+** [[String]]
+* [[table]]
+* [[function]]
+* [[any]]
+* [[variable]]
+* [[sequence]]
+* [[flat table]]
+* [[cdata]]
+* [[light userdata]]
+* [[Introduction to the string library]]
+* [[Introduction to the table library]]
+* [[utf8]]
+* [[math]]
+* [[coroutine]]
+* [[package]]
+* [[require]]
+* [[io]]
+* [[os]]
+* [[debug]]
+* [[Compy helpers]]
+
+=== Compy's modules ===
+* [[Introduction to compy.input]]
+* [[compy]]
+* [[compy.input]]
+* [[compy.key]]
+* [[compy.char]]
+* [[Introduction to compy.terminal]]
+* [[compy.terminal]]
+* [[Introduction to compy.screen]]
+* [[compy.screen]]
+* [[Introduction to compy.graphics and compy.fonts]]
+* [[compy.graphics]]
+** [[compy.graphics.shape2d]]
+* [[compy.fonts]]
+* [[compy.color]]
+* [[Introduction to compy.audio]]
+* [[compy.audio]]
+* [[Introduction to compy.serial and compy.microbit]]
+* [[compy.serial]]
+* [[compy.microbit]]
+
+=== Libraries of shipped projects ===
+* [[Introduction to micro:bit project tools]]
+* [[micro:bit tools]]
+* [[hex]]
+* [[Easy library]]
+* [[shapes library]]
+* [[tixy]]
+
+=== LÖVE on Compy ===
+* [[Introduction to LÖVE on Compy]]
+* [[love]]
+** [[Object]]
+* [[Introduction to love.event]]
+* [[love.event]]
+* [[Introduction to love.timer]]
+* [[love.timer]]
+* [[Introduction to love.graphics]]
+* [[love.graphics]]
+** [[Image]]
+** [[Texture]]
+** [[Drawable]]
+** [[BlendMode Formulas]]
+** [[Shader Variables]]
+** [[mat4]]
+** [[vec2]]
+** [[vec4]]
+* [[Introduction to love.image]]
+* [[love.image]]
+** [[PixelFormat]]
+** [[Image Formats]]
+* [[Introduction to love.font]]
+* [[love.font]]
+** [[ImageFontFormat]]
+* [[Introduction to love.audio and love.sound]]
+* [[love.audio]]
+** [[Audio Formats]]
+* [[love.sound]]
+* [[Introduction to love.video]]
+* [[love.video]]
+* [[Introduction to love.keyboard]]
+* [[love.keyboard]]
+* [[Introduction to love.mouse]]
+* [[love.mouse]]
+* [[Introduction to love.touch]]
+* [[love.touch]]
+* [[Introduction to love.data]]
+* [[love.data]]
+** [[Data]]
+* [[Introduction to love.filesystem]]
+* [[love.filesystem]]
+** [[zip]]
+* [[Introduction to love.math]]
+* [[love.math]]
+** [[MatrixLayout]]
+* [[Introduction to love.system]]
+* [[love.system]]
+* [[love.thread]]
+* [[Introduction to love.window]]
+* [[love.window]]
+
+'''Bundled networking libraries'''
+* [[lua-enet]]
+* [[socket]]
+
+== Programming a micro:bit ==
+
+=== Programs, time, events, and the board ===
+* [[Introduction to micro:bit programming]]
+* [[microbit]]
+
+=== Display, sensors, sound, and pins ===
+* [[microbit.display]]
+* [[Introduction to microbit.accelerometer]]
+* [[microbit.accelerometer]]
+* [[Introduction to microbit.compass]]
+* [[microbit.compass]]
+* [[Introduction to microbit.thermometer]]
+* [[microbit.thermometer]]
+* [[Introduction to microbit.audio]]
+* [[microbit.audio]]
+* [[Introduction to microbit.io]]
+* [[microbit.io]]
+
+=== Serial, radio, Bluetooth, and I²C ===
+* [[Introduction to microbit.serial]]
+* [[microbit.serial]]
+* [[Introduction to microbit.radio]]
+* [[microbit.radio]]
+* [[Introduction to microbit.ble.uart]]
+* [[microbit.ble.uart]]
+* [[Introduction to microbit.i2c]]
+* [[microbit.i2c]]
+
+=== Robots and accessories ===
+* [[Introduction to robot]]
+* [[robot]]
+* [[Introduction to tpbot]]
+* [[tpbot]]
+** [[tpbot.echo]]
+** [[tpbot.get distance|tpbot.getDistance]]
+** [[tpbot.getLine]]
+** [[tpbot.onLineChange]]
+** [[tpbot.watchLine]]
+* [[Introduction to tpbot2]]
+* [[tpbot2]]
+** [[tpbot2.info]]
+* [[Introduction to nezha2]]
+* [[nezha2]]
+* [[Introduction to planetx]]
+* [[planetx]]
+* [[Introduction to joystick]]
+* [[joystick]]
+
+=== Lua available on the board ===
+The board has Lua's base functions and the coroutine, string, table, and math libraries. See [[Lua Reference]], [[Introduction to the string library]], [[Introduction to the table library]], [[math]], and [[coroutine]] in the Compy part.
+
+=== Credits and notices ===
+* [[Credits]]
+
+</div>
+
+== Connecting the board from Compy ==
+To send programs and firmware, see [[Introduction to micro:bit project tools]] and [[Introduction to compy.serial and compy.microbit]] in the Compy part.

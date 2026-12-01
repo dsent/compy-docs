@@ -1,0 +1,16 @@
+Gets the compression format of the CompressedData.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+format = CompressedData:getFormat( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|CompressedDataFormat|format|The format of the CompressedData.}}
+== See Also ==
+* [[parent::CompressedData]]
+[[Category:Functions]]
+{{#set:Description=Gets the compression format of the CompressedData.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

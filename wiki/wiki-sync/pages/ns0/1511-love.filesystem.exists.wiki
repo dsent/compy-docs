@@ -1,0 +1,19 @@
+Check whether a file or directory exists.
+
+Deprecated in LÖVE 11.0; replaced by [[love.filesystem.getInfo]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+exists = love.filesystem.exists( filename )
+</source>
+=== Arguments ===
+{{param|string|filename|The path to a potential file or directory.}}
+=== Returns ===
+{{param|boolean|exists|True if there is a file or directory with the specified name. False otherwise.}}
+== See Also ==
+* [[parent::love.filesystem]]
+[[Category:Functions]]
+{{#set:Description=Check whether a file or directory exists.}}
+{{#set:Since=000}}
+{{#set:Deprecated=110}}
+{{#set:PrettyDeprecated=11.0}}

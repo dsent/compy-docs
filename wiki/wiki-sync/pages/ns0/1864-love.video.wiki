@@ -1,0 +1,38 @@
+This module is responsible for decoding, controlling, and streaming video files.
+
+It can't draw the videos, see [[love.graphics.newVideo]] and [[Video]] objects for that.
+
+== Introduction ==
+New to this module? Read [[Introduction to love.video]].
+
+== Types ==
+{{#ask: [[Category:Types]] [[parent::love.video]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::love.video]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+}}
+[[Category:Modules]]
+{{#set:Description=This module is responsible for decoding and streaming video files.}} 
+== See Also ==
+* [[parent::love]]
+* [[love.graphics.newVideo]]
+* [[Video]]
+[[Category:Modules]]
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

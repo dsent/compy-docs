@@ -1,0 +1,19 @@
+Gets whether another application on the system is playing music in the background.
+
+Currently this is implemented on iOS and Android, and will always return false on other operating systems. The <code>t.audio.mixwithsystem</code> flag in standalone LÖVE's <code>love.conf</code> can be used to configure whether background audio / music from other apps should play while LÖVE is open.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+backgroundmusic = love.system.hasBackgroundMusic( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|boolean|backgroundmusic|True if the user is playing music in the background via another app, false otherwise.}}
+
+== See Also ==
+* [[parent::love.system]]
+[[Category:Functions]]
+{{#set:Description=Gets whether another application on the system is playing music in the background.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

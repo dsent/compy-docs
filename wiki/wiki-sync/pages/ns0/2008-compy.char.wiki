@@ -1,0 +1,38 @@
+The <code>compy.char</code> module holds tests for a single character, such as whether it is a letter, a digit or a space. Each function takes a string of one character and returns <code>true</code> or <code>false</code>. Only the English letters A to Z and a to z count as letters. To test every character of a string, pass one of these functions to <code>string.forAll</code>.
+
+New here? Read [[Introduction to compy.input]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.char.isAlpha(c)</code> || Returns <code>true</code> when <code>c</code> is a letter.
+|-
+| <code>compy.char.isAlnum(c)</code> || Returns <code>true</code> when <code>c</code> is a letter or a digit.
+|-
+| <code>compy.char.isLower(c)</code> || Returns <code>true</code> when <code>c</code> is a lowercase letter.
+|-
+| <code>compy.char.isUpper(c)</code> || Returns <code>true</code> when <code>c</code> is an uppercase letter.
+|-
+| <code>compy.char.isDigit(c)</code> || Returns <code>true</code> when <code>c</code> is a digit from <code>"0"</code> to <code>"9"</code>.
+|-
+| <code>compy.char.isSpace(c)</code> || Returns <code>true</code> when <code>c</code> is whitespace, such as a space.
+|-
+| <code>compy.char.isPunct(c)</code> || Returns <code>true</code> when <code>c</code> is a punctuation character.
+|-
+| <code>compy.char.isASCII(c)</code> || Returns <code>true</code> when <code>c</code> is an ASCII character, one whose first byte is below 128. Raises an error when <code>c</code> is an empty string.
+|}
+
+== See also ==
+* [[Introduction to compy.input]]
+* [[compy.input]]
+* [[compy]]
+* [[Compy helpers]]
+* [[Introduction to the string library]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-char.d.lua Compy API reference] defines the tests for letters, digits and other single characters described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

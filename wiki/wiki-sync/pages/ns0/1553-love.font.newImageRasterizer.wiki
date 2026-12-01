@@ -1,0 +1,26 @@
+Creates a new Image Rasterizer.
+
+== Function ==
+Create an ImageRasterizer from the image data.
+=== Synopsis ===
+<source lang="lua">
+rasterizer = love.font.newImageRasterizer( imageData, glyphs, extraSpacing, dpiscale )
+</source>
+=== Arguments ===
+{{param|ImageData|imageData|Font image data.}}
+{{param|string|glyphs|String containing font glyphs.}}
+{{param|number|extraSpacing (0)|Font extra spacing.}}
+{{param|number|dpiscale (1)|Font DPI scale.}}
+=== Returns ===
+{{param|Rasterizer|rasterizer|The rasterizer.}}
+
+== See Also ==
+* [[parent::love.font]]
+* [[love.font.newRasterizer]]
+* [[love.font.newBMFontRasterizer]]
+* [[love.font.newTrueTypeRasterizer]]
+* [[Constructs::Rasterizer]]
+[[Category:Functions]]
+{{#set:Description=Creates a new Image Rasterizer.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

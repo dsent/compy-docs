@@ -1,0 +1,16 @@
+Returns the number of bytes that were sent through the given [[enet.host | host]].
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+host:total_sent_data()
+</source>
+=== Arguments ===
+None.
+
+=== Returns ===
+{{param|number|bytes|The total number of bytes sent.}}
+
+== See Also ==
+* [[parent::lua-enet]]
+* [[enet.host]]
+* [[enet.host:total_received_data]]

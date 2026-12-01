@@ -1,0 +1,32 @@
+The superclass of all LÖVE types.
+== Functions ==
+{{#ask: [[Category:Functions]] [[parent::Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+== Subtypes ==
+{{#ask: [[Category:Types]] [[parent::Object]] [[Concept:Current]]
+| headers=hide
+| format=template
+| template=ListingFields
+| introtemplate=ListingIntro
+| outrotemplate=ListingOutro
+| limit=100
+| ?Description
+| ?PrettySince#-
+| ?PrettyRemoved#-
+| ?PrettyDeprecated#-
+}}
+
+== See Also ==
+* [[parent::love]]
+[[Category:Types]]
+{{#set:Description=The superclass of all LÖVE types.}}
+{{#set:Since=000}}

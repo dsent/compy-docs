@@ -1,0 +1,1 @@
+Outlines how bodies, fixtures, shapes and contacts all interact with each other.

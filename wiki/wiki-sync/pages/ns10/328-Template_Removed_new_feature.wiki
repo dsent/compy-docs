@@ -1,0 +1,36 @@
+<includeonly>
+<div class='removed-new-feature' style='
+font-weight: bold;
+background: #ff9090;
+color: black;
+padding: 2px; 
+padding-left: 8px;
+-webkit-border-top-left-radius: 10px;
+-webkit-border-top-right-radius: 10px;
+-moz-border-radius-topleft: 10px;
+-moz-border-radius-topright: 10px;
+border-top-left-radius: 10px;
+border-top-right-radius: 10px;'
+data-love-version-note="1">Available since LÖVE [[{{{1}}}]] and removed in LÖVE [[{{{2}}}]]</div><div style='
+border: 2px solid #ff9090;
+padding: 3px;
+-webkit-border-bottom-right-radius: 10px;
+-webkit-border-bottom-left-radius: 10px;
+-moz-border-radius-bottomright: 10px;
+-moz-border-radius-bottomleft: 10px;
+border-bottom-right-radius: 10px;
+border-bottom-left-radius: 10px;'
+data-love-filterable="1"
+data-love-version-added="{{{1}}}"
+data-love-version-removed="{{{2}}}">{{{3}}} </div>{{#if: {{{4|}}} |{{#set:Since={{{5}}}}}}}{{#if: {{{5|}}} |{{#set:Removed={{{5}}}}}}}
+</includeonly><noinclude>Use this template for functions
+
+Test: start
+{{Removed new feature|0.8.0|0.9.0|
+This is normal text
+''' Bold '''
+* bullleted
+}}
+end
+[[Category:Utility templates]]
+</noinclude>

@@ -1,0 +1,85 @@
+The <code>compy.audio</code> table holds 32 ready-made sounds, one function for each. A call plays its sound from the beginning; when that sound is still playing, it starts over.
+
+New here? Read [[Introduction to compy.audio]].
+
+== Functions ==
+{| class="wikitable"
+! Name !! What it does
+|-
+| <code>compy.audio.beep()</code> || Plays the <code>beep</code> sound effect.
+|-
+| <code>compy.audio.blast()</code> || Plays the <code>blast</code> sound effect.
+|-
+| <code>compy.audio.boom()</code> || Plays the <code>boom</code> sound effect.
+|-
+| <code>compy.audio.chirp()</code> || Plays the <code>chirp</code> sound effect.
+|-
+| <code>compy.audio.correct()</code> || Plays the <code>correct</code> sound effect.
+|-
+| <code>compy.audio.gameOver()</code> || Plays the <code>gameOver</code> sound effect.
+|-
+| <code>compy.audio.hyperjump()</code> || Plays the <code>hyperjump</code> sound effect.
+|-
+| <code>compy.audio.jump()</code> || Plays the <code>jump</code> sound effect.
+|-
+| <code>compy.audio.knock()</code> || Plays the <code>knock</code> sound effect.
+|-
+| <code>compy.audio.lose()</code> || Plays the <code>lose</code> sound effect.
+|-
+| <code>compy.audio.pew()</code> || Plays the <code>pew</code> sound effect.
+|-
+| <code>compy.audio.ping()</code> || Plays the <code>ping</code> sound effect.
+|-
+| <code>compy.audio.powerUp()</code> || Plays the <code>powerUp</code> sound effect.
+|-
+| <code>compy.audio.punch()</code> || Plays the <code>punch</code> sound effect.
+|-
+| <code>compy.audio.rawr()</code> || Plays the <code>rawr</code> sound effect.
+|-
+| <code>compy.audio.shot()</code> || Plays the <code>shot</code> sound effect.
+|-
+| <code>compy.audio.step()</code> || Plays the <code>step</code> sound effect.
+|-
+| <code>compy.audio.sword()</code> || Plays the <code>sword</code> sound effect.
+|-
+| <code>compy.audio.toggle()</code> || Plays the <code>toggle</code> sound effect.
+|-
+| <code>compy.audio.win()</code> || Plays the <code>win</code> sound effect.
+|-
+| <code>compy.audio.wow()</code> || Plays the <code>wow</code> sound effect.
+|-
+| <code>compy.audio.wrong()</code> || Plays the <code>wrong</code> sound effect.
+|-
+| <code>compy.audio.ubitGiggle()</code> || Plays the micro:bit sound <code>ubitGiggle</code>.
+|-
+| <code>compy.audio.ubitHappy()</code> || Plays the micro:bit sound <code>ubitHappy</code>.
+|-
+| <code>compy.audio.ubitHello()</code> || Plays the micro:bit sound <code>ubitHello</code>.
+|-
+| <code>compy.audio.ubitMysterious()</code> || Plays the micro:bit sound <code>ubitMysterious</code>.
+|-
+| <code>compy.audio.ubitSad()</code> || Plays the micro:bit sound <code>ubitSad</code>.
+|-
+| <code>compy.audio.ubitSlide()</code> || Plays the micro:bit sound <code>ubitSlide</code>.
+|-
+| <code>compy.audio.ubitSoaring()</code> || Plays the micro:bit sound <code>ubitSoaring</code>.
+|-
+| <code>compy.audio.ubitSpring()</code> || Plays the micro:bit sound <code>ubitSpring</code>.
+|-
+| <code>compy.audio.ubitTwinkle()</code> || Plays the micro:bit sound <code>ubitTwinkle</code>.
+|-
+| <code>compy.audio.ubitYawn()</code> || Plays the micro:bit sound <code>ubitYawn</code>.
+|}
+
+== See also ==
+* [[Introduction to compy.audio]]
+* [[love.audio]]
+* [[Introduction to love.audio and love.sound]]
+* [[compy]]
+
+== Sources ==
+
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-audio.d.lua Compy API reference] defines the names and behavior of the built-in sounds described on this page.
+
+[[Category:Modules]]
+[[Category:Compy]]

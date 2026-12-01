@@ -1,0 +1,17 @@
+Gets the line join style.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+join = love.graphics.getLineJoin( )
+</source>
+=== Arguments ===
+Nothing.
+=== Returns ===
+{{param|LineJoin|join|The LineJoin style.}}
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.setLineJoin]]
+[[Category:Functions]]
+{{#set:Description=Gets the line join style.}}
+{{#set:Since=090}}
+{{#set:Sub-Category=State}}

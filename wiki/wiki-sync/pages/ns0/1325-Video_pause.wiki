@@ -1,0 +1,18 @@
+Pauses the Video.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+Video:pause( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+Nothing.
+== See Also ==
+* [[parent::Video]]
+* [[Video:play]]
+* [[Video:isPlaying]]
+[[Category:Functions]]
+{{#set:Description=Pauses the Video.}}
+{{#set:Since=100}}
+{{#set:PrettySince=0.10.0}}

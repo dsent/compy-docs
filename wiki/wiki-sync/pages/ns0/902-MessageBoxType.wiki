@@ -1,0 +1,13 @@
+Types of [[love.window.showMessageBox|message box]] dialogs. Different types may have slightly different looks.
+== Constants ==
+;info: Informational dialog.
+;warning: Warning dialog.
+;error: Error dialog.
+== See Also ==
+* [[parent::love.window]]
+* [[love.window.showMessageBox]]
+
+[[Category:Enums]]
+{{#set:Description=Types of message box dialogs.}}
+{{#set:Since=092}}
+{{#set:PrettySince=0.9.2}}

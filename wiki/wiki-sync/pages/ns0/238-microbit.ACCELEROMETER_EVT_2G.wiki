@@ -1,0 +1,20 @@
+Accelerometer event value indicating approximately 2G acceleration.
+
+== Constant ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=constant
+|name=?
+|shown-name=microbit.ACCELEROMETER_EVT_3G
+|type=integer
+|value=?
+|note=The title and description say 2G and the synopsis says 3G.
+}}
+=== Value ===
+An integer value defined by CODAL.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Constants]]

@@ -1,0 +1,25 @@
+Implements a [http://w3.impa.br/~diego/software/luasocket/ luasocket] module for TCP/UDP networking.
+The luasocket module is bundled with love binary, but in order to use it, you need to require the module like this:
+<source lang="lua">
+local socket = require("socket")
+</source>
+
+== Notes ==
+* Prior to 11.0, LÖVE doesn't fully supports non-blocking TCP connections on Windows
+* Starting with LÖVE 11.0, <code>require("socket")</code> no longer creates a global variable.
+* When using blocking operations (network connect/read/write, or socket.sleep), the whole LÖVE main loop will be blocked, and it is usually a bad idea. So use only non-blocking operations if possible, or use it in a [[love.thread|thread]].
+
+== Reference Manual ==
+For detailed usage, see the [https://w3.impa.br/~diego/software/luasocket/reference.html reference manual] ([https://web.archive.org/web/20200510190501/http://w3.impa.br/~diego/software/luasocket/reference.html backup link]).
+
+== See Also ==
+* [[parent::love]]
+* [[lua-enet]]
+* [https://github.com/bartbes/love-misc-libs/blob/master/grease/docs.md grease]
+[[Category:Libraries]]
+[[Category:ThirdParty]]
+{{#set:Description=Module for HTTP, TCP, and UDP networking.}}
+{{#set:LOVE Version=0.5.0}}
+{{#set:Keyword=Networking}}
+{{#set:Since=050}}
+{{#set:PrettySince=0.5.0}}

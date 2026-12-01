@@ -1,0 +1,22 @@
+Heading.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.compass.heading
+|arity=0
+|returns=number+nil
+}}
+=== Arguments ===
+None.
+=== Returns ===
+A number, or nil if no value is available.
+
+== See Also ==
+* [[Package::microbit.compass]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

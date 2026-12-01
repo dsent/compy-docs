@@ -1,0 +1,49 @@
+Display the characters of a string one after the other on the LED matrix. This is a blocking method, returning only after it is done displaying the characters of the input.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.print
+|case=case1
+|arity=1
+|p1=text
+|t1=string+number
+|o1=required
+|returns=boolean
+|note=The microbit.display module article also documents numeric text.
+}}
+=== Arguments ===
+* `text` — The string to be displayed.
+=== Returns ===
+A boolean value. True on success.
+
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.display.print
+|case=case2
+|arity=2
+|p1=text
+|t1=string+number
+|o1=required
+|p2=delay
+|t2=number
+|o2=required
+|returns=boolean
+|note=The microbit.display module article also documents numeric text.
+}}
+=== Arguments ===
+* `text` — The string to be displayed.
+* `delay` — The number of milliseconds for which each character is displayed.
+=== Returns ===
+A boolean value. True on success.
+== See Also ==
+* [[Package::microbit.display]]
+* [[microbit.display.printAsync]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

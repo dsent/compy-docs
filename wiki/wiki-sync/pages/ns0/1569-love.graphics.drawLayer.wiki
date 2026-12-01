@@ -1,0 +1,125 @@
+Draws a layer of an [[love.graphics.newArrayImage|Array Texture]].
+
+== Function ==
+Draws a layer of an Array Texture.
+=== Synopsis ===
+<source lang="lua">
+love.graphics.drawLayer( texture, layerindex, x, y, r, sx, sy, ox, oy, kx, ky )
+</source>
+=== Arguments ===
+{{param|Texture|texture|The Array Texture to draw.}}
+{{param|number|layerindex|The index of the layer to use when drawing.}}
+{{param|number|x (0)|The position to draw the texture (x-axis).}}
+{{param|number|y (0)|The position to draw the texture (y-axis).}}
+{{param|number|r (0)|Orientation (radians).}}
+{{param|number|sx (1)|Scale factor (x-axis).}}
+{{param|number|sy (sx)|Scale factor (y-axis).}}
+{{param|number|ox (0)|Origin offset (x-axis).}}
+{{param|number|oy (0)|Origin offset (y-axis).}}
+{{param|number|kx (0)|Shearing factor (x-axis).}}
+{{param|number|ky (0)|Shearing factor (y-axis).}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Draws a layer of an Array Texture using the specified [[Quad]].
+=== Synopsis ===
+<source lang="lua">
+love.graphics.drawLayer( texture, layerindex, quad, x, y, r, sx, sy, ox, oy, kx, ky )
+</source>
+=== Arguments ===
+{{param|Texture|texture|The Array Texture to draw.}}
+{{param|number|layerindex|The index of the layer to use when drawing.}}
+{{param|Quad|quad|The subsection of the texture's layer to use when drawing.}}
+{{param|number|x (0)|The position to draw the texture (x-axis).}}
+{{param|number|y (0)|The position to draw the texture (y-axis).}}
+{{param|number|r (0)|Orientation (radians).}}
+{{param|number|sx (1)|Scale factor (x-axis).}}
+{{param|number|sy (sx)|Scale factor (y-axis).}}
+{{param|number|ox (0)|Origin offset (x-axis).}}
+{{param|number|oy (0)|Origin offset (y-axis).}}
+{{param|number|kx (0)|Shearing factor (x-axis).}}
+{{param|number|ky (0)|Shearing factor (y-axis).}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The specified layer index overrides any layer index set on the Quad via [[Quad:setLayer]].
+
+== Function ==
+Draws a layer of an Array Texture using the specified [[Transform]].
+=== Synopsis ===
+<source lang="lua">
+love.graphics.drawLayer( texture, layerindex, transform )
+</source>
+=== Arguments ===
+{{param|Texture|texture|The Array Texture to draw.}}
+{{param|number|layerindex|The index of the layer to use when drawing.}}
+{{param|Transform|transform|A transform object.}}
+=== Returns ===
+Nothing.
+
+== Function ==
+Draws a layer of an Array Texture using the specified [[Quad]] and [[Transform]].
+=== Synopsis ===
+<source lang="lua">
+love.graphics.drawLayer( texture, layerindex, quad, transform )
+</source>
+=== Arguments ===
+{{param|Texture|texture|The Array Texture to draw.}}
+{{param|number|layerindex|The index of the layer to use when drawing.}}
+{{param|Quad|quad|The subsection of the texture's layer to use when drawing.}}
+{{param|Transform|transform|A transform object.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+The specified layer index overrides any layer index set on the Quad via [[Quad:setLayer]].
+
+== Notes ==
+In order to use an Array Texture or other non-2D texture types as the main texture in a custom [[Shader]], the [[love.graphics.newShader|void effect()]] variant must be used in the pixel shader, and MainTex must be declared as an ArrayImage or sampler2DArray like so: <code>uniform ArrayImage MainTex;</code>.
+
+== Examples ==
+=== Draw multiple layers of an Array Image ===
+<source lang="lua">
+local sprites = {"sprite1.png", "sprite2.png"}
+image = love.graphics.newArrayImage(sprites)
+
+function love.draw()
+    love.graphics.drawLayer(image, 1, 50, 50)
+    love.graphics.drawLayer(image, 2, 250, 50)
+end
+</source>
+
+=== Use a custom shader with love.graphics.drawLayer ===
+<source lang="lua">
+shader = love.graphics.newShader[[
+uniform ArrayImage MainTex;
+
+void effect() {
+    // Texel uses a third component of the texture coordinate for the layer index, when an Array Texture is passed in.
+    // love sets up the texture coordinates to contain the layer index specified in love.graphics.drawLayer, when
+    // rendering the Array Texture.
+    love_PixelColor = Texel(MainTex, VaryingTexCoord.xyz) * VaryingColor;
+}
+]]
+
+local sprites = {"sprite1.png", "sprite2.png"}
+image = love.graphics.newArrayImage(sprites)
+
+function love.draw()
+    love.graphics.setShader(shader)
+    love.graphics.drawLayer(image, 1, 50, 50)
+    love.graphics.drawLayer(image, 2, 250, 50)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.graphics.newArrayImage]]
+* [[love.graphics.newCanvas]]
+* [[love.graphics.newShader]]
+* [[TextureType]]
+[[Category:Functions]]
+[[Sub-Category::Drawing| ]]
+{{#set:Description=Draws a layer of an [[love.graphics.newArrayImage|Array Texture]].}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

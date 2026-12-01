@@ -1,0 +1,2 @@
+== Summary ==
+An example of a 1-dimensional uniform distribution. License: CC0

@@ -1,0 +1,16 @@
+Gets the height of the Image.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+height = Image:getHeight( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|height|The height of the Image, in pixels.}}
+== See Also ==
+* [[parent::Image]]
+* [[(Image):getWidth]]
+[[Category:Functions]]
+{{#set:Description=Gets the height of the Image.}}
+{{#set:Since=000}}

@@ -1,0 +1,19 @@
+{{Compy API v1
+|surface=microbit
+|kind=module
+|name=microbit.accelerometer
+}}Support for the onboard accelerometer of micro:bit
+
+== Introduction ==
+New to this module? Read [[Introduction to microbit.accelerometer]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::microbit.accelerometer]]
+|format=ul
+}}
+
+[[Category:Modules]]
+[[Category:Microbit]]

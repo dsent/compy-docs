@@ -1,0 +1,22 @@
+Returns the micro:bit friendly name.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.friendlyName
+|arity=0
+|returns=string
+}}
+=== Arguments ===
+None.
+=== Returns ===
+One string.
+
+== See Also ==
+* [[Package::microbit]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -1,0 +1,170 @@
+The <code>io</code> library writes text to the output and reads and writes files. In a Compy program its most used function is <code>io.write</code>, which puts text on the console without ending the line.
+
+It is available in Compy programs. The micro:bit board has no <code>io</code> library and no file system; at the board's prompt there is only a small <code>io.write</code> that takes one string.
+
+== How it works ==
+
+=== Writing text ===
+
+<code>io.write</code> writes its arguments, strings or numbers, one after another, with nothing between them and no line break at the end. [https://www.lua.org/manual/5.1/manual.html#pdf-print print] takes any values, puts a tab between them and ends the line.
+
+In a Compy program both write on the console. <code>io.write</code> continues at the cursor, so several calls can build one line, and a <code>"\n"</code> in the text ends the line. On success <code>io.write</code> returns <code>true</code>; on failure it returns <code>nil</code>, an error message and, when the underlying stream provides one, a system error number.
+
+=== Files ===
+
+The rest of the library works with files. <code>io.open(name, mode)</code> opens a file and returns a '''file handle''', a value that stands for the open file. The mode is <code>"r"</code> to read (the default), <code>"w"</code> to write the file anew, or <code>"a"</code> to add to its end. When the file cannot be opened, <code>io.open</code> returns <code>nil</code> and a message.
+
+The handle has methods. <code>file:write</code> writes like <code>io.write</code>. <code>file:read</code> takes a format that says how much to read: <code>"*l"</code> for the next line without its line end, <code>"*n"</code> for a number, <code>"*a"</code> for all that is left, or a number of characters. Without a format it reads a line. <code>file:close</code> ends the work with the file.
+
+<code>io.lines(name)</code> reads a file in a <code>for</code> loop: it opens the file, gives the loop one line at a time and closes the file after the last line.
+
+=== Files on a Compy ===
+
+Compy adapts <code>io.write</code> and leaves the rest of the library as standard Lua, so the file functions take file names as the operating system understands them. The files of the open project are read and written with Compy's own <code>readFile</code>, <code>readLines</code> and <code>writeFile</code>, described on [[Console commands]]. [[Introduction to love.filesystem]] covers LÖVE's save area.
+
+== Examples ==
+
+=== One line from several calls ===
+
+<syntaxhighlight lang="lua">
+io.write("Loading")
+for i = 1, 3 do
+  io.write(".")
+end
+io.write(" done\n")
+print("Ready:", 100)
+</syntaxhighlight>
+
+Together the <code>io.write</code> calls produce the single line <code>Loading... done</code>, and the <code>"\n"</code> ends it. <code>print</code> then writes a line of its own, with a tab between <code>Ready:</code> and <code>100</code>.
+
+=== A file through a handle ===
+
+This is the pattern for a file in plain Lua: open, check, write or read, close.
+
+<syntaxhighlight lang="lua">
+local file, message = io.open("scores.txt", "w")
+if not file then
+  print(message)
+  return
+end
+file:write("Ada ", 120, "\n")
+file:write("Lin ", 95, "\n")
+file:close()
+
+for line in io.lines("scores.txt") do
+  print(line)
+end
+</syntaxhighlight>
+
+If <code>io.open</code> cannot open the file, the program prints the message and stops there. Otherwise each <code>file:write</code> call writes one line, <code>file:close</code> finishes the file, and the loop over <code>io.lines</code> prints <code>Ada 120</code> and <code>Lin 95</code>.
+
+=== A file of a Compy project ===
+
+In a Compy program, Compy's functions put the same two lines into a file of the open project and read them back.
+
+<syntaxhighlight lang="lua">
+writeFile("scores.txt", { "Ada 120", "Lin 95" })
+
+local lines = readLines("scores.txt")
+if lines then
+  for i, line in ipairs(lines) do
+    print(i, line)
+  end
+end
+</syntaxhighlight>
+
+<code>writeFile</code> takes a string or a table of lines and replaces what the file held. <code>readLines</code> returns the lines as a table, or <code>nil</code> when the file cannot be read.
+
+== Functions ==
+
+Each name links to its entry in the Lua 5.1 manual. The entries that begin with <code>file:</code> are methods of a file handle.
+
+{| class="wikitable"
+! Name
+! What it does
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.close io.close]
+| Closes the given file, or the default output file when called without one.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.flush io.flush]
+| Saves text that is still waiting to be written to the default output file.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.input io.input]
+| Makes a file, given by name or by handle, the default input file; without an argument it returns the current one.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.lines io.lines]
+| Opens the named file and returns a function for a <code>for</code> loop that gives one line at each call and closes the file at the end; without a name it reads the default input file and leaves it open.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.open io.open]
+| Opens a file in the given mode and returns a file handle, or <code>nil</code> and an error message.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.output io.output]
+| Makes a file, given by name or by handle, the default output file; without an argument it returns the current one.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.popen io.popen]
+| Starts another program and returns a file handle that reads what the program writes (mode <code>"r"</code>, the default) or writes to it (mode <code>"w"</code>); it is not available on every system.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.read io.read]
+| Reads from the default input file, with the formats of <code>file:read</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.stderr io.stderr]
+| The file handle of the standard error output.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.stdin io.stdin]
+| The file handle of the standard input.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.stdout io.stdout]
+| The file handle of the standard output.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.tmpfile io.tmpfile]
+| Returns a handle for a temporary file, open for reading and writing, which is removed when the program ends.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.type io.type]
+| Returns <code>"file"</code> for an open file handle, <code>"closed file"</code> for a closed one and <code>nil</code> for any other value.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-io.write io.write]
+| Writes its arguments, strings or numbers, to the default output file.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-file:close file:close]
+| Closes the file.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-file:flush file:flush]
+| Saves text that is still waiting to be written to the file.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-file:lines file:lines]
+| Returns a function for a <code>for</code> loop that gives one line of the file at each call; the file stays open at the end.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-file:read file:read]
+| Reads from the file according to the given formats and returns one value for each, or <code>nil</code> for a format that cannot be read.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-file:seek file:seek]
+| Moves the place in the file where the next read or write happens and returns it, counted in bytes from the beginning; without arguments it returns the current place.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-file:setvbuf file:setvbuf]
+| Chooses how output to the file is collected before it is written: <code>"no"</code>, <code>"full"</code> or <code>"line"</code>.
+|-
+| [https://www.lua.org/manual/5.1/manual.html#pdf-file:write file:write]
+| Writes its arguments, strings or numbers, to the file.
+|}
+
+== Things to watch for ==
+
+* '''<code>io.write</code> does not end the line.''' Add <code>"\n"</code> where a line should end.
+* '''Strings and numbers only.''' <code>io.write</code> and <code>file:write</code> stop with an error at a table, a boolean or <code>nil</code>. Convert such a value with <code>tostring</code> first.
+* '''Check what <code>io.open</code> returns.''' It returns <code>nil</code> when the file cannot be opened, and calling a method on <code>nil</code> is an error.
+* '''<code>"w"</code> empties the file.''' Opening an existing file with <code>"w"</code> throws its old contents away at once. Use <code>"a"</code> to keep them and add to the end.
+* '''Close a file you have written.''' Some of the text may still be waiting in memory until <code>file:close</code> writes it out.
+
+== See also ==
+
+* [[Console commands]] — <code>readFile</code>, <code>readLines</code> and <code>writeFile</code> for the files of a project
+* [[Introduction to love.filesystem]] — LÖVE's save area
+* [[os]] — removing and renaming files, dates and times
+* [[Introduction to microbit.io]] — the pins of the micro:bit board, an unrelated module
+
+== Sources ==
+
+'''Background.''' This original overview draws on “[https://www.lua.org/manual/5.1/manual.html#5.7 Input and Output Facilities]” in the Lua 5.1 Reference Manual. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/lua-adapted.d.lua Compy Lua reference] describes how output reaches the console.
+
+[[Category:Lua]]
+[[Category:Introductions|io]]

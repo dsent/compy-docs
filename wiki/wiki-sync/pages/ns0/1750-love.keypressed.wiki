@@ -1,0 +1,55 @@
+Callback function triggered when a key is pressed.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.keypressed( key, scancode, isrepeat )
+</source>
+=== Arguments ===
+{{param|KeyConstant|key|Character of the pressed key.}}
+{{param|Scancode|scancode|The scancode representing the pressed key.}}
+{{param|boolean|isrepeat|Whether this keypress event is a repeat. The delay between key repeats depends on the user's system settings.}}
+=== Returns ===
+Nothing.
+=== Notes ===
+[[Scancode]]s are keyboard layout-independent, so the scancode "w" will be generated if the key in the same place as the "w" key on an [https://en.wikipedia.org/wiki/British_and_American_keyboards#/media/File:KB_United_States-NoAltGr.svg American keyboard] is pressed, no matter what the key is labelled or what the user's operating system settings are.
+
+Key repeat needs to be enabled with [[love.keyboard.setKeyRepeat]] for repeat keypress events to be received. This does not affect [[love.textinput]].
+
+== Examples ==
+Exit the game when the player presses the Escape key, using [[love.event.quit]]. 
+<source lang="lua">
+function love.keypressed(key, scancode, isrepeat)
+   if key == "escape" then
+      love.event.quit()
+   end
+end
+</source>
+
+A movement key input system, where for one step need to press the key once.
+<source lang="lua">
+function love.keypressed( key, scancode, isrepeat )
+   local dx, dy = 0, 0
+   if scancode == "d" then -- move right
+      dx = 1
+   elseif scancode == "a" then -- move left
+      dx = -1
+   elseif scancode == "s" then -- move down
+      dy = 1
+   elseif scancode == "w" then -- move up
+      dy = -1
+   end
+   move (dx, dy) -- need to be some function to move the active object
+end
+</source>
+
+== See Also ==
+* [[parent::love]]
+* [[love.keyreleased]] 
+* [[love.keyboard.isDown]]
+* [[love.keyboard.isScancodeDown]]
+* [[love.textinput]]
+[[Category:Callbacks]]
+{{#set:Description=Callback function triggered when a key is pressed.}}
+{{#set:Subcategory=Keyboard}}
+{{#set:Since=000}}

@@ -1,0 +1,32 @@
+Generates a [https://en.wikipedia.org/wiki/Normal_distribution normally-distributed] pseudo-random number. This function is seeded at startup, so you generally don't need to seed it yourself.
+
+While a typical uniform distribution looks like this:
+
+[[File:uniform_distribution.png|frameless|border|A 1D example of a uniform distribution]]
+
+[[File:uniform_distribution_2d.png|frameless|border|A 2D example of a uniform distribution]]
+
+A typical normal distribution looks like this (note the values aggregating at the center, and the shape of a bell curve):
+
+[[File:normal_distribution.png|frameless|border|A 1D example of a normal distribution]]
+
+[[File:normal_distribution_2d.png|frameless|border|A 2D example of a normal distribution]]
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+number = love.math.randomNormal( stddev, mean )
+</source>
+=== Arguments ===
+{{param|number|stddev (1)|Standard deviation of the distribution.}}
+{{param|number|mean (0)|The mean of the distribution.}}
+=== Returns ===
+{{param|number|number|Normally distributed random number with variance (stddev)² and the specified mean.}}
+== See Also ==
+* [[parent::love.math]]
+* [[love.math.random]]
+* [[RandomGenerator]]
+[[Category:Functions]]
+{{#set:Description=Get a normally distributed pseudo random number.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

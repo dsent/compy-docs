@@ -1,0 +1,17 @@
+Returns the rolloff factor of the source.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+rolloff = Source:getRolloff( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|rolloff|The rolloff factor.}}
+== See Also ==
+* [[parent::Source]]
+[[Category:Functions]]
+{{#set:Description=Returns the rolloff factor of the source.}}
+{{#set:Since=080}}
+{{#set:PrettySince=0.8.0}}

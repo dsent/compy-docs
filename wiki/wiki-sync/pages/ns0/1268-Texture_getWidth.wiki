@@ -1,0 +1,17 @@
+Gets the width of the Texture.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+width = Texture:getWidth( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|width|The width of the Texture, in pixels.}}
+== See Also ==
+* [[parent::Texture]]
+* [[Texture:getHeight]]
+* [[Texture:getDimensions]]
+[[Category:Functions]]
+{{#set:Description=Gets the width of the Texture.}}
+{{#set:Since=000}}

@@ -1,0 +1,1 @@
+:;<code>{{#ifeq: {{{link|}}} | no | {{{1|LongType}}} | [[{{{1|LongType}}}]] }} {{{2|param}}}</code>: {{{3|Some description goes here.}}}

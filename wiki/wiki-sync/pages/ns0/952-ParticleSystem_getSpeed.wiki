@@ -1,0 +1,18 @@
+Gets the speed of the particles.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+min, max = ParticleSystem:getSpeed( )
+</source>
+=== Arguments ===
+Nothing.
+=== Returns ===
+{{param|number|min|The minimum linear speed of the particles.}}
+{{param|number|max|The maximum linear speed of the particles.}}
+== See Also ==
+* [[parent::ParticleSystem]]
+* [[ParticleSystem:setSpeed]]
+[[Category:Functions]]
+{{#set:Description=Gets the speed of the particles.}}
+{{#set:Since=090}}
+{{#set:PrettySince=0.9.0}}

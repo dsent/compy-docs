@@ -1,0 +1,19 @@
+Gets the number of currently recorded samples.
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+samples = RecordingDevice:getSampleCount( )
+</source>
+=== Arguments ===
+None.
+=== Returns ===
+{{param|number|samples|The number of samples that have been recorded so far.}}
+== See Also ==
+* [[parent::RecordingDevice]]
+* [[RecordingDevice:getData]]
+* [[RecordingDevice:start]]
+* [[RecordingDevice:stop]]
+[[Category:Functions]]
+{{#set:Description=Gets the number of currently recorded samples.}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}

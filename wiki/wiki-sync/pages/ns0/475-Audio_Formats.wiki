@@ -1,0 +1,13 @@
+LÖVE 11.5 supports the following audio formats:
+
+* Waveform Audio File Format (.wav)
+* MPEG-1 or MPEG-2 Audio Layer III (.mp3)
+* Ogg Vorbis (.ogg, .oga, .ogv)
+* Tracker module formats (.699, .amf, .ams, .dbm, .dmf, .dsm, .far, .it, .j2b, .mdl, .med, .mod, .mt2, .mtm, .okt, .psm, .s3m, .stm, .ult, .umx, .xm)
+* Other formats supported by libmodplug, without instrument data (.abc, .mid, .pat)
+* Free Lossless Audio Codec (.flac)
+
+== See Also ==
+* [[love.audio]]
+* [[love.sound]]
+{{#set:Since=113}}

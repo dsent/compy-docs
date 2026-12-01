@@ -1,0 +1,97 @@
+The [[microbit.radio]] module lets micro:bits that are near each other exchange short messages without a cable. Use it to send a signal from one board to another, or to type at the prompt of a board that is out of reach, such as one riding in a robot.
+
+== How it works ==
+
+Every micro:bit has a small 2.4 GHz radio. The program that uses it runs on the board. The radio starts switched off: [[microbit.radio.enable]] switches it on and [[microbit.radio.disable]] switches it off again.
+
+A message is a string of up to 29 bytes. [[microbit.radio.send]] broadcasts it, and every board nearby that has its radio on and belongs to the same group receives a copy. Arriving messages wait in a queue. [[microbit.radio.recv]] takes the next one out of the queue, or returns <code>nil</code> when the queue is empty, and [[microbit.radio.dataReady]] returns how many are waiting.
+
+A '''group''' is a number from 0 to 255 that keeps sets of boards apart. A board belongs to one group and hears only that group. Every board starts in the same group, so pick a number of your own with [[microbit.radio.setGroup]] when other boards are in the room.
+
+Two more settings are there when you need them. [[microbit.radio.setFrequencyBand]] chooses the radio channel, from 0 to 83, and boards must share a channel to hear each other. [[microbit.radio.setTransmitPower]] sets how strongly the board sends, from 0 for the weakest to 7 for the strongest.
+
+== A first program ==
+
+This pair of programs counts on one board and shows the count on another. Save each in a file and run it on its board with <code>exec</code>, as [[Introduction to micro:bit programming]] shows.
+
+The sender:
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local radio = require("microbit.radio")
+
+radio.enable()
+radio.setGroup(7)
+
+local n = 0
+while true do
+  radio.send(tostring(n))
+  n = (n + 1) % 10
+  microbit.sleep(1000)
+end
+</syntaxhighlight>
+
+The receiver:
+
+<syntaxhighlight lang="lua">
+local microbit = require("microbit")
+local radio = require("microbit.radio")
+local display = require("microbit.display")
+
+radio.enable()
+radio.setGroup(7)
+
+while true do
+  local message = radio.recv()
+  if message then
+    display.print(message)
+  end
+  microbit.sleep(50)
+end
+</syntaxhighlight>
+
+Both programs switch the radio on and join group 7. The sender broadcasts one digit a second. The receiver looks for a message twenty times a second and tests it before showing it, because <code>recv</code> returns <code>nil</code> when nothing has arrived.
+
+Each arriving message also raises an event with the source [[microbit.DEVICE ID RADIO|microbit.DEVICE_ID_RADIO]] and the value [[microbit.MICROBIT RADIO EVT DATAGRAM|microbit.MICROBIT_RADIO_EVT_DATAGRAM]], so a program can wait for messages in <code>eventreceived</code> instead of asking in a loop.
+
+== Typing at a board by radio ==
+
+Two commands at the board's prompt, <code>listen</code> and <code>connect</code>, carry one board's prompt to another over the radio. Every board has a five-letter name, which it scrolls when it starts and which [[microbit.friendlyName]] returns.
+
+At the prompt of the board you want to reach, type <code>listen()</code>. That board then waits for a call, and its own cable gets no answers until '''Ctrl+C''' ends <code>listen</code>. At the prompt of a second board, call the first one by its name:
+
+<syntaxhighlight lang="lua">
+connect("pegas")
+</syntaxhighlight>
+
+The second board answers <code>pegas connected.</code> From then on every line you type goes to the first board, and its answers come back. '''Ctrl+D''' ends the link, and the first board keeps listening, so you can connect again.
+
+Both commands switch the radio on themselves. A program can build the same kind of link with [[microbit.radio.connect]], [[microbit.radio.answered]], [[microbit.radio.tx]] and [[microbit.radio.rx]]. A link joins two named boards, confirms that each piece of text arrived, and splits long text into pieces for you. <code>microbit.radio.rx()</code> returns the next piece as a string, or <code>nil</code> when no link is open or nothing has arrived yet. When the link has ended it returns <code>false</code> and a second value: <code>true</code> if the far board closed the link, <code>false</code> if the link was lost.
+
+== Things to watch for ==
+
+* '''Keep a message to 29 bytes.''' A longer message arrives with zeros in place of its last bytes.
+* '''Both boards need the radio on and the same group.''' A board with a different group number, or a different channel, hears nothing.
+* '''Everyone in the group hears you.''' A message is not secret and does not say who sent it. If that matters, put a name in the message.
+* '''<code>send</code> cannot tell whether anyone heard.''' It reports that the message went out. For text that must arrive, use a link.
+* '''Keep each line short over a radio prompt.''' While the far board runs a line, it cannot tell the calling board that it is still there, and after 6 seconds of silence the link counts as lost. Keep each line to about 3 seconds.
+
+== Reference ==
+
+* [[microbit.radio]] — the module page, with every member
+* [[microbit.radio.enable]], [[microbit.radio.disable]] — switch the radio on and off
+* [[microbit.radio.setGroup]] — choose the group
+* [[microbit.radio.send]] — broadcast a message
+* [[microbit.radio.recv]], [[microbit.radio.dataReady]] — take a message from the queue, and count the ones waiting
+* [[microbit.radio.setFrequencyBand]], [[microbit.radio.setTransmitPower]] — choose the channel and the sending power
+* [[microbit.radio.connect]], [[microbit.radio.answered]], [[microbit.radio.tx]] — a link between two named boards
+* [[microbit.radio.rx]] — the next piece of text on a link, <code>nil</code> when nothing is waiting, or <code>false</code> and a second value when the link has ended
+* [[microbit.friendlyName]] — the board's five-letter name
+* [[Introduction to micro:bit programming]] — how programs reach the board, and how events work
+* [[Introduction to microbit.serial]] — messages over the cable
+
+== Sources ==
+
+'''Background.''' Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/radio/ radio guide] explains radio groups and datagrams. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/microbit-radio.d.lua Lua firmware reference] defines the calls used here.
+
+[[Category:Introductions|microbit.radio]]

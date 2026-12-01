@@ -1,0 +1,14 @@
+A variable is a value like val, var, and any other letter or word that is not already assigned to something else.
+
+== Example ==
+Changes a variable by 1 each time the left mouse button is clicked
+<source lang="lua">
+function love.mousepressed( x, y, button )
+    if button == 1 then -- Versions prior to 0.10.0 use the MouseConstant 'l'
+        time = time + 1
+    end
+end
+</source>
+
+== See Also ==
+* [[love.mousepressed]]

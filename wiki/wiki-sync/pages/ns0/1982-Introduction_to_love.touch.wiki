@@ -1,0 +1,52 @@
+The [[love.touch]] module reads fingers on a touchscreen. The screen of a Compy has no touch input, and [[Introduction to love.mouse]] covers the pointer. Reach for <code>love.touch</code> in a LÖVE program meant for a device with a touchscreen.
+
+== How it works ==
+
+Each finger on the screen is a separate touch. A touch has an <code>id</code> that tells it apart from the other fingers and a position in pixels.
+
+To react when a finger arrives, moves or leaves, define the callbacks [[love.touchpressed]], [[love.touchmoved]] and [[love.touchreleased]]. Each one receives <code>(id, x, y, dx, dy, pressure)</code>, where <code>dx</code> and <code>dy</code> give the movement of the finger in pixels. The page [[love]] explains callbacks.
+
+To ask which fingers are down right now, call [[love.touch.getTouches]]. It returns a list of ids. [[love.touch.getPosition]] takes one id and returns the <code>x</code> and <code>y</code> of that finger, and [[love.touch.getPressure]] returns how hard it presses. Most touchscreens do not measure pressure and report 1.
+
+== A first program ==
+
+This program draws a circle under every finger on the screen.
+
+<syntaxhighlight lang="lua">
+function love.draw()
+  love.graphics.setColor(0.2, 0.8, 1)
+  for _, id in ipairs(love.touch.getTouches()) do
+    local x, y = love.touch.getPosition(id)
+    local radius = 24 * love.touch.getPressure(id)
+    love.graphics.circle("fill", x, y, radius)
+  end
+end
+</syntaxhighlight>
+
+In every frame, [[love.draw]] asks for the list of touches and walks through it. For each id it reads the position and the pressure and draws a circle there, 24 pixels in radius on a screen that reports a pressure of 1. With no finger on the screen the list is empty and nothing is drawn.
+
+== Things to watch for ==
+
+* '''An id lasts as long as its touch.''' Once the finger lifts, the same id may be given to a new touch. Keep what you store for a finger in a table under its id, and remove the entry in <code>love.touchreleased</code>.
+* '''An id is not a number.''' It only identifies the touch. Use it as a table key or hand it back to the <code>love.touch</code> functions.
+* '''A touch can arrive as a mouse press too.''' [[love.mousepressed]], [[love.mousemoved]] and [[love.mousereleased]] receive <code>istouch</code>, which is <code>true</code> when the event came from a touchscreen. A program that handles both touches and the mouse checks it, so that one tap does not count twice.
+
+== Reference ==
+
+* [[love.touch]] — the module page
+* [[love.touch.getTouches]] — the ids of the touches on the screen
+* [[love.touch.getPosition]] — the position of one touch
+* [[love.touch.getPressure]] — the pressure of one touch
+* [[love.touchpressed]] — the callback for a finger arriving
+* [[love.touchmoved]] — the callback for a finger moving
+* [[love.touchreleased]] — the callback for a finger leaving
+* [[Introduction to love.mouse]] — the pointer, the buttons and the wheel
+* [[Introduction to LÖVE on Compy]] — how a LÖVE program runs on a Compy
+
+== Sources ==
+
+'''Background.''' The LÖVE wiki’s [https://love2d.org/wiki/love.touch touch reference] describes touch IDs, positions and pressure. Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/getting-started.md Getting started] describes the built-in screen and touchpad.
+
+'''Adapted example.''' The circle under each finger follows the [https://love2d.org/wiki/love.touch.getPosition#Examples LÖVE wiki contributors’ example]. This version sets the color and uses touch pressure to size each circle.
+
+[[Category:Introductions|love.touch]]

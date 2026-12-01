@@ -1,0 +1,26 @@
+Sends a message over the connected radio link.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=microbit
+|kind=function
+|name=microbit.radio.tx
+|arity=1
+|p1=message
+|t1=string
+|o1=required
+|s1=string
+|returns=boolean
+}}
+=== Arguments ===
+* `message` — A string.
+=== Returns ===
+A boolean value.
+
+== See Also ==
+* [[Package::microbit.radio]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

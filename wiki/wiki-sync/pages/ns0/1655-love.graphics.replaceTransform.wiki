@@ -1,0 +1,37 @@
+Replaces the current coordinate transformation with the given [[Transform]] object.
+
+== Function ==
+=== Synopsis ===
+<source lang="lua">
+love.graphics.replaceTransform( transform )
+</source>
+=== Arguments ===
+{{param|Transform|transform|The Transform object to replace the current graphics coordinate transform with.}}
+=== Returns ===
+Nothing.
+
+== Examples ==
+<source lang="lua">
+local transform = love.math.newTransform()
+transform:translate(200, 0)
+
+function love.draw()
+    love.graphics.translate(100, 100)
+    love.graphics.rectangle("fill", 0, 0, 50, 50)
+
+    love.graphics.replaceTransform(transform)
+    love.graphics.rectangle("fill", 0, 0, 50, 50)
+end
+</source>
+
+== See Also ==
+* [[parent::love.graphics]]
+* [[love.math.newTransform]]
+* [[love.graphics.applyTransform]]
+* [[love.graphics.push]]
+* [[love.graphics.pop]]
+[[Category:Functions]]
+{{#set:Description=Replaces the current coordinate transformation with the given [[Transform]] object.}}
+{{#set:Sub-Category=Coordinate System}}
+{{#set:Since=110}}
+{{#set:PrettySince=11.0}}
