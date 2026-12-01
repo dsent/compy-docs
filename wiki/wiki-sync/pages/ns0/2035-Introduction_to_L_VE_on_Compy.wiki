@@ -1,1 +1,0 @@
-#REDIRECT [[Run a LÖVE program on Compy]]

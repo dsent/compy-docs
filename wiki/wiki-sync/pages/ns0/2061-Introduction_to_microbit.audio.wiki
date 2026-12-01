@@ -1,1 +1,0 @@
-#REDIRECT [[Play sounds and notes on a micro:bit]]

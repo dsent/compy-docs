@@ -1,1 +1,0 @@
-#REDIRECT [[Program a micro:bit in Lua]]

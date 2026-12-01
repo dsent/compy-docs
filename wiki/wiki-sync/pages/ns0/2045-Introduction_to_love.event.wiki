@@ -1,1 +1,0 @@
-#REDIRECT [[Handle events and quit a program]]
