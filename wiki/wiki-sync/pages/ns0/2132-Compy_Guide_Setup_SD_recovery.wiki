@@ -1,0 +1,56 @@
+Use this appendix if Compy cannot start, Compy Repair cannot repair it, or Compy Repair tells you to use the setup SD.
+
+A setup SD and a project card do different jobs: the setup SD installs Compy’s system, and your project card holds your work afterward. The setup SD image is a separate download from the release page. It is not inside the release ZIP.
+
+The setup image checks the supported Compy Android 13 hardware before offering to begin. If it refuses your Compy, keep the displayed message and ask whoever supplied your Compy. Do not substitute another Android image.
+
+== Before you begin ==
+
+For the setup-card procedure below, you need a Linux computer with an SD reader, administrator access, a dedicated SD card of at least 512 MiB, and a separate project SD card. A Windows computer can do this when started from a Linux live USB. Keep the setup card for recovery. Ordinary formatting alone does not make a used setup card suitable as a project card.
+
+Download <code>Compy-Release-&lt;version&gt;.zip</code>, the matching <code>compy-linux-provisioning.img</code>, and its <code>SHA256SUMS</code> file. The download page must identify them as one release. If the image or its checksum is missing, stop and ask the release provider for the complete download. The Windows Repair bundle can repair a set-up Compy; these setup-card writing commands require Linux.
+
+Back up the files you need from an existing Compy’s built-in storage and project card before setup. Setup can replace the working copies of supplied programs and keep the previous copies under <code>.old</code> names; that is not a substitute for your backup. Writing the setup image erases the selected card. Keep other removable disks unplugged while selecting it, apart from the live USB you started from.
+
+Charge Compy to at least 85% before setup and keep power connected throughout SD and Android setup. “Power and charging” in the “Getting started” chapter explains choosing a suitable connection.
+
+== Write the setup SD on Linux ==
+
+<ol style="list-style-type: decimal;">
+<li><p>Put the image and its <code>SHA256SUMS</code> file in one folder. Open a terminal in that folder and run:</p>
+<syntaxhighlight lang="sh">
+sha256sum --check SHA256SUMS
+</syntaxhighlight>
+<p>Continue only if it reports <code>compy-linux-provisioning.img: OK</code>. A mismatch means the download is unusable; download the matching files again.</p></li>
+<li><p>Before inserting the setup card, list the connected disks:</p>
+<syntaxhighlight lang="sh">
+lsblk -dp -o NAME,SIZE,MODEL,TRAN,RM
+</syntaxhighlight>
+<p>Insert the setup card and run the command again. Compare the listings and check the card’s size and reader to identify its '''whole-disk''' name. The commands below use <code>/dev/sdX</code> as a placeholder: replace it with the actual whole-card name, such as <code>/dev/sdb</code>, never a partition such as <code>/dev/sdb1</code>. Choosing the wrong disk erases that disk. If you cannot identify the card, stop here.</p></li>
+<li><p>Unmount every mounted partition on that card using your desktop’s disk utility. Leave the card connected. Write and flush the image:</p>
+<syntaxhighlight lang="sh">
+sudo dd if=compy-linux-provisioning.img of=/dev/sdX \
+  bs=4M conv=fsync status=progress
+sync
+</syntaxhighlight>
+<p>Wait for both commands to finish without an error. Keep the card connected.</p></li>
+<li><p>Flush cached card reads and compare the written image with the download:</p>
+<syntaxhighlight lang="sh">
+sudo blockdev --flushbufs /dev/sdX
+sudo cmp --bytes="$(stat -c %s compy-linux-provisioning.img)" \
+  compy-linux-provisioning.img /dev/sdX
+</syntaxhighlight>
+<p><code>cmp</code> prints nothing and exits successfully when the image bytes match. An error or difference means the card is not ready. Keep it aside and check the download, reader and card before another attempt.</p></li>
+<li><p>Safely eject or power off the card reader using the desktop’s disk utility, then remove the card. Ignore offers to format the setup card. Its remaining capacity is unused.</p></li></ol>
+
+== Run setup on Compy ==
+
+# Fully power off Compy, insert the verified setup SD, connect power, and turn Compy on. A brief Power press only puts it to sleep; wait for full shutdown before changing any card.
+# Wait for '''Ready to set up Compy?'''. The initial choice is '''Cancel'''. Use Left/Right to select '''Start setup''', then press and release Enter. Keep power connected and leave the card in place while setup copies and checks its files.
+# At '''Setup files verified''', follow the displayed handoff: hold Power until the screen turns off, remove the setup SD, insert your project SD, and turn Compy on again.
+# Allow Android setup to finish. It runs Stage 1/2, restarts Compy once, then runs Stage 2/2. Keep power connected throughout. Wait for '''Compy is ready.''' and the console. A black screen or a restart alone does not mean that setup has finished.
+# Follow “Prepare a new project card” in the “Maintenance and project cards” chapter.
+
+To stop before writing, choose '''Cancel''' at the initial SD screen and follow its power-off instructions. Once copying begins, keep power connected. If the SD stage stops, keep the card and the displayed message. Follow the screen’s instructions: some failures allow another attempt with a verified setup card; others require help from whoever supplied your Compy. If Android setup stops or reports an error, keep the message and keep power connected. Do not repeatedly force restarts or treat an incomplete setup as ready to use.
+
+[[Category:Compy Guide|Setup SD recovery]]

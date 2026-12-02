@@ -101,6 +101,6 @@ The car spins until <code>compass.found</code> reports the circle, then stops. <
 
 == Sources ==
 
-'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/robot.md robot guide] describes the driving setup. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/robot.d.lua steering reference] describes how the board holds a compass heading. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-robot.d.lua robot commands reference] defines the words for driving a TPBot.
+'''Background.''' Compy’s [[Compy Guide/The robot|robot guide]] describes the driving setup. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/robot.d.lua steering reference] describes how the board holds a compass heading. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-robot.d.lua robot commands reference] defines the words for driving a TPBot.
 
 [[Category:Introductions|robot]]

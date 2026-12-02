@@ -1,90 +1,135 @@
-An introduction explains what one part of the API is for and how to think about it, shows a first program, and links to the reference pages for the details. Pick the part you want to use.
+Choose a topic to find an introduction and its reference pages. For a list of every module and library, see the [[Module index]].
 
-For a list of every module and library, see the [[Module index]].
+<div class="introduction-contents">
 
-== Compy ==
+== Compy and LÖVE ==
 
+=== Projects and running programs ===
+
+* [[Quick start]]
 * [[Create and run Compy projects]]
 ** [[Console commands]]
-* [[Ask for text and check answers]]
-** [[compy]]
-** [[compy.input]]
-** [[compy.key]]
-** [[compy.char]]
-* [[Print text at a row and column]]
-** [[compy.terminal]]
+* [[Run a LÖVE program on Compy]]
+** [[love]]
+* [[Handle events and quit a program]]
+** [[love.event]]
+* [[Measure time and frame rate]]
+** [[love.timer]]
+
+=== Text and graphics on screen ===
+
 * [[Switch between text and graphics]]
 ** [[compy.screen]]
+* [[Print text at a row and column]]
+** [[compy.terminal]]
 * [[Draw with Compy's shapes and fonts]]
 ** [[compy.graphics]]
 ** [[compy.fonts]]
 ** [[compy.color]]
-* [[Play built-in sound effects]]
-** [[compy.audio]]
-* [[Talk to a micro:bit from Compy]]
-** [[compy.serial]]
-** [[compy.microbit]]
-* [[Install firmware and run micro:bit code]]
-** [[micro:bit tools]]
-** [[hex]]
-* [[Compy helpers|Work with text, tables, and numbers]] (<code>Compy helpers</code>)
-* [[Easy library|Make a collecting game]] (<code>Easy library</code>)
-* [[shapes library|Build pictures on a grid]] (<code>shapes library</code>)
-
-== LÖVE ==
-
-* [[Run a LÖVE program on Compy]]
-** [[love]]
 * [[Draw shapes, text, and images]]
 ** [[love.graphics]]
-* [[Play sounds and music]]
-** [[love.audio]]
-** [[love.sound]]
 * [[Read and change image pixels]]
 ** [[love.image]]
 * [[Choose a font and measure text]]
 ** [[love.font]]
-* [[Play video clips]]
-** [[love.video]]
-* [[Read window and display settings]]
-** [[love.window]]
+
+=== Keyboard, mouse, touch, and text input ===
+
 * [[Handle keyboard input]]
 ** [[love.keyboard]]
 * [[Handle mouse input]]
 ** [[love.mouse]]
 * [[Track fingers on a touchscreen]]
 ** [[love.touch]]
-* [[Measure time and frame rate]]
-** [[love.timer]]
-* [[Handle events and quit a program]]
-** [[love.event]]
-* [[Read device information]]
-** [[love.system]]
-* [[Read and write files]]
-** [[love.filesystem]]
-* [[Pack, encode, and compress data]]
-** [[love.data]]
+* [[Ask for text and check answers]]
+** [[compy]]
+** [[compy.input]]
+** [[compy.key]]
+** [[compy.char]]
+
+=== Sound and video ===
+
+* [[Play built-in sound effects]]
+** [[compy.audio]]
+* [[Play sounds and music]]
+** [[love.audio]]
+** [[love.sound]]
+* [[Play video clips]]
+** [[love.video]]
+
+=== Numbers, strings, and tables ===
+
+* [[math|Calculate with numbers and angles]] (<code>math</code>)
 * [[Generate random numbers and noise]]
 ** [[love.math]]
-* [[love.thread|Run work in a separate thread]] (<code>love.thread</code>)
+* [[Search, cut, and format strings]]
+** [[string]]
+* [[Build and sort lists in Lua]]
+** [[table]]
+* [[Compy helpers|Work with text, tables, and numbers]] (<code>Compy helpers</code>)
 
-== micro:bit ==
+=== Files, modules, and stored data ===
+
+* [[Read and write files]]
+** [[love.filesystem]]
+* [[io|Use files and console output]] (<code>io</code>)
+* [[package|Load Lua code from other files]] (<code>package</code>)
+* [[Pack, encode, and compress data]]
+** [[love.data]]
+
+=== Project libraries ===
+
+* [[Easy library|Make a collecting game]] (<code>Easy library</code>)
+* [[shapes library|Build pictures on a grid]] (<code>shapes library</code>)
+
+=== System information and advanced execution ===
+
+* [[os|Read dates and times]] (<code>os</code>)
+* [[Read device information]]
+** [[love.system]]
+* [[Read window and display settings]]
+** [[love.window]]
+* [[coroutine|Pause and resume a Lua function]] (<code>coroutine</code>)
+* [[love.thread|Run work in a separate thread]] (<code>love.thread</code>)
+* [[debug|Trace calls in a program]] (<code>debug</code>)
+
+== micro:bit and robots ==
+
+=== The board and its programs ===
 
 * [[Program a micro:bit in Lua]]
 ** [[microbit]]
+* [[Install firmware and run micro:bit code]]
+** [[micro:bit tools]]
+** [[hex]]
+* [[Talk to a micro:bit from Compy]]
+** [[compy.serial]]
+** [[compy.microbit]]
+
+=== Display and sound ===
+
 * [[microbit.display|Show text and pictures on the LEDs]] (<code>microbit.display</code>)
+* [[Play sounds and notes on a micro:bit]]
+** [[microbit.audio]]
+
+=== Built-in sensors ===
+
 * [[Detect tilt and motion]]
 ** [[microbit.accelerometer]]
 * [[Find north and detect magnets]]
 ** [[microbit.compass]]
 * [[Read the micro:bit temperature]]
 ** [[microbit.thermometer]]
-* [[Play sounds and notes on a micro:bit]]
-** [[microbit.audio]]
+
+=== Pins and wired accessories ===
+
 * [[Read and write micro:bit pins]]
 ** [[microbit.io]]
 * [[Talk to I²C accessories]]
 ** [[microbit.i2c]]
+
+=== Communication ===
+
 * [[Exchange serial data on a micro:bit]]
 ** [[microbit.serial]]
 * [[Send radio messages between micro:bits]]
@@ -92,7 +137,7 @@ For a list of every module and library, see the [[Module index]].
 * [[Exchange text over Bluetooth]]
 ** [[microbit.ble.uart]]
 
-== Robots and accessories ==
+=== Robots and controllers ===
 
 * [[Drive a robot and steer by compass]]
 ** [[robot]]
@@ -100,25 +145,15 @@ For a list of every module and library, see the [[Module index]].
 ** [[tpbot]]
 * [[Drive a TPBot Edu]]
 ** [[tpbot2]]
+* [[Use the Joystick:bit controller]]
+** [[joystick]]
 * [[Control Nezha Pro smart motors]]
 ** [[nezha2]]
 * [[Use PlanetX sensors and lights]]
 ** [[planetx]]
-* [[Use the Joystick:bit controller]]
-** [[joystick]]
 
-== Lua ==
+</div>
 
-* [[Search, cut, and format strings]]
-** [[string]]
-* [[Build and sort lists in Lua]]
-** [[table]]
-* [[utf8|Work with UTF-8 characters]] (<code>utf8</code>)
-* [[math|Calculate with numbers and angles]] (<code>math</code>)
-* [[coroutine|Pause and resume a Lua function]] (<code>coroutine</code>)
-* [[package|Load Lua code from other files]] (<code>package</code>)
-* [[io|Use files and console output]] (<code>io</code>)
-* [[os|Read dates and times]] (<code>os</code>)
-* [[debug|Trace calls in a program]] (<code>debug</code>)
+For text with accented letters or other Unicode characters, see [[utf8|Work with UTF-8 characters]] (<code>utf8</code>).
 
 [[Category:Introductions| ]]

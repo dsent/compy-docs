@@ -1,0 +1,282 @@
+<div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]]</div>
+
+A BBC micro:bit plugged into a Compy becomes a second, tiny computer the Compy can talk to: a 5×5 display, two buttons, motion sensors, a radio, and pins for motors and sensors. Everything it can do is listed in the [[Compy Guide/micro:bit reference|micro:bit API reference]]. This chapter is how you get there.
+
+== How it fits together ==
+
+The <code>microbit.*</code> calls in the reference run '''on the micro:bit''', inside a small Lua firmware of ours. The Compy has no <code>microbit</code> table of its own. It sends Lua text down the USB cable, the board runs it and answers, and the Compy shows the answer. So “using the API” means getting Lua onto the board, and there are three ways: type it, send a file, or have a program of your own send it.
+
+The firmware presents itself as a Lua prompt on the cable, the way the Compy’s own console does. It ends its lines with a carriage return and echoes every character it receives, which matters once you talk to it from a program.
+
+== What you need ==
+
+* A '''micro:bit V2'''. The Compy puts files only on a V2, and the firmware has been tested on that board only.
+* A USB '''data''' cable with a micro-USB plug for the board and a USB-C plug for the Compy. The USB-C port is the Compy’s only port, so it runs on its battery while the board is plugged in.
+* A Compy whose <code>list_projects()</code> shows <code>microbit</code> and <code>terminal</code>. Those two programs carry everything below, including the firmware file itself. On a Compy updated from an earlier release, the two on its card may be the earlier ones: first restore the stock programs, as [[Compy Guide/Update and repair Compy#After the update|After the update]] says.
+
+== 1. Put the firmware on the micro:bit ==
+
+Done once per board. A micro:bit keeps whatever program was last put on it, so this needs doing again only after someone puts a different program on it, say from a MakeCode lesson, or when the board has the firmware of an earlier release. The [[Compy Guide/The robot|robot]] runs this firmware with the robot words added: for a robot’s board, type <code>upload(&quot;tpbot.lua&quot;)</code> instead.
+
+Plug the board in, then at the console:
+
+<syntaxhighlight lang="lua">
+project("microbit")
+require("tools")
+upload()
+</syntaxhighlight>
+The Compy reads the file, and says which firmware it holds when the file names its version. Then it sends the file down the cable: a sound says the sending has begun, the light next to the board’s USB socket blinks while the board takes it, and every few seconds the Compy says how far it has got. The screen keeps moving the whole time; it takes about ten seconds. At the end the Compy says whether the board took the file, and the board restarts with it: it shows a heart, giggles, scrolls its five-letter name, and ends on a smiley. That is the firmware saying hello.
+
+When something is in the way, <code>upload()</code> says what to do:
+
+* '''No board found.''' Check the cable, and that it is a data cable.
+* '''A micro:bit V1.''' The Compy sends files only to a micro:bit V2.
+* '''A file with programs for both micro:bit versions.''' The Compy sends only a file made for a micro:bit V2 alone. Save the file for a micro:bit V2 only, if the editor that made it can, or copy it onto the board’s <code>MICROBIT</code> drive from a computer.
+* '''Maintenance mode.''' A board plugged in with its reset button held starts in maintenance mode, which takes no program. Unplug it, then plug it back in without holding the button.
+* '''The board did not take the file.''' The Compy says why and what helps, such as plugging the board in again and sending the file once more.
+
+While the Compy has the board open, the board’s drive stays out of Android’s Files app. After the Compy closes, the drive comes back the next time you plug the board in.
+
+<blockquote>'''Restart Compy before switching between the tools and the terminal.'''
+
+The <code>microbit</code> tools and the <code>terminal</code> program both take the USB port, and whichever asked first keeps it. Wait until a firmware transfer reports its result before switching tools; then press '''Ctrl+Esc''' to restart Compy with a clean console.
+</blockquote>
+=== If the Compy cannot put the firmware on ===
+
+Some boards take a file only from their drive, and <code>upload()</code> then says to put the file on from a computer. The file is the one <code>upload</code> was sending: <code>MICROBIT.hex</code> for <code>upload()</code>, and for <code>upload(&quot;blink.lua&quot;)</code> the <code>blink.hex</code> it wrote.
+
+# '''Get the file onto the computer.''' It is in <code>Documents</code> → <code>compy</code> → <code>projects</code> → the project’s folder: <code>microbit</code> for <code>MICROBIT.hex</code>, and the project you uploaded from for a file <code>upload</code> wrote. That folder is on the Compy’s SD card, or in its own storage when it has no card it can write to. From the SD card: switch the Compy off, take the card out, and put it into the computer. A file in the Compy’s own storage does not reach a computer this way: ask whoever set up the Compy.
+# '''Plug the micro:bit into the computer.''' It shows up as a drive named <code>MICROBIT</code>.
+#* '''No drive shows up:''' use a data cable; a cable that only charges shows nothing.
+#* '''The drive is named <code>MAINTENANCE</code>:''' the board started with its reset button held. Unplug it, then plug it back in without holding the button.
+# '''Copy the file onto the <code>MICROBIT</code> drive.''' The light next to the board’s USB socket blinks while it takes the file, then the board restarts.
+#* '''The copy stops with an error, or a file <code>FAIL.TXT</code> appears on the drive:''' unplug the board, plug it back in, and copy the file again.
+# '''Wait for the board to start,''' a minute at most. With <code>MICROBIT.hex</code> it greets you: a heart, a giggle, and the board’s name. A file with a program of yours starts that program instead.
+#* '''Nothing after a minute:''' press the reset button, on the back next to the USB socket. If the board still does not start, copy the file once more. When a second copy does not start it either, this board does not take the file: use another micro:bit V2.
+
+== 2. Type at the board ==
+
+<syntaxhighlight lang="lua">
+run("terminal")
+</syntaxhighlight>
+You get a <code>Lua&gt;</code> prompt. Whatever you type goes to the board as it is, and what the board says appears above. Try:
+
+<syntaxhighlight lang="lua">
+microbit.display.scroll("Hello Compy!")
+print(microbit.friendlyName(), microbit.systemTime())
+print(microbit.accelerometer.getSample())
+microbit.audio.express("giggle")
+</syntaxhighlight>
+Each line is one instruction to the board, and every function in the [[Compy Guide/micro:bit reference|reference]] works here, save the Bluetooth ones, which the Compy’s firmware leaves out. The compass and the I2C bus need a line first: <code>require(&quot;microbit.compass&quot;)</code> or <code>require(&quot;microbit.i2c&quot;)</code>. Tilt the board and read the accelerometer again. '''Ctrl+Q''' stops the terminal.
+
+The board also answers on its own. It winks while you hold '''A''' or '''B''', squints while you touch its logo, and then goes back to its smiley. Tilt it, and what its display shows turns toward the side you tilted. Shake it, and it plays its <code>hello</code> sound.
+
+'''Ctrl+M''' restarts the board, as its reset button does: the way back when it no longer answers what you type, busy in a loop or listening for a radio call. It greets you again when it is ready.
+
+Two boards can carry this prompt over the radio. Type <code>listen()</code> on one, and on the other <code>connect(&quot;pegas&quot;)</code>, with the first board’s name in place of <code>pegas</code>. When the link is lost, the calling board says so and calls again until the other answers. Keys typed to it meanwhile are lost. '''Ctrl+D''' ends the link, and stops the calling too: wait for <code>pegas disconnected.</code> and the prompt before typing again. On the listening board, '''Ctrl+C''' or '''Ctrl+D''' ends <code>listen()</code>. [[Compy Guide/The robot#Driving by radio|The robot]] walks through it, and the [[Compy Guide/micro:bit reference#Radio link (listen and connect)|reference]] has the details.
+
+This is the place to find out what a call does before putting it in a file.
+
+== 3. Run a file on the board ==
+
+Longer programs go in a file. Open the <code>microbit</code> project and write the program in a file of its own:
+
+<syntaxhighlight lang="lua">
+project("microbit")
+edit("blink.lua")
+</syntaxhighlight>
+Something like this:
+
+<syntaxhighlight lang="lua">
+local x = 0
+while true do
+  microbit.display.clear()
+  microbit.display.setPixelValue(x, 2, 255)
+  x = (x + 1) % 5
+  microbit.sleep(200)
+end
+</syntaxhighlight>
+Back at the console, load the tools and send the file to the board:
+
+<syntaxhighlight lang="lua">
+require("tools")
+exec("blink.lua")
+</syntaxhighlight>
+<code>exec</code> sends the file a line at a time, waiting for the board to take each one, and the board runs it as one piece. Every few seconds <code>exec</code> says which line it is on. A board busy with a program of its own takes a line late: <code>exec</code> says so after five seconds and waits on, until a minute has passed with none of the line coming back; <code>restart_microbit()</code> stops the wait. If the board stops answering part way, <code>exec</code> stops and says so: type <code>restart_microbit()</code> and try again. What the program prints comes back to the console. A program that loops forever, like this one, keeps the board busy until it restarts: <code>restart_microbit()</code> brings it back to its prompt.
+
+Buttons and sensors arrive as events: the firmware calls a function named <code>on_event</code> for each one. Its own <code>on_event</code> is also what takes your typing to the prompt, and a file that defines one replaces it. Send this one with <code>exec</code>, and button '''A''' scrolls <code>hi</code>, but the prompt no longer answers what you type:
+
+<syntaxhighlight lang="lua">
+function on_event(source, value)
+  if source == microbit.DEVICE_ID_BUTTON_A
+     and value == microbit.DEVICE_BUTTON_EVT_CLICK then
+    microbit.display.scroll("hi")
+  end
+end
+</syntaxhighlight>
+<code>restart_microbit()</code> brings the prompt back. To keep the prompt answering, hand on the events yours does not use to the firmware’s own <code>on_event</code>, which the file reads before it defines its own:
+
+<syntaxhighlight lang="lua">
+local firmware = on_event
+function on_event(source, value, timestamp)
+  if source == microbit.DEVICE_ID_BUTTON_A
+     and value == microbit.DEVICE_BUTTON_EVT_CLICK then
+    microbit.display.scroll("hi")
+  else
+    firmware(source, value, timestamp)
+  end
+end
+</syntaxhighlight>
+The tools, as <code>help()</code> lists them:
+
+{| class="wikitable"
+|-
+! Command
+! What it does
+|-
+| <code>help()</code>
+| This list.
+|-
+| <code>send(filename)</code>
+| Send the file to the board as if typed, each line once the board has answered the one before.
+|-
+| <code>exec(filename)</code>
+| Send the file a line at a time and run it as one piece.
+|-
+| <code>echo(false)</code> / <code>echo()</code>
+| Stop showing what the board says / show it again.
+|-
+| <code>upload(file)</code>
+| Put a firmware file on the board, or a Lua file, put into a firmware file of its name first. Without a name, the shipped firmware.
+|-
+| <code>restart_microbit()</code>
+| Restart the board, as its reset button does.
+|-
+| <code>hexmap(hex)</code>
+| What a firmware file holds, and how its script begins.
+|-
+| <code>extract(hex, lua)</code>
+| Take the Lua script out of a firmware file.
+|-
+| <code>embed(hex, lua)</code>
+| Put a Lua script into a new firmware file, in place of the firmware’s own script, which holds the prompt.
+|}
+
+<code>send</code> shows each line and what the board answers, as the terminal does. A line with more after it that the board still runs after five seconds, a loop or a long move, is said once; after a minute <code>send</code> stops, and the lines after it are not sent: type <code>restart_microbit()</code>, then send the file again. The last line is done once the board has taken it, and <code>send</code> waits for nothing after it.
+
+<code>upload</code> with a Lua file makes the board run your program on its own, in place of the Compy’s program. <code>upload(&quot;blink.lua&quot;)</code> writes <code>blink.hex</code>, the firmware with <code>blink.lua</code> as its program, and puts it on the board. From then on the board runs <code>blink.lua</code> every time it gets power, with no Compy attached.
+
+The project comes with two such files. <code>tpbot.lua</code> is the Compy’s program with the robot words added. <code>upload(&quot;tpbot.lua&quot;)</code> puts it on, and the board keeps its prompt, which the [[Compy Guide/The robot|robot]] chapter uses. <code>tpbot-radio.lua</code> is the same program: at every start it prints <code>&gt;</code> and immediately enters <code>listen()</code>, waiting for a radio call and swallowing cable input until '''Ctrl+C''' or '''Ctrl+D''' ends <code>listen()</code> (press '''Enter''' afterwards to show a fresh <code>&gt;</code>).
+
+An uploaded program starts with Lua’s base, string, table and math libraries and <code>require</code>, and brings in the board’s parts with <code>require</code>: <code>require(&quot;microbit&quot;)</code> for <code>microbit.sleep</code> and the names of events, <code>require(&quot;microbit.display&quot;)</code> for the lights, <code>require(&quot;microbit.serial&quot;)</code> for the cable, and so on. <code>require(&quot;tpbot&quot;)</code> drives a TPBot Classic and <code>require(&quot;tpbot2&quot;)</code> a TPBot Edu; the [[Compy Guide/micro:bit reference#TPBot robots (tpbot and tpbot2)|reference]] lists their commands. So <code>blink.lua</code> above goes on the board with these two lines at its top:
+
+<syntaxhighlight lang="lua">
+require("microbit")
+require("microbit.display")
+</syntaxhighlight>
+The board then has no prompt: <code>exec</code>, <code>send</code> and the terminal get no answer. To send text to Compy from an uploaded program, load <code>microbit.serial</code> and call <code>microbit.serial.send(&quot;text\r\n&quot;)</code>. The console also shows errors raised by <code>on_event</code>. <code>upload()</code> puts the Compy’s firmware back, whatever your program does: the Compy sends it through a second chip on the board, which your program does not run on.
+
+A program that drives a TPBot Edu forward for a second, then turns it a quarter turn to the right and waits for the turn to end:
+
+<syntaxhighlight lang="lua">
+require("microbit")
+require("microbit.serial")
+require("tpbot2")
+tpbot2.set_motors_speed(50, 50)
+microbit.sleep(1000)
+tpbot2.set_motors_speed(0, 0)
+tpbot2.turn(-90)
+while tpbot2.busy() do microbit.sleep(20) end
+microbit.serial.send("done\r\n")
+</syntaxhighlight>
+A program that answers button '''A''' by defining <code>on_event</code>, which the board calls for every event; a program that defines no <code>on_event</code> gets no events:
+
+<syntaxhighlight lang="lua">
+require("microbit")
+require("microbit.display")
+function on_event(source, value)
+  if source == microbit.DEVICE_ID_BUTTON_A
+     and value == microbit.DEVICE_BUTTON_EVT_CLICK then
+    microbit.display.scroll("A")
+  end
+end
+</syntaxhighlight>
+The board runs one thing at a time: your program, or <code>on_event</code>. An event that comes meanwhile waits, in order, and <code>on_event</code> gets it when the running part returns, or while it waits in <code>microbit.sleep</code>. Each <code>on_event</code> runs to its end before the next, so it may sleep and scroll. A button pressed during <code>microbit.display.scroll</code> waits until the scroll ends. Up to 16 events can wait; an event that comes while 16 are waiting is lost.
+
+When your program stops on a mistake, the board scrolls <code>Lua error!</code> and then the mistake across its lights once, and goes on answering events with the <code>on_event</code> your program set before the mistake, if any. A mistake in <code>on_event</code> scrolls by when the display is free, and the program goes on. A mistake in how the program is written scrolls <code>Compile error:</code> and the mistake instead; <code>upload</code> finds most of those before it sends, and refuses the file. Each start of the board shows the mistake again.
+
+The console shows a mistake in <code>on_event</code> too, after <code>Runtime error:</code>. A mistake made as the program starts shows on the lights only. Its message names the program <code>[string &quot;embedded&quot;]</code> and gives no line number:
+
+<syntaxhighlight lang="text">
+[string "embedded"]: attempt to index field 'serial' (a nil value)
+</syntaxhighlight>
+This one means the program used <code>microbit.serial</code> without <code>require(&quot;microbit.serial&quot;)</code> at its top.
+
+A program that runs out of the board’s memory, as the board reads it or as it runs, stops with a sad face and <code>020</code> on the lights, every time the board starts. <code>upload</code> reminds you of this each time it takes a Lua file, and <code>upload()</code> puts the Compy’s firmware back. Big tables fill the memory fastest, above all long tables of different strings.
+
+<code>upload</code> refuses, and sends nothing, when:
+
+<ul>
+<li><p>'''The file is empty.''' Write your program in it with <code>edit</code>.</p></li>
+<li><p>'''The file has a mistake in how it is written.''' <code>upload</code> names its line. Put it right with <code>edit</code>.</p></li>
+<li><p>'''The file begins with a line that starts with <code>#</code>, or with an invisible mark a computer’s editor put there.''' The board cannot read either. <code>upload</code> says how to take it off.</p></li>
+<li><p>'''The file does not fit in the firmware,''' which has room for about 290,000 characters. <code>upload</code> says how long the file is and how much room there is.</p></li>
+<li><p>'''The file is called <code>MICROBIT.lua</code>.''' Its firmware file would be <code>MICROBIT.hex</code>, the shipped firmware, which is never written to. Copy it under a name the project does not use yet, then send the copy; <code>upload</code> names one, such as:</p>
+<syntaxhighlight lang="lua">
+writefile("mine.lua", readfile("MICROBIT.lua"))
+upload("mine.lua")
+</syntaxhighlight></li>
+<li><p>'''The Compy could not save the firmware file.''' The Compy says why.</p></li></ul>
+
+To change the Compy’s own program, take it out with <code>extract</code>, change it, put it into a firmware file of its own with <code>embed</code>, and <code>upload</code> that file. <code>embed</code> checks the program as <code>upload</code> does, and <code>extract</code> and <code>embed</code> never write <code>MICROBIT.hex</code>.
+
+== 4. Keep your board programs in a project of your own ==
+
+The tools read files from whichever project is open, so they work in any project that holds <code>tools.lua</code>, <code>hex.lua</code> and <code>MICROBIT.hex</code>: <code>upload</code> and <code>embed</code> build every firmware file from <code>MICROBIT.hex</code>. The quickest way to such a project is a copy:
+
+<syntaxhighlight lang="lua">
+clone("microbit", "myboard")
+project("myboard")
+require("tools")
+exec("blink.lua")
+</syntaxhighlight>
+Your files live in <code>myboard</code>, and <code>microbit</code> stays as it came.
+
+== 5. Drive the board from a program of your own ==
+
+A program running on the Compy reaches the cable through <code>compy.serial</code>. It has four functions, <code>send(text)</code>, <code>isConnected()</code>, <code>reset()</code>, which restarts the board as its reset button does, and <code>isFlashing()</code>, which says whether a file is on its way to the board; and five handlers you assign as fields: <code>onConnect</code>, <code>onDisconnect</code>, <code>onBytes</code>, <code>onLine</code>, and <code>onTick</code>, which runs every frame with the seconds since the last, so a program waiting on the board can tell when it has stopped answering. A program talks to the board by sending Lua source, one instruction per line, ending each with a carriage return. A minimal <code>main.lua</code>:
+
+<syntaxhighlight lang="lua">
+local serial = compy.serial
+
+serial.onLine = function(line)
+  print("board: " .. line)
+end
+
+local function board(code)
+  assert(serial.send(code .. "\r"))
+end
+
+board('microbit.display.scroll("hi")')
+board('print(microbit.accelerometer.getSample())')
+</syntaxhighlight>
+Four things to know:
+
+* <code>send</code> adds nothing to what it is given. The carriage return is yours.
+* What arrives while the board runs a line waits in room for 254 characters, and the rest is lost. For more than a few short lines, send each once the board’s prompt, <code>&gt;</code>, has come back for the one before.
+* The board echoes what it receives, so the lines that come back include your own instruction before its answer.
+* While your program runs, the console stops listening to the cable, so each answer arrives once, at your handler.
+
+The bundled <code>slalom</code> program is a worked example of this: a program on the Compy sending the board <code>move</code> lines, which <code>tpbot.lua</code> on the board runs, and showing its replies.
+
+== Good to know ==
+
+* The board runs '''Lua 5.1'''. <code>loadstring</code> and <code>unpack</code> are the spellings it knows. <code>loadstring</code> also loads code that <code>string.dump</code> made.
+* Its numbers are single-precision floats, with about seven significant digits, and <code>string.format</code> writes them in its own way: see [[Compy Guide/micro:bit reference#Numbers as text|Numbers as text]].
+* The prompt reads some of Lua’s own globals as it runs each line, <code>pcall</code>, <code>print</code> and <code>type</code> among them. A file run with <code>exec</code> that takes one of them away, or a line that changes <code>_G</code> or the <code>string</code> or <code>table</code> library, breaks the prompt, <code>exec</code>’s and <code>send</code>’s lines included, until <code>restart_microbit()</code>. The [[Compy Guide/micro:bit reference#Globals the prompt reads|reference]] lists them and what fails without each.
+* A program that nests too deep stops as it does on any other mistake: with the error <code>stack overflow</code> after about 120 nested calls, or <code>C stack overflow</code> when the calls go through <code>pcall</code>, coroutines or <code>loadstring</code>. A few deep programs are not caught, such as a pattern with hundreds of <code>?</code>, <code>*</code>, <code>+</code> or <code>-</code> items. They stop the board with a sad face and <code>045</code> or <code>020</code>.
+* One program at a time on the cable. The tools, the terminal, <code>slalom</code>, and a program of your own each take the port; restart Compy with '''Ctrl+Esc''' before handing it to another.
+* <code>run(&quot;microbit&quot;)</code> only prints these instructions. The project’s work is in <code>tools.lua</code>, loaded with <code>require(&quot;tools&quot;)</code>.
+* While a firmware file goes to the board, <code>send</code>, <code>exec</code>, <code>upload</code>, <code>restart_microbit()</code>, and the terminal’s '''Ctrl+M''', '''Ctrl+C''' and '''Ctrl+D''' do nothing and say a file is on its way. Try again once the Compy says how it went.
+
+[[Category:Compy Guide|Using the micro:bit]]

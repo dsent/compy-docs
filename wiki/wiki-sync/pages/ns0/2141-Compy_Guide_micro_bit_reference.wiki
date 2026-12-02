@@ -1,0 +1,602 @@
+<div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]]</div>
+
+A BBC micro:bit is a small programmable board with a 5×5 LED display, buttons, motion sensors, and pin connectors. By connecting a micro:bit with a Compy, you can control its display, read its sensors, drive motors, and send wireless radio messages straight from Lua code.
+
+<blockquote>'''Prerequisite — Compy micro:bit Firmware'''
+
+The micro:bit must be flashed once with the '''Compy Lua firmware''' before your Compy can talk to it over USB. A micro:bit straight out of the box or running standard MakeCode / MicroPython will not respond to these commands. See [[Compy Guide/Using the micro:bit#1. Put the firmware on the micro:bit|Put the firmware on the micro:bit]] for instructions on flashing the firmware file onto your micro:bit.
+</blockquote>
+The core <code>microbit</code> modules below live on the global <code>microbit</code> table, so a program calls them directly:
+
+<syntaxhighlight lang="lua">
+microbit.display.scroll("Hello Compy!")
+</syntaxhighlight>
+At the board’s prompt, <code>microbit</code>, <code>microbit.accelerometer</code>, <code>microbit.audio</code>, <code>microbit.display</code>, <code>microbit.io</code>, <code>microbit.radio</code>, and <code>microbit.serial</code> are already loaded; load <code>microbit.compass</code> and <code>microbit.i2c</code> with <code>require(&quot;microbit.compass&quot;)</code> and <code>require(&quot;microbit.i2c&quot;)</code>, and load robot or accessory modules as shown in their sections below. The bundled build omits Bluetooth. A program put on the board with <code>upload</code> requires each part it uses, <code>require(&quot;microbit&quot;)</code> included. Full per-function articles also live in [[Microbit-Lua Reference]].
+
+-----
+
+== Core system functions (<code>microbit</code>) ==
+
+Full reference: [[microbit]], [[Program a micro:bit in Lua]].
+
+Functions directly under the <code>microbit</code> namespace:
+
+* <code>microbit.sleep(ms)</code>: Pauses fiber execution for <code>ms</code> milliseconds.
+* <code>microbit.systemTime()</code>: Returns system uptime in milliseconds (<code>integer</code>).
+* <code>microbit.serialNumber()</code>: Returns the 32-bit hardware serial number as decimal text.
+* <code>microbit.friendlyName()</code>: Returns 5-letter board name (e.g. <code>&quot;gatap&quot;</code>).
+* <code>microbit.reset()</code>: Performs a hard system reset.
+* <code>microbit.random(max)</code>: Returns a pseudo-random integer from <code>0</code> to <code>max - 1</code>; <code>max</code> must be at least 1.
+* <code>microbit.seedRandom([seed])</code>: Seeds the hardware PRNG.
+* <code>microbit.panic(code)</code>: Triggers a CODAL hardware panic animation.
+
+=== Example ===
+
+<syntaxhighlight lang="lua">
+-- Display friendly name and board uptime
+print("Name:", microbit.friendlyName(), "Uptime ms:", microbit.systemTime())
+microbit.display.scroll("Hi " .. microbit.friendlyName())
+</syntaxhighlight>
+
+-----
+
+== Numbers as text ==
+
+The board’s numbers are single-precision floats: whole numbers are exact up to 16,777,216, and every number holds about seven significant digits.
+
+* <code>tostring</code>, <code>print</code> and <code>..</code> write a number with up to 7 significant digits: as plain decimals from 0.0001 up to 10,000,000, and outside that as <code>1.234568e+7</code> or <code>2e-5</code>, with no trailing zeros and no bare dot. Infinity is <code>inf</code>, and not-a-number <code>nan</code>.
+* <code>string.format</code>’s <code>%f</code> takes a number whose magnitude is below 4,000,000,000 and at most 9 decimals, and rounds as C does, halfway to even: <code>string.format(&quot;%.0f&quot;, 2.5)</code> gives <code>2</code>, <code>string.format(&quot;%.0f&quot;, 3.5)</code> gives <code>4</code>, and <code>string.format(&quot;%.1f&quot;, 0.25)</code> gives <code>0.2</code>. Past either limit, it writes the number as <code>print</code> does.
+* <code>%e</code>, <code>%E</code>, <code>%g</code> and <code>%G</code> ignore the precision and write the number as <code>print</code> does, in lowercase: <code>string.format(&quot;%.2e&quot;, 12.5)</code> gives <code>12.5</code>.
+* The sign, the width and the <code>-</code>, <code>+</code> and space flags work as in C for all of them; the <code>0</code> and <code>#</code> flags are ignored: <code>string.format(&quot;%05.1f&quot;, 2.5)</code> gives <code>2.5</code> preceded by two spaces.
+* The other items, such as <code>%d</code>, <code>%x</code>, <code>%s</code> and <code>%q</code>, work as in Lua 5.1.
+
+-----
+
+== Display (<code>microbit.display</code>) ==
+
+Full reference: [[microbit.display]].
+
+Controls the 5×5 LED display matrix.
+
+* <code>microbit.display.scroll(txt, [delay])</code> / <code>scrollAsync</code>: Scrolls string across LEDs.
+* <code>microbit.display.print(txt, [delay])</code> / <code>printAsync</code>: Prints single character.
+* <code>microbit.display.clear()</code>: Clears all pixels.
+* <code>microbit.display.setPixelValue(x, y, val)</code>: Sets pixel (0–4) brightness (0-255).
+* <code>microbit.display.getPixelValue(x, y)</code>: Gets pixel brightness (0–255).
+* <code>microbit.display.readLightLevel()</code>: Reads ambient light level (0–255).
+* <code>microbit.display.screenShot()</code>: Returns an image, <code>{width, height, data}</code>, its <code>data</code> a string with one byte for each pixel, row by row. <code><nowiki>data:byte(1)</nowiki></code> is the top left pixel’s brightness.
+* <code>microbit.display.show(image, [x], [y], [alpha], [delay])</code>: Shows an image with its top left corner at <code>x, y</code>, 0 and 0 when not given; with <code>alpha</code> 1, the image’s dark pixels leave the display’s as they were. With <code>delay</code> 0, as when not given, the image stays until something else is shown; with a delay, <code>show</code> waits that many milliseconds, and the timed show counts as an animation.
+* <code>microbit.display.animate(image, delay, stride, pos, autoClear)</code> / <code>animateAsync</code>: Animates a custom image. Its <code>data</code> is a string, as <code>screenShot</code> gives it, or a list of numbers, one for each pixel; an image has at most 4096 pixels.
+* <code>microbit.display.setBrightness(b)</code> / <code>getBrightness()</code>: Matrix brightness.
+* <code>microbit.display.enable()</code> / <code>disable()</code>: Enables/disables matrix.
+* <code>microbit.display.stopAnimation()</code>: Halts running display animation.
+* <code>microbit.display.getWidth()</code> / <code>getHeight()</code>: Matrix dimensions.
+* <code>microbit.display.setDisplayMode(mode)</code> / <code>getDisplayMode()</code>: Sets mode (0=B&amp;W, 1=Greyscale).
+* <code>microbit.display.setSleep(bool)</code>: Puts the display into sleep mode.
+* <code>microbit.display.busy()</code>: <code>true</code> while an animation runs.
+* <code>microbit.display.showAsync(image, [x], [y], [alpha], [delay])</code>: Shows an image as <code>show</code> does and returns at once. Its <code>delay</code> is 400 ms when not given, so the show counts as an animation unless <code>delay</code> is 0.
+* <code>microbit.display.pan(image, [delay], [stride])</code> / <code>panAsync</code>: Scrolls an image across the display.
+* <code>microbit.display.rotateUp()</code> / <code>rotateRight()</code> / <code>rotateDown()</code> / <code>rotateLeft()</code>: Sets which way up the display shows things: <code>rotateUp</code> as it comes, <code>rotateDown</code> upside down, <code>rotateRight</code> and <code>rotateLeft</code> a quarter turn either way. The firmware’s own program calls them when the board is tilted.
+
+<code>scroll</code>, <code>print</code>, <code>animate</code>, <code>pan</code> and <code>show</code> wait for a running animation to end, then start their own. All of them then wait for their own to end, except <code>show</code> with no delay and a one-letter <code>print</code>. While one waits, no event handler runs: a button pressed meanwhile is handled once the call is over. The <code>Async</code> forms start their animation and return at once, <code>false</code> when one already runs. A loop that sleeps until the display is free keeps the handlers running:
+
+<syntaxhighlight lang="lua">
+microbit.display.scrollAsync("Hello")
+while microbit.display.busy() do microbit.sleep(10) end
+</syntaxhighlight>
+When an animation ends, an image’s timed show included, the firmware’s own program puts its smiley on the display. It does so once that end is handled: when the program at boot or a line at the prompt sleeps in <code>microbit.sleep</code> or ends, or when a running handler returns. So an image shown with no delay, by <code>show(image)</code> or <code>showAsync(image, 0, 0, 0, 0)</code>, stays only when no earlier animation’s end still waits. In the program at boot or a line at the prompt, sleep after a <code>scroll</code>, as <code>microbit.sleep(10)</code> does, then show the image. A handler’s own sleep handles no waiting event, so a handler that must keep an image removes or replaces the firmware’s display handler first.
+
+The firmware’s handlers are in <code>microbit.handler</code>, by event source. <code>microbit.handler[microbit.DEVICE_ID_DISPLAY] = nil</code> stops the smiley after an animation until the board restarts. Pressing and letting go of A, B or the logo still draws a wink or a squint, then the smiley, through the handlers at <code>microbit.DEVICE_ID_BUTTON_A</code>, <code>microbit.DEVICE_ID_BUTTON_B</code> and <code>microbit.MICROBIT_ID_LOGO</code>.
+
+=== Example: Drawing Custom Animations ===
+
+<syntaxhighlight lang="lua">
+-- A custom 5x5 image (0=off, 255=on)
+my_icon = {
+  width = 5, height = 5,
+  data = {
+    0, 255, 0, 255, 0,
+    0, 255, 0, 255, 0,
+    0,  0,  0,  0,  0,
+    255, 0, 0,  0, 255,
+    0, 255, 255, 255, 0
+  }
+}
+-- Scroll the icon across the display, one pixel every 100 ms
+microbit.display.animate(my_icon, 100, 1)
+</syntaxhighlight>
+
+-----
+
+== GPIO &amp; Pin control (<code>microbit.io</code>) ==
+
+Full reference: [[microbit.io]], [[Read and write micro:bit pins]].
+
+Hardware pins (<code>P0</code>–<code>P20</code>, <code>LOGO</code>) are accessed via <code>microbit.io.getPin(id)</code>.
+
+=== Pin retrieval ===
+
+* <code>microbit.io.getPin(pin_id)</code>: Returns a lightuserdata handle to the pin, <code>pin_id</code> from 0 to 32; 30 and 31 are the pair that carries the USB serial port.
+
+=== Digital I/O ===
+
+* <code>microbit.io.setDigitalValue(pin, val)</code>: Sets output to <code>0</code> or <code>1</code>.
+* <code>microbit.io.getDigitalValue(pin)</code>: Reads digital input (<code>0</code>, <code>1</code>, or <code>nil</code>).
+* <code>microbit.io.isInput(pin)</code> / <code>isOutput(pin)</code> / <code>isDigital(pin)</code>: Status checks.
+* <code>microbit.io.setPolarity(pin, pol)</code> / <code>getPolarity(pin)</code>: Sets pin polarity.
+* <code>microbit.io.setActiveHi(pin)</code> / <code>setActiveLo(pin)</code>: Configures active state.
+* <code>microbit.io.isActive(pin)</code>: Returns true if the pin is active.
+
+=== Analog &amp; PWM I/O ===
+
+* <code>microbit.io.setAnalogValue(pin, val)</code>: Sets analog/PWM output (0–1023).
+* <code>microbit.io.getAnalogValue(pin)</code>: Reads 10-bit analog input (0–1023).
+* <code>microbit.io.setAnalogPeriod(pin, ms)</code> / <code>setAnalogPeriodUs(pin, us)</code>: PWM.
+* <code>microbit.io.getAnalogPeriod(pin)</code> / <code>getAnalogPeriodUs(pin)</code>: Reads PWM.
+* <code>microbit.io.isAnalog(pin)</code>: Returns true if configured for analog.
+
+=== Servo &amp; Pulse control ===
+
+* <code>microbit.io.setServoValue(pin, val)</code>: Drives a standard servo (0–180°).
+* <code>microbit.io.setServoPulseUs(pin, us)</code>: Sets servo pulse duration in µs.
+* <code>microbit.io.pulseUs(pin, value, width_us)</code>: Fires a precise microsecond pulse (useful for triggering ultrasonic sensors).
+* <code>microbit.io.getPulseUs(pin, timeout)</code>: Measures high/low pulse duration in µs.
+
+=== Pin pull modes &amp; state ===
+
+* <code>microbit.io.setPullUp(pin)</code>: Enables internal pull-up resistor.
+* <code>microbit.io.setPullDown(pin)</code>: Enables internal pull-down resistor.
+* <code>microbit.io.setPullNone(pin)</code>: Disables pull resistors (floating).
+* <code>microbit.io.drainPin(pin)</code>: Discharges pin capacitance.
+* <code>microbit.io.disconnect(pin)</code>: Disconnects pin hardware channel.
+
+=== Capacitive touch &amp; Events ===
+
+* <code>microbit.io.isTouched(pin)</code>: Returns true if capacitive touch is detected.
+* <code>microbit.io.eventOnEdge(pin)</code> / <code>eventOnPulse(pin)</code> / <code>eventOnTouch(pin)</code> / <code>eventNone(pin)</code>: Triggers CODAL events on pin state transitions.
+
+=== Example: Reading an Ultrasonic Sensor ===
+
+<syntaxhighlight lang="lua">
+trig = microbit.io.getPin(0)
+echo = microbit.io.getPin(1)
+
+-- Send a 10 microsecond HIGH pulse to the trigger pin
+microbit.io.pulseUs(trig, 1, 10)
+-- Wait for the echo pulse (up to 30000 µs) and calculate distance
+duration = microbit.io.getPulseUs(echo, 30000)
+if duration then
+  print("Distance:", duration / 58, "cm")
+end
+</syntaxhighlight>
+
+-----
+
+== I2C Communication (<code>microbit.i2c</code>) ==
+
+Full reference: [[microbit.i2c]], [[Talk to I²C accessories]].
+
+The <code>microbit.i2c</code> sub-module enables communication with external sensors and breakout boards (e.g. robot controllers, displays, motor drivers) over the I2C bus (<code>MICROBIT_PIN_EXT_SDA</code> / <code>MICROBIT_PIN_EXT_SCL</code>).
+
+* <code>microbit.i2c.write(address, data)</code>: Writes the data string to the device at <code>address</code>.
+* <code>microbit.i2c.read(address, length)</code>: Reads <code>length</code> bytes, from 0 to 256, from the device at <code>address</code>.
+
+<code>address</code> is the device’s 7-bit I2C address shifted left by one, the form CODAL takes: a device at 0x10, such as a TPBot, is 32.
+
+<blockquote>'''Reading from a TPBot Classic locks it up.''' After <code>microbit.i2c.read(32, …)</code> a TPBot Classic holds the I2C bus until it is switched off and on again, and nothing reaches it until then: the robot functions say the robot does not answer. <code>tpbot2.busy()</code> reads too, so a program that may meet a Classic first asks which robot it is with <code>require(&quot;tpbot&quot;).info()</code>. Every other robot function only writes. Switch the robot off and on to free it.
+</blockquote>
+
+-----
+
+== Accelerometer (<code>microbit.accelerometer</code>) ==
+
+Full reference: [[microbit.accelerometer]], [[Detect tilt and motion]].
+
+Measures 3D acceleration, tilt, and gesture motion.
+
+* <code>microbit.accelerometer.getSample()</code>: Returns 3 integers <code>x, y, z</code>.
+* <code>microbit.accelerometer.getGesture()</code>: Returns current gesture ID.
+* <code>microbit.accelerometer.setPeriod(ms)</code> / <code>getPeriod()</code>: Sampling period.
+* <code>microbit.accelerometer.setRange(g)</code> / <code>getRange()</code>: Range in g (2, 4, 8, 16).
+* <code>microbit.accelerometer.configure()</code> / <code>requestUpdate()</code>: Hardware update.
+
+=== Measuring up ===
+
+* <code>microbit.accelerometer.vertical()</code>: Returns <code>x, y, z</code>, the unit vector pointing up in the board’s axes, from 16 samples, one each sampling period; returns nothing when a sample strays more than 40 from the first, as when the board moved.
+
+-----
+
+== Magnetometer (<code>microbit.compass</code>) ==
+
+Use <code>microbit.compass.heading()</code> for a bearing in degrees (see [[Find north and detect magnets]] and [[microbit.compass]]). To follow north as a robot turns, use <code>track</code> and <code>north</code> as shown below; the firmware’s tracker clears calibration and calls the program’s optional <code>found</code> and <code>lost</code> callbacks.
+
+* <code>microbit.compass.getSample()</code>: Returns 3 raw integers <code>x, y, z</code>.
+* <code>microbit.compass.setPeriod(ms)</code> / <code>getPeriod()</code>: Polling interval.
+
+=== Following north ===
+
+* <code>microbit.compass.track(x, y, z, eps)</code>: Starts following north as the board turns about up. Up is the unit vector <code>x, y, z</code> in the board’s axes, such as <code>microbit.accelerometer.vertical()</code> gives. <code>eps</code> is the heading accuracy wanted, in radians: the circle counts as found once it is known well enough for headings that close, the field is smoothed until its noise moves the heading by about <code>eps</code>, and a field that strays from the circle by more than <code>eps</code> of heading loses it. A smaller <code>eps</code> takes longer to find the circle. <code>track</code> clears the compass’s own calibration and samples the field every 50 ms. As the board turns, the field runs round a circle. The circle is found once its center is known well enough and the field has gone round it once; the firmware then calls <code>microbit.compass.found()</code>, if the program defined it. A field disturbed off the circle calls <code>microbit.compass.lost()</code>, and the circle is sought anew when the field has not come back within 3 s. A new <code>track</code> starts over.
+* <code>microbit.compass.north()</code>: Returns <code>x, y, z</code>, the unit vector to magnetic north across up, in the board’s axes; returns nothing while there is no circle or the field is off it.
+
+=== Handlers in an uploaded program ===
+
+<code>found</code> and <code>lost</code> reach the program through <code>microbit.handler</code>, the firmware program’s table of handlers by event source, which its <code>on_event</code> calls. At the prompt that table is there. A program put on the board with <code>upload</code> has to set <code>microbit.handler</code> to a table before it calls <code>track</code>, and its <code>on_event</code> has to call the handler for the event’s source when there is one, as the firmware’s own does. Without the table, <code>track</code> can stop the board:
+
+<syntaxhighlight lang="lua">
+microbit.handler = {}
+function on_event(source, value, timestamp)
+  local handle = microbit.handler[source]
+  if handle then
+    handle(value, timestamp)
+  end
+end
+</syntaxhighlight>
+
+-----
+
+== Audio &amp; Sound (<code>microbit.audio</code>) ==
+
+Full reference: [[microbit.audio]], [[Play sounds and notes on a micro:bit]].
+
+Controls volume and sound expressions.
+
+* <code>microbit.audio.setVolume(vol)</code>: Sets master volume (0–255).
+* <code>microbit.audio.getVolume()</code>: Returns current volume level.
+* <code>microbit.audio.express(&quot;giggle&quot;)</code>: Plays sound expression string.
+* <code>microbit.audio.getAudioPin()</code>: Returns lightuserdata output pin handle.
+
+-----
+
+== Serial UART (<code>microbit.serial</code>) ==
+
+Full reference: [[microbit.serial]], [[Exchange serial data on a micro:bit]].
+
+Full-duplex serial communication.
+
+* <code>microbit.serial.send(str)</code> / <code>sendAsync(str)</code>: Transmits data string.
+* <code>microbit.serial.read(size)</code> / <code>readAsync(size)</code> / <code>readUntil(delim)</code>: Reads bytes; <code>read</code> and <code>readAsync</code> take <code>size</code> from 0 to 256.
+* <code>microbit.serial.getChar()</code> / <code>getCharAsync()</code>: Reads single character.
+* <code>microbit.serial.getByte()</code> / <code>getByteAsync()</code>: Reads single byte.
+* <code>microbit.serial.setBaud(baudrate)</code>: Configures baud rate (e.g. 115200).
+* <code>microbit.serial.redirect(tx_pin, rx_pin)</code>: Re-routes serial to custom pins (pass pin handles from <code>io.getPin()</code>); <code>redirect(microbit.io.getPin(30), microbit.io.getPin(31))</code> puts the port back on USB, where the Compy’s console is.
+* <code>microbit.serial.setRxBufferSize(n)</code> / <code>setTxBufferSize(n)</code>: Buffer sizing.
+* <code>microbit.serial.getRxBufferSize()</code> / <code>getTxBufferSize()</code>: Buffer limits.
+* <code>microbit.serial.clearRxBuffer()</code> / <code>clearTxBuffer()</code>: Flushes buffers.
+* <code>microbit.serial.rxBufferedSize()</code> / <code>txBufferedSize()</code>: Buffer bytes ready.
+* <code>microbit.serial.rxInUse()</code> / <code>txInUse()</code>: Active checks.
+* <code>microbit.serial.isReadable()</code> / <code>isWriteable()</code>: Stream ready state.
+* <code>microbit.serial.eventOn(delim)</code> / <code>eventOnAsync(delim)</code>: Emits an event from <code>DEVICE_ID_SERIAL</code> when one of the characters in <code>delim</code> arrives; its value is 1, which the firmware gives no name.
+* <code>microbit.serial.eventAfter(len)</code> / <code>eventAfterAsync(len)</code>: Emits <code>CODAL_SERIAL_EVT_HEAD_MATCH</code> from <code>DEVICE_ID_SERIAL</code> once <code>len</code> more bytes have arrived.
+
+=== Example: Asynchronous Event-driven Serial ===
+
+A program uploaded as the board’s own that answers each line typed at it. It takes every character that has come, asks for an event at the next one, and looks once more: a character that came before the asking raises no event.
+
+<syntaxhighlight lang="lua">
+require("microbit")
+require("microbit.serial")
+local line = ""
+
+local function take(c)
+  if c == "\r" or c == "\n" then
+    if line ~= "" then
+      microbit.serial.send("Received: " .. line .. "\r\n")
+    end
+    line = ""
+  else
+    line = line .. c
+  end
+end
+
+local function readTyping()
+  local c = microbit.serial.getCharAsync()
+  repeat
+    while c do
+      take(c)
+      c = microbit.serial.getCharAsync()
+    end
+    microbit.serial.eventAfterAsync(1)
+    c = microbit.serial.getCharAsync()
+  until not c
+end
+
+readTyping()
+
+function on_event(source, value)
+  if source == microbit.DEVICE_ID_SERIAL and
+     value == microbit.CODAL_SERIAL_EVT_HEAD_MATCH then
+    readTyping()
+  end
+end
+</syntaxhighlight>
+
+-----
+
+== BLE UART (<code>microbit.ble.uart</code>) ==
+
+Full reference: [[microbit.ble.uart]], [[Exchange text over Bluetooth]].
+
+The firmware the Compy ships is built without Bluetooth: <code>microbit.ble</code> is nil at the prompt, and a program’s <code>require(&quot;microbit.ble.uart&quot;)</code> finds no module. What follows holds only for a firmware built with Bluetooth.
+
+Bluetooth Low Energy UART service. Shares a nearly identical API with <code>serial</code>, allowing the micro:bit to exchange text data with mobile phones over Bluetooth.
+
+* <code>microbit.ble.uart.send(str)</code> / <code>sendAsync(str)</code>: Transmits data string over BLE.
+* <code>microbit.ble.uart.read(size)</code> / <code>readAsync(size)</code> / <code>readUntil(delim)</code>: Reads BLE stream.
+* <code>microbit.ble.uart.getChar()</code> / <code>getCharAsync()</code>: Reads single character.
+* <code>microbit.ble.uart.eventOn(delim)</code> / <code>eventOnAsync(delim)</code>: Emits an event on match.
+* <code>microbit.ble.uart.eventAfter(len)</code> / <code>eventAfterAsync(len)</code>: Emits an event on length.
+* <code>microbit.ble.uart.isReadable()</code> / <code>rxBufferedSize()</code> / <code>txBufferedSize()</code>: Buffers.
+
+-----
+
+== Radio (<code>microbit.radio</code>) ==
+
+Full reference: [[microbit.radio]], [[Send radio messages between micro:bits]].
+
+2.4 GHz packet radio communication between micro:bits.
+
+* <code>microbit.radio.enable()</code> / <code>disable()</code>: Powers radio module.
+* <code>microbit.radio.setGroup(group)</code>: Sets channel group ID (0–255).
+* <code>microbit.radio.setTransmitPower(level)</code>: Sets TX power level (0–7).
+* <code>microbit.radio.setFrequencyBand(band)</code>: Sets frequency band (0–83).
+* <code>microbit.radio.send(data_str)</code>: Transmits packet data string.
+* <code>microbit.radio.recv()</code>: Returns received packet string or <code>nil</code>.
+* <code>microbit.radio.dataReady()</code>: Checks if packet data is available.
+
+=== Radio link (<code>listen</code> and <code>connect</code>) ===
+
+The firmware’s own program carries its prompt between two boards over the radio: one listens, the other calls it and hands its serial port over to the link. Both turn the radio on themselves, in the group every micro:bit starts in. [[Compy Guide/The robot#Driving by radio|The robot]] walks through it.
+
+<ul>
+<li><code>listen([name])</code>: Waits for the board with that five-letter name to call, or for any board when no name is given, and serves only the board that called: what comes over the link is typed at a prompt of its own, and the answers go back. The prompt on the board’s own port does not come back. Every one to two seconds it sends a beacon saying who it is and which board it waits for: the caller, once one has called. A board that calls again, after a restart or a lost link, is taken as it comes, with a fresh prompt. A <code>listen()</code> typed over the link closes it and waits again. A name that is not five letters stops with <code>a board name is five letters</code>. The <code>microbit</code> project’s <code>tpbot-radio.lua</code> runs <code>listen()</code> at every start.</li>
+<li><code>connect(name, [timeout], [attempts])</code>: Calls the board <code>name</code>, waiting up to <code>timeout</code> ms, 5000 when not given, and says <code>&lt;name&gt; connected.</code>, or <code>Connection timed out.</code> when no answer comes. From then on what is typed on this board’s port goes to the far board, and what it answers comes back; the console here says nothing more. Ctrl+D hands the port back to the console and says <code>&lt;name&gt; disconnected.</code>; the far board keeps listening.</li>
+<li>A link is lost when its far board sends no beacon for six seconds: when that board is switched off or out of reach, or runs a line. A listening board sends none while it runs a line, and its beacons come one to two seconds apart, so a line of four seconds can lose the link. <code>attempts</code> says what happens then:
+<ul>
+<li>negative, as it is when not given: the console says <code>&lt;name&gt; lost; calling again, Ctrl+D stops.</code> and calls the far board, each call waiting <code>timeout</code>, until it answers (<code>&lt;name&gt; connected.</code>) or Ctrl+D is typed (<code>&lt;name&gt; disconnected.</code>);</li>
+<li>0: the link is over, <code>&lt;name&gt; disconnected.</code>;</li>
+<li>a positive number: that many calls after each loss, then <code>&lt;name&gt; disconnected.</code> when none was answered.</li></ul>
+
+While a call waits, the board sends it every 30 ms, which slows the other links in the room. While it calls, the console takes no key but Ctrl+D, noticed between calls, and drops the rest; a Ctrl+D typed after more than 254 other characters during one call can be lost. While it calls, the board runs none of its own handlers either: their events wait until the link is back, the calls run out, or Ctrl+D. A fraction of <code>attempts</code> is dropped, and one that is not a number stops with <code>attempts must be a number</code>.</li>
+<li>A far board that restarts into <code>listen()</code> without a name, as a robot’s board with <code>tpbot-radio.lua</code> does, is called again and answers. One that restarts into <code>listen(name)</code> with the calling board’s name sends beacons that the calling board takes for a live link, so the loss is never noticed. That is why a robot’s board listens with no name.</li>
+<li>A link the far board closes, by Ctrl+C or Ctrl+D on its port or a <code>listen()</code> typed over the link, is over at once: <code>&lt;name&gt; disconnected.</code>, with no calls.</li>
+<li>Ctrl+C or Ctrl+D on a listening board’s own port ends <code>listen</code>. The Compy’s terminal sends both; its Ctrl+M restarts the board, which ends a <code>listen</code> or a <code>connect</code> alike.</li>
+<li>The link has no protection: a board that calls with the name of a listening board’s partner is served.</li></ul>
+
+The link’s own functions, which <code>listen</code> and <code>connect</code> use:
+
+* <code>microbit.radio.connect(name, [timeout])</code>: Calls the board <code>name</code>, up to <code>timeout</code> ms, 5000 when not given; <code>true</code> once it answers.
+* <code>microbit.radio.tx(message)</code>: Sends the message over the open link, piece by piece; <code>true</code> once the far board has taken all of it, <code>false</code> when there is no link or a piece is not taken.
+* <code>microbit.radio.rx()</code>: What the far board sent, or <code>nil</code> when nothing came; <code>false</code> once the link is over, and then <code>true</code> if the far board closed it, <code>false</code> if it was lost.
+* <code>microbit.radio.close()</code>: Tells the far board the link is over, and drops it.
+* <code>microbit.radio.beacon([name])</code>: Once one is due, sends a listening board’s beacon, with the name of the board it waits for if given.
+* <code>microbit.radio.scan()</code>: Listens for six seconds and returns the listening boards heard, as a table from each name to <code>true</code> when it waits for this board or for any, <code>false</code> when it waits for another.
+* <code>microbit.radio.answered([name])</code>: The name of a board that has just called this one, or the board <code>name</code> alone, after answering it; <code>nil</code> when none has.
+
+-----
+
+== TPBot robots (<code>tpbot</code> and <code>tpbot2</code>) ==
+
+<code>require(&quot;tpbot&quot;)</code> drives a TPBot Classic, <code>require(&quot;tpbot2&quot;)</code> drives a TPBot Edu, and <code>tpbot.lua</code> and <code>tpbot-radio.lua</code> add the classroom robot words (<code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, <code>go</code>) on top of them. See the [[Compy Guide/TPBot reference|TPBot reference]] for all robot modules, sensor pins, I2C frames, and boot scripts, and [[Compy Guide/The robot|The robot]] for getting started.
+
+=== Heading hold (<code>robot</code>) ===
+
+<code>require(&quot;robot&quot;)</code> steers a two-wheeled robot along a compass heading; see [[Compy Guide/TPBot reference#Compass heading hold (robot)|Compass heading hold]] in the TPBot reference.
+
+-----
+
+== PlanetX sensors (<code>planetx</code>) ==
+
+Full reference: [[planetx]], [[Use PlanetX sensors and lights]].
+
+<code>require(&quot;planetx&quot;)</code> reads Elecfreaks PlanetX parts.
+
+* <code>planetx.getDigitalPin(port)</code>: The pin of RJ port 1 to 4, P8, P12, P14 or P16, as <code>microbit.io.getPin</code> gives it.
+* <code>planetx.trimpot(pin)</code>: The trimpot’s position from 0 to 1, or <code>nil</code> when the pin reads nothing.
+* <code>planetx.neopixel_send(pin, data)</code>: Sends the bytes of the string <code>data</code> to a NeoPixel strip on <code>pin</code>.
+* <code>planetx.gesture()</code>: The gesture the gesture sensor (EF05020) saw since the last call: 1 right, 2 left, 3 up, 4 down, 5 forward, 6 backward, 7 clockwise, 8 counter-clockwise, 9 wave, also with the swipes a wave is made of, or 0, also when several others were seen. The directions are as seen facing the sensor’s window with its socket to the left. It stops with <code>no gesture sensor</code> when none answers.
+* <code>planetx.colorRGB()</code>: Red, green, blue and clear light from the color sensor (EF05006, either kind), as it counts them.
+* <code>planetx.colorHSV()</code>: The hue in degrees, the saturation from 0 to 1, and the value, which is 1 for a white LEGO brick 1 to 2 cm away.
+* <code>planetx.color()</code>: 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white, or 0 when too dark. The three color functions stop with <code>no color sensor</code> when none answers.
+
+-----
+
+== Nezha 2 motors (<code>nezha2</code>) ==
+
+Full reference: [[nezha2]], [[Control Nezha Pro smart motors]].
+
+<code>require(&quot;nezha2&quot;)</code> drives the motors of an Elecfreaks Nezha 2 board, over I2C at the same address as a TPBot. <code>motor</code> is the motor’s number on the board; a command the board does not take stops with <code>The robot does not answer. Check that it is switched on, or switch it off and on again.</code>
+
+* <code>nezha2.motor_turn(motor, amount, unit)</code>: Turns the motor by <code>amount</code> in <code>nezha2.TURNS</code>, <code>nezha2.DEGREES</code> or <code>nezha2.SECONDS</code>, counterclockwise for a negative amount.
+* <code>nezha2.motor_goto(motor, way, angle)</code>: Turns the motor to <code>angle</code> degrees, taken modulo 360, by <code>nezha2.SHORTESTARC</code>, <code>nezha2.CLOCKWISE</code> or <code>nezha2.COUNTERCLOCKWISE</code>.
+* <code>nezha2.motor_spin(motor, speed)</code>: Spins the motor at <code>speed</code>, -255 to 255, counterclockwise for a negative speed.
+* <code>nezha2.motor_reset(motor)</code>: Sends the board’s reset for that motor.
+* <code>nezha2.motor_travel(motor)</code>: How far the motor has turned, in degrees to a tenth, counting every turn and negative the other way.
+* <code>nezha2.motor_position(motor)</code>: Where the motor stands, from 0 up to 360 degrees.
+* <code>nezha2.motor_speed(motor)</code>: The speed the board measures for the motor.
+
+<code>motor_travel</code>, <code>motor_position</code> and <code>motor_speed</code> read from the board, which locks up a TPBot Classic, as <code>microbit.i2c.read</code> does.
+
+-----
+
+== Globals the prompt reads ==
+
+The firmware’s own program reads some of Lua’s own globals as its prompt runs each line. A file run with <code>exec</code> that takes one of them away, or a line that changes <code>_G</code> or the <code>string</code> or <code>table</code> library, breaks the prompt, <code>exec</code>’s and <code>send</code>’s lines included, until the board restarts:
+
+* Without <code>pcall</code>, <code>loadstring</code>, <code>setfenv</code>, <code>string</code> or <code>table</code>, every line fails.
+* Without <code>collectgarbage</code>, each line runs and shows its answer, then fails, and the prompt does not come back.
+* Without <code>print</code>, <code>tostring</code> or <code>select</code>, a line with nothing to show runs, but the first line that shows an answer, prints or fails then fails itself, and so does every line after it.
+* Without <code>type</code>, a line whose answer is shown fails, and the line after it says <code>Compile error:</code>.
+* Without <code>pairs</code>, the same happens for an answer that is a table.
+
+-----
+
+== Event system &amp; callbacks ==
+
+Full event constant pages: [[microbit]].
+
+When hardware events occur (button clicks, gestures, pin pulses, serial data), the firmware executes the global <code>on_event</code> Lua callback function:
+
+<syntaxhighlight lang="lua">
+function on_event(source, value, timestamp)
+  if source == microbit.DEVICE_ID_BUTTON_A and
+     value == microbit.DEVICE_BUTTON_EVT_CLICK then
+    microbit.display.scroll("A")
+  end
+end
+</syntaxhighlight>
+=== Event constants on <code>microbit</code> ===
+
+All CODAL event constants are exported directly on the global <code>microbit</code> table.
+
+==== Device Source IDs (<code>source</code>) ====
+
+Identifies which hardware component generated the event:
+
+* <code>MICROBIT_ID_LOGO</code>: Touch-sensitive logo pin on micro:bit V2 front.
+* <code>DEVICE_ID_BUTTON_A</code>: Physical Button A.
+* <code>DEVICE_ID_BUTTON_B</code>: Physical Button B.
+* <code>DEVICE_ID_BUTTON_AB</code>: Virtual combined A+B button.
+* <code>DEVICE_ID_ACCELEROMETER</code>: Motion and tilt accelerometer sensor.
+* <code>DEVICE_ID_COMPASS</code>: Magnetometer / compass sensor.
+* <code>DEVICE_ID_GESTURE</code>: Gesture recognition engine.
+* <code>DEVICE_ID_RADIO</code>: 2.4 GHz packet radio module.
+* <code>DEVICE_ID_RADIO_DATA_READY</code>: Signal that radio data is ready.
+* <code>DEVICE_ID_SERIAL</code>: Physical and USB serial UART component.
+* <code>DEVICE_ID_DISPLAY</code>: The LED display.
+* <code>MICROBIT_ID_BLE</code>: Bluetooth Low Energy stack component; nil in the firmware the Compy ships, which has no Bluetooth.
+* <code>MICROBIT_ID_BLE_UART</code>: Nordic BLE UART service component; nil in the firmware the Compy ships, which has no Bluetooth.
+
+==== Button Events (<code>value</code>) ====
+
+State transitions for Buttons A, B, A+B, and LOGO:
+
+* <code>DEVICE_BUTTON_EVT_DOWN</code>: Button was physically pressed down.
+* <code>DEVICE_BUTTON_EVT_UP</code>: Button was physically released.
+* <code>DEVICE_BUTTON_EVT_CLICK</code>: Short press and release (&lt; 1 second).
+* <code>DEVICE_BUTTON_EVT_LONG_CLICK</code>: Released after a long press (at least 1 second).
+* <code>DEVICE_BUTTON_EVT_HOLD</code>: Emitted once per press, when the button has been held down for 1.5 seconds.
+* <code>DEVICE_BUTTON_EVT_DOUBLE_CLICK</code>: Pressed twice in rapid succession.
+
+==== Motion &amp; Gesture Events (<code>value</code>) ====
+
+Triggered by <code>DEVICE_ID_GESTURE</code> or <code>DEVICE_ID_ACCELEROMETER</code>:
+
+* <code>ACCELEROMETER_EVT_DATA_UPDATE</code>: New 3D sample ready. The firmware drops this event before <code>on_event</code>: a program reads <code>getSample()</code> when it needs a sample.
+* <code>ACCELEROMETER_EVT_TILT_UP</code>: Board tilted with top edge up.
+* <code>ACCELEROMETER_EVT_TILT_DOWN</code>: Board tilted with top edge down.
+* <code>ACCELEROMETER_EVT_TILT_LEFT</code>: Board tilted to the left edge.
+* <code>ACCELEROMETER_EVT_TILT_RIGHT</code>: Board tilted to the right edge.
+* <code>ACCELEROMETER_EVT_FACE_UP</code>: Board lying flat facing upwards.
+* <code>ACCELEROMETER_EVT_FACE_DOWN</code>: Board lying flat facing downwards.
+* <code>ACCELEROMETER_EVT_FREEFALL</code>: Board in zero-g freefall.
+* <code>ACCELEROMETER_EVT_3G</code> / <code>ACCELEROMETER_EVT_6G</code> / <code>ACCELEROMETER_EVT_8G</code>: High acceleration impact spike.
+* <code>ACCELEROMETER_EVT_SHAKE</code>: Board shaken rapidly back and forth.
+
+==== Magnetometer Events (<code>value</code>) ====
+
+* <code>COMPASS_EVT_DATA_UPDATE</code>: New magnetometer sample ready. The firmware drops this event before <code>on_event</code>: a program reads <code>microbit.compass.getSample()</code>, or <code>north()</code> while <code>track</code> runs.
+
+==== Display Events (<code>value</code>) ====
+
+* <code>DISPLAY_EVT_ANIMATION_COMPLETE</code>: An animation, scroll or print has ended; the firmware’s own program shows its smiley then.
+* <code>DISPLAY_EVT_FREE</code>: CODAL’s note that the display is free. It goes out on CODAL’s own channel and never reaches <code>on_event</code>; a program asks <code>busy()</code>.
+* <code>LED_MATRIX_EVT_LIGHT_SENSE</code>: The display has measured the light for <code>readLightLevel</code>, once per refresh.
+
+==== Radio, Serial &amp; BLE Events (<code>value</code>) ====
+
+* <code>MICROBIT_RADIO_EVT_DATAGRAM</code>: Radio packet datagram received.
+* <code>CODAL_SERIAL_EVT_HEAD_MATCH</code>: The bytes <code>microbit.serial.eventAfter</code> waited for have arrived.
+* <code>MICROBIT_BLE_EVT_CONNECTED</code>: BLE host device connected; nil in the firmware the Compy ships, which has no Bluetooth.
+* <code>MICROBIT_BLE_EVT_DISCONNECTED</code>: BLE host device disconnected; nil in the firmware the Compy ships, which has no Bluetooth.
+* <code>MICROBIT_UART_S_EVT_DELIM_MATCH</code>: BLE UART line delimiter matched; nil in the firmware the Compy ships, which has no Bluetooth.
+* <code>MICROBIT_UART_S_EVT_HEAD_MATCH</code>: BLE UART header matched; nil in the firmware the Compy ships, which has no Bluetooth.
+* <code>MICROBIT_UART_S_EVT_RX_FULL</code>: BLE UART receive buffer full; nil in the firmware the Compy ships, which has no Bluetooth.
+
+-----
+
+== Technical architecture and CODAL details ==
+
+This section documents the underlying C++ firmware architecture, hardware abstraction, and execution lifecycle for developers, firmware maintainers, and curious readers researching the implementation.
+
+=== CODAL Runtime &amp; Microcontroller Core ===
+
+The micro:bit firmware is built on '''Lancaster University CODAL''' (<code>codal-microbit-v2</code>), an open-source C++ component framework and cooperative fiber task scheduler designed for the Nordic nRF52833 ARM Cortex-M4 microcontroller powering the BBC micro:bit V2.
+
+CODAL manages low-level hardware peripherals, low-power sleep modes, non-volatile flash storage, and the hardware event bus.
+
+=== Embedded Lua Engine &amp; C++ Bindings (<code>codal-lua.cpp</code>) ===
+
+The firmware embeds a lightweight Lua 5.1.5 interpreter directly inside the ARM binary image. Upon boot, <code>main()</code> initializes the global hardware instance (<code>MicroBit uBit</code>), creates a new Lua state (<code>luaL_newstate</code>), and registers core Lua standard libraries (<code>base</code>, <code>table</code>, <code>string</code>, <code>math</code>).
+
+The custom C++ bridge module (<code>source/codal-lua.cpp</code>) exposes CODAL object methods to Lua using C preprocessor macro expansion lists (<code>X(...)</code>). Each Lua sub-module maps to an underlying CODAL hardware driver instance:
+
+* '''<code>microbit</code>''': System management, board identification (<code>friendlyName()</code>, <code>serialNumber()</code>), PRNG seeding, and hardware panic handling.
+* '''<code>microbit.display</code>''': Wraps <code>uBit.display</code> (<code>NRF52LEDMatrix</code>) for 5×5 LED grid driving, software brightness control, ambient light sensing, and frame animations.
+* '''<code>microbit.io</code>''': Wraps <code>uBit.io</code> (<code>NRF52Pin</code>) to control physical edge-connector pins for digital reading/writing, 10-bit analog-to-digital conversion (ADC), PWM pulse generation, servo positioning, and capacitive touch detection.
+* '''<code>microbit.i2c</code>''': Binds to CODAL’s pre-wired external I2C bus driver (<code>MICROBIT_PIN_EXT_SDA</code> / <code>MICROBIT_PIN_EXT_SCL</code>), enabling communication with robot controllers (such as ElecFreaks TPBot and Nezha V2) and external sensors.
+* '''<code>microbit.accelerometer</code>''': Binds to <code>uBit.accelerometer</code> (LSM303AGR / FXOS8700 motion sensor) to provide 3D ''x'', ''y'', ''z'' acceleration vectors and hardware gesture classification.
+* '''<code>microbit.compass</code>''': Binds to <code>uBit.compass</code> for raw magnetometer field samples.
+* '''<code>microbit.audio</code>''': Binds to <code>uBit.audio</code> to control output volume and trigger async sound expressions.
+* '''<code>microbit.serial</code> &amp; <code>microbit.ble.uart</code>''': Full-duplex UART serial drivers for communicating over USB serial or Nordic BLE UART service; BLE only in a firmware built with Bluetooth, which the Compy’s is not.
+* '''<code>microbit.radio</code>''': Binds to <code>uBit.radio</code> to enable 2.4 GHz packet radio broadcasting between micro:bit boards.
+
+=== Asynchronous Event Dispatching &amp; Fibers ===
+
+CODAL dispatches hardware interrupts (such as button clicks, capacitive touch triggers, serial delimiter matches, or gesture spikes) over a central <code>MessageBus</code>.
+
+To bridge C++ interrupts to Lua safely:
+
+# The firmware registers an immediate event listener (<code>register_lua_event_listener</code>) on the CODAL <code>MessageBus</code>.
+# High-frequency internal scheduler ticks (such as system timer ticks) are filtered out before dispatch to conserve CPU and memory, and so are the accelerometer’s and the compass’s samples, the serial port’s data-received and RX-full events, the pulse reader’s timeout tick, and the message bus’s notes that a listener came or went.
+# Each event gets a dedicated, full-stack CODAL fiber (<code>lua_event_handler_fiber</code>), which hands it to the dispatcher in <code>lua-events.c</code>.
+# One Lua call runs at a time: the program at boot, a command typed at the REPL, or a handler. An event that arrives meanwhile waits, in the order the events came.
+# Waiting events are handled when the running call returns, or while it waits in <code>microbit.sleep</code>, each handler to its end; the running call is the program at boot or a command typed at the REPL. A handler’s own sleep handles nothing, so handlers never nest, and a handler may sleep or scroll. Other waits handle nothing either: a press during a blocking scroll waits until the scroll ends.
+# Up to 16 events wait; one that comes while 16 wait is dropped. The serial port’s head-match event, which the REPL waits for, has a slot of its own and is never dropped: a typed command never starts during a sleep, and goes first once the running call returns.
+# The dispatcher calls <code>on_event(source, value, timestamp)</code> when the global <code>on_event</code>, read from <code>_G</code> itself, is a function. The firmware’s own program sets it, and its <code>on_event</code> brings the REPL what is typed, so a program that puts its own in its place takes over the REPL’s typing too. A program uploaded in place of the firmware’s own gets no events until it sets <code>on_event</code>.
+
+=== Linker Script Descriptor Block (<code>LuaMeta</code>) ===
+
+The micro:bit firmware binary locates and loads embedded Lua source text using a descriptor block (<code>__lua_meta</code>) placed at a fixed flash memory region by the linker script (<code>nrf52833-softdevice.ld.patch</code>):
+
+<syntaxhighlight lang="cpp">
+struct LuaMeta {
+    uint32_t magic; // Magic signature: 0x4C554131 ("LUA1")
+    uint32_t start; // Flash start address of Lua script
+    uint32_t end;   // Flash end address of Lua script
+    uint32_t size;  // Payload byte length
+    uint32_t space; // Flash bytes available to the script, from start to end of flash
+};
+</syntaxhighlight>
+If the magic signature does not match <code>0x4C554131</code> on boot, the firmware halts and scrolls a diagnostic message across the LED display.
+
+=== LED Display Diagnostic Codes ===
+
+{| class="wikitable"
+|-
+! Message
+! Meaning
+|-
+| <code>LuaMeta block problem...</code>
+| Invalid or corrupted <code>LuaMeta</code> header.
+|-
+| <code>Compile error: &lt;msg&gt;</code>
+| Syntax error compiling embedded Lua.
+|-
+| <code>Lua error! &lt;msg&gt;</code>
+| Runtime exception raised during script execution.
+|-
+| <code>Lua panic</code>
+| Fatal internal memory engine panic (<code>lua_atpanic</code>).
+|}
+
+A mistake in an event handler also goes to the serial port as <code>Runtime error:</code> and the message, so the Compy’s console shows it while the port is on USB. A mistake in the script at boot, and a script that does not compile, show on the display only; the script is named <code>[string &quot;embedded&quot;]</code> in the message.
+
+=== Further Reading &amp; Search Terms ===
+
+To learn more about the C++ foundation or write low-level hardware drivers, search for the following terms:
+
+* ''Lancaster University CODAL microbit-v2'' (<code>codal::MicroBit</code>, <code>codal::Event</code>)
+* ''Nordic nRF52833 UARTE &amp; SoftDevice BLE architecture''
+* ''ElecFreaks TPBot / Nezha V2 I2C motor driver protocol''
+
+[[Category:Compy Guide|micro:bit reference]]

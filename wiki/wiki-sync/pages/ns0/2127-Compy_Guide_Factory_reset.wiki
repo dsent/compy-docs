@@ -1,0 +1,21 @@
+A factory reset erases Compy’s built-in storage and returns the Compy apps and the supplied programs to the Baseline ROM. Preserve the project card: cancel if the reset screen offers no way to keep its contents.
+
+== Before you reset ==
+
+* Check which release the reset returns to: in Compy Repair, choose '''7 Check Baseline ROM'''. To return to another release, [[Compy Guide/Update and repair Compy#Replace the Baseline ROM|replace the Baseline ROM]] first.
+* Move the programs you need out of Compy’s built-in storage ([[Compy Guide/Maintenance and project cards#Programs saved without a card|Programs saved without a card]]). The reset also erases the backup snapshots kept there; the snapshots on the project card are separate copies.
+* Charge Compy to at least 85% and keep it on its charger throughout.
+* Leave the project card in its slot.
+
+== Reset ==
+
+# Open Maintenance and choose '''Android Settings'''.
+# Open '''System''' → '''Reset options''' → '''Erase all data (factory reset)'''.
+# Read what the screen says it will erase. If it offers to erase the SD card as well, leave that off. If the screen gives no way to keep the card, cancel, and pass the message to whoever supplied your Compy.
+# Choose '''Erase all data''' and confirm as the screen asks.
+# Compy restarts and sets itself up again in two stages, '''Stage 1/2''' and '''Stage 2/2''', with one restart between them. Wait for '''Compy is ready.''' and the console.
+# Run a supplied program, and check that <code>list_projects()</code> shows the programs on your project card.
+
+If the reset option is missing or setup stops, keep Compy on its charger, note the message on the screen, and pass it to whoever supplied your Compy.
+
+[[Category:Compy Guide|Factory reset]]
