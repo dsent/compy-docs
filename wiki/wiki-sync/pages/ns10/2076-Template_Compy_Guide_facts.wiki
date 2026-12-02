@@ -1,0 +1,9 @@
+<includeonly>{{#switch:{{{1|}}}
+|captured=2026-09-06
+|ide_version=IDE <code>617bbe65</code>, Launcher <code>3cb3a244</code>
+|programs_count=26
+|programs_list=2048, ball, balloons, cars, clock, colors, draw, easy, k, keyboard, life, matrix, maze, microbit, mouse, myart, mygame, paint, pong3d, sapper, shapesticker, sine, slalom, snake, terminal, tixy
+|#default=
+}}</includeonly><noinclude>Generated release facts for [[Compy Guide]] (capture date, documented build, and bundled program list and count). Updated automatically during release documentation builds.
+
+[[Category:Templates]]</noinclude>

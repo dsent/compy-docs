@@ -1,0 +1,28 @@
+A project card keeps two copies of every supplied program: the working copy in <code>projects</code>, which you run and change, and an original in <code>stock</code>, which the editor leaves alone. When a supplied program has been changed, partly deleted or broken, put its original back.
+
+== Restore all supplied programs ==
+
+# Open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]] and choose '''Restore stock programs'''.
+# When Compy asks for the stock location, choose '''SD card''' or '''Built-in storage'''. After an update, '''Built-in storage''' holds the new release’s originals ([[Compy Guide/Update and repair Compy#After the update|After the update]]).
+# Compy lists the programs it will restore, each on its default version. '''Tab''' moves between programs, and the arrow keys choose another of the versions kept.
+# Choose '''Restore all'''.
+# Wait for '''Stock programs restored''', then choose '''Exit maintenance mode'''.
+
+Each program that is replaced is kept under a name ending in <code>.old</code>. A program that already matches its original is left as it is, and so are your own programs.
+
+When Compy finds no complete set of originals, it says so and names what to try.
+
+== Restore one program by hand ==
+
+# Open Maintenance and choose '''Files'''.
+# Open the SD card, which has a name such as <code>Compy_A0001</code>, then <code>Documents</code> → <code>compy</code> → <code>stock</code> → <code>programs</code> and the folder of the program, such as <code>maze</code>.
+# Read <code>stock.txt</code>. It names the version folder to use, such as <code>20260715-57efff0</code>.
+# Under <code>Documents</code> → <code>compy</code> → <code>projects</code>, rename the broken program folder, for example from <code>maze</code> to <code>maze-broken</code>.
+# Copy the version folder from <code>stock</code> into <code>projects</code> and rename the copy to the plain program name, <code>maze</code>.
+# Choose '''Exit maintenance mode''', run the program, and check that it works. Then delete <code>maze-broken</code> if you no longer need it.
+
+== The small examples ==
+
+<code>example_projects()</code> at the console writes fresh copies of the examples built into Compy into your projects, among them <code>clock</code>, <code>colors</code>, <code>life</code>, <code>sine</code>, <code>tixy</code>, <code>microbit</code> and <code>terminal</code>. It overwrites changes you made to them.
+
+[[Category:Compy Guide|Restore a supplied program]]

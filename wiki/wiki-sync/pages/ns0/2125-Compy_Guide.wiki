@@ -1,0 +1,13 @@
+Your Compy arrives set up. Start with [[Compy Guide/Getting started|Getting started]] to run a program, use the keyboard, and charge or power off Compy.
+
+* '''TPBot robot and micro:bit:''' set up and drive a robot in [[Compy Guide/The robot|The robot]], run classroom sessions with [[Compy Guide/Teaching with the robot|Teaching with the robot]], or consult the [[Compy Guide/TPBot reference|TPBot reference]], the [[Compy Guide/micro:bit reference|micro:bit reference]], and the [[Microbit-Lua Reference]] for hardware behavior and commands.
+* '''Update or repair:''' run [[Compy Guide/Update and repair Compy|Compy Repair]] on a Windows or Linux computer, with the complete release ZIP or its intact extracted folder.
+* '''Restore a supplied program:''' [[Compy Guide/Restore a supplied program|put its original back]].
+* '''Something stops working:''' [[Compy Guide/Known problems|Known problems]] lists the problems a Compy is known to have and what to do about each.
+* '''Project cards and backups:''' open [[Compy Guide/Maintenance and project cards|Maintenance]] by pressing '''Fn+F1''' five times within five seconds.
+* '''Factory reset:''' read [[Compy Guide/Factory reset|Factory reset]] before erasing Compy’s built-in storage.
+* '''Setup SD recovery:''' follow the [[Compy Guide/Setup SD recovery|final appendix]] if Compy cannot start, Compy Repair cannot repair it, or Compy Repair tells you to use the setup SD.
+
+The pictures were taken on {{Compy Guide facts|captured}} with '''Compy {{Compy Guide facts|ide_version}}'''. Your Compy’s IDE version may differ: <code>appver()</code> at the console shows it, and Maintenance shows the release installed. Where a picture and the text differ, follow the text.
+
+[[Category:Compy Guide| ]]

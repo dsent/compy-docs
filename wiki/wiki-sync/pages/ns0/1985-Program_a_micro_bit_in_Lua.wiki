@@ -113,7 +113,7 @@ Gestures go on to a second table, <code>gesture</code>, which [[Detect tilt and 
 == Things to watch for ==
 
 * '''A missing <code>require</code> shows only after upload.''' Run with <code>exec</code>, a file can use the prompt's modules without loading them. Uploaded, it stops at the first use of a module it did not load, and the board scrolls the error across its display.
-* '''<code>print</code> in an uploaded program goes nowhere.''' With no prompt, text reaches the Compy only through [[microbit.serial.send]].
+* '''Sending text from an uploaded program.''' To send text to Compy from an uploaded program, load <code>microbit.serial</code> and call [[microbit.serial.send|<code>microbit.serial.send(&quot;text\r\n&quot;)</code>]].
 * '''A program that never ends keeps the prompt busy.''' After <code>exec</code> of a file with an endless loop, the board takes no more lines until it restarts. <code>resetSerial()</code> restarts it.
 * '''Events wait while Lua is busy.''' Up to 16 can wait, and an event that arrives while 16 are waiting is lost. A long scroll or sleep inside <code>eventreceived</code> holds the others back.
 
@@ -133,6 +133,6 @@ Gestures go on to a second table, <code>gesture</code>, which [[Detect tilt and 
 
 == Sources ==
 
-'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/microbit.md Using the micro:bit] explains how to run a file on the board. Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/messageBus/ message bus guide] explains board events. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/globals.d.lua Lua firmware reference] describes how the prompt and Lua programs receive them.
+'''Background.''' Compy’s [[Compy Guide/Using the micro:bit|Using the micro:bit]] explains how to run a file on the board. Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/messageBus/ message bus guide] explains board events. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/globals.d.lua Lua firmware reference] describes how the prompt and Lua programs receive them.
 
 [[Category:Introductions|microbit]]

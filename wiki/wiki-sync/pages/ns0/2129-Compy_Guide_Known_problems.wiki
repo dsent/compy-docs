@@ -1,0 +1,45 @@
+Each entry says what you see and what to do. If you report a problem, quote the name at the end of its entry.
+
+== The right half of the keyboard stops working ==
+
+'''What you see:''' letters on the left side still type, but when you press a key on the right such as '''J''', nothing appears.
+
+'''What to do:''' in the console, tap '''Num Lock''', then press '''J'''. If you see <code>j</code> or <code>J</code>, you can keep typing. If you see <code>1</code> or nothing appears, tap '''Num Lock''' and try '''J''' once more.
+
+If you still can’t type letters on the right, hold '''Power''' and choose '''Power off'''. Once Compy is off, hold '''Power''' to turn it back on. [[Compy Guide/Getting started#The Power button|The Power button]] explains these steps.
+
+Tracked as <code>compy-keyboard-right-half-dropout</code>.
+
+== The keyboard stops while a micro:bit is on the cable ==
+
+'''What you see:''' while a micro:bit is on the cable, the whole keyboard stops answering. The console may have said <code>serial fault [serial]: device stopped answering, still on the bus</code>.
+
+'''What to do:''' unplug the micro:bit and plug it back in. The keyboard comes back with it. Then run again whatever was talking to the micro:bit.
+
+Tracked as <code>compy-usb-microbit-stall-drops-keyboard</code>.
+
+== The micro:bit buzzes and shows <code>030</code> ==
+
+'''What you see:''' on older firmware, the micro:bit sometimes buzzed, showed <code>030</code> and stopped answering while Compy sent it a program with <code>exec</code> or <code>send</code>. A board listening over the radio also showed <code>030</code>.
+
+'''What to do:''' if you were using the cable, unplug the micro:bit, plug it back in and run the same command again. On a robot, press the reset button on the board that showed <code>030</code>. With <code>tpbot-radio.lua</code>, the board starts listening again on its own. If you started <code>listen()</code> at the prompt, run it again.
+
+Tracked as <code>compy-microbit-exec-panics-030</code>.
+
+== Compy cannot confirm a micro:bit firmware upload ==
+
+'''What you see:''' at the end of an upload, Compy says it cannot tell whether the micro:bit took the file. Compy missed a reply from the board.
+
+'''What to do:''' run the same <code>upload</code> command again. If you still see the message, unplug the micro:bit, plug it back in and repeat the command.
+
+Tracked as <code>compy-ide-upload-lost-reply-after-end-of-file</code>.
+
+== Your project card’s programs seem to be missing ==
+
+'''What you see:''' Compy cannot use the SD card, or programs you saved on it seem to be missing. On some cards, the switch slides to '''LOCK''' as you insert the card.
+
+'''What to do:''' power Compy off completely and take out the card. Slide the switch away from '''LOCK''', toward the metal contacts. Put the card back in without moving the switch, then start Compy.
+
+Tracked as <code>compy-howto-sd-card-lock-switch</code>.
+
+[[Category:Compy Guide|Known problems]]

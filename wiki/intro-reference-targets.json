@@ -1,0 +1,194 @@
+{
+  "Ask for text and check answers": {
+    "qr": "compy"
+  },
+  "Build and sort lists in Lua": {
+    "label": "Functions",
+    "lua51_section": "5.5",
+    "namespace": "table",
+    "qr": "Build and sort lists in Lua#Functions"
+  },
+  "Choose a font and measure text": {
+    "qr": "love.font"
+  },
+  "Compy helpers": {
+    "caption": "Compy helpers",
+    "label": "Reference",
+    "qr": "Compy helpers#Text"
+  },
+  "Control Nezha Pro smart motors": {
+    "qr": "nezha2"
+  },
+  "Create and run Compy projects": {
+    "caption": "Console commands",
+    "qr": "Console commands"
+  },
+  "Detect tilt and motion": {
+    "qr": "microbit.accelerometer"
+  },
+  "Draw shapes, text, and images": {
+    "qr": "love.graphics"
+  },
+  "Draw with Compy's shapes and fonts": {
+    "qr": "compy.graphics"
+  },
+  "Drive a TPBot Classic": {
+    "qr": "tpbot"
+  },
+  "Drive a TPBot Edu": {
+    "qr": "tpbot2"
+  },
+  "Drive a robot and steer by compass": {
+    "qr": "robot"
+  },
+  "Easy library": {
+    "caption": "Easy library",
+    "label": "Words",
+    "qr": "Easy library#Words"
+  },
+  "Exchange serial data on a micro:bit": {
+    "qr": "microbit.serial"
+  },
+  "Exchange text over Bluetooth": {
+    "qr": "microbit.ble.uart"
+  },
+  "Find north and detect magnets": {
+    "qr": "microbit.compass"
+  },
+  "Generate random numbers and noise": {
+    "qr": "love.math"
+  },
+  "Handle events and quit a program": {
+    "qr": "love.event"
+  },
+  "Handle keyboard input": {
+    "qr": "love.keyboard"
+  },
+  "Handle mouse input": {
+    "qr": "love.mouse"
+  },
+  "Install firmware and run micro:bit code": {
+    "caption": "micro:bit tools",
+    "qr": "micro:bit tools"
+  },
+  "Measure time and frame rate": {
+    "qr": "love.timer"
+  },
+  "Pack, encode, and compress data": {
+    "qr": "love.data"
+  },
+  "Play built-in sound effects": {
+    "qr": "compy.audio"
+  },
+  "Play sounds and music": {
+    "qr": "love.audio"
+  },
+  "Play sounds and notes on a micro:bit": {
+    "qr": "microbit.audio"
+  },
+  "Play video clips": {
+    "qr": "love.video"
+  },
+  "Print text at a row and column": {
+    "qr": "compy.terminal"
+  },
+  "Program a micro:bit in Lua": {
+    "qr": "microbit"
+  },
+  "Quick start": {
+    "caption": "Console commands",
+    "label": "Reference",
+    "qr": "Console commands"
+  },
+  "Read and change image pixels": {
+    "qr": "love.image"
+  },
+  "Read and write files": {
+    "qr": "love.filesystem"
+  },
+  "Read and write micro:bit pins": {
+    "qr": "microbit.io"
+  },
+  "Read device information": {
+    "qr": "love.system"
+  },
+  "Read the micro:bit temperature": {
+    "qr": "microbit.thermometer"
+  },
+  "Read window and display settings": {
+    "qr": "love.window"
+  },
+  "Run a LÖVE program on Compy": {
+    "qr": "love"
+  },
+  "Search, cut, and format strings": {
+    "label": "Functions",
+    "lua51_section": "5.4",
+    "namespace": "string",
+    "qr": "Search, cut, and format strings#Functions"
+  },
+  "Send radio messages between micro:bits": {
+    "qr": "microbit.radio"
+  },
+  "Switch between text and graphics": {
+    "qr": "compy.screen"
+  },
+  "Talk to I²C accessories": {
+    "qr": "microbit.i2c"
+  },
+  "Talk to a micro:bit from Compy": {
+    "qr": "compy.serial"
+  },
+  "Track fingers on a touchscreen": {
+    "qr": "love.touch"
+  },
+  "Use PlanetX sensors and lights": {
+    "qr": "planetx"
+  },
+  "Use the Joystick:bit controller": {
+    "qr": "joystick"
+  },
+  "coroutine": {
+    "label": "Functions",
+    "lua51_section": "5.2",
+    "qr": "coroutine#Functions"
+  },
+  "debug": {
+    "label": "Functions",
+    "lua51_section": "5.9",
+    "qr": "debug#Functions"
+  },
+  "io": {
+    "label": "Functions",
+    "lua51_section": "5.7",
+    "qr": "io#Functions"
+  },
+  "love.thread": {
+    "label": "Functions",
+    "qr": "love.thread#Functions"
+  },
+  "math": {
+    "label": "Functions",
+    "lua51_section": "5.6",
+    "qr": "math#Functions"
+  },
+  "microbit.display": {
+    "label": "Functions",
+    "qr": "microbit.display#Functions"
+  },
+  "os": {
+    "label": "Functions",
+    "lua51_section": "5.8",
+    "qr": "os#Functions"
+  },
+  "package": {
+    "label": "Functions",
+    "lua51_section": "5.3",
+    "qr": "package#Functions"
+  },
+  "shapes library": {
+    "caption": "shapes library",
+    "label": "Words",
+    "qr": "shapes library#Words"
+  }
+}

@@ -10,6 +10,8 @@ This directory holds the editable documentation from the
 - `wiki-sync/baseline.json` records page revisions, file metadata, and hashes
   used to detect changes since the last synchronization.
 - `wiki-sync/new-pages.json` records staged article creations.
+- `intro-reference-targets.json` records canonical reference targets and QR link
+  mappings for the introductory books.
 
 Edit the wikitext directly. Keep explanations, examples, images, tables, and
 source credits as authored content. Structured API templates provide the
@@ -17,12 +19,22 @@ separate contract information.
 
 Synchronization preserves the authored wiki source and checks the saved
 content after each update. If an article or upload you plan to publish has
-changed on the wiki, import the new version and reconcile the differences
-first. The [synchronization guide][sync] documents the workflow.
+changed on the wiki, import the new version and reconcile the differences first.
+The [synchronization guide][sync] documents the workflow, including uploading
+new guide screenshots.
 
-The [reference books][book] are generated from a wiki capture. `Module index`
-sets their chapter hierarchy, and `Compy Docs:Reference build profile`
-records their scope.
+`Compy Guide` pages (`Compy Guide`, `Compy Guide/*`) are the single authored
+source for the user guide. `Template:Compy Guide facts` holds generated build
+and bundled-program facts separately from authored prose. After editing guide
+prose or tracked screenshots, regenerate the offline Markdown chapters and
+`Compy-Guide.pdf` following the [guide export workflow][guide].
+
+The [reference and introductory books][book] are generated from a wiki capture.
+`Module index` sets the reference chapter hierarchy, `Introductions` sets the
+introductory book order alongside `intro-reference-targets.json`, and
+`Compy Docs:Reference build profile` records book scope, including
+`Separate books` for Compy Guide pages.
 
 [sync]: https://git.baldvin.net/educationmatters/compy-project/src/branch/main/src/wiki-sync/README.md
 [book]: https://git.baldvin.net/educationmatters/compy-project/src/branch/main/src/wiki-reference/README.md
+[guide]: https://git.baldvin.net/educationmatters/compy-project/src/branch/main/src/doc-generator/README.md

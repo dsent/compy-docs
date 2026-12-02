@@ -1,0 +1,266 @@
+<div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]] · Previous: [[Compy Guide/A first program|a first program]]</div>
+
+A new Compy is not empty. It arrives with the programs the lessons are built on, plus a few small examples. This chapter is a look at each of them, and then at how to change one.
+
+Every picture below is that program, running on a Compy, started with <code>run &quot;name&quot;</code> from the console.
+
+== The lesson programs ==
+
+=== maze ===
+
+<syntaxhighlight lang="lua">
+run "maze"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-maze.png|frame|maze]]
+
+A robot in a maze, driven by typed commands rather than by the arrow keys: <code>N</code>, <code>S</code>, <code>E</code>, <code>W</code> to move, <code>L</code> and <code>R</code> to turn, and shorthands like <code>3E</code> for “east three times”. The user writes a sequence, then watches it run and sees where it went wrong. It is a program, not a joystick — which is the whole point.
+
+=== draw ===
+
+<syntaxhighlight lang="lua">
+run "draw"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-draw.png|frame|draw]]
+
+The same command language as <code>maze</code>, with the walls and the goal taken away. The robot leaves a trail behind it, so a sequence of commands becomes a drawing. There is nothing to win and nothing to crash into; <code>C</code> clears the canvas and starts again.
+
+=== keyboard ===
+
+<syntaxhighlight lang="lua">
+run "keyboard"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-keyboard.png|frame|keyboard]]
+
+Learning the keyboard itself. A picture of the keys, with exercises that build up from finding a single letter to typing words and phrases.
+
+=== sapper ===
+
+<syntaxhighlight lang="lua">
+run "sapper"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-sapper.png|frame|sapper]]
+
+Minesweeper. The status line tells you the board and the number of mines — <code>9 x 9 (12 mines)</code> — and both of those are numbers in a file you can change. We do exactly that [[#Making a game easier: sapper|below]].
+
+=== 2048 ===
+
+<syntaxhighlight lang="lua">
+run "2048"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-2048.png|frame|2048]]
+
+Slide the tiles, equal numbers merge and double. It has undo, redo and replay, which makes it unusually good for talking about what a move actually ''was''.
+
+=== pong3d ===
+
+<syntaxhighlight lang="lua">
+run "pong3d"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-pong3d.png|frame|pong3d]]
+
+Pong, down the length of a 3D table.
+
+=== paint ===
+
+<syntaxhighlight lang="lua">
+run "paint"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-paint.png|frame|paint]]
+
+Drawing with the mouse rather than with commands. A sticker board for beginners, and a fuller set of tools behind the second option.
+
+=== mouse ===
+
+<syntaxhighlight lang="lua">
+run "mouse"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-mouse.png|frame|mouse]]
+
+Learning the mouse, the way <code>keyboard</code> teaches the keyboard: meet the pointer, find a target, click it.
+
+== The small examples ==
+
+These ship with the Compy IDE rather than with the lessons. They are short — a screen or two of code — and they are worth reading precisely because they are small enough to read.
+
+=== clock ===
+
+<syntaxhighlight lang="lua">
+run "clock"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-clock.png|frame|clock]]
+
+=== life ===
+
+<syntaxhighlight lang="lua">
+run "life"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-life.png|frame|life]]
+
+Conway’s Game of Life.
+
+=== sine ===
+
+<syntaxhighlight lang="lua">
+run "sine"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-sine.png|frame|sine]]
+
+A sine wave, plotted point by point. The entire program is about twenty-five lines, and it is the shortest useful thing to read on the machine.
+
+=== tixy ===
+
+<syntaxhighlight lang="lua">
+run "tixy"
+</syntaxhighlight>
+
+[[File:Compy-guide-showcase-tixy.png|frame|tixy]]
+
+A grid of dots, each one sized by a single line of arithmetic. Click for the next example. It goes from “a dot” to something surprisingly pretty in one expression.
+
+== Changing a program ==
+
+The lesson programs are ordinary programs. You can open them, read them, and change them — and much of what is worth changing is a ''number'' in a file: the size of a grid, the number of mines, a color, a speed.
+
+=== Copy it first ===
+
+Undo protects your current editing session while the file stays open. For a durable copy of a whole lesson program, do not edit <code>draw</code> itself. Copy it:
+
+<syntaxhighlight lang="lua">
+clone("draw", "draw_practice")
+</syntaxhighlight>
+
+[[File:Compy-guide-modify-cloned.png|frame|Copying a program]]
+
+Now the original still works, the lesson still works, and you can do what you like to the copy.
+
+<syntaxhighlight lang="lua">
+project "draw_practice"
+list_contents()
+</syntaxhighlight>
+
+[[File:Compy-guide-modify-contents.png|frame|The files in draw]]
+
+Most programs keep their numbers in a file with <code>constants</code> or <code>config</code> in the name. That is the file to look in first.
+
+<syntaxhighlight lang="lua">
+edit("draw_constants.lua")
+</syntaxhighlight>
+A file opens at its end. Press '''Home''' ('''Home''' is '''Fn+←''') to jump to the first block at the top.
+
+[[File:Compy-guide-modify-opened.png|frame|The constants file]]
+
+There it is: <code>draw</code> draws on an 8 × 8 grid.
+
+<syntaxhighlight lang="lua">
+CANVAS = {
+  rows = 8,
+  cols = 8
+}
+</syntaxhighlight>
+=== Changing a value that is already there ===
+
+Adding a line is easy — type it and press Enter. Changing one that already exists uses '''F2''', so typing never overwrites a block by accident.
+
+The editor works in '''blocks''', not lines. A block is one whole piece of code: a comment, an assignment, an entire table. The white highlight marks the block you are on.
+
+* '''Home''' ('''Fn+←''') and '''End''' ('''Fn+→''') (with an empty field) jump to the first block or the end of the file.
+* '''↑''' and '''↓''' (with an empty field), or '''Ctrl+↑''' and '''Ctrl+↓''' in any state, move the highlight from block to block.
+
+Move it onto the <code>CANVAS</code> table. The status bar names the block and the lines of the file it covers:
+
+[[File:Compy-guide-modify-block-selected.png|frame|The CANVAS block highlighted]]
+
+Press '''F2''' to load that block into the field. The block turns yellow, the status bar shows <code>replacing</code>, and its text appears in the field with the cursor at the end. Hold '''Backspace''' until the field is empty, then type the replacement on one line:
+
+<syntaxhighlight lang="lua">
+CANVAS = { rows = 4, cols = 4 }
+</syntaxhighlight>
+
+[[File:Compy-guide-modify-block-loaded.png|frame|The replacement, typed]]
+
+'''Enter''' replaces the yellow block in the file. Compy reformats it across several lines as it accepts it — the code means the same thing:
+
+[[File:Compy-guide-modify-replaced.png|frame|The block has been replaced]]
+
+<code>draw_constants.lua</code> also sets the robot’s starting row to <code>8</code> (<code>START</code>). With a 4 × 4 grid, move the highlight down to the <code>START</code> block, press '''F2''', hold '''Backspace''' until the field is empty, and type:
+
+<syntaxhighlight lang="lua">
+START = { col = 1, row = 4, dir = "N" }
+</syntaxhighlight>
+Press '''Enter''' to replace it. Both changes are already written to the card.
+
+Leave with '''Esc''' (or '''Ctrl+Q''') and run it (or press '''Ctrl+T''' straight from the editor with an empty field to run <code>main.lua</code>):
+
+<syntaxhighlight lang="lua">
+run()
+</syntaxhighlight>
+At the Draw menu, choose '''1''' ('''Free draw''').
+
+[[File:Compy-guide-modify-run.png|frame|The grid is now 4x4]]
+
+A 4 × 4 canvas instead of 8 × 8. The original <code>draw</code> is untouched.
+
+== Making a game easier: sapper ==
+
+The same three steps — copy, open the constants, replace a block — turn a game that is too hard into one you can win. <code>sapper</code> is the clearest example, because it prints its own settings on the screen.
+
+Out of the box it deals a 9 × 9 board with 12 mines, which is a lot of minesweeper for a first game:
+
+[[File:Compy-guide-showcase-sapper.png|frame|sapper as it ships]]
+
+Copy it, and open its constants:
+
+<syntaxhighlight lang="lua">
+clone("sapper", "sapper_practice")
+project "sapper_practice"
+edit("config.lua")
+</syntaxhighlight>
+<code>config.lua</code> is ninety-odd lines. Press '''Home''' to jump to the first block, where the numbers you want are the first three lines of the file:
+
+[[File:Compy-guide-sapper-config.png|frame|sapper’s config.lua]]
+
+<syntaxhighlight lang="lua">
+DEFAULT_COLS = 9
+DEFAULT_ROWS = 9
+DEFAULT_MINES = 12
+</syntaxhighlight>
+Change the three values to <code>5</code>, <code>5</code>, and <code>3</code>:
+
+# On <code>DEFAULT_COLS = 9</code>, press '''F2''' (the cursor lands at the end of the line), press '''Backspace''', type <code>5</code>, and press '''Enter'''.
+# '''Enter''' advances the white highlight to <code>DEFAULT_ROWS = 9</code>. Press '''F2''', '''Backspace''', type <code>5</code>, and press '''Enter'''.
+# On <code>DEFAULT_MINES = 12</code>, press '''F2''', press '''Backspace''' twice to erase both digits of <code>12</code>, type <code>3</code>, and press '''Enter'''.
+
+[[File:Compy-guide-sapper-changed.png|frame|The three numbers, changed]]
+
+Leave with '''Esc''' (or '''Ctrl+Q''') and run it:
+
+<syntaxhighlight lang="lua">
+run()
+</syntaxhighlight>
+
+[[File:Compy-guide-sapper-run.png|frame|A 5x5 board with 3 mines]]
+
+<code>Mode: 5 x 5 (3 mines)</code>. Same game, winnable afternoon. The original <code>sapper</code> is still 9 × 9, for whoever wants the hard one.
+
+== What else is worth changing ==
+
+The same trick works elsewhere, to fit a program to whoever is using it:
+
+* '''<code>sapper</code>''', in <code>config.lua</code>: the board and the mines, as above — and further down, <code>CELL_SIZE</code>, if the squares are too small to click.
+* '''<code>draw</code>''' and '''<code>maze</code>''', in <code>draw_constants.lua</code> and <code>maze_constants.lua</code>: the size of the grid, and where the robot starts.
+* Colors and speeds, in whichever <code>constants</code> file the program keeps them in.
+
+If you break something — and you will, eventually — you have a copy of the original. That is why you made one. And if the copy you meant to keep is the one that broke, the machine keeps its own spare of everything it shipped with: see [[Compy Guide/Restore a supplied program|Restore a supplied program]].
+
+[[Category:Compy Guide|The programs Compy already has]]

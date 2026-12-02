@@ -1,0 +1,213 @@
+== Figuring Out Where You Are ==
+
+Whenever you look at a Compy, the machine is in one of four clear states: waiting for a command at the console, running a program, paused (<code>inspect</code>), or editing a file.
+
+The quickest way to tell what state Compy is in is the '''status bar''' (its color and its yellow state word):
+
+{| class="wikitable"
+|-
+! style="text-align: left;"| State
+! style="text-align: left;"| Status Bar
+! style="text-align: left;"| What You See
+! style="text-align: left;"| What You Can Do
+|-
+| style="text-align: left;"| '''Console''' (<code>ready</code>)
+| style="text-align: left;"| '''Dark gray''' bar, white text, project + yellow <code>console</code>
+| style="text-align: left;"| Console output and input field
+| style="text-align: left;"| Normally a project is open: the one you opened, or <code>scratchpad</code>. Edit its files, run it, list its contents, or run commands like <code>list_projects()</code> or <code>run &quot;maze&quot;</code>. Hold <kbd>F1</kbd> to look up shortcuts; release <kbd>F1</kbd> before trying one.
+|-
+| style="text-align: left;"| '''Running''' (<code>running</code>)
+| style="text-align: left;"| '''Dark gray''' bar at the bottom: project, entry file + yellow <code>running</code> (or the program’s own prompt when it shows an input field; hidden on full picture)
+| style="text-align: left;"| The game or program running
+| style="text-align: left;"| Interact with the running program. Press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop at once (each program decides what <kbd>Esc</kbd> does — for example, <code>maze</code> steps back and leaves from its menu).
+|-
+| style="text-align: left;"| '''Paused''' (<code>inspect</code>)
+| style="text-align: left;"| '''Dark red''' bar, white text, project, entry file + yellow <code>paused</code>
+| style="text-align: left;"| Console over paused program state
+| style="text-align: left;"| Type <code>continue()</code>, <code>edit()</code>, or <code>stop()</code>, or press <kbd>Ctrl</kbd>+<kbd>Q</kbd>. Hold <kbd>F1</kbd> to look up console shortcuts; release <kbd>F1</kbd> before trying one.
+|-
+| style="text-align: left;"| '''Editor''' (<code>editor</code>)
+| style="text-align: left;"| '''Blue''' bar, white text, project, file name + yellow state (<code>browsing</code>, <code>inserting</code>, or <code>replacing</code>)
+| style="text-align: left;"| Code on top, input field at bottom
+| style="text-align: left;"| Browse, insert, or replace blocks. Hold <kbd>F1</kbd> to look up editor shortcuts; release <kbd>F1</kbd> before trying one.
+|}
+
+Without an SD card, <code>[no sd]</code> appears in orange at the start of every IDE status bar.
+
+=== Identifying the Open Project and Reading Scrollback ===
+
+The status bar always starts with the open project’s name. You can also check from the console:
+
+* '''<code>current_project()</code>''': Prints the name of the currently open project.
+* '''<code>list_contents()</code>''': Prints the project name and lists all files inside it.
+
+The console keeps the last 1,000 rows that scroll off the top of its output:
+
+* <kbd>Ctrl</kbd>+<kbd>↑</kbd> / <kbd>Ctrl</kbd>+<kbd>↓</kbd>: Scroll output one row (keeps your draft in the field).
+* <kbd>PgUp</kbd> / <kbd>PgDn</kbd>: Scroll output 15 rows.
+* <kbd>Home</kbd> / <kbd>End</kbd> ''(empty field)'', or <kbd>Ctrl</kbd>+<kbd>PgUp</kbd> / <kbd>Ctrl</kbd>+<kbd>PgDn</kbd> ''(keeps draft)'': Jump to the oldest or newest row.
+* Mouse wheel: Scroll output up or down.
+* <kbd>Ctrl</kbd>+<kbd>L</kbd>: Clear the screen and all kept scrollback rows.
+
+=== Screen Viewing Modes (<code>F12</code>) ===
+
+What a program prints goes to the console’s text and what it draws goes to its picture. At the console — whether idle, running a program, or paused — <kbd>F12</kbd> cycles through three viewing modes:
+
+* '''text''' (<code>text&gt;F12</code>): Console text, status bar, and field.
+* '''combined''' (<code>comb&gt;F12</code>): Console text drawn over the picture.
+* '''picture''': The picture alone on the whole screen. When the console owns input (idle or paused), pressing <kbd>F12</kbd> into the full picture shows a dimmed status bar reading <code>picture</code> and <code>view&gt;F12</code> on the last row for two seconds; a running program that owns input suppresses that bar.
+
+When no program is active (idle, stopped, paused, or finished), a letter key or a mouse click on the full picture returns to the console’s text; Caps Lock and lone modifier keys leave the picture up. While an active program runs, it owns keys and clicks on the full picture too, and <kbd>F12</kbd> cycles back. <kbd>F12</kbd> does nothing in the editor and never reaches a running program.
+
+=== What You Are Doing in the Editor ===
+
+Inside the code editor, the status bar and block highlight show which of the three states you are in:
+
+* '''<code>browsing</code>''' (''Bright White highlight'', empty field): Moving through blocks with <kbd>↑</kbd>/<kbd>↓</kbd> or <kbd>Ctrl</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>. At the end of the file, no block is highlighted.
+* '''<code>inserting</code>''' (text typed into an empty field): <kbd>Enter</kbd> inserts your text before the white highlight, or at the end of the file when no block is highlighted.
+* '''<code>replacing</code>''' (''Bright Yellow highlight'', opened with <kbd>F2</kbd>): The yellow block is loaded into the field. <kbd>Enter</kbd> replaces that yellow block wherever the white highlight has moved since. If the yellow block is scrolled off screen, an arrow appears next to <code>replacing</code> (<code>replacing↑</code> or <code>replacing↓</code>), and <kbd>Ctrl</kbd>+<kbd>G</kbd> jumps back to it.
+
+=== Visual Hints &amp; Status Bar ===
+
+* '''Notices and errors above the status bar''': An orange notice explains why a key did nothing and what works; a red parser message explains why Lua text could not be accepted. Your next key dismisses the message and acts as usual. The editor asks no confirmation questions.
+* '''Continuation cues and wrapped lines''': When the highlighted block, the yellow block, or the field continues past the top or bottom edge, the edge row fades and shows <code>^</code> or <code>v</code> in its last column. A line wider than one row wraps with tiny orange corner marks.
+* '''The status bar''':
+** ''Left side'': optional <code>[no sd]</code> mark, project name, file name, and state word in yellow.
+** ''Right side'': mode label (<code>text&gt;F12</code> / <code>comb&gt;F12</code> in console), Caps Lock when on, <code>L-N</code> scrollback offset (console) or block and line count such as <code>B3 L3</code> (editor), and cursor position <code>&lt;line&gt;:&lt;col&gt;</code> in yellow.
+* '''Key card (<kbd>F1</kbd>)''': Hold <kbd>F1</kbd> to look up shortcuts in the console or the editor. Release <kbd>F1</kbd> before trying one: while the card is shown, shortcuts and mouse input are suspended (with <kbd>Ctrl</kbd>+<kbd>Esc</kbd> still available). Ordinary keys such as <kbd>←</kbd> and <kbd>→</kbd> are not listed. In a running program, <kbd>F1</kbd> goes to the program itself (for example, <code>keyboard</code> shows help while <kbd>F1</kbd> is held).
+
+-----
+
+== Getting Into Things ==
+
+=== Projects &amp; Commands ===
+
+* <code>list_projects()</code>: Lists available projects on your Compy.
+* <code>project(&quot;hello&quot;)</code>: Opens a project. If none has that name, creates one whose <code>main.lua</code> prints <code>Hello world!</code>.
+* <code>example_projects()</code>: Copies every example built into Compy into your projects: <code>clock</code>, <code>colors</code>, <code>life</code>, <code>sine</code>, <code>tixy</code>, <code>microbit</code>, <code>terminal</code>, and five more that a new Compy does not carry (<code>guess</code>, <code>pong</code>, <code>repl</code>, <code>turtle</code>, <code>valid</code>). It writes over any changes you made to their files.
+* <code>list_contents()</code>: Lists files inside the currently open project.
+* <code>clone(&quot;from&quot;, &quot;to&quot;)</code>: Copies a project under a new name.
+* <code>tidy()</code> / <code>tidy(&quot;file.lua&quot;)</code>: Formats a Lua file as the editor writes it.
+
+=== Running Software ===
+
+* <code>run()</code>: Runs the current project’s <code>main.lua</code> from a clean environment.
+* <code>run(&quot;pong3d&quot;)</code>: Opens and runs an existing project (<code>run</code> creates no project; an unknown name is refused with a hint to use <code>project()</code>).
+* <code>run(nil, &quot;second.lua&quot;)</code> / <code>run(&quot;proj&quot;, &quot;second.lua&quot;)</code>: Runs another file of the project as the entry point from a clean start.
+* <code>dofile(&quot;file.lua&quot;)</code>: Runs a file in the console’s current environment so its definitions stay available at the console.
+* <kbd>Ctrl</kbd>+<kbd>T</kbd>: In the editor (<code>browsing</code> state, empty field), leaves the editor and runs <code>main.lua</code>. During an edit (<code>inserting</code> or <code>replacing</code>), <kbd>Ctrl</kbd>+<kbd>T</kbd> is refused with a notice: submit with <kbd>Enter</kbd> or drop with <kbd>Esc</kbd> first.
+
+=== Entering the Editor ===
+
+* <code>edit()</code>: Opens <code>main.lua</code> of the open project at its end.
+* <code>edit(&quot;drawing.lua&quot;)</code>: Opens or creates a specific file.
+* <kbd>Ctrl</kbd>+<kbd>T</kbd>: From the console, a running program, or paused state, switches to the editor (returning to the file and browsing position you left).
+* <kbd>Ctrl</kbd>+<kbd>J</kbd> ''(inside editor, <code>browsing</code>)'': On a <code>require</code> or <code>dofile</code> block, opens that file on top of the current one.
+
+=== Editing Within a File ===
+
+* '''Insert new code''': Move the white highlight where you want the new block (or to the end of the file), type, and press <kbd>Enter</kbd>.
+* '''Replace an existing block''': Highlight the block, press <kbd>F2</kbd> to load it into the field, change it, and press <kbd>Enter</kbd>.
+* '''Insert an empty line''': Press <kbd>Enter</kbd> with an empty field.
+* '''Line break inside a draft''': <kbd>Shift</kbd>+<kbd>Enter</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd>.
+* '''Copy, cut, move, format''':
+** <kbd>Ctrl</kbd>+<kbd>Ins</kbd> (<code>Ins</code> is <kbd>Fn</kbd>+<kbd>F12</kbd>): Copy the highlighted block into the field.
+** <kbd>Shift</kbd>+<kbd>Ins</kbd>: Submit the draft and keep its text in the field.
+** <kbd>Ctrl</kbd>+<kbd>Delete</kbd> ''(<code>browsing</code>)'': Cut the highlighted block into the field.
+** <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd> ''(<code>browsing</code> or <code>inserting</code>)'': Move the highlighted block up or down.
+** <kbd>Alt</kbd>+<kbd>F</kbd> ''(<code>browsing</code>)'': Format the whole Lua file.
+* '''Field editing &amp; selection''' (same in the editor, the console, and program input fields): <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo; <kbd>Ctrl</kbd>+<kbd>Backspace</kbd> or <kbd>Ctrl</kbd>+<kbd>W</kbd> deletes a word; <kbd>Ctrl</kbd>+<kbd>K</kbd> deletes to end of line; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> moves the cursor’s line; <kbd>Shift</kbd>+movement, mouse drag, <kbd>Shift</kbd>+click, or double-click selects text (typing replaces it, <kbd>Backspace</kbd>/<kbd>Delete</kbd> removes it; there is no clipboard).
+
+-----
+
+== Getting Out of Things ==
+
+=== Stopping a Running Program ===
+
+* <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Release <kbd>F1</kbd>, then press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop a live program (running, paused, or idling behind the console) and return to the console; the project stays open. <code>close_project()</code> closes the project and returns to <code>scratchpad</code>. A finished program that drew can leave its picture on screen until you dismiss it.
+* <kbd>Esc</kbd>: Each program decides what <kbd>Esc</kbd> does (for example, in <code>maze</code>, <kbd>Esc</kbd> steps back one level or clears the command field, and leaves for the console from the main menu).
+* <kbd>Ctrl</kbd>+<kbd>Pause</kbd>: Pauses a live program without losing its state, entering <code>inspect</code> mode.
+* <kbd>Ctrl</kbd>+<kbd>R</kbd>: Restarts a live program (running, paused, or idling behind the console) from its entry file; does nothing when no program is live or in the editor.
+
+=== Leaving <code>inspect</code> (Paused) Mode ===
+
+* <code>continue()</code>: Resumes the program.
+* <code>stop()</code> or <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Stops the program and returns to the console.
+* <code>edit()</code> or <kbd>Ctrl</kbd>+<kbd>T</kbd>: Opens the editor.
+
+=== Leaving the Editor ===
+
+* '''From an open edit (<code>inserting</code> or <code>replacing</code>) back to <code>browsing</code>''':
+** <kbd>Enter</kbd>: In Lua files, validates syntax and limits (14 lines per block, 64 columns per line), saves to the SD card immediately, and returns to <code>browsing</code>. Text and Markdown files are saved as written.
+** <kbd>Esc</kbd>: Drops the draft immediately with no confirmation and leaves the file unchanged (<kbd>Ctrl</kbd>+<kbd>Z</kbd> restores a dropped draft while the file stays open).
+* '''From <code>browsing</code> (empty field) back to the console''':
+** <kbd>Esc</kbd>: Steps back to the previous open file, or exits to the console from the first file.
+** <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Closes all open files and returns straight to the console.
+** <kbd>Ctrl</kbd>+<kbd>T</kbd>: Runs <code>main.lua</code> of the open project.
+
+=== Restarting &amp; Resetting ===
+
+* <code>reset()</code>: Stops any running program, clears runtime variables, handlers, sounds, the picture, and console output, and keeps all files and command history.
+* <code>reset_scratchpad()</code>: Moves <code>scratchpad</code> aside as <code>scratchpad.old</code> (or <code>scratchpad.old.N</code> when that name is already taken) and recreates a fresh <code>scratchpad</code>.
+* <kbd>Ctrl</kbd>+<kbd>Esc</kbd> ''(on release)'': Exits and immediately restarts Compy from any state with a fresh console.
+* <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>: Restarts the whole machine immediately. Accepted blocks survive; an open draft may not.
+
+-----
+
+== Working with Multiple Files (<code>Ctrl+J</code>) ==
+
+Compy allows opening companion files inside the editor:
+
+* '''Stepping into another file (<kbd>Ctrl</kbd>+<kbd>J</kbd>)''': In <code>browsing</code> state on a <code>require</code> or <code>dofile</code> block, <kbd>Ctrl</kbd>+<kbd>J</kbd> opens that file on top of your current file.
+* '''Editing inside the new file''': Editing works the same way; <kbd>Enter</kbd> saves your changes to that file and keeps it open.
+* '''Returning to the previous file (<kbd>Esc</kbd>)''': With an empty field (<code>browsing</code>), <kbd>Esc</kbd> closes the current file and returns to where you were in the file before it. From the first file, <kbd>Esc</kbd> returns to the console.
+* '''Closing all files at once (<kbd>Ctrl</kbd>+<kbd>Q</kbd>)''': With an empty field, closes all open files and returns straight to the console.
+* '''What you see''': The blue status bar shows the name of the file you are currently viewing.
+
+-----
+
+== Software Catalog (The {{Compy Guide facts|programs_count}} Shipped Programs) ==
+
+Out of the box, a new Compy arrives with {{Compy Guide facts|programs_count}} programs ready to run (visible by typing <code>list_projects()</code>, which also shows <code>scratchpad</code>, the project Compy makes the first time it starts):
+
+=== Robotics ===
+
+* '''<code>microbit</code>''': The tools that put the firmware on a BBC micro:bit and send it files. See [[Compy Guide/Using the micro:bit|Using the micro:bit]].
+* '''<code>terminal</code>''': Type Lua straight to a micro:bit on the cable.
+* '''<code>slalom</code>''': Drives the TPBot Edu robot through a slalom. <code>main.lua</code> sends the instructions in <code>r.lua</code> to the micro:bit, and editing <code>r.lua</code> changes where the robot goes.
+
+=== Core Lesson Programs ===
+
+* '''<code>maze</code>''': Guide a robot through a maze using typed command sequences (<code>N</code>, <code>S</code>, <code>E</code>, <code>W</code>, <code>L</code>, <code>R</code>, <code>3E</code>) rather than direct arrow controls.
+* '''<code>draw</code>''': Turtle-style drawing on an open canvas using the same robot command language as <code>maze</code>.
+* '''<code>cars</code>''': A reproducible four-lane car simulation designed for timing milestones with physical stopwatches and graphing on paper.
+* '''<code>keyboard</code>''': Progressive typing practice building from single letters to full words and phrases.
+* '''<code>k</code>''': A one-letter shorthand for <code>keyboard</code>, created so beginners can launch the typing game without typing eight letters.
+* '''<code>mouse</code>''': Mouse coordination and clicking practice for beginners.
+* '''<code>balloons</code>''': Balloon-popping reaction game teaching mouse aiming and quick clicking.
+
+=== Games &amp; Activities ===
+
+* '''<code>sapper</code>''': Minesweeper with plain-text configuration (<code>config.lua</code>) where board dimensions and mine counts can be edited to make games winnable.
+* '''<code>2048</code>''': The classic tile-sliding puzzle, featuring full move undo, redo, and replay.
+* '''<code>easy</code>''': An ultra-minimal starter game where you configure a hero, food, and count in 4 lines of code.
+* '''<code>mygame</code>''': The same game as <code>easy</code>, with an empty <code>main.lua</code> for you to type your own lines into. Draw your own hero in <code>mypicture.lua</code>, a row of letters at a time, and play as it with <code>hero(&quot;mypicture&quot;)</code>.
+* '''<code>paint</code>''': Freehand mouse painting and a sticker board.
+* '''<code>pong3d</code>''': A 3D table-tennis arcade game.
+* '''<code>snake</code>''': The classic snake game: eat the food without hitting the walls or yourself.
+
+=== Small Exploratory Examples ===
+
+Short programs to read and change in the editor:
+
+* '''<code>ball</code>''': A bouncing ball: change its size, speed, and color.
+* '''<code>myart</code>''': A white circle on a black screen, drawn in five lines.
+* '''<code>matrix</code>''': A 10 by 10 grid of squares, each colored black or white by a condition: change the condition to make a new pattern.
+* '''<code>shapesticker</code>''': Pictures made of circles, half and quarter circles, triangles, squares and half squares, as drawn on grid paper. <code>dofile 'one.lua'</code> draws the first.
+* '''<code>clock</code>''': An analog clock rendering with real-time hours, minutes, and seconds.
+* '''<code>colors</code>''': A visual palette browser showing all 64 system colors.
+* '''<code>life</code>''': Conway’s Game of Life cellular automaton.
+* '''<code>sine</code>''': An animated sine wave plotting mathematical coordinates (approx. 25 lines of Lua).
+* '''<code>tixy</code>''': Creative coding grid where each dot’s size and color are controlled by a single mathematical formula (<code>t, i, x, y</code>).
+
+[[Category:Compy Guide|Usage reference]]

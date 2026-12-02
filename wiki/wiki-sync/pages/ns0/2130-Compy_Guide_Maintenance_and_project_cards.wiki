@@ -1,0 +1,111 @@
+Maintenance is Compy’s service screen. It prepares project cards, makes and restores backups, and opens Android’s settings and file manager.
+
+== Open Maintenance ==
+
+Press '''Fn+F1''' five times within five seconds. '''Maintenance Mode''' opens.
+
+The left side shows the Compy release with the Launcher and IDE versions, and the actions in groups. The right side shows a clock, the battery, three shortcuts and a '''Status''' panel, where the progress and result of each action appear.
+
+Maintenance stays active for about ten minutes; '''Maintenance active until''' shows when that ends. '''Exit maintenance mode''' returns to the console at any time, including after that time has passed.
+
+{| class="wikitable"
+|-
+! Group
+! Action
+! What it does
+|-
+| Compy
+| '''Exit maintenance mode'''
+| Returns to the console.
+|-
+| Compy
+| '''Initialize SD card'''
+| Prepares the card in the slot as a project card.
+|-
+| Backup and restore
+| '''Restore stock programs'''
+| Puts the supplied programs back as they came ([[Compy Guide/Restore a supplied program|Restore a supplied program]]).
+|-
+| Backup and restore
+| '''Create backup'''
+| Saves a snapshot of the programs on the card.
+|-
+| Backup and restore
+| '''Restore backup'''
+| Puts programs back from a snapshot.
+|}
+
+The shortcuts open '''Android Settings''', '''Files''' and '''Open notifications'''.
+
+'''Release Device Owner''', under '''Recovery''', removes Compy’s management lock, and the Compy must then be set up again. Ordinary care never needs it.
+
+== Change the project card ==
+
+# In the editor, press '''Enter''' to accept the block you are changing.
+# Press and hold '''Power''', choose '''Power off''', and wait for the screen to go dark. A brief press only puts Compy to sleep.
+# Take the card out and put the other card in.
+# Hold '''Power''' for a few seconds to start Compy.
+
+A project card works in any Compy. Moving the card moves its programs.
+
+== Prepare a new project card ==
+
+Use an SD card of at least 4 GB from a well-known brand.
+
+# Power Compy off, put the new card in, and start Compy.
+# Open Maintenance.
+# Choose '''Initialize SD card'''. Compy shows the card’s '''Label''', '''Filesystem UUID''' and '''Identity file'''. Choose '''Initialize'''.
+# Wait for '''SD card initialized'''. Compy creates its folders on the card, copies the supplied programs, restarts once, and checks every copied file.
+
+Initialization adds to a card and overwrites nothing. When a file already on the card differs from the one Compy would put there, initialization stops and names the file. If the file is yours, move or rename it with '''Files''', then choose '''Initialize SD card''' again.
+
+== Back up your programs ==
+
+'''Create backup''' copies every program on the project card, and the two Compy apps, into a numbered snapshot. It saves the snapshot twice: on the card and in Compy’s built-in storage. Compy keeps the three newest unpinned snapshots of a card in each place. Pinned snapshots are kept as well.
+
+# Choose '''Create backup''', then '''Create snapshot'''.
+# Wait for '''Snapshot complete'''.
+
+Both copies stay with the Compy. For a copy kept elsewhere, power Compy off, put the card into a computer, and copy the folder <code>Documents/compy/projects</code>.
+
+'''Restore backup''' lists the snapshots, newest first. Choose one, then '''Restore projects''', and wait for '''Restore complete'''. Programs in the snapshot replace the programs of the same name, and each replaced program is kept beside the restored one under a name ending in <code>.old</code>. Programs with other names stay as they are.
+
+== What is on a project card ==
+
+A project card holds ordinary folders and files, and a computer with a card reader can read and copy them. Compy’s own are under <code>Documents/compy</code>:
+
+{| class="wikitable"
+|-
+! Folder
+! What it holds
+|-
+| <code>projects</code>
+| The programs you run and change.
+|-
+| <code>stock</code>
+| Original copies of the supplied programs.
+|-
+| <code>backups</code>
+| The snapshots made by '''Create backup'''.
+|-
+| <code>launcher/apk</code>
+| Copies of the two Compy apps.
+|-
+| <code>repair</code>
+| Copies of Compy Repair for a computer, when the card carries them.
+|-
+| <code>updates</code>
+| Not used. Updates install through [[Compy Guide/Update and repair Compy|Compy Repair]].
+|}
+
+== Programs saved without a card ==
+
+Programs created while Compy ran without a card are in its built-in storage, also under <code>Documents/compy/projects</code>. To move them to a card:
+
+# Power Compy off, put the project card in, and start Compy.
+# Open Maintenance and choose '''Files'''.
+# Open Compy’s built-in storage, then <code>Documents</code> → <code>compy</code> → <code>projects</code>.
+# Copy each program folder you want into <code>Documents</code> → <code>compy</code> → <code>projects</code> on the SD card.
+# Choose '''Exit maintenance mode'''. <code>list_projects()</code> now shows them.
+
+[[Category:Compy Guide|Maintenance and project cards]]

@@ -2,6 +2,7 @@ This wiki is the manual for programming a Compy and the BBC micro:bit. It is org
 
 == Start here ==
 
+* [[Compy Guide]] — operating Compy, shipped programs, micro:bit and TPBot setup, maintenance, repair, and recovery
 * [[Quick start]] — power on Compy, run a project from your card, and write your first Lua program
 * [[Module index]] — the complete reference hierarchy for both Compy and micro:bit
 * [[Introductions]] — short guides that explain each part of the API and show a first program

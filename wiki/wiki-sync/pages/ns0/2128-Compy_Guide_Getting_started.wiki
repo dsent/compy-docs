@@ -1,0 +1,43 @@
+<div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]] · Next: [[Compy Guide/The basics|the basics]]</div>
+
+Compy is a computer for playing, exploring, and making things with programs. You can play the games it comes with, read and change their code, and write programs of your own. The [[Compy Guide/Using the micro:bit|micro:bit]] and [[Compy Guide/The robot|robot]] chapters cover the hardware a Compy can drive.
+
+This chapter starts from a Compy that is set up, with its project SD card ready to use.
+
+== Start with your project card ==
+
+With Compy switched off, insert your project SD card into the card slot. Hold '''Power''' for a few seconds to start Compy. The Compy console opens; this is where you type commands.
+
+To see the available programs, type <code>list_projects()</code> and press '''Enter'''. Type <code>run &quot;maze&quot;</code> to start the maze, and press '''Ctrl+Q''' to stop a program and return to the console (in <code>maze</code>, '''Esc''' also steps back and leaves from the menu). [[Compy Guide/The basics|The basics]] takes you through running, reading, and editing programs, and [[Compy Guide/A first program|A first program]] through writing one.
+
+Your project card holds your work. Power Compy off completely before you take the card out: [[Compy Guide/Maintenance and project cards#Change the project card|Change the project card]] gives the steps.
+
+If the console says that the SD card is missing, stop and check the card. Programs made while no card is in place go to Compy’s built-in storage; [[Compy Guide/Maintenance and project cards#Programs saved without a card|Programs saved without a card]] shows how to move them to a card.
+
+== Keyboard and pointer ==
+
+Use the keyboard to enter commands and edit code. The screen has no touch input. '''Fn+F2''' switches the built-in touchpad off or on; a USB mouse suits programs made for a mouse.
+
+The console, a running program, and the editor each have their own keys. The [[Compy Guide/Usage reference|usage reference]] shows how to tell them apart and which keys work in each.
+
+== The Power button ==
+
+* A brief press puts Compy to sleep, and another brief press wakes it. Sleep keeps everything open and still uses the battery.
+* Press and hold '''Power''', then choose '''Power off''', to shut Compy down. Shut it down before changing cards.
+* Hold '''Power''' for a few seconds to start Compy again.
+
+== Power and charging ==
+
+Charge Compy from a wall charger. A computer’s USB port charges it more slowly, and when the battery is low, some USB ports and hubs disconnect over and over and do not charge it at all. If that happens, unplug Compy and charge it from a wall charger or a powered dock that has charged it before. Let it recharge before trying the computer again: reconnecting to the same port again and again can also interrupt other USB devices on that computer.
+
+For a connection that carries both power and data, use a powered dock or hub that has worked with Compy at low charge. One that works with a nearly full battery may fail with a low one.
+
+Open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]] to see the battery percentage. To confirm that Compy is charging, watch that percentage rise. The charging symbol alone does not show it, and a missing time-until-full estimate does not mean that charging has failed.
+
+== Getting back to a familiar screen ==
+
+'''Ctrl+Esc''' restarts the Compy app from any state (on release) and returns to a clean console (see [[Compy Guide/The basics#Restarting Compy|Restarting Compy]]). Accepted editor blocks stay saved, so accept the block you are changing before you restart. [[Compy Guide/The basics#Saving and undo|The basics]] explains saving and undo.
+
+For settings and files, open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]]. To put back a supplied program you changed, see [[Compy Guide/Restore a supplied program|Restore a supplied program]].
+
+[[Category:Compy Guide|Getting started]]

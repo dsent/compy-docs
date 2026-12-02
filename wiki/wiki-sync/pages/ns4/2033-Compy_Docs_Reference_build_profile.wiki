@@ -674,6 +674,25 @@ This maintenance page records the approved exclusions, held review titles, expli
 * [[love.threaderror]]
 * [[love.visible]]
 
+== Separate books ==
+* [[Compy Guide]] — Compy Guide landing page
+* [[Compy Guide/Getting started]] — Compy Guide chapter
+* [[Compy Guide/The basics]] — Compy Guide chapter
+* [[Compy Guide/A first program]] — Compy Guide chapter
+* [[Compy Guide/The programs Compy already has]] — Compy Guide chapter
+* [[Compy Guide/Usage reference]] — Compy Guide chapter
+* [[Compy Guide/Using the micro:bit]] — Compy Guide chapter
+* [[Compy Guide/The robot]] — Compy Guide chapter
+* [[Compy Guide/Teaching with the robot]] — Compy Guide chapter
+* [[Compy Guide/Maintenance and project cards]] — Compy Guide chapter
+* [[Compy Guide/Restore a supplied program]] — Compy Guide chapter
+* [[Compy Guide/Known problems]] — Compy Guide chapter
+* [[Compy Guide/Update and repair Compy]] — Compy Guide chapter
+* [[Compy Guide/Factory reset]] — Compy Guide chapter
+* [[Compy Guide/micro:bit reference]] — Compy Guide appendix
+* [[Compy Guide/TPBot reference]] — Compy Guide appendix
+* [[Compy Guide/Setup SD recovery]] — Compy Guide appendix
+
 == Non-reader wiki pages ==
 * [[Main Page]] — wiki landing page
 * [[Module index]] — master navigation index

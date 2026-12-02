@@ -90,6 +90,6 @@ Press '''Ctrl+T''' to run it. Tap the space bar a few times. Each press adds fiv
 
 == Sources ==
 
-'''Background.''' Compy’s [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/getting-started.md Getting started] covers the card and power button. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/basics.md The basics] and the [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/usage.md usage reference] describe entering and editing blocks. [https://git.baldvin.net/educationmatters/compy/src/commit/a994147188406ba5c1e8505618351e9f46f89006/compy-product/howto/first-program.md A first program] explains when Compy calls <code>love.draw</code>. [[Draw shapes, text, and images]] and [[Handle keyboard input]] document the circle and key press.
+'''Background.''' Compy’s [[Compy Guide/Getting started|Getting started]] covers the card and power button. [[Compy Guide/The basics|The basics]] and the [[Compy Guide/Usage reference|usage reference]] describe entering and editing blocks. [[Compy Guide/A first program|A first program]] explains when Compy calls <code>love.draw</code>. [[Draw shapes, text, and images]] and [[Handle keyboard input]] document the circle and key press.
 
 [[Category:Introductions|Quick start]]

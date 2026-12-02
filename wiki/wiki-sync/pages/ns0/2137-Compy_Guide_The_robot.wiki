@@ -1,0 +1,252 @@
+<div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]]</div>
+
+<blockquote>'''Setup first.''' The first half of this chapter — batteries, firmware, cable — is done once before a session. The second half is the driving: typing moves at the robot, or running a program that drives it.
+</blockquote>
+The robot is an ElecFreaks '''TPBot''', either the '''TPBot Edu''' or the original one, the '''TPBot Classic''': a small two-wheeled car with a slot for a '''BBC micro:bit''' on top. The micro:bit carries a small program of ours, the ''firmware'', and with it the ''robot words'', the instructions that drive the robot. A cable joins the micro:bit to a Compy. The Compy types instructions to the micro:bit, and the one that matters is:
+
+<syntaxhighlight lang="lua">
+move(left, right, seconds)
+</syntaxhighlight>
+Turn the left wheel at one speed and the right wheel at another, for so many seconds. Use speeds from <code>-100</code> to <code>100</code>; a negative speed runs that wheel backwards, so opposite speeds spin the robot on the spot. A move takes as long as it says and then stops. There is nothing else to learn.
+
+A Compy carries three programs for it:
+
+{| class="wikitable"
+|-
+! Program
+! What it is
+|-
+| <code>microbit</code>
+| Carries the firmware, the robot words in <code>tpbot.lua</code> and <code>tpbot-radio.lua</code>, and the tool that puts them on the micro:bit. Setup only.
+|-
+| <code>terminal</code>
+| Type to the micro:bit. Every robot instruction goes here, one line at a time. The first thing to try.
+|-
+| <code>slalom</code>
+| A program that drives the robot. Its moves are in a file; you edit them and run it.
+|}
+
+<blockquote>'''⚠ One program on the cable at a time — restart Compy before switching.'''
+
+The <code>microbit</code> tools, the <code>terminal</code>, and <code>slalom</code> each take the USB port, and whichever asked first keeps it. Before moving from one to another, restart Compy: press '''Ctrl+Esc''', or type <code>quit()</code> at the console. If the screen stays black for more than a few seconds, '''Ctrl+Alt+Del''' restarts the whole machine.
+
+Every section below starts from a freshly restarted Compy.
+</blockquote>
+== What you need ==
+
+* A TPBot, Edu or Classic, and a '''micro:bit V2'''. The Compy puts files only on a V2, and the firmware has been tested on that board only.
+* '''Four AAA alkaline batteries.''' The maker advises against 1.2 V rechargeable cells.
+* A USB '''data''' cable with a micro-USB plug for the micro:bit and a USB-C plug for the Compy. About 3 m reaches the floor from a table.
+* A charged Compy whose <code>list_projects()</code> shows <code>microbit</code> and <code>terminal</code>. The USB-C port is its only port, so while the robot is plugged in the Compy runs on its battery.
+* For [[#Driving by radio|driving by radio]]: a second micro:bit.
+
+== 1. Batteries ==
+
+The battery compartment is on the underside of the TPBot. Four AAA cells, the way the markings show. Leave the robot switched off for now.
+
+== 2. Put the firmware on the micro:bit ==
+
+The Compy does this itself. A micro:bit keeps whatever program was last put on it, so this is done once — until someone puts a different program on that micro:bit, say from a MakeCode lesson or with <code>upload()</code>, after which it needs doing again. The robot words are in <code>tpbot.lua</code>, which drives both robots. A micro:bit that carries the firmware alone, or an older Compy firmware, gets them this way too.
+
+Plug the micro:bit into the Compy with the cable, on its own or already seated in the robot. At the console:
+
+<syntaxhighlight lang="lua">
+project("microbit")
+require("tools")
+upload("tpbot.lua")
+</syntaxhighlight>
+The Compy writes <code>tpbot.hex</code>, the firmware with the robot words, and sends it down the cable, with a sound as it begins. The light next to the micro:bit’s USB socket blinks while it takes the file, the screen keeps moving, and every few seconds the Compy says how far it has got; it takes about ten seconds. The Compy then says whether the micro:bit took the file, and the micro:bit restarts with it: it shows a heart, giggles, scrolls its five-letter name, and ends on a smiley. '''That greeting is the firmware.'''
+
+* '''The micro:bit did not take the file.''' The Compy says why and what helps. Do that, then type <code>upload(&quot;tpbot.lua&quot;)</code> again.
+* '''<code>upload</code> is missing''' after leaving the project and opening it again: leaving a project forgets what <code>require</code> loaded. Type <code>require(&quot;tools&quot;)</code> again.
+* A micro:bit plugged in '''with its reset button held''' starts in maintenance mode, and <code>upload</code> says so: unplug it, then plug it back in without holding the button.
+* While the Compy has the micro:bit open, its drive stays out of Android’s Files app, and comes back the next time you plug the micro:bit in after the Compy closes.
+* When <code>upload</code> says to put the firmware on from a computer, the file to copy is <code>tpbot.hex</code>, in the <code>microbit</code> project’s folder: see [[Compy Guide/Using the micro:bit#If the Compy cannot put the firmware on|Using the micro:bit]].
+
+== 3. Seat the micro:bit and switch on ==
+
+Slide the micro:bit into the slot on top of the TPBot, display facing forward — the same way the robot’s headlights point — and push it down until it sits firmly. A robot that does not answer when it plainly is switched on has its micro:bit loose or the wrong way round.
+
+'''One press of the power button switches the robot on. A double press switches it off.'''
+
+== 4. Cable it to the Compy ==
+
+Micro-USB end into the micro:bit, USB-C end into the Compy. The order does not matter, and neither does whether the Compy was already on.
+
+== 5. Connect the micro:bit ==
+
+Compy looks for a micro:bit when you connect the cable and opens it automatically. Check the connection before starting a move.
+
+== 6. Check it works ==
+
+Stand the robot on a box, wheels in the air, and switch it on. At the console:
+
+<syntaxhighlight lang="lua">
+run("terminal")
+</syntaxhighlight>
+You are now typing to the micro:bit. Ask it about the robot, then make a move:
+
+<syntaxhighlight lang="lua">
+tpbot.info()
+move(40, 40, 1)
+</syntaxhighlight>
+<code>tpbot.info()</code> answers <code>true</code> and the robot’s name, <code>&quot;TPBot Edu&quot;</code> or <code>&quot;TPBot Classic&quot;</code>; both wheels then turn forward for a second. If the answer is <code>false</code>, or a move stops with '''The robot does not answer''', switch the robot on, reseat the micro:bit, and check the batteries. A switched-off TPBot Edu takes about five seconds to say so.
+
+That is the whole setup. The next three sections are the three ways to drive.
+
+== Driving from the terminal ==
+
+''From a freshly restarted Compy — see the warning at the top.''
+
+<syntaxhighlight lang="lua">
+run("terminal")
+</syntaxhighlight>
+You get a <code>Lua&gt;</code> prompt. Every line goes to the micro:bit as an instruction, and what the micro:bit says comes back above it. '''Ctrl+Q''' leaves the terminal.
+
+{| class="wikitable"
+|-
+! Instruction
+! What the robot does
+|-
+| <code>move(40, 40, 1)</code>
+| forward, one second
+|-
+| <code>move(-40, -40, 1)</code>
+| backwards, one second
+|-
+| <code>move(40, -40, 1)</code>
+| spins on the spot, left wheel forward, right wheel back
+|-
+| <code>move(-40, 40, 1)</code>
+| spins the other way
+|-
+| <code>move(60, 0, 1)</code>
+| pivots around the stopped right wheel
+|-
+| <code>move(80, 40, 2)</code>
+| a curve, two seconds
+|-
+| <code>move(40, 40, 0.5)</code>
+| half a second
+|-
+| <code>light(255, 0, 0)</code>
+| headlights red, on either robot; <code>(0, 0, 0)</code> switches them off
+|-
+| <code>tpbot.info()</code>
+| which robot is there, if any
+|}
+
+A TPBot Edu measures its own wheels and takes two more, and both robots measure distance:
+
+{| class="wikitable"
+|-
+! Instruction
+! What the TPBot Edu does
+|-
+| <code>go(2)</code>
+| drives two steps of 14.5 cm forward; a negative number goes back, and less than 1 cm, <code>go(0.06)</code>, does nothing
+|-
+| <code>turn(3)</code>
+| a quarter turn to the right: hours on a clock face, 30° each, the short way round. <code>turn(9)</code> or <code>turn(-3)</code> is a quarter turn to the left, <code>turn(6)</code> an about-face; less than 5°, <code>turn(0.1)</code>, does nothing
+|-
+| <code>print(&quot;mm:&quot;, distance())</code>
+| how far ahead the nearest obstacle is, in millimeters, roughly: often a centimeter or two off, more in a hot or cold room; <code>nil</code> when nothing is within about 4 m
+|}
+
+<code>go</code> and <code>turn</code> light the headlights green while the TPBot Edu is moving, switch them off once it has stopped, and bring the prompt back then (<code>move</code> leaves the headlights as they were). A TPBot Classic does not move for them. It says <code>go needs a TPBot Edu, which measures its moves; this robot drives with move.</code>, or the same for <code>turn</code>.
+
+'''The numbers.''' Use wheel speeds from <code>-100</code> to <code>100</code>. The micro:bit takes speeds from <code>-255</code> to <code>255</code>; it refuses a speed past that and stops the wheels. Below about <code>40</code> in either direction the motors are too weak to move the car: <code>move(20, 20, 1)</code> finishes and the robot stays put. Seconds may be fractions.
+
+'''A move cannot be stopped.''' Once the wheels turn, they turn for the time, the steps or the clock hours asked, and the prompt waits until they stop. There is no key that ends a move early, and the robot has no bump sensor: against a wall it keeps pushing until the seconds run out. Lift it off the floor if it must stop now.
+
+Every other instruction in the [[Compy Guide/TPBot reference|TPBot reference]] and the [[Compy Guide/micro:bit reference|micro:bit API reference]] works here too: <code>microbit.display.scroll(&quot;go&quot;)</code> puts a word on the micro:bit’s display between moves.
+
+== A program: slalom ==
+
+''From a freshly restarted Compy — see the warning at the top.''
+
+<code>slalom</code> is an ordinary program. Its <code>main.lua</code> sends the file <code>r.lua</code> to the micro:bit one line at a time: each line goes when the micro:bit’s prompt comes back, once the line before it has finished. <code>r.lua</code> is the moves:
+
+<syntaxhighlight lang="lua">
+move(40, 40, 2)
+move(40, 40, 2)
+move(40, 40, 2)
+</syntaxhighlight>
+Run it as it comes, with the robot switched on and the cable in:
+
+<syntaxhighlight lang="lua">
+run "slalom"
+</syntaxhighlight>
+To change it, open the program and edit the moves — the editor works as in [[Compy Guide/The basics|The basics]]: <code>F2</code> loads the highlighted block to change it, <code>Enter</code> accepts what you typed, and <code>Esc</code> (or <code>Ctrl+Q</code>) leaves when the field is empty.
+
+<syntaxhighlight lang="lua">
+project "slalom"
+edit("r.lua")
+</syntaxhighlight>
+Each line is one instruction to the micro:bit, in the same words as the terminal, so anything that worked there can go in the file: <code>go</code> and <code>turn</code> on a TPBot Edu, the headlights, a word on the display. Keep comments on lines of their own: the editor does not accept a comment at the end of a line of code. Then:
+
+<syntaxhighlight lang="lua">
+run()
+</syntaxhighlight>
+The micro:bit carries the moves out one after another, so the file reads top to bottom as a list of things the robot does, and takes as long as the moves add up to. What the micro:bit says, a '''The robot does not answer''' among it, appears on the screen. A line the micro:bit cannot run shows its error there, and the next line goes all the same.
+
+To stop the route, press '''Ctrl+Q''': no more lines go, and the line under way carries on to its end. Lift the robot if it must stop now.
+
+<code>run &quot;slalom&quot;</code> with no micro:bit on the cable moves nothing. Press '''Ctrl+Q''', plug the micro:bit in, and run slalom again.
+
+For a copy of your own to experiment on: <code>clone(&quot;slalom&quot;, &quot;slalom_maya&quot;)</code> — and the original stays as it came.
+
+== Driving by radio ==
+
+Two micro:bits with the firmware can talk over the radio, and then the robot needs no cable: one micro:bit sits in the robot, the other stays on the Compy and passes on whatever is typed.
+
+On a Compy updated from an earlier release, the <code>microbit</code> and <code>terminal</code> projects on its card may be the earlier ones, without <code>tpbot-radio.lua</code> and without the terminal’s '''Ctrl+D''': first restore the stock programs, as [[Compy Guide/Update and repair Compy#After the update|After the update]] says.
+
+Each micro:bit has a five-letter name, which it scrolls after the greeting and answers to <code>print(microbit.friendlyName())</code>. Call the one for the robot '''A''' and the one for the Compy '''B''', and write down '''A'''’s name.
+
+<ol style="list-style-type: decimal;">
+<li><p>'''Put the radio robot words on A.''' Plug '''A''' into the Compy. Where [[#2. Put the firmware on the micro:bit|step 2]] has <code>upload(&quot;tpbot.lua&quot;)</code>, type:</p>
+<syntaxhighlight lang="lua">
+project("microbit")
+require("tools")
+upload("tpbot-radio.lua")
+</syntaxhighlight>
+<p><code>tpbot-radio.lua</code> holds the same robot words. With it, '''A''' greets you at every start, prints <code>&gt;</code>, and immediately enters <code>listen()</code> to wait for a radio call from any board, swallowing input on the cable until '''Ctrl+C''' or '''Ctrl+D''' ends <code>listen()</code> (press '''Enter''' afterwards to show a fresh <code>&gt;</code>). <code>upload(&quot;tpbot.lua&quot;)</code> makes it a cable robot again.</p>
+<p>Unplug '''A''', seat it in the robot, and switch the robot on.</p></li>
+<li><p>'''Put the firmware alone on B''' with <code>upload()</code>, as in [[Compy Guide/Using the micro:bit#1. Put the firmware on the micro:bit|Using the micro:bit]].</p></li>
+<li><p>'''Make the call.''' Restart Compy with '''Ctrl+Esc''', plug in '''B''', and in the terminal call '''A''' by its name, here <code>pegas</code>, once:</p>
+<syntaxhighlight lang="lua">
+run("terminal")
+connect("pegas")
+</syntaxhighlight>
+<p>It answers <code>pegas connected.</code> From here everything typed goes to '''A''' and its answers come back, exactly as over the cable:</p>
+<syntaxhighlight lang="lua">
+tpbot.info()
+move(50, 50, 1)
+</syntaxhighlight></li></ol>
+
+'''B''' keeps the link from then on. '''A''' tells '''B''' it is there every one to two seconds, but not while it runs a line. '''B''' counts the link as lost six seconds after it last heard '''A''': when the robot is out of reach or switched off, or '''A''' runs a long line. '''B''' then says <code>pegas lost; calling again, Ctrl+D stops.</code> and calls until '''A''' answers. Then it says <code>pegas connected.</code>, and '''A''' starts with a fresh prompt. A robot switched off and on needs nothing typed: '''A''' waits for the call again at its start.
+
+While '''B''' calls, the keys typed to it are lost, save '''Ctrl+D'''. Its calls go out every 30 ms and slow the other radio links in the room.
+
+Keep each move over the radio to about three seconds. A move of four seconds can already lose the link, since '''A''' may have been silent for two seconds before it.
+
+Type the next line once '''A'''’s prompt is back after the last one. Keys typed while '''A''' runs a line can be lost without a word, and a line typed again because its answer never came can run twice.
+
+'''Ctrl+D''' stops '''B''' calling: it notices the key between two calls, up to five seconds later, then says <code>pegas disconnected.</code> and gives its own prompt back. '''Ctrl+D''' ends a link that is up the same way. Type nothing until the prompt is back: a line typed while '''B''' still calls is lost. To drive '''A''' again, make the call again with <code>connect(&quot;pegas&quot;)</code>; '''A''' needs nothing.
+
+== In the room ==
+
+Facts about the hardware that shape how it is used:
+
+* '''No move can be interrupted, and nothing stops the robot at a wall.''' Keep speeds at <code>40</code> and times short for anything near furniture or feet, and lift the robot to end a move.
+* '''The cable is on the floor.''' It catches on the wheels and has to be freed. Route it away from where the robot is going — and remember that pulling it out disconnects the cable link. The [[#Driving by radio|radio]] does away with the cable.
+* '''The Compy is not charging''' while the robot is plugged in. Start the session with a full battery.
+
+== Putting it away ==
+
+Double-press the power button to switch the TPBot off, and unplug the cable from the Compy so it charges. The micro:bit can stay in the robot; the firmware stays on the micro:bit.
+
+For every module, sensor pin, I2C command, compass hold, and boot script, see the [[Compy Guide/TPBot reference|TPBot reference]]. For running robot sessions in a classroom, see [[Compy Guide/Teaching with the robot|Teaching with the robot]].
+
+[[Category:Compy Guide|The robot]]

@@ -1,0 +1,151 @@
+<div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]] · Previous: [[Compy Guide/The basics|the basics]] · Next: [[Compy Guide/The programs Compy already has|the programs Compy has]]</div>
+
+We are going to put a circle on the screen, and then make it bounce around the edges. It is about twenty lines, and it is enough to show how a Compy program is put together.
+
+This assumes [[Compy Guide/The basics|The basics]]: that you know the console is a Lua prompt, that '''Esc''' (or '''Ctrl+Q''') leaves the editor when the field is empty, and that everything you type is saved the moment Compy accepts it.
+
+== How a Compy program works ==
+
+A Compy program is an ordinary [https://love2d.org LÖVE] program. You do not write a loop that runs forever. Instead you write two functions and Compy calls them for you, about sixty times a second:
+
+* '''<code>love.draw()</code>''' — paint the picture. Called once per frame.
+* '''<code>love.update(dt)</code>''' — move things. Called just before each frame, and handed <code>dt</code>: the number of seconds since the last one.
+
+Anything else in the file runs once, at the start.
+
+That is the whole model. A moving picture is a <code>love.update</code> that changes a number, and a <code>love.draw</code> that paints using it.
+
+== Step one: a circle ==
+
+Make a program and open the editor:
+
+<syntaxhighlight lang="lua">
+project "bouncer"
+edit()
+</syntaxhighlight>
+Now type the program, one block at a time. Press Enter after each block; Compy adds it to the file, and saves it, immediately.
+
+<syntaxhighlight lang="lua">
+gfx = love.graphics
+</syntaxhighlight>
+<code>love.graphics</code> is where all the drawing lives. Giving it a short name keeps the rest readable.
+
+<syntaxhighlight lang="lua">
+w, h = gfx.getDimensions()
+</syntaxhighlight>
+How big the screen is. We will need this to know where the edges are.
+
+<syntaxhighlight lang="lua">
+x, y = 512, 300
+r = 60
+</syntaxhighlight>
+Where the circle is, and how big. Naming the position now is what makes step two easy: to move the circle, we will only have to change these numbers.
+
+Finally, the drawing. This is more than one line: pressing '''Enter''' on an unfinished Lua block adds a new line and keeps the draft open, and '''Shift+Enter''' (or '''Alt+Enter''') always starts a new line inside the field without submitting:
+
+<syntaxhighlight lang="lua">
+function love.draw()
+  gfx.setColor(1, 0.3, 0.3)
+  gfx.circle("fill", x, y, r)
+end
+</syntaxhighlight>
+<code>setColor</code> takes red, green and blue from 0 to 1, so that is a soft red. <code>circle(&quot;fill&quot;, ...)</code> draws a solid circle at <code>x, y</code> with radius <code>r</code>.
+
+[[File:Compy-guide-first-circle-code.png|frame|The program so far]]
+
+Leave the editor with '''Esc''' (or '''Ctrl+Q''') and run it (or press '''Ctrl+T''' from the editor with an empty field to run <code>main.lua</code> directly):
+
+<syntaxhighlight lang="lua">
+run()
+</syntaxhighlight>
+
+[[File:Compy-guide-first-circle-run.png|frame|A circle]]
+
+A circle. Stop it with '''Ctrl+Q''' (or press '''Ctrl+T''' to go straight back to the editor).
+
+== Step two: make it bounce ==
+
+The circle is drawn wherever <code>x</code> and <code>y</code> say. So to make it move, we do not touch the drawing at all — we just change <code>x</code> and <code>y</code> between frames.
+
+If you stopped with '''Ctrl+Q''', open the editor again (if you pressed '''Ctrl+T''', you are already in it):
+
+<syntaxhighlight lang="lua">
+edit()
+</syntaxhighlight>
+Give the circle a speed. These are pixels per second: 260 across, 190 down.
+
+<syntaxhighlight lang="lua">
+dx, dy = 260, 190
+</syntaxhighlight>
+And now the movement itself:
+
+<syntaxhighlight lang="lua">
+function love.update(dt)
+  x = x + dx * dt
+  y = y + dy * dt
+  if x < r or x > w - r then dx = -dx end
+  if y < r or y > h - r then dy = -dy end
+end
+</syntaxhighlight>
+Three ideas, and that is the whole program:
+
+* '''<code>x = x + dx * dt</code>''' — move by speed × time. Multiplying by <code>dt</code> is what makes the circle travel at the same rate whatever the frame rate happens to be.
+* '''<code>x &lt; r or x &gt; w - r</code>''' — has the circle’s ''edge'' reached the screen’s edge? The <code>r</code> is there because <code>x</code> is the center.
+* '''<code>dx = -dx</code>''' — bounce. Reverse the direction and carry on. That is all a bounce is.
+
+[[File:Compy-guide-first-bounce-code.png|frame|The finished program]]
+
+Leave with '''Esc''' (or '''Ctrl+Q''') and run it:
+
+<syntaxhighlight lang="lua">
+run()
+</syntaxhighlight>
+
+[[File:Compy-guide-first-bounce-1.png|frame|The circle, moving]]
+
+[[File:Compy-guide-first-bounce-2.png|frame|The circle, a moment later]]
+
+The two pictures are the same program a second apart. It bounces off all four edges and keeps going. '''Ctrl+Q''' stops it.
+
+== The whole thing ==
+
+<syntaxhighlight lang="lua">
+gfx = love.graphics
+w, h = gfx.getDimensions()
+x, y = 512, 300
+r = 60
+dx, dy = 260, 190
+
+function love.draw()
+  gfx.setColor(1, 0.3, 0.3)
+  gfx.circle("fill", x, y, r)
+end
+
+function love.update(dt)
+  x = x + dx * dt
+  y = y + dy * dt
+  if x < r or x > w - r then dx = -dx end
+  if y < r or y > h - r then dy = -dy end
+end
+</syntaxhighlight>
+== Things worth trying ==
+
+Every one of these is a one-number change, and you can watch the result at once:
+
+* Change <code>r</code> to make the circle bigger or smaller.
+* Change <code>dx, dy</code> to make it faster, slower, or send it off at a different angle.
+* Change the color: <code>gfx.setColor(0.3, 0.6, 1)</code> is blue.
+* Remove the <code>-</code> from one of the bounces (<code>dx = dx</code>) and see what “bouncing” was actually doing.
+* Draw a second circle in <code>love.draw</code> and give it its own <code>x2, y2</code>.
+
+== A note on blocks ==
+
+The editor works in '''blocks''', not lines, and a block cannot be taller than fourteen lines. That is why <code>w, h = gfx.getDimensions()</code> is its own line at the top instead of sitting inside <code>love.update</code>, which is where you might otherwise have put it. It is better code that way regardless: the screen is not going to change size while the program runs, so there is no reason to ask sixty times a second.
+
+<div class="compy-guide-nav noprint">
+-----
+
+Next: [[Compy Guide/The programs Compy already has|the programs Compy already has]].
+</div>
+
+[[Category:Compy Guide|A first program]]

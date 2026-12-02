@@ -1,0 +1,405 @@
+<div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]] · Next: [[Compy Guide/A first program|a first program]]</div>
+
+== The screen you get ==
+
+A Compy starts in the Compy app, and that app is the whole machine. There is no desktop behind it and nothing to launch.
+
+[[File:Compy-guide-start-console.png|frame|The Compy console]]
+
+The dark gray bar near the bottom names the open project and says <code>console</code> in yellow. Below it is the field where you type. Hold '''F1''' to look up shortcuts at the console or in the editor; release '''F1''' before trying one (while '''F1''' is held, shortcuts and mouse input are suspended, with '''Ctrl+Esc''' still available).
+
+'''The console is a Lua prompt.''' Everything you type is a line of the Lua programming language. That one fact explains why quotes around a program’s name are required: they make the name text rather than a variable.
+
+To see what is on the machine:
+
+<syntaxhighlight lang="lua">
+list_projects()
+</syntaxhighlight>
+
+[[File:Compy-guide-start-list-projects.png|frame|The list of programs on the machine]]
+
+A new Compy carries these programs: {{Compy Guide facts|programs_list}}. [[Compy Guide/The programs Compy already has|The programs Compy already has]] shows what they look like.
+
+The console keeps the last 1,000 rows that scroll off the top. Use '''Ctrl+↑''' and '''Ctrl+↓''' (a row), '''PgUp''' and '''PgDn''' (a page), '''Ctrl+PgUp''' and '''Ctrl+PgDn''' (oldest and newest rows), or the mouse wheel to read earlier output while you type. '''Ctrl+L''' clears the screen and its kept rows.
+
+== Running a program ==
+
+Type the name of an existing program, in quotes, after <code>run</code>:
+
+<syntaxhighlight lang="lua">
+run "maze"
+</syntaxhighlight>
+
+[[File:Compy-guide-run-typed.png|frame|Typing the run command]]
+
+Press '''Enter''' and the program takes the screen.
+
+[[File:Compy-guide-run-maze.png|frame|The maze program running]]
+
+'''Ctrl+Q''' stops a live program (running, paused, or idling behind the console) and returns you to the console, with the project still open; if the '''F1''' key card is open, release '''F1''', then press '''Ctrl+Q''' to stop a live program. Each program decides what '''Esc''' does (for example, in <code>maze</code>, '''Esc''' steps back one level at a time and leaves for the console from the main menu). To close the open project and return to <code>scratchpad</code>, type <code>close_project()</code>.
+
+[[File:Compy-guide-run-back-at-console.png|frame|Back at the console]]
+
+<code>run maze</code> without quotes is a Lua error.
+
+At the console — whether idle, running a program, or paused — '''F12''' cycles the screen between three viewing modes: '''text''' (<code>text&gt;F12</code>), '''combined''' (<code>comb&gt;F12</code>, text over the picture), and the full '''picture'''. When the console owns input (idle or paused), pressing '''F12''' into the full picture shows a dark status bar reading <code>picture</code> and <code>view&gt;F12</code> for two seconds; a running program that owns input suppresses that bar. When no program is active, a letter key or a mouse click returns from the full picture to the console’s text; Caps Lock and lone modifier keys leave the picture up.
+
+== Unknown names and deleting a program ==
+
+<code>run &quot;mze&quot;</code> refuses an unknown name and tells you <code>project(&quot;mze&quot;)</code> creates it. <code>project &quot;mze&quot;</code> creates a new program immediately if no program has that name, starting with a single <code>print('Hello world!')</code> line.
+
+* If <code>project</code> opens an empty program you did not expect, check your spelling.
+* '''There is no way to delete a program from the console.''' Any stray project stays in <code>list_projects()</code>. To remove it, open Maintenance → Files, or shut Compy down, take the SD card out, and delete its folder from a computer.
+
+== Writing a program of your own ==
+
+Opening a name that does not exist yet with <code>project</code> starts a new program:
+
+<syntaxhighlight lang="lua">
+project "greeting"
+</syntaxhighlight>
+
+[[File:Compy-guide-write-project-created.png|frame|Creating a new program]]
+
+Then open the editor:
+
+<syntaxhighlight lang="lua">
+edit()
+</syntaxhighlight>
+
+[[File:Compy-guide-write-editor-opened.png|frame|The editor, showing the new program]]
+
+The status bar turns blue. It shows the open project, the file you are editing (<code>main.lua</code>), and the editor’s current state in yellow (<code>browsing</code>, <code>inserting</code>, or <code>replacing</code>).
+
+The editor has two halves. The upper part is the program. The field at the bottom is where you type. A new program already contains one line: the <code>print('Hello world!')</code> that Compy put there.
+
+Type <code>print(&quot;Compy says hi&quot;)</code>:
+
+[[File:Compy-guide-write-code-typed.png|frame|Typing a line of code]]
+
+and press '''Enter''' to add it to the program:
+
+[[File:Compy-guide-write-code-entered.png|frame|The line has been added]]
+
+With an empty field, '''Esc''' steps back from the file to the console (and '''Ctrl+Q''' goes straight to the console from any open file).
+
+[[File:Compy-guide-write-editor-closed.png|frame|Back at the console]]
+
+Now run what you wrote. <code>run()</code> with no name runs the program you have open (or press '''Ctrl+T''' straight from the editor with an empty field to run <code>main.lua</code>, and '''Ctrl+T''' again to return to the editor):
+
+<syntaxhighlight lang="lua">
+run()
+</syntaxhighlight>
+
+[[File:Compy-guide-write-run.png|frame|The program runs]]
+
+== Saving and undo ==
+
+The moment Compy accepts a block with '''Enter''', that block is written to the SD card. You do not need to save before leaving the editor.
+
+'''Ctrl+Z''' and '''Ctrl+Y''' walk one undo and redo timeline for the open file, covering both your typing in the field and accepted changes to the file — insertions, replacements, cuts, and moves. The timeline stays intact while you switch out to test with '''Ctrl+T''' and back, and ends when you close the file.
+
+[[File:Compy-guide-safety-draft-changed.png|frame|A changed draft]]
+
+[[File:Compy-guide-safety-draft-undone.png|frame|The draft after Ctrl+Z]]
+
+[[File:Compy-guide-safety-draft-redone.png|frame|The draft restored with Ctrl+Y]]
+
+[[File:Compy-guide-safety-block-accepted.png|frame|An accepted block, already on the card]]
+
+[[File:Compy-guide-safety-block-undone.png|frame|The accepted block removed with Ctrl+Z]]
+
+[[File:Compy-guide-safety-block-redone.png|frame|The block restored with Ctrl+Y]]
+
+To drop what you typed in the field without changing the file, press '''Esc'''. The editor drops the draft immediately and asks no confirmation question. While the file stays open, one '''Ctrl+Z''' brings a dropped draft back. After cutting with '''Ctrl+Delete''', if the cut put text in the field and you then press '''Esc''', the first '''Ctrl+Z''' recovers the draft and a second '''Ctrl+Z''' puts the block back in the file; after cutting an empty line (which leaves the editor in <code>browsing</code>), press '''Ctrl+Z''' right away instead of '''Esc'''.
+
+Copy a program with <code>clone(&quot;from&quot;, &quot;to&quot;)</code> before a larger experiment when you want its whole original kept separately — see [[Compy Guide/The programs Compy already has|The programs Compy already has]].
+
+Compy checks Lua syntax before accepting a block. A block with a syntax error stays in the field with the parser’s message shown in red above the status bar, so invalid Lua never reaches the file. When a key cannot act in the current state, an orange notice above the status bar says why; your next key dismisses it and acts as usual.
+
+Compy also reformats Lua code as it accepts it. Type a table on one line and it is written back to the file across several lines. The code means the same thing.
+
+== Reading the code of a program that came with Compy ==
+
+Open the program, then ask what is in it:
+
+<syntaxhighlight lang="lua">
+project "clock"
+list_contents()
+</syntaxhighlight>
+
+[[File:Compy-guide-inspect-contents.png|frame|The files in a program]]
+
+<code>edit()</code> opens <code>main.lua</code>, the file every program starts from. To read any other file, name it: <code>edit(&quot;core_render.lua&quot;)</code>.
+
+'''A file opens at its end''', with no block highlighted, ready to add to it. Press '''Home''' ('''Home''' is '''Fn+←''') with an empty field to jump to the first block, and '''End''' ('''Fn+→''') to return to the end.
+
+[[File:Compy-guide-inspect-editor.png|frame|Reading the code]]
+
+Leave with '''Esc''' (or '''Ctrl+Q''').
+
+== Restarting Compy ==
+
+'''Ctrl+Esc''' (acting on key release) restarts the Compy app from any IDE state, including while a program is running or a key card is held.
+
+You will barely see it quit: the machine launches it again at once, because Compy ''is'' the machine and there is nothing else to show.
+
+What you get back is a '''fresh''' Compy. Anything printed on the console is gone.
+
+[[File:Compy-guide-restart-before.png|frame|Before: the console has output on it]]
+
+[[File:Compy-guide-restart-after.png|frame|After Ctrl+Esc: a clean console]]
+
+Your programs are safe — they live on the SD card, not in the console. For a clean runtime inside the open project without restarting the app, type <code>reset()</code> at the console: it stops any running program, clears variables, handlers, the picture, and the console output, and keeps all files and command history.
+
+=== The whole-machine reset ===
+
+'''Ctrl+Alt+Del is Compy’s reset button.''' It restarts the whole machine immediately. Use it when Compy is stuck, or when starting again is simpler than working out what state it is in.
+
+There is one boundary to remember. A block accepted with '''Enter''' is already on the SD card and survives the restart. Text still open as a draft in the editor field may be lost. If Compy still responds, accept the block first.
+
+'''Ctrl+Alt+Del''' restarts the entire machine.
+
+== Browsing, inserting, and replacing: the editor’s three states ==
+
+The editor is always in one of three states, named in yellow on the blue status bar.
+
+* '''Browsing.''' You start here with an empty field. '''↑''' and '''↓''' (or '''Ctrl+↑''' and '''Ctrl+↓''') move the white highlight from block to block. At the end of the file no block is highlighted. '''Home''' and '''End''' jump to the first block and the end of the file.
+* '''Inserting.''' Start typing with an empty field and the state becomes <code>inserting</code>. '''Enter''' inserts what you typed ''before'' the white highlighted block, or at the end of the file when no block is highlighted.
+* '''Replacing.''' To change an existing block, highlight it and press '''F2'''. The block turns yellow, its text loads into the field, and the state becomes <code>replacing</code>. Edit the text and press '''Enter''' to replace that yellow block (wherever the white highlight has moved since; '''Ctrl+G''' jumps back to the yellow block).
+
+In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit and leaves the file unchanged. In <code>browsing</code>, '''Esc''' steps back one file (or leaves for the console from the first file), and '''Ctrl+Q''' leaves all open files for the console at once. While an edit is open, '''Esc''' drops it first; '''Ctrl+Q''' and '''Ctrl+T''' show a notice until you accept with '''Enter''' or drop with '''Esc'''.
+
+== Keys worth knowing ==
+
+{| class="wikitable"
+|-
+! Key
+! Where
+! What it does
+|-
+| Hold F1
+| editor, console
+| Look up shortcuts on the key card (release F1 before trying one; ordinary keys such as ←/→ are omitted). In a running program, F1 goes to the program itself (for example, <code>keyboard</code> shows help while F1 is held).
+|-
+| F2
+| editor, browsing
+| Load the highlighted block into the field to replace it.
+|-
+| Enter
+| editor, inserting / replacing
+| Insert the draft before the highlighted block (or at end), or replace the yellow block.
+|-
+| Enter
+| editor, browsing
+| Insert an empty line.
+|-
+| Esc
+| editor, inserting / replacing
+| Drop the draft without changing the file ('''Ctrl+Z''' brings it back while the file stays open).
+|-
+| Esc
+| editor, browsing
+| Step back to the previous file, or leave for the console.
+|-
+| Esc
+| console
+| Clear the line in the field.
+|-
+| Esc
+| running program
+| Handled by the program itself (for example, in <code>maze</code>, steps back one level and leaves from the main menu).
+|-
+| Ctrl+Q
+| live program
+| Release F1, then press Ctrl+Q to stop a live program and return to the console (project stays open).
+|-
+| Ctrl+Q
+| editor, browsing
+| Leave the editor for the console from any open file.
+|-
+| Ctrl+T
+| editor, browsing
+| Run <code>main.lua</code> of the open project.
+|-
+| Ctrl+T
+| console, running, paused
+| Open or return to the editor.
+|-
+| Ctrl+R
+| live program
+| Restart the live program from its entry file (does nothing without one or in the editor).
+|-
+| Ctrl+Pause
+| running program
+| Pause the program and return to the console (<code>continue()</code> resumes).
+|-
+| F12
+| console (idle, running, paused)
+| Cycle screen mode: <code>text&gt;F12</code>, <code>comb&gt;F12</code>, full picture.
+|-
+| Ctrl+Esc (on release)
+| anywhere in Compy
+| Restart Compy with a fresh console from any state.
+|-
+| Ctrl+Alt+Del
+| anywhere
+| Restart the whole machine immediately. Accepted blocks survive; an open draft may not.
+|-
+| Shift+Enter / Alt+Enter
+| editor, console
+| Start a new line inside the field without submitting.
+|-
+| ↑ / ↓
+| editor, browsing
+| Move the block highlight.
+|-
+| ↑ / ↓
+| console (first / last line)
+| Walk command history.
+|-
+| Ctrl+↑ / Ctrl+↓
+| editor
+| Move the block highlight in any state.
+|-
+| Ctrl+↑ / Ctrl+↓
+| console
+| Scroll output one row while keeping the draft.
+|-
+| PgUp / PgDn
+| editor / console
+| Page through the file / scroll output 15 rows.
+|-
+| Home / End
+| editor, browsing
+| Jump to the first block / end of the file.
+|-
+| Home / End
+| console, empty field
+| Jump to the oldest / newest output row.
+|-
+| Home / End
+| field with text
+| Move to the start / end of the current row.
+|-
+| Ctrl+PgUp / Ctrl+PgDn
+| editor / console
+| File start/end or oldest/newest output row while keeping the draft.
+|-
+| Ctrl+Home / Ctrl+End
+| field
+| Jump to the start / end of the text in the field.
+|-
+| Ctrl+G
+| editor, replacing
+| Jump the highlight back to the yellow block being replaced.
+|-
+| Ctrl+Ins
+| editor
+| Copy the highlighted block into the field (Insert is '''Fn+F12''').
+|-
+| Shift+Ins
+| editor
+| Submit the draft and keep its text in the field.
+|-
+| Ctrl+Delete
+| editor, browsing
+| Cut the highlighted block into the field (if the cut put text in the field and you press '''Esc''', one '''Ctrl+Z''' restores the draft and a second puts the block back; after cutting an empty line, press '''Ctrl+Z''' right away).
+|-
+| Alt+↑ / Alt+↓
+| editor, browsing / inserting
+| Move the highlighted block up / down.
+|-
+| Ctrl+Z / Ctrl+Y
+| editor, console
+| Undo / redo.
+|-
+| Ctrl+J
+| editor, browsing
+| Open the file named in a <code>require</code> or <code>dofile</code> block.
+|-
+| Alt+F
+| editor, browsing
+| Format the whole Lua file.
+|-
+| Ctrl+W / Ctrl+Backspace
+| field
+| Delete the previous word.
+|-
+| Ctrl+K
+| field
+| Delete to the end of the line.
+|-
+| Shift+movement / drag / double-click
+| field
+| Select text (typing replaces it; Backspace or Delete removes it).
+|-
+| Ctrl+L
+| console
+| Clear the screen and its kept scrollback rows.
+|}
+
+== Things that will catch you out ==
+
+* <code>project &quot;name&quot;</code> creates a new program if no program has that name. <code>run &quot;name&quot;</code> refuses an unknown name instead.
+* There is no way to delete a program from the console (use Maintenance → Files, or remove its folder from the SD card on a computer).
+* Typing in the editor inserts a ''new'' block before the white highlight. To change an existing block, press '''F2''' to load it first.
+* Accepted blocks are written immediately. Undo history stays while the file is open (including across '''Ctrl+T''' runs) and ends when you close the file.
+* '''Shift+Enter''' or '''Alt+Enter''' adds a new line inside what you are typing; plain '''Enter''' submits a complete statement (or adds a new line when a Lua block is unfinished).
+* Each key combination is distinct: a modifier the key table does not bind does nothing. Hold '''F1''' to look up shortcuts, then release '''F1''' before pressing one.
+* Program names go in quotes: <code>run &quot;maze&quot;</code>, never <code>run maze</code>.
+
+== The commands ==
+
+{| class="wikitable"
+|-
+! Command
+! What it does
+|-
+| <code>list_projects()</code>
+| List the programs on the machine.
+|-
+| <code>run &quot;name&quot;</code>
+| Run an existing program.
+|-
+| <code>run()</code>
+| Run the open program’s <code>main.lua</code>.
+|-
+| <code>run(nil, &quot;file.lua&quot;)</code>
+| Run another file of the open program from a clean start.
+|-
+| <code>project &quot;name&quot;</code>
+| Open a program, or create it if the name is unknown.
+|-
+| <code>list_contents()</code>
+| List the files in the open program.
+|-
+| <code>edit()</code>
+| Edit <code>main.lua</code> of the open program.
+|-
+| <code>edit(&quot;file.lua&quot;)</code>
+| Edit another file of the open program.
+|-
+| <code>tidy()</code>
+| Format <code>main.lua</code> (or <code>tidy(&quot;file.lua&quot;)</code>) as the editor writes it.
+|-
+| <code>clone(&quot;from&quot;, &quot;to&quot;)</code>
+| Copy a program. Do this before changing one you care about.
+|-
+| <code>reset()</code>
+| Stop any running program, clear runtime state, picture, and console; keep files and history.
+|-
+| <code>current_project()</code>
+| Say which program is open.
+|-
+| <code>close_project()</code>
+| Close the open program and open <code>scratchpad</code>.
+|}
+
+<div class="compy-guide-nav noprint">
+-----
+
+Next: [[Compy Guide/A first program|a first program]] — a circle, and then a bouncing circle.
+</div>
+
+[[Category:Compy Guide|The basics]]
