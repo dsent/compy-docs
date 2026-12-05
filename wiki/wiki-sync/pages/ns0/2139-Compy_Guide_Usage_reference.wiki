@@ -51,11 +51,14 @@ The console keeps the last 1,000 rows that scroll off the top of its output:
 
 === Screen Viewing Modes (<code>F12</code>) ===
 
-What a program prints goes to the console’s text and what it draws goes to its picture. At the console — whether idle, running a program, or paused — <kbd>F12</kbd> cycles through three viewing modes:
+What a program prints goes to the console text. What it draws goes to the picture. Compy starts in '''base''' view. At the console, whether idle, running a program, or paused, press <kbd>F12</kbd> to move to the next view.
 
-* '''text''' (<code>text&gt;F12</code>): Console text, status bar, and field.
-* '''combined''' (<code>comb&gt;F12</code>): Console text drawn over the picture.
-* '''picture''': The picture alone on the whole screen. When the console owns input (idle or paused), pressing <kbd>F12</kbd> into the full picture shows a dimmed status bar reading <code>picture</code> and <code>view&gt;F12</code> on the last row for two seconds; a running program that owns input suppresses that bar.
+* '''Base''' (<code>base&gt;F12</code>) shows the full-color picture behind the console text.
+* '''Picture''' fills the screen with the picture alone. If the console has input (idle or paused), a dim status bar shows <code>picture</code> and <code>view&gt;F12</code> on the last row for two seconds. A running program that has input hides the bar.
+* '''Combined''' (<code>comb&gt;F12</code>) dims the picture behind the console text.
+* '''Text''' (<code>text&gt;F12</code>) shows the console text, status bar, and input field. Press <kbd>F12</kbd> again to return to base.
+
+A program can choose its own view. When the program ends, Compy restores the view you had before you ran it.
 
 When no program is active (idle, stopped, paused, or finished), a letter key or a mouse click on the full picture returns to the console’s text; Caps Lock and lone modifier keys leave the picture up. While an active program runs, it owns keys and clicks on the full picture too, and <kbd>F12</kbd> cycles back. <kbd>F12</kbd> does nothing in the editor and never reaches a running program.
 
@@ -70,10 +73,10 @@ Inside the code editor, the status bar and block highlight show which of the thr
 === Visual Hints &amp; Status Bar ===
 
 * '''Notices and errors above the status bar''': An orange notice explains why a key did nothing and what works; a red parser message explains why Lua text could not be accepted. Your next key dismisses the message and acts as usual. The editor asks no confirmation questions.
-* '''Continuation cues and wrapped lines''': When the highlighted block, the yellow block, or the field continues past the top or bottom edge, the edge row fades and shows <code>^</code> or <code>v</code> in its last column. A line wider than one row wraps with tiny orange corner marks.
+* '''Continuation cues and wrapped lines''': Rounded orange corners mark where a line wraps. A faded top edge means more text lies above it. A faded bottom edge means more lies below. Both edges can fade in a one-row input field. At a line break, the field shows a neighboring row when it fits so you can see the text that Backspace or Delete would join.
 * '''The status bar''':
 ** ''Left side'': optional <code>[no sd]</code> mark, project name, file name, and state word in yellow.
-** ''Right side'': mode label (<code>text&gt;F12</code> / <code>comb&gt;F12</code> in console), Caps Lock when on, <code>L-N</code> scrollback offset (console) or block and line count such as <code>B3 L3</code> (editor), and cursor position <code>&lt;line&gt;:&lt;col&gt;</code> in yellow.
+** ''Right side'': mode label (<code>base&gt;F12</code>, <code>comb&gt;F12</code> or <code>text&gt;F12</code> in the console), Caps Lock when on, <code>L-N</code> scrollback offset (console) or block and line count such as <code>B3 L3</code> (editor), and cursor position <code>&lt;line&gt;:&lt;col&gt;</code> in yellow.
 * '''Key card (<kbd>F1</kbd>)''': Hold <kbd>F1</kbd> to look up shortcuts in the console or the editor. Release <kbd>F1</kbd> before trying one: while the card is shown, shortcuts and mouse input are suspended (with <kbd>Ctrl</kbd>+<kbd>Esc</kbd> still available). Ordinary keys such as <kbd>←</kbd> and <kbd>→</kbd> are not listed. In a running program, <kbd>F1</kbd> goes to the program itself (for example, <code>keyboard</code> shows help while <kbd>F1</kbd> is held).
 
 -----
@@ -94,8 +97,19 @@ Inside the code editor, the status bar and block highlight show which of the thr
 * <code>run()</code>: Runs the current project’s <code>main.lua</code> from a clean environment.
 * <code>run(&quot;pong3d&quot;)</code>: Opens and runs an existing project (<code>run</code> creates no project; an unknown name is refused with a hint to use <code>project()</code>).
 * <code>run(nil, &quot;second.lua&quot;)</code> / <code>run(&quot;proj&quot;, &quot;second.lua&quot;)</code>: Runs another file of the project as the entry point from a clean start.
+* Values after the entry filename go into a fresh <code>args</code> table. If your project has <code>emulate.lua</code>, <code>run(nil, "emulate.lua", "blink.lua", nil)</code> starts it with <code>args[1]</code> set to <code>"blink.lua"</code> and <code>args[2]</code> set to <code>nil</code>. Here <code>args.n</code> is 2. It counts every value you pass after the filename, including a trailing <code>nil</code>. With no extra values, it is 0.
 * <code>dofile(&quot;file.lua&quot;)</code>: Runs a file in the console’s current environment so its definitions stay available at the console.
 * <kbd>Ctrl</kbd>+<kbd>T</kbd>: In the editor (<code>browsing</code> state, empty field), leaves the editor and runs <code>main.lua</code>. During an edit (<code>inserting</code> or <code>replacing</code>), <kbd>Ctrl</kbd>+<kbd>T</kbd> is refused with a notice: submit with <kbd>Enter</kbd> or drop with <kbd>Esc</kbd> first.
+
+=== Taking a Photo ===
+
+At the console, enter these lines one at a time. The first takes a photo with Compy’s built-in camera. The second prints the red, green, blue and alpha values of its top-left pixel. The third draws the photo.
+
+<syntaxhighlight lang="lua">
+photo = compy.camera.newPhoto()
+print(photo:getPixel(0, 0))
+love.graphics.draw(love.graphics.newImage(photo), 0, 0)
+</syntaxhighlight>
 
 === Entering the Editor ===
 
@@ -110,6 +124,7 @@ Inside the code editor, the status bar and block highlight show which of the thr
 * '''Replace an existing block''': Highlight the block, press <kbd>F2</kbd> to load it into the field, change it, and press <kbd>Enter</kbd>.
 * '''Insert an empty line''': Press <kbd>Enter</kbd> with an empty field.
 * '''Line break inside a draft''': <kbd>Shift</kbd>+<kbd>Enter</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd>.
+* In any input field, typing the 64th character in a row moves the block cursor to column one of the next row. Press <kbd>Enter</kbd> there to submit a complete draft as typed. To add one newline, press <kbd>Shift</kbd>+<kbd>Enter</kbd>. The cursor stays in the same cell. Press <kbd>Enter</kbd> to submit the draft with that newline.
 * '''Copy, cut, move, format''':
 ** <kbd>Ctrl</kbd>+<kbd>Ins</kbd> (<code>Ins</code> is <kbd>Fn</kbd>+<kbd>F12</kbd>): Copy the highlighted block into the field.
 ** <kbd>Shift</kbd>+<kbd>Ins</kbd>: Submit the draft and keep its text in the field.
@@ -124,14 +139,14 @@ Inside the code editor, the status bar and block highlight show which of the thr
 
 === Stopping a Running Program ===
 
-* <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Release <kbd>F1</kbd>, then press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop a live program (running, paused, or idling behind the console) and return to the console; the project stays open. <code>close_project()</code> closes the project and returns to <code>scratchpad</code>. A finished program that drew can leave its picture on screen until you dismiss it.
+* <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Release <kbd>F1</kbd>, then press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop a live program (running, paused, or idling behind the console) and return to the console; the project stays open. <code>close_project()</code> closes the project and returns to <code>scratchpad</code>.
 * <kbd>Esc</kbd>: Each program decides what <kbd>Esc</kbd> does (for example, in <code>maze</code>, <kbd>Esc</kbd> steps back one level or clears the command field, and leaves for the console from the main menu).
-* <kbd>Ctrl</kbd>+<kbd>Pause</kbd>: Pauses a live program without losing its state, entering <code>inspect</code> mode.
-* <kbd>Ctrl</kbd>+<kbd>R</kbd>: Restarts a live program (running, paused, or idling behind the console) from its entry file; does nothing when no program is live or in the editor.
+* Press <kbd>Ctrl</kbd>+<kbd>Pause</kbd> to pause a live program and inspect it with its state intact. If the program has drawn a picture, you see combined view. If it has only used text, you see text view.
+* Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to restart a live program from its entry file with every original argument back in its place, including any trailing <code>nil</code>. This works while the program is running, paused, or idling behind the console. The shortcut does nothing in the editor or when no program is live.
 
 === Leaving <code>inspect</code> (Paused) Mode ===
 
-* <code>continue()</code>: Resumes the program.
+* Type <code>continue()</code> to resume the program and return to the view you had just before you paused it.
 * <code>stop()</code> or <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Stops the program and returns to the console.
 * <code>edit()</code> or <kbd>Ctrl</kbd>+<kbd>T</kbd>: Opens the editor.
 

@@ -42,7 +42,7 @@ Press '''Enter''' and the program takes the screen.
 
 <code>run maze</code> without quotes is a Lua error.
 
-At the console — whether idle, running a program, or paused — '''F12''' cycles the screen between three viewing modes: '''text''' (<code>text&gt;F12</code>), '''combined''' (<code>comb&gt;F12</code>, text over the picture), and the full '''picture'''. When the console owns input (idle or paused), pressing '''F12''' into the full picture shows a dark status bar reading <code>picture</code> and <code>view&gt;F12</code> for two seconds; a running program that owns input suppresses that bar. When no program is active, a letter key or a mouse click returns from the full picture to the console’s text; Caps Lock and lone modifier keys leave the picture up.
+Compy starts in '''base''' view, with the full-color picture behind the console text. From there, press '''F12''' for the '''picture''' alone, again for '''combined''' (text over the dimmed picture), then for '''text''' alone. One more press brings you back to '''base'''. When the console owns input (idle or paused), pressing '''F12''' into the full picture shows a dark status bar reading <code>picture</code> and <code>view&gt;F12</code> for two seconds; a running program that owns input suppresses that bar. When no program is active, a letter key or a mouse click returns from the full picture to the console’s text; Caps Lock and lone modifier keys leave the picture up.
 
 == Unknown names and deleting a program ==
 
@@ -228,7 +228,7 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 |-
 | Ctrl+R
 | live program
-| Restart the live program from its entry file (does nothing without one or in the editor).
+| Restart the live program from its entry file with its original arguments (does nothing without a live program or in the editor).
 |-
 | Ctrl+Pause
 | running program
@@ -236,7 +236,7 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 |-
 | F12
 | console (idle, running, paused)
-| Cycle screen mode: <code>text&gt;F12</code>, <code>comb&gt;F12</code>, full picture.
+| Cycle through base, picture only, combined, and text only, then back to base.
 |-
 | Ctrl+Esc (on release)
 | anywhere in Compy
