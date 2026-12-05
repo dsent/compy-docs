@@ -73,7 +73,7 @@ Inside the code editor, the status bar and block highlight show which of the thr
 === Visual Hints &amp; Status Bar ===
 
 * '''Notices and errors above the status bar''': An orange notice explains why a key did nothing and what works; a red parser message explains why Lua text could not be accepted. Your next key dismisses the message and acts as usual. The editor asks no confirmation questions.
-* '''Continuation cues and wrapped lines''': Rounded orange corners mark where a line wraps. A faded top edge means more text lies above it. A faded bottom edge means more lies below. Both edges can fade in a one-row input field. At a line break, the field shows a neighboring row when it fits so you can see the text that Backspace or Delete would join.
+* '''Continuation cues and wrapped lines''': Rounded orange corners mark where a line wraps. A faded top edge means more text lies above it. A faded bottom edge means more lies below. Both edges can fade in a one-row input field. An input field with one row shows the row your cursor is on. With two rows, you see that row and the next one. On the last row you see the previous row too, if there is one. With three or more rows, the field scrolls just enough to show one row above the cursor and one below it wherever those rows exist. Wrapped and empty rows count.
 * '''The status bar''':
 ** ''Left side'': optional <code>[no sd]</code> mark, project name, file name, and state word in yellow.
 ** ''Right side'': mode label (<code>base&gt;F12</code>, <code>comb&gt;F12</code> or <code>text&gt;F12</code> in the console), Caps Lock when on, <code>L-N</code> scrollback offset (console) or block and line count such as <code>B3 L3</code> (editor), and cursor position <code>&lt;line&gt;:&lt;col&gt;</code> in yellow.
