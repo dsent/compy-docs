@@ -6,9 +6,9 @@ New here? Read [[Switch between text and graphics]].
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>compy.screen.show(mode)</code> || Switches the screen to the mode <code>"text"</code>, <code>"combined"</code> or <code>"picture"</code>, and keeps the program's first drawing call from changing it.
+| <code>compy.screen.show(mode)</code> || Chooses the view. Use <code>"base"</code> for the console over the full-color picture, <code>"picture"</code> for the picture alone, <code>"combined"</code> for the console over a dimmed picture, or <code>"text"</code> for the console alone. If a program chooses a mode before its first drawing call, that call keeps the chosen mode.
 |-
-| <code>compy.screen.getMode()</code> || Returns the mode the screen is showing: <code>"text"</code>, <code>"combined"</code> or <code>"picture"</code>.
+| <code>compy.screen.getMode()</code> || Returns the name of the current mode as <code>"base"</code>, <code>"picture"</code>, <code>"combined"</code> or <code>"text"</code>.
 |-
 | <code>compy.screen.showNotice(text)</code> || Shows <code>text</code> in the notice band above the status line, or clears the band when <code>text</code> is <code>""</code>.
 |}

@@ -42,7 +42,7 @@ New here? Read [[Create and run Compy projects]].
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>run([name[, entry]])</code> || Runs the open project, or the existing project <code>name</code>, from <code>main.lua</code> or from the file <code>entry</code>. The run starts with no variables from the run before and a blank picture. Called by a running program, it replaces that program. Typed at the console while a program is running or paused, it prints a refusal. A successful call ends the console line or callback that called it.
+| <code>run(project, entry, ...)</code> || Runs an existing project. An omitted or <code>nil</code> project means the open project. An omitted or <code>nil</code> entry means <code>main.lua</code>. Each run starts in text mode with a blank picture and fresh variables. The new <code>args</code> table holds only the values after <code>entry</code>, starting at <code>args[1]</code>. <code>args.n</code> counts every argument slot, including <code>nil</code> slots in the middle or at the end. With no extra arguments, <code>args.n</code> is 0. Called by a running program, <code>run</code> replaces that program. Typed at the console while a program is running or paused, it prints a refusal. A successful call ends the console line or callback that called it.
 |-
 | <code>stop()</code> || Stops the program, after calling its [[love.quit]], and returns to the console with the project still open. Ends the console line or callback that called it.
 |-

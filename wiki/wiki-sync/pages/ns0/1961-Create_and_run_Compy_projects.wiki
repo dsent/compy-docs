@@ -1,4 +1,4 @@
-Every program on a Compy lives in a '''project''': a folder of files with a <code>main.lua</code> that runs first. You make, open and run projects by typing [[Console commands|console commands]], and a program can call the same commands.
+Every program on a Compy lives in a '''project''', a folder of files. By default, Compy runs <code>main.lua</code> first. You make, open and run projects by typing [[Console commands|console commands]], and a program can call the same commands.
 
 == How it works ==
 
@@ -20,7 +20,9 @@ One project is open at a time, and the commands act on it. A Compy starts with t
 
 === Running and stopping ===
 
-<code>run()</code> runs the open project, and <code>run("clock")</code> opens and runs another one. Every run starts clean, with no variables from the run before and a blank picture.
+<code>run()</code> runs <code>main.lua</code> in the open project, and <code>run("clock")</code> opens the <code>clock</code> project and runs its <code>main.lua</code>. Every run starts with fresh variables and a blank picture.
+
+If you save <code>print("Hello, " .. args[1])</code> in <code>welcome.lua</code> in your project, <code>run(nil, "welcome.lua", "Sam")</code> runs that file and prints <code>Hello, Sam</code>.
 
 * '''Ctrl+Q''' or <code>stop()</code> stops the program and returns to the console. The project stays open.
 * '''Ctrl+Pause''' or <code>pause()</code> returns to the console with the program's variables kept, and <code>continue()</code> carries on.
@@ -29,7 +31,7 @@ One project is open at a time, and the commands act on it. A Compy starts with t
 
 === The life of a program ===
 
-A run executes <code>main.lua</code> from top to bottom, once. Setup code goes at the top level of the file, because a Compy never calls <code>love.load</code>.
+Compy runs the entry file once, from top to bottom. Setup code goes at the top level of the file, because a Compy never calls <code>love.load</code>.
 
 A program that defined [[love.update]] or [[love.draw]], handles keys or the mouse, or is showing an input field then keeps running, and Compy calls its functions as frames and events come. A program with nothing left to do ends after its last line.
 

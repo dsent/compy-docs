@@ -4,7 +4,7 @@ A Compy runs programs written for LÖVE 11.5, the framework behind [[love.graphi
 
 === Starting ===
 
-A program is the <code>main.lua</code> file of a project (see [[Create and run Compy projects]]). Type <code>run()</code> at the console to start it. Every run starts with no variables from the run before and a blank picture.
+Type <code>run()</code> at the console to start <code>main.lua</code> in the open project. You can choose another entry file as described in [[Create and run Compy projects]]. Every run starts in text mode with fresh variables and a blank picture.
 
 Compy runs the file once, from the first line to the last. Put setup code at the top of the file. Desktop LÖVE programs put it in <code>love.load</code>, which a Compy does not call.
 
@@ -26,20 +26,20 @@ After its last line, a program keeps running while it can still act: it has a <c
 === Stopping and pausing ===
 
 * '''Ctrl+Q''' stops the program and returns to the console. Its variables and callbacks are cleared. A program stops itself by calling <code>stop()</code>.
-* '''Ctrl+R''' stops the program and runs it again.
+* '''Ctrl+R''' restarts the original entry file with the original arguments, including any <code>nil</code> slots.
 * '''Ctrl+T''' stops the program and opens the editor.
 
 Before a program ends, whether it is stopped, restarted, replaced by another run or finished by itself, Compy calls <code>love.quit</code> if the program defines it. Its variables still exist then, and <code>writeFile</code> and <code>compy.serial.send</code> still work, so this is the place to save a score.
 
 On a desktop computer, a <code>love.quit</code> that returns <code>true</code> cancels the quit. A Compy ignores what <code>love.quit</code> returns, so a program cannot refuse to stop. <code>love.quit</code> is skipped when the code at the top of the file fails with an error, and when '''Ctrl+Esc''' closes the Compy app at once.
 
-'''Ctrl+Pause''', or a call of <code>pause()</code> in the program, pauses it and returns to the console. A paused program keeps its variables and its picture, and <code>continue()</code> carries on.
+'''Ctrl+Pause''', or a call of <code>pause()</code> in the program, pauses it and returns to the console. A paused program keeps its variables and picture. The console opens in combined mode if the program has drawn and in text mode otherwise. <code>continue()</code> restores the view from before the pause and resumes the program.
 
 === The picture ===
 
 A program draws on a picture of its own, and its first drawing call switches the screen to that picture unless the program chose a screen mode itself. <code>gfx</code> is a shorter name for <code>love.graphics</code>.
 
-Before each call of <code>love.draw</code>, the picture is cleared to the background color. A program without <code>love.draw</code> keeps everything it has drawn. After a stop, the last picture stays, and '''F12''' shows it until the next <code>run()</code> or <code>reset()</code>.
+Before each call of <code>love.draw</code>, the picture is cleared to the background color. A program without <code>love.draw</code> keeps everything it has drawn. When the program stops or finishes, Compy restores the screen mode from before the run. The last picture stays until the next <code>run()</code> or <code>reset()</code>. Press '''F12''' to cycle through the views.
 
 === Modules ===
 
