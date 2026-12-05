@@ -156,7 +156,7 @@ Most programs keep their numbers in a file with <code>constants</code> or <code>
 <syntaxhighlight lang="lua">
 edit("draw_constants.lua")
 </syntaxhighlight>
-A file opens at its end. Press '''Home''' ('''Home''' is '''Fn+←''') to jump to the first block at the top.
+The first block of <code>draw_constants.lua</code> is highlighted.
 
 [[File:Compy-guide-modify-opened.png|frame|The constants file]]
 

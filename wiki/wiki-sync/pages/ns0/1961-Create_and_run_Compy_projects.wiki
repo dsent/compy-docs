@@ -71,7 +71,7 @@ end
 return M
 </syntaxhighlight>
 
-Press '''Esc''' with the field empty to return to the console, and open <code>main.lua</code> with <code>edit()</code>. It already holds one line, <code>print('Hello world!')</code>. Add these blocks below it:
+Press '''Esc''' with the field empty to return to the console, and open <code>main.lua</code> with <code>edit()</code>. The first block, <code>print('Hello world!')</code>, is highlighted. Press '''End''' ('''Fn+→'''), then add these blocks below it:
 
 <syntaxhighlight lang="lua">
 local greet = require("greet")

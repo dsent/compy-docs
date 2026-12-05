@@ -75,7 +75,7 @@ The status bar turns blue. It shows the open project, the file you are editing (
 
 The editor has two halves. The upper part is the program. The field at the bottom is where you type. A new program already contains one line: the <code>print('Hello world!')</code> that Compy put there.
 
-Type <code>print(&quot;Compy says hi&quot;)</code>:
+Press '''End''' ('''Fn+→''') to move below the starter line. Type <code>print(&quot;Compy says hi&quot;)</code>:
 
 [[File:Compy-guide-write-code-typed.png|frame|Typing a line of code]]
 
@@ -134,7 +134,7 @@ list_contents()
 
 <code>edit()</code> opens <code>main.lua</code>, the file every program starts from. To read any other file, name it: <code>edit(&quot;core_render.lua&quot;)</code>.
 
-'''A file opens at its end''', with no block highlighted, ready to add to it. Press '''Home''' ('''Home''' is '''Fn+←''') with an empty field to jump to the first block, and '''End''' ('''Fn+→''') to return to the end.
+'''A file opens at its first block.''' If you want to add code at the end, press '''End''' ('''Fn+→''') while the field is empty. '''Home''' ('''Fn+←''') takes you back to the first block.
 
 [[File:Compy-guide-inspect-editor.png|frame|Reading the code]]
 

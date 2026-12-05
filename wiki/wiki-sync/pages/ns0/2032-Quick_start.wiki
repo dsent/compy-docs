@@ -30,7 +30,7 @@ Press '''Enter'''. When the console bar shows your project name, type this comma
 edit()
 </syntaxhighlight>
 
-The bar turns blue and says <code>main.lua</code>. You’re in the editor. Your program is above the bar, and the field where you type is below it. The file opens at its end, just after the starter line that prints <code>Hello world!</code>. Leave that line in place.
+The bar turns blue and says <code>main.lua</code>. You’re in the editor. Your program is above the bar, and the field where you type is below it. The starter line that prints <code>Hello world!</code> is highlighted. Press '''End''' ('''Fn+→''') to add your code after it.
 
 In the empty field, type the line below and press '''Enter'''. Look for it above the blue bar. Compy has accepted that piece of code, called a ''block'', and saved it on your card.
 

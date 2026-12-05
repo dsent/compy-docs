@@ -23,7 +23,7 @@ Make a program and open the editor:
 project "bouncer"
 edit()
 </syntaxhighlight>
-Now type the program, one block at a time. Press Enter after each block; Compy adds it to the file, and saves it, immediately.
+Press '''End''' ('''Fn+→''') to move past the starter line. Type the program one block at a time. Press Enter after each block; Compy adds it to the file, and saves it, immediately.
 
 <syntaxhighlight lang="lua">
 gfx = love.graphics
@@ -72,7 +72,7 @@ If you stopped with '''Ctrl+Q''', open the editor again (if you pressed '''Ctrl+
 <syntaxhighlight lang="lua">
 edit()
 </syntaxhighlight>
-Give the circle a speed. These are pixels per second: 260 across, 190 down.
+Press '''End''' with the field empty to add code below your drawing. Give the circle a speed. These are pixels per second: 260 across, 190 down.
 
 <syntaxhighlight lang="lua">
 dx, dy = 260, 190

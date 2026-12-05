@@ -113,7 +113,7 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 
 === Entering the Editor ===
 
-* <code>edit()</code>: Opens <code>main.lua</code> of the open project at its end.
+* <code>edit()</code>: Opens <code>main.lua</code> of the open project at its first block.
 * <code>edit(&quot;drawing.lua&quot;)</code>: Opens or creates a specific file.
 * <kbd>Ctrl</kbd>+<kbd>T</kbd>: From the console, a running program, or paused state, switches to the editor (returning to the file and browsing position you left).
 * <kbd>Ctrl</kbd>+<kbd>J</kbd> ''(inside editor, <code>browsing</code>)'': On a <code>require</code> or <code>dofile</code> block, opens that file on top of the current one.
