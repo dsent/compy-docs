@@ -13,8 +13,8 @@ A Compy carries three programs for it:
 
 {| class="wikitable"
 |-
-! Program
-! What it is
+! width="24%" | Program
+! width="76%" | What it is
 |-
 | <code>microbit</code>
 | Carries the firmware, the robot words in <code>tpbot.lua</code> and <code>tpbot-radio.lua</code>, and the tool that puts them on the micro:bit. Setup only.
@@ -105,8 +105,8 @@ You get a <code>Lua&gt;</code> prompt. Every line goes to the micro:bit as an in
 
 {| class="wikitable"
 |-
-! Instruction
-! What the robot does
+! width="29%" | Instruction
+! width="71%" | What the robot does
 |-
 | <code>move(40, 40, 1)</code>
 | forward, one second
@@ -140,8 +140,8 @@ A TPBot Edu measures its own wheels and takes two more, and both robots measure 
 
 {| class="wikitable"
 |-
-! Instruction
-! What the TPBot Edu does
+! width="30%" | Instruction
+! width="70%" | What the TPBot Edu does
 |-
 | <code>go(2)</code>
 | drives two steps of 14.5 cm forward; a negative number goes back, and less than 1 cm, <code>go(0.06)</code>, does nothing

@@ -6,10 +6,10 @@ The quickest way to tell what state Compy is in is the '''status bar''' (its col
 
 {| class="wikitable"
 |-
-! style="text-align: left;"| State
-! style="text-align: left;"| Status Bar
-! style="text-align: left;"| What You See
-! style="text-align: left;"| What You Can Do
+! width="17%" style="text-align: left;"| State
+! width="22%" style="text-align: left;"| Status Bar
+! width="23%" style="text-align: left;"| What You See
+! width="38%" style="text-align: left;"| What You Can Do
 |-
 | style="text-align: left;"| '''Console''' (<code>ready</code>)
 | style="text-align: left;"| '''Dark gray''' bar, white text, project + yellow <code>console</code>

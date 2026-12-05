@@ -10,9 +10,9 @@ Maintenance stays active for about ten minutes; '''Maintenance active until''' s
 
 {| class="wikitable"
 |-
-! Group
-! Action
-! What it does
+! width="23%" | Group
+! width="30%" | Action
+! width="47%" | What it does
 |-
 | Compy
 | '''Exit maintenance mode'''

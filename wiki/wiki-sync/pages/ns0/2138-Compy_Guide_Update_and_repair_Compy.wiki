@@ -38,8 +38,8 @@ A factory reset still returns Compy to its earlier Baseline ROM. To have a reset
 
 {| class="wikitable"
 |-
-! Action
-! What it does
+! width="41%" | Action
+! width="59%" | What it does
 |-
 | '''1 Check ROM and storage'''
 | Reports the apps, Compy’s protection, storage, clock and setup, and any update waiting to finish. It changes nothing.

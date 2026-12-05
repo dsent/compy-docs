@@ -14,9 +14,9 @@ Both models use the same micro:bit slot, the same four AAA alkaline cells, the s
 
 {| class="wikitable"
 |-
-! Capability
-! TPBot Classic
-! TPBot Edu
+! width="27%" | Capability
+! width="33%" | TPBot Classic
+! width="40%" | TPBot Edu
 |-
 | Firmware module
 | <code>tpbot</code>
@@ -311,9 +311,9 @@ if not ran then error(err, 0) end
 
 {| class="wikitable"
 |-
-! Call
-! Bytes written to <code>32</code> (hex)
-! Notes
+! width="38%" | Call
+! width="29%" | Bytes written to <code>32</code> (hex)
+! width="33%" | Notes
 |-
 | <code>tpbot.set_car_light(r, g, b)</code>
 | <code>20 &lt;r&gt; &lt;g&gt; &lt;b&gt;</code>
@@ -381,9 +381,9 @@ if not ran then error(err, 0) end
 
 {| class="wikitable"
 |-
-! Message or LED display
-! Where it appears
-! Cause and recovery
+! width="28%" | Message or LED display
+! width="30%" | Where it appears
+! width="42%" | Cause and recovery
 |-
 | <code>The robot does not answer...</code>
 | Prompt / <code>Runtime error:</code> / LEDs

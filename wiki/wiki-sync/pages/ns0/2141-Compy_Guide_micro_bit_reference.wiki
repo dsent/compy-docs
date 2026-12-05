@@ -86,7 +86,9 @@ while microbit.display.busy() do microbit.sleep(10) end
 </syntaxhighlight>
 When an animation ends, an image’s timed show included, the firmware’s own program puts its smiley on the display. It does so once that end is handled: when the program at boot or a line at the prompt sleeps in <code>microbit.sleep</code> or ends, or when a running handler returns. So an image shown with no delay, by <code>show(image)</code> or <code>showAsync(image, 0, 0, 0, 0)</code>, stays only when no earlier animation’s end still waits. In the program at boot or a line at the prompt, sleep after a <code>scroll</code>, as <code>microbit.sleep(10)</code> does, then show the image. A handler’s own sleep handles no waiting event, so a handler that must keep an image removes or replaces the firmware’s display handler first.
 
-The firmware’s handlers are in <code>microbit.handler</code>, by event source. <code>microbit.handler[microbit.DEVICE_ID_DISPLAY] = nil</code> stops the smiley after an animation until the board restarts. Pressing and letting go of A, B or the logo still draws a wink or a squint, then the smiley, through the handlers at <code>microbit.DEVICE_ID_BUTTON_A</code>, <code>microbit.DEVICE_ID_BUTTON_B</code> and <code>microbit.MICROBIT_ID_LOGO</code>.
+The firmware’s handlers are in <code>microbit.handler</code>, by event source.
+
+<code>microbit.handler[microbit.DEVICE_ID_DISPLAY] = nil</code> stops the smiley after an animation until the board restarts. Pressing and letting go of A, B or the logo still draws a wink or a squint, then the smiley, through the handlers at <code>microbit.DEVICE_ID_BUTTON_A</code>, <code>microbit.DEVICE_ID_BUTTON_B</code> and <code>microbit.MICROBIT_ID_LOGO</code>.
 
 === Example: Drawing Custom Animations ===
 

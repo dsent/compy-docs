@@ -131,8 +131,8 @@ The tools, as <code>help()</code> lists them:
 
 {| class="wikitable"
 |-
-! Command
-! What it does
+! width="30%" | Command
+! width="70%" | What it does
 |-
 | <code>help()</code>
 | This list.

@@ -305,9 +305,9 @@ Check four things in order:
 
 {| class="wikitable"
 |-
-! Symptom
-! Cause
-! Fix at the table
+! width="29%" | Symptom
+! width="31%" | Cause
+! width="40%" | Fix at the table
 |-
 | <code>The robot does not answer</code> after ~5 s pause
 | Switched-off TPBot Edu holding the I2C bus

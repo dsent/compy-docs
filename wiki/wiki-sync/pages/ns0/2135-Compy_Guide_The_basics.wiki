@@ -174,9 +174,9 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 
 {| class="wikitable"
 |-
-! Key
-! Where
-! What it does
+! width="25%" | Key
+! width="23%" | Where
+! width="52%" | What it does
 |-
 | Hold F1
 | editor, console
@@ -353,8 +353,8 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 
 {| class="wikitable"
 |-
-! Command
-! What it does
+! width="34%" | Command
+! width="66%" | What it does
 |-
 | <code>list_projects()</code>
 | List the programs on the machine.
