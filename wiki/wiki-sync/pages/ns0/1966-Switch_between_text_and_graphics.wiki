@@ -18,7 +18,7 @@ Compy also changes the view as you work.
 
 A program chooses a mode with <code>compy.screen.show(mode)</code>. Once it has chosen, its first drawing call leaves the mode as it is. <code>compy.screen.getMode()</code> returns the mode that is showing now.
 
-Press '''F12''' to cycle through base, picture, combined, text and back to base. You can do this while a program runs, while it is paused or after it stops. In picture mode at an idle or paused console, typing a letter or clicking returns you to text mode. Pressing '''Caps Lock''' or a modifier key such as '''Shift''' on its own leaves the picture up.
+Press '''F12''' to cycle through base, picture, combined, text and back to base. Press '''Shift+F12''' to go back one view. Both shortcuts work while a program runs, while it is paused or after it stops. In picture mode at an idle or paused console, typing a letter or clicking returns you to text mode. Pressing '''Caps Lock''' or a modifier key such as '''Shift''' on its own leaves the picture up.
 
 [[love.graphics.getDimensions]] returns the width and height of the drawing area. Ask for them once at the top of the file and work out positions from them, as [[Read window and display settings]] explains.
 
@@ -62,7 +62,7 @@ In [[love.keypressed]], <code>compy.screen.getMode()</code> tells the program wh
 * '''Mode names are exact.''' Use <code>"base"</code>, <code>"picture"</code>, <code>"combined"</code> or <code>"text"</code> in lowercase. Any other value raises an error.
 * '''<code>showNotice</code> takes one string.''' A number raises an error. Join it to some text first, as in <code>"Score: " .. score</code>.
 * '''A notice needs the console.''' Notices appear in base, combined and text modes.
-* '''Your program never receives F12.''' The Compy keeps that key for itself, and the person at the keyboard can change the mode while the program runs. Call <code>getMode</code> when the program needs to know what is showing.
+* '''You can change views while your program runs.''' Compy handles '''F12''' and '''Shift+F12'''. Other combinations with '''F12''' go to the program. Call <code>getMode</code> when the program needs to know what is showing.
 
 == Reference ==
 

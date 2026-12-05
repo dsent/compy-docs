@@ -51,7 +51,7 @@ The console keeps the last 1,000 rows that scroll off the top of its output:
 
 === Screen Viewing Modes (<code>F12</code>) ===
 
-What a program prints goes to the console text. What it draws goes to the picture. Compy starts in '''base''' view. At the console, whether idle, running a program, or paused, press <kbd>F12</kbd> to move to the next view.
+What a program prints goes to the console text. What it draws goes to the picture. Compy starts in '''base''' view. Press <kbd>F12</kbd> for the next view or <kbd>Shift</kbd>+<kbd>F12</kbd> for the previous view. Both work at an idle console and while a program is running or paused. From base, one press of <kbd>Shift</kbd>+<kbd>F12</kbd> takes you straight to text.
 
 * '''Base''' (<code>base&gt;F12</code>) shows the full-color picture behind the console text.
 * '''Picture''' fills the screen with the picture alone. If the console has input (idle or paused), a dim status bar shows <code>picture</code> and <code>view&gt;F12</code> on the last row for two seconds. A running program that has input hides the bar.
@@ -60,7 +60,7 @@ What a program prints goes to the console text. What it draws goes to the pictur
 
 A program can choose its own view. When the program ends, Compy restores the view you had before you ran it.
 
-When no program is active (idle, stopped, paused, or finished), a letter key or a mouse click on the full picture returns to the console’s text; Caps Lock and lone modifier keys leave the picture up. While an active program runs, it owns keys and clicks on the full picture too, and <kbd>F12</kbd> cycles back. <kbd>F12</kbd> does nothing in the editor and never reaches a running program.
+When no program is active (idle, stopped, paused, or finished), a letter key or a mouse click on the full picture returns to the console’s text; Caps Lock and lone modifier keys leave the picture up. While a program is running and handles input, Compy takes <kbd>F12</kbd> and <kbd>Shift</kbd>+<kbd>F12</kbd> to change the view. Other combinations with <kbd>F12</kbd> go to the program. In the editor, both view shortcuts are inactive.
 
 === What You Are Doing in the Editor ===
 
