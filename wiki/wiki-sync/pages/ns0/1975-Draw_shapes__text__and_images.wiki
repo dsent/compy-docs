@@ -10,7 +10,7 @@ The shape functions [[love.graphics.rectangle]], [[love.graphics.circle]] and [[
 
 For a picture from a file, call [[love.graphics.newImage]] once at the top of your program and keep the [[Image]] it returns in a variable. [[love.graphics.draw]] then draws that image wherever and as often as you like.
 
-A program whose picture changes defines [[love.draw]], which is called for every frame; the page [[love]] explains callbacks. Before each call the picture is cleared to the background color, so <code>love.draw</code> draws the whole picture again every time. [[love.graphics.setBackgroundColor]] chooses that color.
+A program whose picture changes defines [[love.draw]], which is called for every frame; the page [[love]] explains callbacks. Before each call the picture is cleared to the background color, so <code>love.draw</code> draws the whole picture again every time. [[love.graphics.setBackgroundColor]] chooses that color. If you erase part of the frame with a transparent clear, Compy's gray shows through there. Clearing the whole frame to transparent shows the same gray everywhere.
 
 On a Compy your program draws on a picture of its own, and its first drawing call switches the screen to that picture unless the program chose a screen mode itself. You can also draw at the top of the file, outside any callback. A program without <code>love.draw</code> keeps everything it has drawn.
 
