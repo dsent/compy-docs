@@ -25,7 +25,7 @@ The fill and stroke functions work out the points of a path table the first time
 |-
 | <code>compy.graphics.shape2d.convexFill(path)</code> || Fills <code>path</code> as one convex polygon with [[love.graphics.polygon]]. Does nothing when the path has fewer than 3 points.
 |-
-| <code>compy.graphics.shape2d.concaveFill(path)</code> || Fills <code>path</code>, which may have dents: splits it into triangles with [[love.math.triangulate]] and fills each one. When the shape cannot be split, it is filled as one polygon. Does nothing when the path has fewer than 3 points.
+| <code>compy.graphics.shape2d.concaveFill(path)</code> || Fills <code>path</code>, which may have dents: splits it into triangles with [[love.math.triangulate]] and fills each one. If triangulation fails, the call raises the error from <code>love.math.triangulate</code>. In Compy 0.6.1, call <code>compy.graphics.shape2d.concave_fill(path)</code>. Does nothing when the path has fewer than 3 points.
 |-
 | <code>compy.graphics.shape2d.selfxFill(path)</code> || Fills <code>path</code>, whose edges may cross: splits it into pieces without crossings and fills each piece. Does nothing when the path has fewer than 3 points.
 |-
