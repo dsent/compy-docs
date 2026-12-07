@@ -2,23 +2,23 @@ A Compy program writes text to the console and draws on a picture of its own. Th
 
 == How it works ==
 
-What a program prints with <code>print</code> and <code>io.write</code> goes to the console's text, which [[Print text at a row and column]] describes. What it draws with [[love.graphics]], or <code>gfx</code> for short, goes to its picture. Compy starts in base mode. The screen has four modes.
+What a program prints with <code>print</code> and <code>io.write</code> goes to the console's text, which [[Print text at a row and column]] describes. What it draws with [[love.graphics]], or <code>gfx</code> for short, goes to its picture. Compy starts in base mode. The canvas starts gray. Try <code>gfx.setBackgroundColor(0, 0, 1)</code> to give it a blue background. The four modes show the same canvas.
 
 * <code>"base"</code> shows the console text over the full-color picture.
-* <code>"picture"</code> shows the picture alone on the whole screen.
-* <code>"combined"</code> shows the console text over a dimmed picture.
-* <code>"text"</code> shows the console text, the status line and the input field.
+* <code>"view"</code> shows the picture alone on the whole screen.
+* <code>"combined"</code> adds a 50% opaque layer of terminal gray over the picture, then shows the console text.
+* <code>"text"</code> covers the canvas with solid terminal gray and shows the console text.
 
 Compy also changes the view as you work.
 
-* A program starts in text mode with a blank picture. Its first drawing call switches to picture mode unless the program has already chosen a mode with <code>compy.screen.show</code>.
+* A program starts in text mode with a blank picture. Its first drawing call switches to <code>view</code> mode unless the program has already chosen a mode with <code>compy.screen.show</code>.
 * A drawing call you type at the console switches text mode to base mode. In any other mode, the current view stays up.
 * <code>pause()</code> shows combined mode if the program has drawn and text mode otherwise. <code>continue()</code> restores the view from before the pause.
 * When the program stops or finishes, Compy restores the mode from before the run. It keeps the last picture until the next <code>run()</code> or <code>reset()</code>.
 
 A program chooses a mode with <code>compy.screen.show(mode)</code>. Once it has chosen, its first drawing call leaves the mode as it is. <code>compy.screen.getMode()</code> returns the mode that is showing now.
 
-Press '''F12''' to cycle through base, picture, combined, text and back to base. Press '''Shift+F12''' to go back one view. Both shortcuts work while a program runs, while it is paused or after it stops. In picture mode at an idle or paused console, typing a letter or clicking returns you to text mode. Pressing '''Caps Lock''' or a modifier key such as '''Shift''' on its own leaves the picture up.
+Press '''F12''' to cycle through base, view, combined, text and back to base. Press '''Shift+F12''' to go back one view. Both shortcuts work while a program runs, while it is paused or after it stops. In <code>view</code> mode at an idle or paused console, typing a letter or clicking returns you to text mode. Pressing '''Caps Lock''' or a modifier key such as '''Shift''' on its own leaves the picture up.
 
 [[love.graphics.getDimensions]] returns the width and height of the drawing area. Ask for them once at the top of the file and work out positions from them, as [[Read window and display settings]] explains.
 
@@ -43,7 +43,7 @@ end
 function love.keypressed(key)
   if key == "t" then
     if compy.screen.getMode() == "combined" then
-      compy.screen.show("picture")
+      compy.screen.show("view")
     else
       compy.screen.show("combined")
       compy.screen.showNotice("Text and picture together")
@@ -52,14 +52,14 @@ function love.keypressed(key)
 end
 </syntaxhighlight>
 
-The program chooses combined mode at the top of the file, before anything is drawn, so the two printed lines stay on the screen over the circle. Without that call, the first <code>gfx.circle</code> in [[love.draw]] would switch to picture mode and hide them.
+The program chooses combined mode at the top of the file, before anything is drawn, so the two printed lines stay on the screen over the circle. Without that call, the first <code>gfx.circle</code> in [[love.draw]] would switch to <code>view</code> mode and hide them.
 
 In [[love.keypressed]], <code>compy.screen.getMode()</code> tells the program what is showing. From combined mode it switches to the picture alone. From any other mode it switches back to combined mode and shows a notice, which stays until the next key press.
 
 == Things to watch for ==
 
 * '''Keep printed text in view.''' Before your program draws, call <code>compy.screen.show("base")</code> for text over the full-color picture, <code>compy.screen.show("combined")</code> for text over a dimmed picture, or <code>compy.screen.show("text")</code> for text alone.
-* '''Mode names are exact.''' Use <code>"base"</code>, <code>"picture"</code>, <code>"combined"</code> or <code>"text"</code> in lowercase. Any other value raises an error.
+* '''Mode names are exact.''' Use <code>"base"</code>, <code>"view"</code>, <code>"combined"</code> or <code>"text"</code> in lowercase. Any other value raises an error.
 * '''<code>showNotice</code> takes one string.''' A number raises an error. Join it to some text first, as in <code>"Score: " .. score</code>.
 * '''A notice needs the console.''' Notices appear in base, combined and text modes.
 * '''You can change views while your program runs.''' Compy handles '''F12''' and '''Shift+F12'''. Other combinations with '''F12''' go to the program. Call <code>getMode</code> when the program needs to know what is showing.

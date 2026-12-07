@@ -22,7 +22,7 @@ One project is open at a time, and the commands act on it. A Compy starts with t
 
 <code>run()</code> runs <code>main.lua</code> in the open project, and <code>run("clock")</code> opens the <code>clock</code> project and runs its <code>main.lua</code>. Every run starts with fresh variables and a blank picture.
 
-If you save <code>print("Hello, " .. args[1])</code> in <code>welcome.lua</code> in your project, <code>run(nil, "welcome.lua", "Sam")</code> runs that file and prints <code>Hello, Sam</code>.
+If you save <code>local name = ...</code> followed by <code>print("Hello, " .. name)</code> in <code>welcome.lua</code> in your project, <code>run(nil, "welcome.lua", "Sam")</code> runs that file and prints <code>Hello, Sam</code>.
 
 * '''Ctrl+Q''' or <code>stop()</code> stops the program and returns to the console. The project stays open.
 * '''Ctrl+Pause''' or <code>pause()</code> returns to the console with the program's variables kept, and <code>continue()</code> carries on.

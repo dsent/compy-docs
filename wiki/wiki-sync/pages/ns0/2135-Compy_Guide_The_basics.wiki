@@ -42,9 +42,9 @@ Press '''Enter''' and the program takes the screen.
 
 <code>run maze</code> without quotes is a Lua error.
 
-Compy starts in '''base''' view, with the full-color picture behind the console text. From there, press '''F12''' for the '''picture''' alone, again for '''combined''' (text over the dimmed picture), then for '''text''' alone. One more press brings you back to '''base'''. Press '''Shift+F12''' to go back one view. From base, that takes you straight to text alone.
+Compy starts in '''base''' view, with the full-color picture behind the console text. From there, press '''F12''' for '''view''' (the picture alone), again for '''combined''' (text over the dimmed picture), then for '''text''' alone. One more press brings you back to '''base'''. Press '''Shift+F12''' to go back one view. From base, that takes you straight to text alone.
 
-When you switch to the full picture at an idle or paused console, a dark status bar shows <code>picture</code> and <code>view&gt;F12</code> for two seconds. A letter key or a mouse click returns you to the console text. Caps Lock and lone modifier keys leave the picture up. A running program that handles input keeps its keys and clicks and hides the bar.
+When you switch to the full picture at an idle or paused console, a dark status bar shows <code>view</code> and <code>view&gt;F12</code> for two seconds. A letter key or a mouse click returns you to the console text. Caps Lock and lone modifier keys leave the picture up. A running program that handles input keeps its keys and clicks and hides the bar.
 
 == Unknown names and deleting a program ==
 
@@ -238,7 +238,7 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 |-
 | F12 / Shift+F12
 | console (idle, running, paused)
-| Move forward (F12) or back (Shift+F12) through base, picture, combined, and text.
+| Move forward (F12) or back (Shift+F12) through base, view, combined, and text.
 |-
 | Ctrl+Esc (on release)
 | anywhere in Compy
