@@ -3,6 +3,9 @@
 The [wiki sources](wiki/README.md) include the quick start, programming
 guides, API references, and illustrations.
 
+Download the [draft API name index](reference/api-index.html) and open it in
+your browser to scan names and jump to their full reference entries.
+
 *This is the manual to Compy computer, a project dedicated 
 to Steve Vickers, the author of the manual and the firmware 
 for the ZX Spectrum computer.*
