@@ -13,6 +13,15 @@ This directory holds the editable documentation from the
 - `intro-reference-targets.json` records canonical reference targets and QR link
   mappings for the introductory books.
 
+The [micro:bit LED address illustration](illustrations/microbit-v2-led-addresses.svg)
+adds labels to the front view of the [original board drawing][board-art].
+Edit the SVG's `electrical-addresses` group to move or change the labels.
+Export the wiki image with
+`rsvg-convert -w 1200 illustrations/microbit-v2-led-addresses.svg -o Microbit_V2_LED_addresses.png`
+from this directory.
+
+[board-art]: https://git.baldvin.net/educationmatters/compy/src/commit/25806bd0a7355bd59bf671179c68988a222036cb/lesson-plans/neokids-week/img/microbit-big.svg
+
 Edit the wikitext directly. Keep explanations, examples, images, tables, and
 source credits as authored content. Structured API templates provide the
 separate contract information.

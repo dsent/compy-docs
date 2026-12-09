@@ -4,9 +4,9 @@
   "snapshot_schema_version": "1.0",
   "source_base_url": "https://compy-docs-dev.educationmatters.ch",
   "source_api_url": "https://compy-docs-dev.educationmatters.ch/api.php",
-  "captured_at_utc": "2026-12-02T21:06:40.205482223Z",
-  "completed_at_utc": "2026-12-02T21:08:18.274987227Z",
-  "siteinfo_sha256": "3c6cd6134cbd585da64d16167ab472c1a9713b11cc329056f9293fcef4e28db3",
+  "captured_at_utc": "2026-12-03T20:31:06.407974696Z",
+  "completed_at_utc": "2026-12-03T20:32:44.706060438Z",
+  "siteinfo_sha256": "79a8da7bb55216df4e80d0014ac02db90e690dd1a93460739a6bef545a749450",
   "generator": "MediaWiki 1.43.12",
   "title_rules": {
     "namespaces": {
@@ -20352,12 +20352,12 @@
       "ns": 0,
       "ns_name": "",
       "title": "microbit.display",
-      "revid": 3732,
-      "parentid": 2617,
-      "timestamp": "2026-12-01T21:42:55Z",
-      "wiki_sha1": "63c91656aae8a3ba1e9bbee6f5a51325d366d53d",
-      "raw_wikitext_sha256": "3dc14e29975fb08eb12ddded728e355564a4c8d4b4e18169f7c2e884251b7084",
-      "size": 7473,
+      "revid": 3832,
+      "parentid": 3830,
+      "timestamp": "2026-12-03T20:31:06Z",
+      "wiki_sha1": "426d80d00952821ee736eba882aee3f0c4b2f6e6",
+      "raw_wikitext_sha256": "3348688b877ec879a28ad1e9bd6fab419ff66e9ec6bcf8c5e7a72c66553eb4f7",
+      "size": 8251,
       "content_model": "wikitext",
       "content_format": "text/x-wiki",
       "is_redirect": false,
@@ -25022,6 +25022,44 @@
       "repo_path": "wiki-sync/pages/ns6/366-File_Love-game-logo-256x256.png.wiki"
     },
     {
+      "pageid": 2144,
+      "ns": 6,
+      "ns_name": "File",
+      "title": "File:Microbit V2 LED addresses.png",
+      "revid": 3831,
+      "parentid": 0,
+      "timestamp": "2026-12-03T20:31:04Z",
+      "wiki_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "raw_wikitext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "content_model": "wikitext",
+      "content_format": "text/x-wiki",
+      "is_redirect": false,
+      "redirect_target": "",
+      "redirect_fragment": "",
+      "managed": true,
+      "repo_path": "wiki-sync/pages/ns6/2144-File_Microbit_V2_LED_addresses.png.wiki"
+    },
+    {
+      "pageid": 2143,
+      "ns": 6,
+      "ns_name": "File",
+      "title": "File:Microbit V2 LED matrix.png",
+      "revid": 3829,
+      "parentid": 0,
+      "timestamp": "2026-12-03T12:16:48Z",
+      "wiki_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "raw_wikitext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "content_model": "wikitext",
+      "content_format": "text/x-wiki",
+      "is_redirect": false,
+      "redirect_target": "",
+      "redirect_fragment": "",
+      "managed": true,
+      "repo_path": "wiki-sync/pages/ns6/2143-File_Microbit_V2_LED_matrix.png.wiki"
+    },
+    {
       "pageid": 367,
       "ns": 6,
       "ns_name": "File",
@@ -28725,6 +28763,40 @@
         "height": 450,
         "url": "https://compy-docs-dev.educationmatters.ch/images/e/eb/Love_Ex_getBoundingBox.png",
         "description_url": "https://compy-docs-dev.educationmatters.ch/wiki/File:Love_Ex_getBoundingBox.png"
+      }
+    },
+    {
+      "name": "Microbit_V2_LED_addresses.png",
+      "title": "File:Microbit V2 LED addresses.png",
+      "timestamp": "2026-12-03T20:31:04Z",
+      "size": 103542,
+      "mime": "image/png",
+      "wiki_sha1": "a86b0966993a194186317ed5763e315b925e1712",
+      "sha256": "6ae6ae4c096d4506394970b952d4bd2c1cbcc0b72426a0eb755673597f124132",
+      "repo_path": "wiki-sync/files/Microbit_V2_LED_addresses.png",
+      "metadata": {
+        "user": "Dsent",
+        "width": 1200,
+        "height": 997,
+        "url": "https://compy-docs-dev.educationmatters.ch/images/2/29/Microbit_V2_LED_addresses.png",
+        "description_url": "https://compy-docs-dev.educationmatters.ch/wiki/File:Microbit_V2_LED_addresses.png"
+      }
+    },
+    {
+      "name": "Microbit_V2_LED_matrix.png",
+      "title": "File:Microbit V2 LED matrix.png",
+      "timestamp": "2026-12-03T12:16:48Z",
+      "size": 49870,
+      "mime": "image/png",
+      "wiki_sha1": "33068246f9592dfbb157cedc928dd5352b1f015a",
+      "sha256": "d9ab9072dcee99852fe173973bff0422d2c96878c4ee00a9bc8840ed198feda5",
+      "repo_path": "wiki-sync/files/Microbit_V2_LED_matrix.png",
+      "metadata": {
+        "user": "Dsent",
+        "width": 960,
+        "height": 760,
+        "url": "https://compy-docs-dev.educationmatters.ch/images/d/dc/Microbit_V2_LED_matrix.png",
+        "description_url": "https://compy-docs-dev.educationmatters.ch/wiki/File:Microbit_V2_LED_matrix.png"
       }
     },
     {
