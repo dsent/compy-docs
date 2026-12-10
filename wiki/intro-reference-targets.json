@@ -124,11 +124,11 @@
   "Run a LÖVE program on Compy": {
     "qr": "love"
   },
-  "Search, cut, and format strings": {
+  "Work with strings": {
     "label": "Functions",
     "lua51_section": "5.4",
     "namespace": "string",
-    "qr": "Search, cut, and format strings#Functions"
+    "qr": "Work with strings#Functions"
   },
   "Send radio messages between micro:bits": {
     "qr": "microbit.radio"
