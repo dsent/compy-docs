@@ -62,7 +62,7 @@ edit("greet.lua")
 Type this module one block at a time, pressing '''Enter''' after each block. Compy saves every block as it is added.
 
 <syntaxhighlight lang="lua">
-local M = {}
+local M = { }
 
 function M.line(count)
   return "Hello from run " .. count

@@ -1,19 +1,19 @@
-The [[love.system]] module answers questions about the device a program runs on: which operating system it has, how its battery is doing and what is on the clipboard. It can also ask the device to open a web address or to vibrate.
+The [[love.system]] module answers questions about the device a program runs on: which operating system it has, how its battery is doing and what is on the clipboard. It can also ask the device to open a web address or to vibrate. On a Compy, the questions get answers and the clipboard works; the two requests do nothing.
 
 == How it works ==
 
 Each function asks one question or makes one request.
 
 * [[love.system.getOS]] returns the name of the operating system: <code>"Android"</code>, <code>"iOS"</code>, <code>"Linux"</code>, <code>"OS X"</code> or <code>"Windows"</code>. A Compy answers <code>"Android"</code>.
-* [[love.system.getPowerInfo]] returns three values: the state of the power supply, the percentage of battery left and the seconds of battery life left. The state is a [[PowerState]], one of <code>"battery"</code>, <code>"charging"</code>, <code>"charged"</code>, <code>"nobattery"</code> and <code>"unknown"</code>.
-* [[love.system.getProcessorCount]] returns how many processors the device has.
-* [[love.system.getClipboardText]] returns the text on the clipboard, and [[love.system.setClipboardText]] puts text there.
-* [[love.system.openURL]] asks the device to open an address such as <code>"https://love2d.org/"</code> in its browser, and returns <code>true</code> when that worked.
-* [[love.system.vibrate]] makes an Android or iOS device with a vibration motor vibrate for the number of seconds you give, or for half a second when you give none.
+* [[love.system.getPowerInfo]] returns three values: the state of the power supply, the percentage of battery left and the seconds of battery life left. The state is a [[PowerState]], one of <code>"battery"</code>, <code>"charging"</code>, <code>"charged"</code>, <code>"nobattery"</code> and <code>"unknown"</code>. A Compy on mains power answered <code>"charged"</code>, 100 and <code>nil</code>.
+* [[love.system.getProcessorCount]] returns how many processors the device has. A Compy answers 4.
+* [[love.system.getClipboardText]] returns the text on the clipboard, and [[love.system.setClipboardText]] puts text there. Both work on a Compy.
+* [[love.system.openURL]] asks the device to open an address such as <code>"https://love2d.org/"</code> in its browser, and returns <code>true</code> when that worked. On a Compy it returns <code>true</code> and opens nothing: Compy stays on the screen.
+* [[love.system.vibrate]] makes an Android or iOS device with a vibration motor vibrate for the number of seconds you give, or for half a second when you give none. A Compy has nothing that vibrates, so the call does nothing and raises no error.
 
 == A first program ==
 
-This program prints the operating system and the state of the battery in the console.
+This program prints the operating system and the state of the battery in the console. On a Compy on mains power it prints <code>System: Android</code>, <code>Power: charged</code> and <code>Battery: 100%</code>.
 
 <syntaxhighlight lang="lua">
 local state, percent, seconds = love.system.getPowerInfo()
@@ -35,7 +35,7 @@ The first line keeps the three answers of [[love.system.getPowerInfo]] in three 
 
 * '''The battery numbers can be <code>nil</code>.''' The percentage and the seconds are <code>nil</code> when the device has no battery or cannot tell. Joining <code>nil</code> to a text with <code>..</code> is an error in Lua, so test each number before you use it.
 * '''The Compy editor does not use the clipboard.''' Nothing is copied or pasted in the editor or the console, so the clipboard holds no text from there.
-* '''A request can fail.''' [[love.system.openURL]] returns <code>false</code> when the address could not be opened, and [[love.system.vibrate]] does nothing on a device without a vibration motor.
+* '''A request can do nothing.''' On a Compy, [[love.system.openURL]] returns <code>true</code> although no page opens, so a program cannot tell from the answer. [[love.system.vibrate]] does nothing there either.
 
 == Reference ==
 
@@ -49,6 +49,6 @@ The first line keeps the three answers of [[love.system.getPowerInfo]] in three 
 
 == Sources ==
 
-'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.system love.system] and [https://love2d.org/wiki/love.system.getPowerInfo love.system.getPowerInfo] describe system information and battery readings. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/src/main.lua Compy IDE source] describes how the IDE identifies Android.
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.system love.system] and [https://love2d.org/wiki/love.system.getPowerInfo love.system.getPowerInfo] describe system information and battery readings. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/src/main.lua Compy IDE source] describes how the IDE identifies Android. What each function does on a Compy was checked on a Compy.
 
 [[Category:Introductions|love.system]]
