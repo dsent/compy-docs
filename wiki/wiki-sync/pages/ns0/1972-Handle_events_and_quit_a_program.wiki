@@ -9,9 +9,9 @@ So a program rarely touches the queue. It defines callbacks, and they are called
 [[love.event.quit]] puts a <code>quit</code> event in the queue, and the console command <code>quit()</code> calls it too. On a Compy, a quit request does one of two things:
 
 * '''It stops the program.''' This happens when the program has [[love.update]] or [[love.draw]], set a mouse or touch callback before its last line ran, or is showing an input field. Compy first calls [[love.quit]] if the program defines it, while the program's variables still exist. Then you are back at the console.
-* '''Compy restarts.''' This happens when no program is running, when the program is paused, and when the program only waits for keys or [[compy.serial]] messages: [[love.keypressed]], [[love.keyreleased]], [[love.textinput]], or [[compy.input]] hooks and shortcuts. <code>love.quit</code> does not run. A fresh console opens with the <code>scratchpad</code> project, and what was on the console is gone.
+* '''The Compy Console exits.''' This happens when no program is running, when the program is paused, and when the program only waits for keys or [[compy.serial]] messages: [[love.keypressed]], [[love.keyreleased]], [[love.textinput]], or [[compy.input]] hooks and shortcuts. On a Compy it starts again at once with a fresh console and the <code>scratchpad</code> project, and what was on the console is gone. <code>love.quit</code> does not run.
 
-To stop a program and always return to the console, call <code>stop()</code> or press '''Ctrl+Q'''.
+To stop a program and always return to the console, call <code>stop()</code> or press '''Ctrl+Q'''. '''Ctrl+Esc''' exits the Compy Console from any state, without calling <code>love.quit</code>; on a Compy, that restarts the Compy Console.
 
 [[love.event.push]] puts an event in the queue by its name, followed by the event's arguments. <code>love.event.push("quit")</code> does the same as <code>love.event.quit()</code>.
 

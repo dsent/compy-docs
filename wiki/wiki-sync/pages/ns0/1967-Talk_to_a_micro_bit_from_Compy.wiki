@@ -72,7 +72,7 @@ At the console, with no program running, <code>serial.setEcho(true)</code> shows
 * '''The board echoes what it receives.''' The lines that come back include your own instruction before its answer.
 * '''Send a long list one line at a time.''' What arrives while the board runs a line waits in room for 254 characters, and the rest is lost. For more than a few short lines, send each one once the board's prompt, <code>&gt;</code>, has come back for the one before. The prompt ends no line, so look for it in <code>serial.bytesreceived</code>.
 * '''A misspelled field is an error.''' <code>compy.serial</code> accepts only its own names, and assigning to any other field raises an error on that line.
-* '''One program at a time on the cable.''' Your program, the terminal and the micro:bit tools each take it. Restart Compy with '''Ctrl+Esc''' before you hand it to another.
+* '''One program at a time on the cable.''' Your program, the terminal and the micro:bit tools each take it. Restart the Compy Console with '''Ctrl+Esc''' before you hand it to another.
 
 == Reference ==
 

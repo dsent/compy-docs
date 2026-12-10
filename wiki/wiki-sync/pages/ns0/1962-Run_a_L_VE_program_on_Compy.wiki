@@ -31,7 +31,7 @@ After its last line, a program keeps running while it can still act: it has a <c
 
 Before a program ends, whether it is stopped, restarted, replaced by another run or finished by itself, Compy calls <code>love.quit</code> if the program defines it. Its variables still exist then, and <code>writeFile</code> and <code>compy.serial.send</code> still work, so this is the place to save a score.
 
-In regular LÖVE, a <code>love.quit</code> that returns <code>true</code> cancels the quit. A Compy ignores what <code>love.quit</code> returns, so a program cannot refuse to stop. <code>love.quit</code> is skipped in three cases: when the code at the top of the file fails with an error, when '''Ctrl+Esc''' restarts Compy, and when a quit request restarts Compy, as [[Handle events and quit a program]] describes.
+In regular LÖVE, a <code>love.quit</code> that returns <code>true</code> cancels the quit. A Compy ignores what <code>love.quit</code> returns, so a program cannot refuse to stop. <code>love.quit</code> is skipped in three cases: when the code at the top of the file fails with an error, when '''Ctrl+Esc''' restarts the Compy Console, and when a quit request restarts the Compy Console, as [[Handle events and quit a program]] describes.
 
 '''Ctrl+Pause''', or a call of <code>pause()</code> in the program, pauses it and returns to the console. A paused program keeps its variables and picture. The console opens in combined mode if the program has drawn and in text mode otherwise. <code>continue()</code> restores the view from before the pause and resumes the program.
 

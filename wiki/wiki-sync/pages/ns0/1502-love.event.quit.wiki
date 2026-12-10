@@ -1,6 +1,6 @@
 Adds the quit event to the queue.
 
-On a Compy, a quit event stops a program that has [[love.update]] or [[love.draw]], set a mouse or touch callback before its last line ran, or is showing an input field: Compy calls [[love.quit]] first if the program defines it (ignoring its return value), while the program's variables still exist, and then returns to the console. Otherwise — with no program running, when the program is paused, or when it only waits for keys or serial messages — Compy restarts on a fresh console with the <code>scratchpad</code> project open, without calling <code>love.quit</code>. To stop a program and return to the console every time, call <code>stop()</code> or press '''Ctrl+Q'''. See [[Handle events and quit a program]] and [[Console commands]].
+On a Compy, a quit event stops a program that has [[love.update]] or [[love.draw]], set a mouse or touch callback before its last line ran, or is showing an input field: Compy calls [[love.quit]] first if the program defines it (ignoring its return value), while the program's variables still exist, and then returns to the console. Otherwise — with no program running, when the program is paused, or when it only waits for keys or serial messages — the Compy Console restarts with a fresh console and the <code>scratchpad</code> project open, without calling <code>love.quit</code>. To stop a program and return to the console every time, call <code>stop()</code> or press '''Ctrl+Q'''. See [[Handle events and quit a program]] and [[Console commands]].
 
 Equivalent to <code>love.event.push("quit", exitstatus)</code>.
 
@@ -10,7 +10,7 @@ Equivalent to <code>love.event.push("quit", exitstatus)</code>.
 love.event.quit( exitstatus )
 </source>
 === Arguments ===
-{{param|number|exitstatus (0)|The program exit status to use when closing the application (on a Compy, passed along when the quit event restarts Compy).}}
+{{param|number|exitstatus (0)|The program exit status to use when closing the application (on a Compy, passed along when the quit event restarts the Compy Console).}}
 === Returns ===
 Nothing.
 
@@ -26,7 +26,7 @@ love.event.quit( "restart" )
 Nothing.
 
 == Example ==
-Pressing '''Esc''' queues a quit event. Because this program defines [[love.draw]], Compy stops the program and returns to the console; in a program with only key callbacks, Compy restarts instead.
+Pressing '''Esc''' queues a quit event. Because this program defines [[love.draw]], Compy stops the program and returns to the console; in a program with only key callbacks, the Compy Console restarts instead.
 <source lang="lua">
 function love.keypressed(key)
    if key == "escape" then

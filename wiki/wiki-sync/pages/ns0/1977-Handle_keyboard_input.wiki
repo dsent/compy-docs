@@ -47,7 +47,7 @@ end
 
 == Things to watch for ==
 
-* '''Some keys belong to the Compy.''' '''Ctrl+Q''', '''Ctrl+R''', '''Ctrl+T''', '''Ctrl+Pause''', '''Ctrl+Esc''' and '''F12''' never reach your program. Neither do '''F3''', '''F4''', '''F7''' and '''F8''', the keyboard's own volume and brightness keys.
+* '''Some keys belong to the Compy Console.''' '''Ctrl+Q''', '''Ctrl+R''', '''Ctrl+T''', '''Ctrl+Pause''', '''Ctrl+Esc''' and '''F12''' never reach your program. Neither do '''F3''', '''F4''', '''F7''' and '''F8''', the keyboard's own volume and brightness keys.
 * '''A held key repeats.''' Test <code>isrepeat</code> in <code>love.keypressed</code>, or call <code>love.keyboard.setKeyRepeat(false)</code>, when a held key should count once.
 * '''<code>love.keypressed</code> takes every key.''' When a program defines it, <code>compy.ask</code> raises an error, and an input field the program shows receives no key presses. [[Ask for text and check answers]] shows how a program handles keys and takes typed answers at the same time.
 * '''Left and right Shift are two keys.''' Their names are <code>"lshift"</code> and <code>"rshift"</code>, and Ctrl and Alt come in pairs the same way. Pass both names to <code>love.keyboard.isDown</code>, or call <code>compy.key.shift()</code> from [[compy.key]], which answers for either.

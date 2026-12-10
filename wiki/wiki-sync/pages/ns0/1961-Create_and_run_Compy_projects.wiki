@@ -27,7 +27,7 @@ If you save <code>local name = ...</code> followed by <code>print("Hello, " .. n
 * '''Ctrl+Q''' or <code>stop()</code> stops the program and returns to the console. The project stays open.
 * '''Ctrl+Pause''' or <code>pause()</code> returns to the console with the program's variables kept, and <code>continue()</code> carries on.
 * <code>reset()</code> stops the program and clears its variables, the picture and the console text. Files are kept.
-* <code>quit()</code> stops some programs and returns to the console, and in other cases restarts Compy; [[Handle events and quit a program]] gives the rule. Use <code>stop()</code> to get the console back every time.
+* <code>quit()</code> stops some programs and returns to the console, and in other cases restarts the Compy Console; [[Handle events and quit a program]] gives the rule. Use <code>stop()</code> to get the console back every time.
 
 === The life of a program ===
 
@@ -35,7 +35,7 @@ Compy runs the entry file once, from top to bottom. A Compy never calls <code>lo
 
 A program that defined [[love.update]] or [[love.draw]], handles keys or the mouse, or is showing an input field then keeps running, and Compy calls its functions as frames and events come. A program with nothing left to do ends after its last line.
 
-When a program ends or is stopped, Compy calls [[love.quit]] if the program defined it, while its variables still exist. It is the place to save something with <code>writeFile</code>. The stop goes ahead whatever <code>love.quit</code> returns, and <code>love.quit</code> is skipped when the top-level code fails with an error or when Compy restarts.
+When a program ends or is stopped, Compy calls [[love.quit]] if the program defined it, while its variables still exist. It is the place to save something with <code>writeFile</code>. The stop goes ahead whatever <code>love.quit</code> returns, and <code>love.quit</code> is skipped when the top-level code fails with an error or when the Compy Console restarts.
 
 === Commands that end the line ===
 
