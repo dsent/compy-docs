@@ -1,5 +1,6 @@
 {
   "Ask for text and check answers": {
+    "book_group": "Keyboard, mouse, and text input",
     "qr": "compy"
   },
   "Build and sort lists in Lua": {
@@ -63,9 +64,11 @@
     "qr": "love.event"
   },
   "Handle keyboard input": {
+    "book_group": "Keyboard, mouse, and text input",
     "qr": "love.keyboard"
   },
   "Handle mouse input": {
+    "book_group": "Keyboard, mouse, and text input",
     "qr": "love.mouse"
   },
   "Install firmware and run micro:bit code": {
@@ -79,9 +82,11 @@
     "qr": "love.data"
   },
   "Play built-in sound effects": {
+    "book_group": "Sound",
     "qr": "compy.audio"
   },
   "Play sounds and music": {
+    "book_group": "Sound",
     "qr": "love.audio"
   },
   "Play sounds and notes on a micro:bit": {
