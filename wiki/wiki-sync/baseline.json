@@ -4,9 +4,9 @@
   "snapshot_schema_version": "1.0",
   "source_base_url": "https://compy-docs-dev.educationmatters.ch",
   "source_api_url": "https://compy-docs-dev.educationmatters.ch/api.php",
-  "captured_at_utc": "2026-12-10T09:25:16.105307422Z",
-  "completed_at_utc": "2026-12-10T09:26:52.61105713Z",
-  "siteinfo_sha256": "39a455d650c2b0c554a08cc6964d09a92fd8e474f44a1b1f648f2d38228bdc3b",
+  "captured_at_utc": "2026-12-10T09:45:32.342341565Z",
+  "completed_at_utc": "2026-12-10T09:47:12.838720525Z",
+  "siteinfo_sha256": "a5dd4cf20f822c05c007799d00fb94d2714e9bc749c929e730a4fb1a864ee763",
   "generator": "MediaWiki 1.43.12",
   "title_rules": {
     "namespaces": {
@@ -7445,25 +7445,6 @@
       "redirect_fragment": "",
       "managed": true,
       "repo_path": "wiki-sync/pages/ns0/1112-Scancode.wiki"
-    },
-    {
-      "pageid": 1999,
-      "ns": 0,
-      "ns_name": "",
-      "title": "Search, cut, and format strings",
-      "revid": 3677,
-      "parentid": 3625,
-      "timestamp": "2026-12-01T21:36:28Z",
-      "wiki_sha1": "e833bab00f632c46c19a072c9d923e1a6431f1b9",
-      "raw_wikitext_sha256": "2f21112e88c285a59d315e6cbb96dab4677b8437bb9ba163ee546c33a1d55267",
-      "size": 10428,
-      "content_model": "wikitext",
-      "content_format": "text/x-wiki",
-      "is_redirect": false,
-      "redirect_target": "",
-      "redirect_fragment": "",
-      "managed": true,
-      "repo_path": "wiki-sync/pages/ns0/1999-Search__cut__and_format_strings.wiki"
     },
     {
       "pageid": 1993,
