@@ -77,6 +77,6 @@ The [[love.sound.newSoundData]] call makes room for a quarter of a second of sou
 
 == Sources ==
 
-'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.audio love.audio] and [https://love2d.org/wiki/love.sound love.sound] describe playback and sound data. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/README.md Compy IDE guide] describes what happens to active sounds when a program stops.
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.audio love.audio] and [https://love2d.org/wiki/love.sound love.sound] describe playback and sound data. The Compy source repository's [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/README.md README.md] describes what happens to active sounds when a program stops.
 
 [[Category:Introductions|love.audio]]

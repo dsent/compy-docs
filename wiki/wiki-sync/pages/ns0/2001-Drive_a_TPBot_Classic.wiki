@@ -63,6 +63,6 @@ The loop measures the distance twenty times a second, pausing with [[microbit.sl
 
 == Sources ==
 
-'''Background.''' ELECFREAKS’ [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/microbit-tpbot/TPBot_tianpeng/ TPBot guide] and Compy’s [[Compy Guide/The robot|robot guide]] describe the batteries, power switch and setup. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/tpbot.d.lua Lua firmware reference] defines the driving and light controls.
+'''Background.''' ELECFREAKS’ [https://wiki.elecfreaks.com/en/microbit/microbit-smart-car/microbit-tpbot/TPBot_tianpeng/ TPBot guide] describes the batteries, power switch and setup. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/tpbot.d.lua Lua firmware reference] defines the driving and light controls.
 
 [[Category:Introductions|tpbot]]

@@ -78,6 +78,6 @@ In [[love.keypressed]], <code>compy.screen.getMode()</code> tells the program wh
 
 == Sources ==
 
-'''Background.''' The [[Compy Guide/Usage reference|Compy usage reference]] describes the screen and status line. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua screen API reference] defines the calls for choosing a display mode and showing a notice.
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua screen API reference] defines the calls for choosing a display mode and showing a notice.
 
 [[Category:Introductions|compy.screen]]

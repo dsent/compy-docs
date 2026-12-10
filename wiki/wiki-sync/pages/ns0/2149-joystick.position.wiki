@@ -1,0 +1,25 @@
+Queries the position of the '''Joystick:bit''' rocker on pins P1 and P2.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=joystick
+|kind=function
+|name=joystick.position
+|arity=0
+|returns=number,number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+* A Lua number for the horizontal coordinate (pin P1), from -1 to just under 1.
+* A Lua number for the vertical coordinate (pin P2), from -1 to just under 1.
+
+== See Also ==
+* [[Package::joystick]]
+* [[joystick.isDown]]
+* [[joystick.vibrate]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

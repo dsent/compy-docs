@@ -13,6 +13,8 @@ LEDs in matrix displays are connected to general purpose I/O (GPIO) pins on CPU.
 
 Instead, these LEDs are controlled by 10 GPIO pins. Five of those pins provide power to LEDs, the other five provide a route to ground. The pins that source power are called '''rows'''. The pins that sink power are called '''columns'''. Each of the 25 LEDs sits where one row and one column cross.
 
+[[File:Microbit V2 LED addresses.png|thumb|center|480px|alt=Front of a micro:bit V2 showing a red heart. Each of the 25 LEDs has its electrical row and column printed below it. Rows count down from 1 and columns count right from 1.|Read the label below each LED as row.column. For example, the second LED from the left in the top row is labeled 1.2. In Lua, [[microbit.display.setPixelValue]] addresses that LED as <code>(1, 0)</code>: x counts from the left and y from the top, both starting at zero.]]
+
 So, if we wanted to light up the middle LED, we would need to put a HIGH voltage (logic 1) on row 3, and a LOW voltage (logic 0) on column 3. Notice that when row 3 is HIGH, the values we write to the five column pins affect all of the LEDs in row 3, without affecting any of the LEDs in the other rows. Sharing GPIO pins in this way is known as multiplexing. Moreover, if we scan through the different rows fast enough - faster than the eye can see - then we can provide the illusion of all the LEDs being on at the same time! This is a technique known as ''persistence of vision...'' and was also the same basis of the very first TV sets (although that did not use LEDs!).
 
 == Capabilities ==
@@ -99,6 +101,8 @@ microbit.display.panAsync(smiley)
 
 
 == Sources ==
+
+The V2 diagram follows the [https://tech.microbit.org/hardware/schematic/#leds Micro:bit Educational Foundation’s LED wiring description] and the [https://github.com/lancaster-university/codal-microbit-v2/blob/master/model/MicroBit.cpp V2 runtime’s LED position map].
 
 The overview and the structure of this page are adapted from the [https://lancaster-university.github.io/microbit-docs/ubit/display/ micro:bit runtime documentation] of Lancaster University, used under the [https://github.com/lancaster-university/microbit-docs/blob/master/LICENSE MIT License] (copyright © 2016 British Broadcasting Corporation). The full copyright and permission notice is on [[Credits]].
 

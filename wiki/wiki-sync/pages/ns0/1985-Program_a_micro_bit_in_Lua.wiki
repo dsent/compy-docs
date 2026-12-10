@@ -25,7 +25,7 @@ The first line scrolls a word across the display, and the second prints the boar
 
 The prompt is the place to find out what a call does before you put it in a file. The firmware has already loaded seven modules there: [[microbit]], [[microbit.display]], [[microbit.accelerometer]], [[microbit.audio]], [[microbit.io]], [[microbit.serial]] and [[microbit.radio]]. Every other module needs a [[require]] line first, such as <code>require("microbit.compass")</code>. On the board, <code>require</code> takes the name of a module built into the firmware and returns that module's table.
 
-The terminal and the tools of the next section both use the cable, and whichever took it first keeps it. Restart Compy with '''Ctrl+Esc''' before you switch from one to the other.
+The terminal and the tools of the next section both use the cable, and whichever took it first keeps it. Restart the Compy Console with '''Ctrl+Esc''' before you switch from one to the other.
 
 == A program in a file ==
 
@@ -133,6 +133,6 @@ Gestures go on to a second table, <code>gesture</code>, which [[Detect tilt and 
 
 == Sources ==
 
-'''Background.''' Compy’s [[Compy Guide/Using the micro:bit|Using the micro:bit]] explains how to run a file on the board. Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/messageBus/ message bus guide] explains board events. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/globals.d.lua Lua firmware reference] describes how the prompt and Lua programs receive them.
+'''Background.''' Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/messageBus/ message bus guide] explains board events. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/globals.d.lua Lua firmware reference] describes how the prompt and Lua programs receive them.
 
 [[Category:Introductions|microbit]]

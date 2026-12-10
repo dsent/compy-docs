@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=neopixel
+|kind=module
+|name=neopixel
+}}The <code>neopixel</code> module drives NeoPixel LED strips and rings, such as ELECFREAKS [https://wiki.elecfreaks.com/en/microbit/sensor/octopus-sensors/output/octopus_ef04098/ EF04098] and [https://wiki.elecfreaks.com/en/microbit/planetx-series/sensors/Plant_X_EF05015 EF05015].
+
+== Introduction ==
+New to this module? Read [[Use PlanetX sensors and lights]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::neopixel]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

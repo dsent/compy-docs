@@ -1,4 +1,8 @@
-With Compy switched off, put your project SD card in its slot. Hold '''Power''' for a few seconds. When the dark gray bar says <code>console</code>, you can type a command in the field below it. Try this one and press '''Enter'''.
+With Compy switched off, put your project SD card in its slot. Hold '''Power''' for a few seconds. Compy is ready when a dark gray bar near the bottom of the screen shows <code>scratchpad</code> (the name of the open project) and <code>console</code>.
+
+[[File:Quick start console bar.png|frameless|upright=2|alt=A dark gray bar that reads, from left to right, scratchpad in white, console in yellow and, at the right edge, base>F12 in white and 1:1 in yellow.]]
+
+Type a command in the field below the bar. Try this one and press '''Enter'''.
 
 <syntaxhighlight lang="lua">
 print(6 * 7)
@@ -18,7 +22,15 @@ Watch the seconds change on the clock, then hold '''Ctrl''' and press '''Q'''. Y
 
 == Draw a circle ==
 
-Give your picture a project of its own. Pick a name that wasn’t in your list, such as <code>moon</code>. This command creates the project and opens it. If you picked another name, use it between the quotes.
+Start your picture at the console. Type this line and press '''Enter'''.
+
+<syntaxhighlight lang="lua">
+gfx.circle("fill", 512, 300, 100)
+</syntaxhighlight>
+
+A solid circle appears in the middle of the screen, behind the console text. The screen is 1024 pixels wide and 600 pixels tall. The center of the circle is 512 pixels from the left edge and 300 from the top. The distance from its center to its edge, its ''radius'', is 100 pixels. <code>gfx</code> is Compy’s short name for <code>love.graphics</code>, which holds the drawing commands.
+
+To keep the line on your card, where you can run it again and change it, put it in a program. Give your picture a project of its own. Pick a name that wasn’t in your list, such as <code>moon</code>. This command creates the project and opens it. If you picked another name, use it between the quotes.
 
 <syntaxhighlight lang="lua">
 project("moon")
@@ -32,25 +44,17 @@ edit()
 
 The bar turns blue and says <code>main.lua</code>. You’re in the editor. Your program is above the bar, and the field where you type is below it. The starter line that prints <code>Hello world!</code> is highlighted. Press '''End''' ('''Fn+→''') to add your code after it.
 
-In the empty field, type the line below and press '''Enter'''. Look for it above the blue bar. Compy has accepted that piece of code, called a ''block'', and saved it on your card.
+In the empty field, type the line you typed at the console and press '''Enter'''. Look for it above the blue bar. Compy has accepted that piece of code, called a ''block'', and saved it on your card.
 
 <syntaxhighlight lang="lua">
-local radius = 24
+gfx.circle("fill", 512, 300, 100)
 </syntaxhighlight>
 
-Now tell Compy what to draw. The three lines below belong to ''one block''. Type the first line and press '''Shift+Enter''' to keep writing in the field. Type the second line and press '''Shift+Enter''' again. Type <code>end</code> and press '''Enter''' to accept the whole block.
-
-<syntaxhighlight lang="lua">
-function love.draw()
-  love.graphics.circle("fill", 160, 120, radius)
-end
-</syntaxhighlight>
-
-With the field empty, press '''Ctrl+T''' to run your picture. Look for a solid circle near the top left. Its center is 160 pixels from the left edge and 120 from the top. The distance from its center to its edge is 24 pixels. Compy calls <code>love.draw</code> each time it draws the picture.
+With the field empty, press '''Ctrl+T''' to run your program. Compy prints <code>Hello world!</code> and draws your circle in the middle of the screen. Because the circle is in the same place as before, <code>Hello world!</code> in the console is what shows your program ran. After its last line the program has nothing left to do, so it ends at once. You’re back at the console, and the circle stays on the screen behind the text.
 
 == Make it bigger ==
 
-Press '''Ctrl+T''' while the circle is showing to return to the editor. Use '''↑''' or '''↓''' until the line <code>local radius = 24</code> is highlighted in white. Press '''F2'''. The line turns yellow and its text appears in the field. Change <code>24</code> to <code>48</code> there and press '''Enter'''. The saved line above the bar now has your new number.
+Press '''Ctrl+T''' at the console to return to the editor. Use '''↑''' or '''↓''' until the line that draws the circle is highlighted in white. Press '''F2'''. The line turns yellow and its text appears in the field. Change <code>100</code> to <code>200</code> there and press '''Enter'''. The saved line above the bar now has your new number.
 
 Press '''Ctrl+T''' to see your change. The circle is twice as wide and its center is in the same place. Press '''Ctrl+T''' again to go back to the file.
 
@@ -58,9 +62,19 @@ If you make a typing slip, you can fix it in the field. '''Esc''' drops the draf
 
 == Try growing it with a key ==
 
-If you left the editor, type <code>edit()</code> at the console and press '''Enter'''. In the editor with the field empty, press '''End''' ('''Fn+→''') to go to the end of the file. Add this block below your drawing code. Use '''Shift+Enter''' between lines, then '''Enter''' after the final <code>end</code>.
+So far your program draws once and ends. For the circle to change while the program runs, Compy has to draw it again after each change. A function named <code>love.draw</code> does that. While the program runs, Compy clears the screen and calls <code>love.draw</code>, again and again. Move the circle into <code>love.draw</code>, and keep the radius in a variable, so a key press can change it.
+
+If you left the editor, press '''Ctrl+T''' at the console. First take the circle line out of the file. Highlight it with '''↑''' or '''↓''' and press '''Ctrl+Delete'''. The line leaves the file and its text appears in the field. Press '''Esc''' to drop it.
+
+Press '''End''' ('''Fn+→''') to go to the end of the file, and add the three blocks below. Press '''Enter''' after the first one. In the other two, use '''Shift+Enter''' between lines, then '''Enter''' after the final <code>end</code>.
 
 <syntaxhighlight lang="lua">
+local radius = 200
+
+function love.draw()
+  gfx.circle("fill", 512, 300, radius)
+end
+
 function love.keypressed(key)
   if key == "space" then
     radius = radius + 5
@@ -68,7 +82,7 @@ function love.keypressed(key)
 end
 </syntaxhighlight>
 
-Press '''Ctrl+T''' to run it. Tap the space bar a few times. Each press adds five pixels to the radius, and the next drawing shows the bigger circle. '''Ctrl+Q''' stops the program and returns you to the console. To run your open project again, type <code>run()</code> and press '''Enter'''. It starts at the size you saved in the file.
+Press '''Ctrl+T''' to run it. Your program now has functions for Compy to call, so it keeps running. Tap the space bar a few times. Each press adds five pixels to the radius, and the next drawing shows the bigger circle. '''Ctrl+Q''' stops the program and returns you to the console. To run your open project again, type <code>run()</code> and press '''Enter'''. It starts at the size you saved in the file.
 
 == What would you like to make next? ==
 
@@ -81,15 +95,15 @@ Press '''Ctrl+T''' to run it. Tap the space bar a few times. Each press adds fiv
 |-
 | Give a game a jump sound || [[Play built-in sound effects]]
 |-
-| Change text or sort a list of scores || [[Search, cut, and format strings]] and [[Build and sort lists in Lua]]
+| Change text or sort a list of scores || [[Work with strings]] and [[Build and sort lists in Lua]]
 |-
-| Save a score for the next run || [[Read and write files]]
+| Save a score for the next run || [[Create and run Compy projects]]
 |-
 | Light up a micro:bit || [[Program a micro:bit in Lua]]. You write the code on Compy and send it to the board. The board runs it and controls its own lights.
 |}
 
 == Sources ==
 
-'''Background.''' Compy’s [[Compy Guide/Getting started|Getting started]] covers the card and power button. [[Compy Guide/The basics|The basics]] and the [[Compy Guide/Usage reference|usage reference]] describe entering and editing blocks. [[Compy Guide/A first program|A first program]] explains when Compy calls <code>love.draw</code>. [[Draw shapes, text, and images]] and [[Handle keyboard input]] document the circle and key press.
+'''Background.''' [[Run a LÖVE program on Compy]] explains the <code>gfx</code> name, when a program ends and when Compy calls <code>love.draw</code>. [[Draw shapes, text, and images]] and [[Handle keyboard input]] document the circle and key press.
 
 [[Category:Introductions|Quick start]]

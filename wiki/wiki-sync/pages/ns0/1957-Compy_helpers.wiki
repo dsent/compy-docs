@@ -12,7 +12,7 @@ print(string.usub(word, 2, 4))  -- afé
 print(string.charAt(word, -1))  -- é
 </syntaxhighlight>
 
-The other text helpers cut and tidy strings. <code>string.split</code> and <code>string.startsWith</code> read their second argument as a Lua pattern, in which characters such as <code>.</code> and <code>-</code> have a special meaning. Put <code>%</code> in front of such a character to mean the character itself, as in <code>string.split("a.b.c", "%.")</code>. [[Search, cut, and format strings]] explains patterns.
+The other text helpers cut and tidy strings. <code>string.split</code> and <code>string.startsWith</code> read their second argument as a Lua pattern, in which characters such as <code>.</code> and <code>-</code> have a special meaning. Put <code>%</code> in front of such a character to mean the character itself, as in <code>string.split("a.b.c", "%.")</code>. [[Work with strings]] explains patterns.
 
 {| class="wikitable"
 ! Name !! What it does
@@ -132,7 +132,7 @@ compy.input.show({
 
 == See also ==
 * [[Ask for text and check answers]]
-* [[Search, cut, and format strings]]
+* [[Work with strings]]
 * [[Build and sort lists in Lua]]
 * [[compy.char]]
 * [[compy.input]]

@@ -1,0 +1,53 @@
+Turns off the LEDs in a NeoPixel strip connected to the specified pin: the first 10, or as many as the given length. A negative length is an error.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=neopixel
+|kind=function
+|name=neopixel.clear
+|case=case1
+|arity=1
+|p1=pin
+|t1=pin
+|o1=required
+|returns=none
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `pin` — The strip's pin, such as the one [[planetx.getDigitalPin]] or [[microbit.io.getPin]] returns.
+=== Returns ===
+Nothing.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=neopixel
+|kind=function
+|name=neopixel.clear
+|case=case2
+|arity=2
+|p1=pin
+|t1=pin
+|o1=required
+|p2=length
+|t2=integer
+|o2=required
+|returns=none
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `pin` — The strip's pin, such as the one [[planetx.getDigitalPin]] or [[microbit.io.getPin]] returns.
+* `length` — The number of LEDs to turn off, 0 or more.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::neopixel]]
+* [[neopixel.send]]
+* [[microbit.io.getPin]]
+* [[planetx.getDigitalPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

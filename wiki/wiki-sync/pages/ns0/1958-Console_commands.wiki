@@ -52,9 +52,9 @@ New here? Read [[Create and run Compy projects]].
 |-
 | <code>reset()</code> || Stops any program and clears its variables, the sounds playing, the picture and the console text, leaving the files unchanged. Ends the console line or callback that called it.
 |-
-| <code>quit()</code> || Asks Compy to quit, through [[love.event.quit]]. <code>love.quit</code> is called first for a live program. A running program that updates or draws, shows an input field, or set a mouse or touch handler as it started is then stopped, and the console returns. A paused program, a program that only waits with key hooks, shortcuts or serial handlers, and an idle console close the Compy app instead. <code>stop()</code> always returns to the console.
+| <code>quit()</code> || Asks the Compy Console to quit, through [[love.event.quit]]. Stops a program that has [[love.update]] or [[love.draw]], set a mouse or touch callback before its last line ran, or is showing an input field: Compy calls [[love.quit]] first if defined, then returns to the console. Otherwise — with no program running, a paused program, or a program that only waits for keys or serial messages — the Compy Console restarts with a fresh console and the <code>scratchpad</code> project open, without calling <code>love.quit</code>. See [[Handle events and quit a program]]. <code>stop()</code> returns to the console every time.
 |-
-| <code>appVer()</code> || Prints the version of the Compy app.
+| <code>appVer()</code> || Prints the Compy version.
 |}
 
 == Lua loading and output ==

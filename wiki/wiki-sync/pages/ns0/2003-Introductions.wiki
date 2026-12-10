@@ -62,7 +62,7 @@ Choose a topic to find an introduction and its reference pages. For a list of ev
 * [[math|Calculate with numbers and angles]] (<code>math</code>)
 * [[Generate random numbers and noise]]
 ** [[love.math]]
-* [[Search, cut, and format strings]]
+* [[Work with strings]]
 ** [[string]]
 * [[Build and sort lists in Lua]]
 ** [[table]]
@@ -151,6 +151,7 @@ Choose a topic to find an introduction and its reference pages. For a list of ev
 ** [[nezha2]]
 * [[Use PlanetX sensors and lights]]
 ** [[planetx]]
+** [[neopixel]]
 
 </div>
 

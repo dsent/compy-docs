@@ -1,0 +1,31 @@
+Returns the PlanetX analog pin for port 1 to 4 (RJ11): P1, P2, P13 or P15. Fractional parts are dropped toward zero; a whole number outside 1 to 4 is an error.
+
+''Analog output'' works on all four ports; ''analog input'' works only on ports 1 and 2 (P1 and P2, marked yellow on a [https://wiki.elecfreaks.com/en/microbit/planetx-series/expansion-board/nezha-v2/ Nezha Pro board]). On ports 3 and 4 (P13 and P15), [[planetx.trimpot]] returns <code>nil</code>.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=planetx
+|kind=function
+|name=planetx.getAnalogPin
+|arity=1
+|p1=number
+|t1=integer
+|o1=required
+|returns=pin
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `number` — A whole number from 1 to 4, the port number.
+=== Returns ===
+A pin: P1, P2, P13 or P15.
+
+== See Also ==
+* [[Package::planetx]]
+* [[planetx.getDigitalPin]]
+* [[planetx.trimpot]]
+* [[microbit.io.getPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

@@ -66,6 +66,6 @@ The clock is read once at the top of the file, and <code>timeLeft</code> subtrac
 
 == Sources ==
 
-'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.timer love.timer] and [https://love2d.org/wiki/love.timer.getDelta love.timer.getDelta] describe frame timing and elapsed time. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/src/util/application.lua Compy application loop] describes how Compy advances its clock between frames.
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.timer love.timer] and [https://love2d.org/wiki/love.timer.getDelta love.timer.getDelta] describe frame timing and elapsed time. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/src/util/application.lua Compy source code] describes how Compy advances its clock between frames.
 
 [[Category:Introductions|love.timer]]

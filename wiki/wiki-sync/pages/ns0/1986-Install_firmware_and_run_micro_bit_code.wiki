@@ -80,6 +80,6 @@ print(hex.version(blocks), meta.size, hex.room(addr, meta))
 
 == Sources ==
 
-'''Background.''' Compy’s [[Compy Guide/Using the micro:bit|Using the micro:bit]] describes sending a program to the board. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-tools.d.lua project tools reference] and [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-hex.d.lua HEX file reference] define the commands that run a file or build firmware.
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-tools.d.lua project tools reference] and [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/examples/microbit-hex.d.lua HEX file reference] define the commands that run a file or build firmware.
 
 [[Category:Introductions|microbit tools]]
