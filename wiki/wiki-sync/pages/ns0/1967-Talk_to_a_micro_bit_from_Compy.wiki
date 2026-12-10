@@ -85,6 +85,6 @@ At the console, with no program running, <code>serial.setEcho(true)</code> shows
 
 == Sources ==
 
-'''Background.''' Compy’s [[Compy Guide/Using the micro:bit|Using the micro:bit]] describes connecting the board. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-serial.d.lua Compy serial and micro:bit reference] defines the USB and firmware commands.
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy-serial.d.lua Compy serial and micro:bit reference] defines the USB and firmware commands.
 
 [[Category:Introductions|compy.serial]]

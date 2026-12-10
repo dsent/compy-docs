@@ -133,6 +133,6 @@ Gestures go on to a second table, <code>gesture</code>, which [[Detect tilt and 
 
 == Sources ==
 
-'''Background.''' Compy’s [[Compy Guide/Using the micro:bit|Using the micro:bit]] explains how to run a file on the board. Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/messageBus/ message bus guide] explains board events. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/globals.d.lua Lua firmware reference] describes how the prompt and Lua programs receive them.
+'''Background.''' Lancaster University’s [https://lancaster-university.github.io/microbit-docs/ubit/messageBus/ message bus guide] explains board events. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/globals.d.lua Lua firmware reference] describes how the prompt and Lua programs receive them.
 
 [[Category:Introductions|microbit]]

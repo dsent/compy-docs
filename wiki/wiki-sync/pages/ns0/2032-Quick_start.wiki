@@ -104,6 +104,6 @@ Press '''Ctrl+T''' to run it. Your program now has functions for Compy to call, 
 
 == Sources ==
 
-'''Background.''' Compy’s [[Compy Guide/Getting started|Getting started]] covers the card and power button. [[Compy Guide/The basics|The basics]] and the [[Compy Guide/Usage reference|usage reference]] describe entering and editing blocks. [[Run a LÖVE program on Compy]] explains the <code>gfx</code> name, when a program ends and when Compy calls <code>love.draw</code>. [[Draw shapes, text, and images]] and [[Handle keyboard input]] document the circle and key press.
+'''Background.''' [[Run a LÖVE program on Compy]] explains the <code>gfx</code> name, when a program ends and when Compy calls <code>love.draw</code>. [[Draw shapes, text, and images]] and [[Handle keyboard input]] document the circle and key press.
 
 [[Category:Introductions|Quick start]]

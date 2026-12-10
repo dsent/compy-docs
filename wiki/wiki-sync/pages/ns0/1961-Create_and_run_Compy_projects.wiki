@@ -110,6 +110,6 @@ The program prints the starter line and then <code>Hello from run 1</code>. <cod
 
 == Sources ==
 
-'''Background.''' Compy’s [[Compy Guide/A first program|A first program]] describes editing and running a project. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/console.d.lua console command reference] defines the project and file commands.
+'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/console.d.lua console command reference] defines the project and file commands.
 
 [[Category:Introductions|compy projects]]
