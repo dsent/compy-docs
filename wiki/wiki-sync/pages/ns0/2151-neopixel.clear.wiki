@@ -15,7 +15,7 @@ Turns off the LEDs in a NeoPixel strip connected to the specified pin: the first
 |note=The wiki documents a pin value; its Lua representation is unspecified.
 }}
 === Arguments ===
-* `pin` — Pin value.
+* `pin` — The strip's pin, such as the one [[planetx.getDigitalPin]] or [[microbit.io.getPin]] returns.
 === Returns ===
 Nothing.
 
@@ -37,7 +37,7 @@ Nothing.
 |note=The wiki documents a pin value; its Lua representation is unspecified.
 }}
 === Arguments ===
-* `pin` — Pin value.
+* `pin` — The strip's pin, such as the one [[planetx.getDigitalPin]] or [[microbit.io.getPin]] returns.
 * `length` — The number of LEDs to turn off, 0 or more.
 === Returns ===
 Nothing.

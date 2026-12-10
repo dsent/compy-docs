@@ -1,4 +1,13 @@
 {
   "format": "compy-wiki-sync/v3",
-  "pages": []
+  "pages": [
+    {
+      "content_format": "text/x-wiki",
+      "content_model": "wikitext",
+      "ns": 0,
+      "repo_path": "wiki-sync/new-pages/ns0/Work_with_strings.wiki",
+      "require_absent": true,
+      "title": "Work with strings"
+    }
+  ]
 }

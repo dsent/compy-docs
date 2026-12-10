@@ -2,7 +2,7 @@ Compy programs are written in Lua 5.1. This page lists the pages about the langu
 
 == Libraries ==
 
-* [[Search, cut, and format strings]] — <code>string</code>: cutting, searching and formatting text
+* [[Work with strings]] — <code>string</code>: cutting, searching and formatting text
 * [[Build and sort lists in Lua]] — <code>table</code>: lists, inserting, removing and sorting
 * [[utf8]] — characters beyond the English alphabet
 * [[math]] — rounding, powers, trigonometry and random numbers

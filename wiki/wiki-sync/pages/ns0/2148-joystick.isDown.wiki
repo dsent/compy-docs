@@ -11,6 +11,7 @@ Tells whether a button is held down. The button is named by its letter: A and B 
 |t1=string
 |o1=required
 |returns=boolean+nil
+|note=Returns no value for any other string or when the pin cannot be read.
 }}
 === Arguments ===
 * `button` — A string of one letter from A to F, capital or small.

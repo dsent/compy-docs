@@ -28,7 +28,7 @@ Returns the pin of a button, named by its letter: A and B for the buttons of the
 |t1=string
 |o1=required
 |returns=pin+nil
-|note=The wiki documents a pin value; its Lua representation is unspecified.
+|note=The wiki documents a pin value; its Lua representation is unspecified. Returns no value for any other string.
 }}
 === Arguments ===
 * `button` — A string of one letter from A to F, capital or small.

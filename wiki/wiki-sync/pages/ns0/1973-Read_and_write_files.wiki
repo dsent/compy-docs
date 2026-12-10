@@ -16,7 +16,7 @@ When a program reads a file, LÖVE looks in the save directory first and then am
 
 == Files on a Compy ==
 
-On a Compy the save directory belongs to the Compy app as a whole: every program you run reads and writes the same one, whichever project it comes from. The files a program came with are those of the Compy app, such as its built-in sounds. [[love.filesystem.getSaveDirectory]] returns the full path of the save directory.
+On a Compy the save directory belongs to Compy as a whole: every program you run reads and writes the same one, whichever project it comes from. The files a program came with are Compy's own built-in files, such as its sounds. [[love.filesystem.getSaveDirectory]] returns the full path of the save directory.
 
 The files of your project are in a different place, the project's folder, and Compy has its own functions for them. <code>readFile(name)</code> returns the text of a file, <code>readLines(name)</code> returns its lines as a table, and <code>writeFile(name, content)</code> writes a string or a table of lines. [[Console commands]] describes all three, and [[Create and run Compy projects]] explains projects.
 

@@ -6,9 +6,12 @@ Whatever happens while a program runs is first put in a queue as an ''event'' wi
 
 So a program rarely touches the queue. It defines callbacks, and they are called.
 
-[[love.event.quit]] puts a <code>quit</code> event in the queue; the console command <code>quit()</code> calls it too. In a running program on a Compy, that stops the program and returns you to the console. [[love.quit]] is called first if the program defines it, while the program's variables still exist. Typed at an idle console, <code>quit()</code> closes the Compy app, as '''Ctrl+Esc''' does.
+[[love.event.quit]] puts a <code>quit</code> event in the queue, and the console command <code>quit()</code> calls it too. On a Compy, a quit request does one of two things:
 
-The call also closes the Compy app from a paused program, and from one that only waits with key hooks, shortcuts or serial handlers. To stop a program and always return to the console, call <code>stop()</code> or press '''Ctrl+Q'''.
+* '''It stops the program.''' This happens when the program has [[love.update]] or [[love.draw]], set a mouse or touch callback before its last line ran, or is showing an input field. Compy first calls [[love.quit]] if the program defines it, while the program's variables still exist. Then you are back at the console.
+* '''Compy restarts.''' This happens when no program is running, when the program is paused, and when the program only waits for keys or [[compy.serial]] messages: [[love.keypressed]], [[love.keyreleased]], [[love.textinput]], or [[compy.input]] hooks and shortcuts. <code>love.quit</code> does not run. A fresh console opens with the <code>scratchpad</code> project, and what was on the console is gone.
+
+To stop a program and always return to the console, call <code>stop()</code> or press '''Ctrl+Q'''.
 
 [[love.event.push]] puts an event in the queue by its name, followed by the event's arguments. <code>love.event.push("quit")</code> does the same as <code>love.event.quit()</code>.
 
@@ -59,6 +62,6 @@ end
 
 == Sources ==
 
-'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.event love.event] and [https://love2d.org/wiki/love.event.quit love.event.quit] describe the event queue and quit requests. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/love-compy.d.lua Compy event reference] describes how a quit request ends a Compy program.
+'''Background.''' The LÖVE wiki pages [https://love2d.org/wiki/love.event love.event] and [https://love2d.org/wiki/love.event.quit love.event.quit] describe the event queue and quit requests. The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/love-compy.d.lua Compy event reference] and the Compy source code define the quit cases; a drawing program, a program with only <code>love.keypressed</code>, <code>quit()</code> with no program running, and '''Ctrl+Esc''' were checked on a Compy.
 
 [[Category:Introductions|love.event]]

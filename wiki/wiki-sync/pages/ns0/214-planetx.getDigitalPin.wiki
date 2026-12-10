@@ -1,4 +1,4 @@
-Returns the PlanetX digital pin corresponding to the specified RJ11 connector.
+Returns the PlanetX digital pin for port 1 to 4 (RJ11): P8, P12, P14 or P16. Fractional parts are dropped toward zero; a whole number outside 1 to 4 is an error.
 
 == Function ==
 === Synopsis ===
@@ -8,15 +8,15 @@ Returns the PlanetX digital pin corresponding to the specified RJ11 connector.
 |name=planetx.getDigitalPin
 |arity=1
 |p1=number
-|t1=number
+|t1=integer
 |o1=required
 |returns=pin
 |note=The wiki documents a pin value; its Lua representation is unspecified.
 }}
 === Arguments ===
-* `number` — The RJ11 connector number between 1 and 4.
+* `number` — A whole number from 1 to 4, the port number.
 === Returns ===
-A pin.
+A pin: P8, P12, P14 or P16.
 
 == See Also ==
 * [[Package::planetx]]

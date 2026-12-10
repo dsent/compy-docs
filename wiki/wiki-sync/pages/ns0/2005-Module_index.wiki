@@ -22,7 +22,7 @@ This reference follows where your program runs. Start with Compy, or choose the 
 * [[flat table]]
 * [[cdata]]
 * [[light userdata]]
-* [[Search, cut, and format strings]]
+* [[Work with strings]]
 ** [[string]]
 *** [[String]]
 * [[Build and sort lists in Lua]]
@@ -168,11 +168,12 @@ This reference follows where your program runs. Start with Compy, or choose the 
 ** [[nezha2]]
 * [[Use PlanetX sensors and lights]]
 ** [[planetx]]
+** [[neopixel]]
 * [[Use the Joystick:bit controller]]
 ** [[joystick]]
 
 === Lua available on the board ===
-The board has Lua's base functions and the coroutine, string, table, and math libraries. See [[Lua Reference]], [[Search, cut, and format strings]], [[Build and sort lists in Lua]], [[math]], and [[coroutine]] in the Compy part.
+The board has Lua's base functions and the coroutine, string, table, and math libraries. See [[Lua Reference]], [[Work with strings]], [[Build and sort lists in Lua]], [[math]], and [[coroutine]] in the Compy part.
 
 === Credits and notices ===
 * [[Credits]]

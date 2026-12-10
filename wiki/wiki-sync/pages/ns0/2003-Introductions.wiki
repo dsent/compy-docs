@@ -33,7 +33,7 @@ Choose a topic to find an introduction and its reference pages. For a list of ev
 * [[Choose a font and measure text]]
 ** [[love.font]]
 
-=== Keyboard, mouse, and text input ===
+=== Keyboard, mouse, touch, and text input ===
 
 * [[Handle keyboard input]]
 ** [[love.keyboard]]
@@ -62,7 +62,7 @@ Choose a topic to find an introduction and its reference pages. For a list of ev
 * [[math|Calculate with numbers and angles]] (<code>math</code>)
 * [[Generate random numbers and noise]]
 ** [[love.math]]
-* [[Search, cut, and format strings|Work with strings]]
+* [[Work with strings]]
 ** [[string]]
 * [[Build and sort lists in Lua]]
 ** [[table]]
@@ -151,6 +151,7 @@ Choose a topic to find an introduction and its reference pages. For a list of ev
 ** [[nezha2]]
 * [[Use PlanetX sensors and lights]]
 ** [[planetx]]
+** [[neopixel]]
 
 </div>
 

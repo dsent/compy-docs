@@ -1,4 +1,4 @@
-Queries the position of '''Joystick:bit''' rocker.
+Queries the position of the '''Joystick:bit''' rocker on pins P1 and P2.
 
 == Function ==
 === Synopsis ===
@@ -12,11 +12,13 @@ Queries the position of '''Joystick:bit''' rocker.
 === Arguments ===
 None.
 === Returns ===
-* Lua Number representing the horizontal coordinate, from -1 (fully to the right) to just under 1 (fully to the left).
-* Lua Number representing the vertical coordinate, from -1 (fully to the bottom) to just under 1 (fully to the top).
+* A Lua number for the horizontal coordinate (pin P1), from -1 to just under 1.
+* A Lua number for the vertical coordinate (pin P2), from -1 to just under 1.
 
 == See Also ==
 * [[Package::joystick]]
+* [[joystick.isDown]]
+* [[joystick.vibrate]]
 
 [[Category:Functions]]
 

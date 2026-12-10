@@ -28,7 +28,7 @@ New here? Read [[Ask for text and check answers]].
 * [[compy.input]]
 * [[compy]]
 * [[Compy helpers]]
-* [[Search, cut, and format strings]]
+* [[Work with strings]]
 
 == Sources ==
 

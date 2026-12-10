@@ -106,7 +106,7 @@ Each name links to its entry in the Lua 5.1 manual.
 
 * [[table]] — the table value type
 * [[Compy helpers]] — Compy's additions to <code>table</code>, <code>string</code> and <code>math</code>
-* [[Search, cut, and format strings]] — text, formatting and patterns
+* [[Work with strings]] — text, formatting and patterns
 
 == Sources ==
 

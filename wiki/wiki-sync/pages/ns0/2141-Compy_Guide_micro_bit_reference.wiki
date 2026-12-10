@@ -392,8 +392,8 @@ Full reference: [[planetx]], [[Use PlanetX sensors and lights]].
 
 <code>require(&quot;planetx&quot;)</code> reads Elecfreaks PlanetX parts.
 
-* <code>planetx.getDigitalPin(port)</code>: The pin of RJ port 1 to 4, P8, P12, P14 or P16, as <code>microbit.io.getPin</code> gives it.
-* <code>planetx.getAnalogPin(port)</code>: The analog pin of RJ port 1 to 4, P1, P2, P13 or P15.
+* <code>planetx.getDigitalPin(port)</code>: The pin of port 1 to 4, P8, P12, P14 or P16, as <code>microbit.io.getPin</code> gives it.
+* <code>planetx.getAnalogPin(port)</code>: The analog pin of port 1 to 4, P1, P2, P13 or P15; only ports 1 and 2 (P1 and P2) can be read by <code>planetx.trimpot</code>.
 * <code>planetx.trimpot(pin)</code>: The trimpot’s position from 0 to 1, or <code>nil</code> when the pin reads nothing.
 * <code>planetx.gesture()</code>: The gesture the gesture sensor (EF05020) saw since the last call: 1 right, 2 left, 3 up, 4 down, 5 forward, 6 backward, 7 clockwise, 8 counter-clockwise, 9 wave, also with the swipes a wave is made of, or 0, also when several others were seen. The directions are as seen facing the sensor’s window with its socket to the left. It stops with <code>no gesture sensor</code> when none answers.
 * <code>planetx.colorRGB()</code>: Red, green, blue and clear light from the color sensor (EF05006, either kind), as it counts them.
@@ -404,13 +404,26 @@ Full reference: [[planetx]], [[Use PlanetX sensors and lights]].
 
 == NeoPixel strips (<code>neopixel</code>) ==
 
-Full reference: [[neopixel]].
+Full reference: [[neopixel]], [[Use PlanetX sensors and lights]].
 
 <code>require(&quot;neopixel&quot;)</code> lights NeoPixel LED strips.
 
 * <code>neopixel.send(pin, data)</code>: Sends the bytes of the string <code>data</code> to a NeoPixel strip on <code>pin</code>, three for each LED: green, red and blue.
-* <code>neopixel.clear(pin, length)</code>: Switches off the first <code>length</code> LEDs of the strip on <code>pin</code>, 10 when no length is given.
-* <code>neopixel.color(index, brightness)</code>: The three bytes of color 0 to 7 (0 black, 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white) at <code>brightness</code> 0 to 255, 64 when none is given.
+* <code>neopixel.clear(pin, [length])</code>: Switches off the first <code>length</code> LEDs of the strip on <code>pin</code>, 10 when no length is given.
+* <code>neopixel.color(index, [brightness])</code>: The three bytes of color 0 to 7 (0 black, 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white) at <code>brightness</code> 0 to 255, 64 when none is given.
+
+-----
+
+== Joystick:bit (<code>joystick</code>) ==
+
+Full reference: [[joystick]], [[Use the Joystick:bit controller]].
+
+<code>require(&quot;joystick&quot;)</code> drives the Joystick:bit vibration motor and reads its buttons and rocker.
+
+* <code>joystick.vibrate([ms])</code>: Starts vibrating on P16 for <code>ms</code> milliseconds (1000 when none is given) and returns at once.
+* <code>joystick.getButtonPin(button)</code>: The pin of button <code>&quot;A&quot;</code> to <code>&quot;F&quot;</code> (capital or small), P5, P11, P12, P13, P14 or P15, as <code>microbit.io.getPin</code> gives it; returns nothing for any other string.
+* <code>joystick.isDown(button)</code>: <code>true</code> while button <code>&quot;A&quot;</code> to <code>&quot;F&quot;</code> reads 0, <code>false</code> while it reads 1, or nothing for any other string or when the pin gives neither.
+* <code>joystick.position()</code>: Two numbers from -1 to just under 1 for the rocker on P1 and P2, <code>(value - 512) / 512</code> from each pin’s analog reading.
 
 -----
 

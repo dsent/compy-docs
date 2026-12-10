@@ -27,15 +27,15 @@ If you save <code>local name = ...</code> followed by <code>print("Hello, " .. n
 * '''Ctrl+Q''' or <code>stop()</code> stops the program and returns to the console. The project stays open.
 * '''Ctrl+Pause''' or <code>pause()</code> returns to the console with the program's variables kept, and <code>continue()</code> carries on.
 * <code>reset()</code> stops the program and clears its variables, the picture and the console text. Files are kept.
-* <code>quit()</code> asks Compy to quit. A running program that updates or draws, shows an input field, or set a mouse or touch handler as it started is stopped, and the console returns. A paused program, and one that only waits with key hooks, shortcuts or serial handlers, closes the Compy app, as does <code>quit()</code> typed at an idle console. Use <code>stop()</code> when you want the console back.
+* <code>quit()</code> stops some programs and returns to the console, and in other cases restarts Compy; [[Handle events and quit a program]] gives the rule. Use <code>stop()</code> to get the console back every time.
 
 === The life of a program ===
 
-Compy runs the entry file once, from top to bottom. Setup code goes at the top level of the file, because a Compy never calls <code>love.load</code>.
+Compy runs the entry file once, from top to bottom. A Compy never calls <code>love.load</code>, so put setup code at the top of the file, or call <code>love.load()</code> yourself as the last line.
 
 A program that defined [[love.update]] or [[love.draw]], handles keys or the mouse, or is showing an input field then keeps running, and Compy calls its functions as frames and events come. A program with nothing left to do ends after its last line.
 
-When a program ends or is stopped, Compy calls [[love.quit]] if the program defined it, while its variables still exist. It is the place to save something with <code>writeFile</code>. The stop goes ahead whatever <code>love.quit</code> returns, and <code>love.quit</code> is skipped when the top-level code fails with an error.
+When a program ends or is stopped, Compy calls [[love.quit]] if the program defined it, while its variables still exist. It is the place to save something with <code>writeFile</code>. The stop goes ahead whatever <code>love.quit</code> returns, and <code>love.quit</code> is skipped when the top-level code fails with an error or when Compy restarts.
 
 === Commands that end the line ===
 

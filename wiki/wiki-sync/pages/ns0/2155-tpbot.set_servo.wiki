@@ -3,10 +3,16 @@
 |kind=function
 |name=tpbot2.set_servo
 |display=none
-|arity=?
-|returns=?
-|note=Listed as a TPBot2 function; the shared article gives TPBot call forms.
-}}Sets the servo or motor plugged into one of the four servo sockets of the TPBot to an angle or a speed. A servo number or a value out of range is an error, and so is a robot that does not answer.
+|arity=2
+|p1=servo
+|t1=integer
+|o1=required
+|p2=pwm
+|t2=integer
+|o2=required
+|returns=none
+|note=Listed as a TPBot2 function; the shared article gives the TPBot call form.
+}}Sets the servo plugged into one of the four servo sockets (S1 to S4) of a TPBot Classic (<code>tpbot.set_servo</code>) or a TPBot Edu (<code>tpbot2.set_servo</code>) to an angle or a speed. <code>servo</code> must be more than 0 and less than 5, and <code>pwm</code> more than -1 and less than 181; anything else is an error, and so is a robot that does not answer. The fraction of a number is then dropped toward zero (so a <code>servo</code> fraction between 0 and 1 becomes 0 without raising an error); use whole numbers: 1 to 4 and 0 to 180.
 
 == Function ==
 === Synopsis ===
@@ -16,16 +22,16 @@
 |name=tpbot.set_servo
 |arity=2
 |p1=servo
-|t1=number
+|t1=integer
 |o1=required
 |p2=pwm
-|t2=number
+|t2=integer
 |o2=required
 |returns=none
 }}
 === Arguments ===
-* `servo` — A Lua number between 1 and 4 identifying the servo socket.
-* `pwm` — A Lua number between 0 and 180. For 180 degree servos, the angle, for 360 degree servos, half of the angle, for motors the speed: stopped at 90, maximum counter-clockwise speed at 0, maximum clockwise speed at 180.
+* `servo` — A whole number from 1 to 4 for servo socket S1 to S4.
+* `pwm` — A whole number from 0 to 180. It gives the angle for a 180-degree servo, half the angle for a 360-degree servo, or the speed for a continuous servo, where 90 is still and 0 and 180 are full speed in opposite directions.
 
 === Returns ===
 Nothing.
@@ -33,7 +39,6 @@ Nothing.
 == See Also ==
 * [[Package::tpbot]]
 * [[Package::tpbot2]]
-* [[tpbot2.set_servo]]
 
 [[Category:Functions]]
 

@@ -1,4 +1,4 @@
-With Compy switched off, put your project SD card in its slot. Hold '''Power''' for a few seconds. Compy is ready when a dark gray bar near the bottom of the screen shows <code>scratchpad</code>, the name of the open project, and the word <code>console</code>.
+With Compy switched off, put your project SD card in its slot. Hold '''Power''' for a few seconds. Compy is ready when a dark gray bar near the bottom of the screen shows <code>scratchpad</code> (the name of the open project) and <code>console</code>.
 
 [[File:Quick start console bar.png|frameless|upright=2|alt=A dark gray bar that reads, from left to right, scratchpad in white, console in yellow and, at the right edge, base>F12 in white and 1:1 in yellow.]]
 
@@ -30,7 +30,7 @@ gfx.circle("fill", 512, 300, 100)
 
 A solid circle appears in the middle of the screen, behind the console text. The screen is 1024 pixels wide and 600 pixels tall. The center of the circle is 512 pixels from the left edge and 300 from the top. The distance from its center to its edge, its ''radius'', is 100 pixels. <code>gfx</code> is Compy’s short name for <code>love.graphics</code>, which holds the drawing commands.
 
-A program keeps the line on your card, so you can run it again and change it. Give your picture a project of its own. Pick a name that wasn’t in your list, such as <code>moon</code>. This command creates the project and opens it. If you picked another name, use it between the quotes.
+To keep the line on your card, where you can run it again and change it, put it in a program. Give your picture a project of its own. Pick a name that wasn’t in your list, such as <code>moon</code>. This command creates the project and opens it. If you picked another name, use it between the quotes.
 
 <syntaxhighlight lang="lua">
 project("moon")
@@ -50,7 +50,7 @@ In the empty field, type the line you typed at the console and press '''Enter'''
 gfx.circle("fill", 512, 300, 100)
 </syntaxhighlight>
 
-With the field empty, press '''Ctrl+T''' to run your program. Compy prints <code>Hello world!</code> and draws your circle in the middle of the screen. After its last line the program has nothing left to do, so it ends at once. You’re back at the console, and the circle stays on the screen behind the text.
+With the field empty, press '''Ctrl+T''' to run your program. Compy prints <code>Hello world!</code> and draws your circle in the middle of the screen. Because the circle is in the same place as before, <code>Hello world!</code> in the console is what shows your program ran. After its last line the program has nothing left to do, so it ends at once. You’re back at the console, and the circle stays on the screen behind the text.
 
 == Make it bigger ==
 
@@ -62,7 +62,7 @@ If you make a typing slip, you can fix it in the field. '''Esc''' drops the draf
 
 == Try growing it with a key ==
 
-So far your program draws once and ends. For the circle to change while the program runs, Compy has to draw it again after each change. A function named <code>love.draw</code> does that. While the program runs, Compy clears the screen and calls <code>love.draw</code>, again and again. Move the circle into <code>love.draw</code>, and give the radius a name that a key can change.
+So far your program draws once and ends. For the circle to change while the program runs, Compy has to draw it again after each change. A function named <code>love.draw</code> does that. While the program runs, Compy clears the screen and calls <code>love.draw</code>, again and again. Move the circle into <code>love.draw</code>, and keep the radius in a variable, so a key press can change it.
 
 If you left the editor, press '''Ctrl+T''' at the console. First take the circle line out of the file. Highlight it with '''↑''' or '''↓''' and press '''Ctrl+Delete'''. The line leaves the file and its text appears in the field. Press '''Esc''' to drop it.
 
@@ -95,7 +95,7 @@ Press '''Ctrl+T''' to run it. Your program now has functions for Compy to call, 
 |-
 | Give a game a jump sound || [[Play built-in sound effects]]
 |-
-| Change text or sort a list of scores || [[Search, cut, and format strings|Work with strings]] and [[Build and sort lists in Lua]]
+| Change text or sort a list of scores || [[Work with strings]] and [[Build and sort lists in Lua]]
 |-
 | Save a score for the next run || [[Create and run Compy projects]]
 |-

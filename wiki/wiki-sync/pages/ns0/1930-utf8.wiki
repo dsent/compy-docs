@@ -7,7 +7,7 @@ For detailed usage, see the [https://www.lua.org/manual/5.3/manual.html#6.5 refe
 {{notice|The utf8.char function does not work correctly in 0.9.2; However, it is not an issue since 0.10.0}}
 
 == On a Compy ==
-<code>utf8</code> is ready to use without <code>require</code>. The example below does its setup in <code>love.load</code>, which a Compy does not call: put those lines at the top of the file. For working with text in general, read [[Search, cut, and format strings]].
+<code>utf8</code> is ready to use without <code>require</code>. For working with text in general, read [[Work with strings]].
 
 == Examples ==
 Print text the user writes, and erase it using the UTF-8 module.

@@ -1,4 +1,4 @@
-Sends the supplied byte string to a NeoPixel LED strip connected to the specified pin. The string itself consists of byte triplets corresponding to the Green, Red and Blue components of the individual LED lights. Note that the color of the LEDs beyond those specified will not change.
+Sends a string of color bytes to a NeoPixel LED strip on <code>pin</code>, three bytes per LED in the order green, red, blue. LEDs beyond those in the string keep their color.
 
 == Function ==
 === Synopsis ===
@@ -17,7 +17,7 @@ Sends the supplied byte string to a NeoPixel LED strip connected to the specifie
 |note=The wiki documents a pin value; its Lua representation is unspecified.
 }}
 === Arguments ===
-* `pin` — Pin value.
+* `pin` — The strip's pin, such as the one [[planetx.getDigitalPin]] or [[microbit.io.getPin]] returns.
 * `data` — The string with the LED color values.
 === Returns ===
 Nothing.
