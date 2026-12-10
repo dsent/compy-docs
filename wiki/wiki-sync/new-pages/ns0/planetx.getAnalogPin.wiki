@@ -1,0 +1,30 @@
+Returns the PlanetX analog pin corresponding to the specified RJ11 connector.
+
+Note that ''analog output'' works on all connectors, but ''analog input'' only works on RJ11 connectors 1 and 2, marked in yellow on Nezha and Nezha Pro boards.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=planetx
+|kind=function
+|name=planetx.getAnalogPin
+|arity=1
+|p1=number
+|t1=number
+|o1=required
+|returns=pin
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `number` — The RJ11 connector number between 1 and 4.
+=== Returns ===
+A pin.
+
+== See Also ==
+* [[Package::planetx]]
+* [[planetx.getDigitalPin]]
+* [[microbit.io.getPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

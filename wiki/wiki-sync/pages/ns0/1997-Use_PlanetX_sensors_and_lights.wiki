@@ -1,21 +1,21 @@
-The [[planetx]] module reads ElecFreaks PlanetX sensors and lights a NeoPixel strip from the micro:bit. Use it with the color sensor, the gesture sensor, the trimpot (a small dial) and a strip of colored LEDs.
+The [[planetx]] module reads ElecFreaks PlanetX sensors from the micro:bit: the color sensor, the gesture sensor and the trimpot (a small dial). The [[neopixel]] module lights a NeoPixel strip, a strip of colored LEDs.
 
 == How it works ==
 
-PlanetX parts plug with a cable into the ports of an expansion board such as the Nezha Pro (see [[Control Nezha Pro smart motors]]), or into the four ports of a TPBot Edu. The program runs on the micro:bit. Load the module with <code>require("planetx")</code>.
+PlanetX parts plug with a cable into the ports of an expansion board such as the Nezha Pro (see [[Control Nezha Pro smart motors]]), or into the four ports of a TPBot Edu. The program runs on the micro:bit. Load the modules with <code>require("planetx")</code> and <code>require("neopixel")</code>.
 
 A port is one of three kinds. On a Nezha Pro the color of its label tells you which, and a part carries a label of the same color as the port it fits.
 
 * '''I<sup>2</sup>C ports''' (blue) take the color sensor and the gesture sensor. Their calls need no port number.
 * '''Digital ports''' (red) take the NeoPixel strip. The module numbers them 1 to 4, and [[planetx.getDigitalPin]] returns the pin behind a port.
-* '''Analog ports''' (yellow) take the trimpot. Its pin comes from [[microbit.io.getPin]], with the number of the port as the pin number.
+* '''Analog ports''' (yellow) take the trimpot. [[planetx.getAnalogPin]] returns the pin behind a port, and ports 1 and 2 are the ones that can read a dial.
 
-The module reads or drives four parts:
+The two modules read or drive four parts:
 
 * '''Color sensor.''' [[planetx.color]] names the color in front of the sensor with a number: 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white, and 0 when it is too dark. [[planetx.colorHSV]] describes the color more finely with three numbers: hue, an angle on the color wheel from 0 up to 360 degrees; saturation, how strong the color is, from 0 to 1; and value, the brightness, where a white LEGO brick 1 to 2 centimeters away reads about 1. [[planetx.colorRGB]] returns what the sensor measured: red, green, blue and clear light, each a count from 0 to 65535.
 * '''Gesture sensor.''' [[planetx.gesture]] returns the gesture made over the sensor since the last call: 1 right, 2 left, 3 up, 4 down, 5 forward, 6 backward, 7 clockwise, 8 counter-clockwise, 9 wave, and 0 for none. The directions are as you see them facing the sensor with its socket on the left.
 * '''Trimpot.''' [[planetx.trimpot]] takes a pin and returns the position of the dial as a number from 0 to 1, or <code>nil</code> when the pin cannot read it.
-* '''NeoPixel strip.''' [[planetx.neopixel send|planetx.neopixelSend]] takes a pin and a string of bytes, three for each LED along the strip: green, red and blue, in that order, each from 0 to 255. <code>string.char</code> builds such a string from numbers.
+* '''NeoPixel strip.''' [[neopixel.send]] takes a pin and a string of bytes, three for each LED along the strip: green, red and blue, in that order, each from 0 to 255. <code>string.char</code> builds such a string from numbers, and [[neopixel.color]] returns the three bytes of one of eight colors. [[neopixel.clear]] switches LEDs off.
 
 == A first program ==
 
@@ -24,6 +24,7 @@ This program lights a strip of eight LEDs in the color you hold in front of the 
 <syntaxhighlight lang="lua">
 local microbit = require("microbit")
 local planetx = require("planetx")
+local neopixel = require("neopixel")
 
 local strip = planetx.getDigitalPin(1)
 local palette = {
@@ -34,22 +35,22 @@ local palette = {
   [4] = string.char(120, 0, 0),
   [5] = string.char(120, 0, 120),
   [6] = string.char(120, 120, 0),
-  [7] = string.char(80, 80, 80),
+  [7] = string.char(80, 80, 80)
 }
 
 while true do
   local pixel = palette[planetx.color()]
-  planetx.neopixelSend(strip, string.rep(pixel, 8))
+  neopixel.send(strip, string.rep(pixel, 8))
   microbit.sleep(100)
 end
 </syntaxhighlight>
 
-The table <code>palette</code> holds the three bytes of one LED for each number that <code>planetx.color</code> can return. Red, number 2, has its 120 in the second place, because green comes first. In the loop, <code>string.rep</code> repeats the three bytes eight times, once for each LED, and <code>planetx.neopixelSend</code> sends them to the strip. [[microbit.sleep]] pauses for a tenth of a second between readings.
+The table <code>palette</code> holds the three bytes of one LED for each number that <code>planetx.color</code> can return. Red, number 2, has its 120 in the second place, because green comes first. In the loop, <code>string.rep</code> repeats the three bytes eight times, once for each LED, and <code>neopixel.send</code> sends them to the strip. [[microbit.sleep]] pauses for a tenth of a second between readings.
 
 == Things to watch for ==
 
 * '''Green comes before red.''' <code>string.char(0, 255, 0)</code> is red on a NeoPixel strip, and <code>string.char(255, 0, 0)</code> is green.
-* '''LEDs you leave out keep their color.''' A string of nine bytes changes the first three LEDs only. To switch the whole strip off, send zeros for every LED.
+* '''LEDs you leave out keep their color.''' A string of nine bytes changes the first three LEDs only. To switch the whole strip off, call <code>neopixel.clear</code> with the pin and the number of LEDs.
 * '''Hold things close to the color sensor.''' The color calls are tuned for something 1 to 2 centimeters away.
 * '''A missing sensor is an error.''' The color and gesture calls raise an error when no sensor answers. The first call of <code>planetx.gesture</code> starts the sensor and returns 0.
 * '''A TPBot Edu shares ports 3 and 4.''' Their pins also serve the car's right line sensor and its distance sensor. Ports 1 and 2 are free.
@@ -61,7 +62,11 @@ The table <code>palette</code> holds the three bytes of one LED for each number 
 * [[planetx.gesture]] — read the gesture sensor
 * [[planetx.trimpot]] — read a trimpot
 * [[planetx.getDigitalPin]] — get the pin of a digital port
-* [[planetx.neopixel send|planetx.neopixelSend]] — send colors to a NeoPixel strip
+* [[planetx.getAnalogPin]] — get the pin of an analog port
+* [[neopixel]] — the module page of the NeoPixel strip
+* [[neopixel.send]] — send colors to a NeoPixel strip
+* [[neopixel.color]] — get the bytes of a color
+* [[neopixel.clear]] — switch LEDs off
 * [[microbit.io.getPin]] — get a pin by its number
 * [[microbit.sleep]] — pause the program
 * [[Control Nezha Pro smart motors]] — the Nezha Pro board and its motors
@@ -70,6 +75,6 @@ The table <code>palette</code> holds the three bytes of one LED for each number 
 
 == Sources ==
 
-'''Background.''' ELECFREAKS’ [https://wiki.elecfreaks.com/en/microbit/planetx-series/expansion-board/nezha-v2/ Nezha expansion board guide] identifies the colored PlanetX ports. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/planetx.d.lua Lua firmware reference] describes the supported parts and their readings.
+'''Background.''' ELECFREAKS’ [https://wiki.elecfreaks.com/en/microbit/planetx-series/expansion-board/nezha-v2/ Nezha expansion board guide] identifies the colored PlanetX ports. The [https://github.com/dsent/microbit-lua/blob/a3b8d79e9c7ece7a51f34aa99b2a17025ccf97b4/api/planetx.d.lua Lua firmware reference] describes the supported parts and their readings. The NeoPixel calls are documented in [[neopixel.send]], [[neopixel.color]] and [[neopixel.clear]].
 
 [[Category:Introductions|planetx]]

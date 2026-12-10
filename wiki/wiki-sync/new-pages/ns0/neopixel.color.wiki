@@ -1,0 +1,70 @@
+Converts a primary color index to a byte triplet accepted by [[neopixel.send]]. The three bytes are in the order green, red, blue. Each component the color has is set to the brightness, 64 if none is given, and the others to 0. An index outside 0 to 7 or a brightness outside 0 to 255 is an error.
+
+{| class="wikitable"
+|-
+! Index !! Color
+|-
+| 0 || Black
+|-
+| 1 || Blue
+|-
+| 2 || Red
+|-
+| 3 || Magenta
+|-
+| 4 || Green
+|-
+| 5 || Cyan
+|-
+| 6 || Yellow
+|-
+| 7 || White
+|}
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=neopixel
+|kind=function
+|name=neopixel.color
+|case=case1
+|arity=1
+|p1=index
+|t1=integer
+|o1=required
+|returns=string
+}}
+=== Arguments ===
+* `index` — A Lua number between 0 and 7, the color index.
+=== Returns ===
+A string of 3 bytes.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=neopixel
+|kind=function
+|name=neopixel.color
+|case=case2
+|arity=2
+|p1=index
+|t1=integer
+|o1=required
+|p2=brightness
+|t2=integer
+|o2=required
+|returns=string
+}}
+=== Arguments ===
+* `index` — A Lua number between 0 and 7, the color index.
+* `brightness` — A Lua number between 0 and 255, the brightness.
+=== Returns ===
+A string of 3 bytes.
+
+== See Also ==
+* [[Package::neopixel]]
+* [[neopixel.send]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

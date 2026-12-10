@@ -1,0 +1,9 @@
+#REDIRECT[[tpbot.set_servo]]
+
+== See Also ==
+* [[Package::tpbot2]]
+* [[tpbot.set_servo]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

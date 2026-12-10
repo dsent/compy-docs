@@ -1,0 +1,45 @@
+Returns the pin of a button, named by its letter: A and B for the buttons of the micro:bit, C to F for the buttons of the '''Joystick:bit'''.
+
+{| class="wikitable"
+|-
+! Button !! Pin
+|-
+| A || P5
+|-
+| B || P11
+|-
+| C || P12
+|-
+| D || P13
+|-
+| E || P14
+|-
+| F || P15
+|}
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=joystick
+|kind=function
+|name=joystick.getButtonPin
+|arity=1
+|p1=button
+|t1=string
+|o1=required
+|returns=pin+nil
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `button` — A string of one letter from A to F, capital or small.
+=== Returns ===
+A pin, or nothing for any other string.
+
+== See Also ==
+* [[Package::joystick]]
+* [[joystick.isDown]]
+* [[microbit.io.getPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

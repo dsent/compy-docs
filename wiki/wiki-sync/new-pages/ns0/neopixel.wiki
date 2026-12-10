@@ -1,0 +1,20 @@
+{{Compy API v1
+|surface=neopixel
+|kind=module
+|name=neopixel
+}}Support for NeoPixel LED strips, such as [https://wiki.elecfreaks.com/en/microbit/sensor/octopus-sensors/output/octopus_ef04098/ EF04098], [https://wiki.elecfreaks.com/en/microbit/planetx-series/sensors/Plant_X_EF05015 EF05015] or [https://shop.elecfreaks.com/collections/planetx-sensors/products/elecfreaks-planetx-rainbow-led-strip-10-pixels EF5054].
+
+== Introduction ==
+New to this module? Read [[Use PlanetX sensors and lights]].
+
+== Module ==
+=== Functions ===
+{{#ask:
+[[Category:Functions]]
+[[Package::neopixel]]
+|format=ul
+}}
+
+[[Category:Modules]]
+
+[[Category:Microbit]]

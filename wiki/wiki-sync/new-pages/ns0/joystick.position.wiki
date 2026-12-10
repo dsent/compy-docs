@@ -1,0 +1,23 @@
+Queries the position of '''Joystick:bit''' rocker.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=joystick
+|kind=function
+|name=joystick.position
+|arity=0
+|returns=number,number
+}}
+=== Arguments ===
+None.
+=== Returns ===
+* Lua Number representing the horizontal coordinate, from -1 (fully to the right) to just under 1 (fully to the left).
+* Lua Number representing the vertical coordinate, from -1 (fully to the bottom) to just under 1 (fully to the top).
+
+== See Also ==
+* [[Package::joystick]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

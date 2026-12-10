@@ -1,0 +1,34 @@
+Sends the supplied byte string to a NeoPixel LED strip connected to the specified pin. The string itself consists of byte triplets corresponding to the Green, Red and Blue components of the individual LED lights. Note that the color of the LEDs beyond those specified will not change.
+
+== Function ==
+=== Synopsis ===
+{{Compy API v1
+|surface=neopixel
+|kind=function
+|name=neopixel.send
+|arity=2
+|p1=pin
+|t1=pin
+|o1=required
+|p2=data
+|t2=string
+|o2=required
+|returns=none
+|note=The wiki documents a pin value; its Lua representation is unspecified.
+}}
+=== Arguments ===
+* `pin` — Pin value.
+* `data` — The string with the LED color values.
+=== Returns ===
+Nothing.
+
+== See Also ==
+* [[Package::neopixel]]
+* [[neopixel.color]]
+* [[neopixel.clear]]
+* [[microbit.io.getPin]]
+* [[planetx.getDigitalPin]]
+
+[[Category:Functions]]
+
+[[Category:Microbit]]

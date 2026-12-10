@@ -1,4 +1,4 @@
-Returns the PlanetX digital pin corresponding to the specified RJ11 connector. The analog pin number is the same as the RJ11 connector number and can be obtained by [[microbit.io.getPin]].
+Returns the PlanetX digital pin corresponding to the specified RJ11 connector.
 
 == Function ==
 === Synopsis ===
@@ -20,6 +20,7 @@ A pin.
 
 == See Also ==
 * [[Package::planetx]]
+* [[planetx.getAnalogPin]]
 * [[microbit.io.getPin]]
 
 [[Category:Functions]]

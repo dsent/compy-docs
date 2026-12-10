@@ -393,12 +393,24 @@ Full reference: [[planetx]], [[Use PlanetX sensors and lights]].
 <code>require(&quot;planetx&quot;)</code> reads Elecfreaks PlanetX parts.
 
 * <code>planetx.getDigitalPin(port)</code>: The pin of RJ port 1 to 4, P8, P12, P14 or P16, as <code>microbit.io.getPin</code> gives it.
+* <code>planetx.getAnalogPin(port)</code>: The analog pin of RJ port 1 to 4, P1, P2, P13 or P15.
 * <code>planetx.trimpot(pin)</code>: The trimpot’s position from 0 to 1, or <code>nil</code> when the pin reads nothing.
-* <code>planetx.neopixel_send(pin, data)</code>: Sends the bytes of the string <code>data</code> to a NeoPixel strip on <code>pin</code>.
 * <code>planetx.gesture()</code>: The gesture the gesture sensor (EF05020) saw since the last call: 1 right, 2 left, 3 up, 4 down, 5 forward, 6 backward, 7 clockwise, 8 counter-clockwise, 9 wave, also with the swipes a wave is made of, or 0, also when several others were seen. The directions are as seen facing the sensor’s window with its socket to the left. It stops with <code>no gesture sensor</code> when none answers.
 * <code>planetx.colorRGB()</code>: Red, green, blue and clear light from the color sensor (EF05006, either kind), as it counts them.
 * <code>planetx.colorHSV()</code>: The hue in degrees, the saturation from 0 to 1, and the value, which is 1 for a white LEGO brick 1 to 2 cm away.
 * <code>planetx.color()</code>: 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white, or 0 when too dark. The three color functions stop with <code>no color sensor</code> when none answers.
+
+-----
+
+== NeoPixel strips (<code>neopixel</code>) ==
+
+Full reference: [[neopixel]].
+
+<code>require(&quot;neopixel&quot;)</code> lights NeoPixel LED strips.
+
+* <code>neopixel.send(pin, data)</code>: Sends the bytes of the string <code>data</code> to a NeoPixel strip on <code>pin</code>, three for each LED: green, red and blue.
+* <code>neopixel.clear(pin, length)</code>: Switches off the first <code>length</code> LEDs of the strip on <code>pin</code>, 10 when no length is given.
+* <code>neopixel.color(index, brightness)</code>: The three bytes of color 0 to 7 (0 black, 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white) at <code>brightness</code> 0 to 255, 64 when none is given.
 
 -----
 
