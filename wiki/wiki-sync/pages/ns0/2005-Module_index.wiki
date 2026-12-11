@@ -62,8 +62,6 @@ This reference follows where your program runs. Start with Compy, or choose the 
 * [[Install firmware and run micro:bit code]]
 ** [[micro:bit tools]]
 ** [[hex]]
-* [[Easy library|Make a collecting game]] (<code>Easy library</code>)
-* [[shapes library|Build pictures on a grid]] (<code>shapes library</code>)
 * [[tixy|Animate a grid of dots]] (<code>tixy</code>)
 
 === LÖVE on Compy ===

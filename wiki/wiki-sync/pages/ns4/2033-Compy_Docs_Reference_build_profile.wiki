@@ -692,6 +692,8 @@ This maintenance page records the approved exclusions, held review titles, expli
 * [[Compy Guide/micro:bit reference]] — Compy Guide appendix
 * [[Compy Guide/TPBot reference]] — Compy Guide appendix
 * [[Compy Guide/Setup SD recovery]] — Compy Guide appendix
+* [[Easy library]] — classroom material
+* [[shapes library]] — classroom material
 
 == Non-reader wiki pages ==
 * [[Main Page]] — wiki landing page
