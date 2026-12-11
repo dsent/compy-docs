@@ -2,9 +2,9 @@
 
 == The screen you get ==
 
-A Compy starts in the Compy app, and that app is the whole machine. There is no desktop behind it and nothing to launch.
+A Compy starts in the Compy Console, your interface to Compy, and nothing else runs on it. There is no desktop behind it and nothing to launch.
 
-[[File:Compy-guide-start-console.png|frame|The Compy console]]
+[[File:Compy-guide-start-console.png|frame|The Compy Console]]
 
 The dark gray bar near the bottom names the open project and says <code>console</code> in yellow. Below it is the field where you type. Hold '''F1''' to look up shortcuts at the console or in the editor; release '''F1''' before trying one (while '''F1''' is held, shortcuts and mouse input are suspended, with '''Ctrl+Esc''' still available).
 
@@ -13,7 +13,7 @@ The dark gray bar near the bottom names the open project and says <code>console<
 To see what is on the machine:
 
 <syntaxhighlight lang="lua">
-list_projects()
+ps()
 </syntaxhighlight>
 
 [[File:Compy-guide-start-list-projects.png|frame|The list of programs on the machine]]
@@ -36,7 +36,7 @@ Press '''Enter''' and the program takes the screen.
 
 [[File:Compy-guide-run-maze.png|frame|The maze program running]]
 
-'''Ctrl+Q''' stops a live program (running, paused, or idling behind the console) and returns you to the console, with the project still open; if the '''F1''' key card is open, release '''F1''', then press '''Ctrl+Q''' to stop a live program. Each program decides what '''Esc''' does (for example, in <code>maze</code>, '''Esc''' steps back one level at a time and leaves for the console from the main menu). To close the open project and return to <code>scratchpad</code>, type <code>close_project()</code>.
+'''Ctrl+Q''' stops a live program (running, paused, or idling behind the console) and returns you to the console, with the project still open; if the '''F1''' key card is open, release '''F1''', then press '''Ctrl+Q''' to stop a live program. Each program decides what '''Esc''' does (for example, in <code>maze</code>, '''Esc''' steps back one level at a time and leaves for the console from the main menu). A project is always open. To leave the open project for <code>scratchpad</code>, type <code>open &quot;scratchpad&quot;</code>.
 
 [[File:Compy-guide-run-back-at-console.png|frame|Back at the console]]
 
@@ -48,17 +48,17 @@ When you switch to the full picture at an idle or paused console, a dark status 
 
 == Unknown names and deleting a program ==
 
-<code>run &quot;mze&quot;</code> refuses an unknown name and tells you <code>project(&quot;mze&quot;)</code> creates it. <code>project &quot;mze&quot;</code> creates a new program immediately if no program has that name, starting with a single <code>print('Hello world!')</code> line.
+<code>run &quot;mze&quot;</code> raises an error for an unknown name and creates nothing. <code>open &quot;mze&quot;</code> creates a new program immediately if no program has that name, with an empty <code>main.lua</code>.
 
-* If <code>project</code> opens an empty program you did not expect, check your spelling.
-* '''There is no way to delete a program from the console.''' Any stray project stays in <code>list_projects()</code>. To remove it, open Maintenance → Files, or shut Compy down, take the SD card out, and delete its folder from a computer.
+* If <code>open</code> opens an empty program you did not expect, check your spelling.
+* '''<code>reset(&quot;mze&quot;)</code> removes a program of your own.''' Compy saves the program in a safety snapshot first, and <code>restore()</code> brings it back. For a program that came with Compy, <code>reset</code> puts the original back.
 
 == Writing a program of your own ==
 
-Opening a name that does not exist yet with <code>project</code> starts a new program:
+Opening a name that does not exist yet with <code>open</code> starts a new program:
 
 <syntaxhighlight lang="lua">
-project "greeting"
+open "greeting"
 </syntaxhighlight>
 
 [[File:Compy-guide-write-project-created.png|frame|Creating a new program]]
@@ -73,9 +73,9 @@ edit()
 
 The status bar turns blue. It shows the open project, the file you are editing (<code>main.lua</code>), and the editor’s current state in yellow (<code>browsing</code>, <code>inserting</code>, or <code>replacing</code>).
 
-The editor has two halves. The upper part is the program. The field at the bottom is where you type. A new program already contains one line: the <code>print('Hello world!')</code> that Compy put there.
+The editor has two halves. The upper part is the program. The field at the bottom is where you type. The <code>main.lua</code> of a new program is empty.
 
-Press '''End''' ('''Fn+→''') to move below the starter line. Type <code>print(&quot;Compy says hi&quot;)</code>:
+Type <code>print(&quot;Compy says hi&quot;)</code>:
 
 [[File:Compy-guide-write-code-typed.png|frame|Typing a line of code]]
 
@@ -126,8 +126,8 @@ Compy also reformats Lua code as it accepts it. Type a table on one line and it 
 Open the program, then ask what is in it:
 
 <syntaxhighlight lang="lua">
-project "clock"
-list_contents()
+open "clock"
+fs()
 </syntaxhighlight>
 
 [[File:Compy-guide-inspect-contents.png|frame|The files in a program]]
@@ -140,27 +140,25 @@ list_contents()
 
 Leave with '''Esc''' (or '''Ctrl+Q''').
 
-== Restarting Compy ==
+== Restarting the Compy Console ==
 
-'''Ctrl+Esc''' (acting on key release) restarts the Compy app from any IDE state, including while a program is running or a key card is held.
+'''Ctrl+Esc''' (acting on key release) restarts the Compy Console from any state, including while a program is running or a key card is held.
 
-You will barely see it quit: the machine launches it again at once, because Compy ''is'' the machine and there is nothing else to show.
+You will barely see it quit: Compy starts it again at once, because the Compy Console is all a Compy shows.
 
-What you get back is a '''fresh''' Compy. Anything printed on the console is gone.
+What you get back is a '''fresh''' console. Anything printed on the console is gone.
 
 [[File:Compy-guide-restart-before.png|frame|Before: the console has output on it]]
 
 [[File:Compy-guide-restart-after.png|frame|After Ctrl+Esc: a clean console]]
 
-Your programs are safe — they live on the SD card, not in the console. For a clean runtime inside the open project without restarting the app, type <code>reset()</code> at the console: it stops any running program, clears variables, handlers, the picture, and the console output, and keeps all files and command history.
+Your programs are safe — they live on the SD card, not in the console. For a clean start inside the open project without restarting the Compy Console, type <code>clear()</code> at the prompt: it stops any running program, clears variables, handlers, sounds, the picture, and the console output, and keeps all files and command history.
 
-=== The whole-machine reset ===
+=== Rebooting Compy ===
 
-'''Ctrl+Alt+Del is Compy’s reset button.''' It restarts the whole machine immediately. Use it when Compy is stuck, or when starting again is simpler than working out what state it is in.
+'''Ctrl+Alt+Del reboots Compy.''' It acts immediately. Use it when Compy is stuck, or when starting again is simpler than working out what state it is in.
 
-There is one boundary to remember. A block accepted with '''Enter''' is already on the SD card and survives the restart. Text still open as a draft in the editor field may be lost. If Compy still responds, accept the block first.
-
-'''Ctrl+Alt+Del''' restarts the entire machine.
+There is one boundary to remember. A block accepted with '''Enter''' is already on the SD card and survives the reboot. Text still open as a draft in the editor field may be lost. If Compy still responds, accept the block first.
 
 == Browsing, inserting, and replacing: the editor’s three states ==
 
@@ -230,23 +228,23 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 |-
 | Ctrl+R
 | live program
-| Restart the live program from its entry file with its original arguments (does nothing without a live program or in the editor).
+| Run the live program anew from its entry file with its original arguments (does nothing without a live program or in the editor).
 |-
 | Ctrl+Pause
 | running program
-| Pause the program and return to the console (<code>continue()</code> resumes).
+| Pause the program and return to the console (<code>resume()</code> carries on).
 |-
 | F12 / Shift+F12
 | console (idle, running, paused)
 | Move forward (F12) or back (Shift+F12) through base, view, combined, and text.
 |-
 | Ctrl+Esc (on release)
-| anywhere in Compy
-| Restart Compy with a fresh console from any state.
+| anywhere
+| Restart the Compy Console with a fresh console from any state.
 |-
 | Ctrl+Alt+Del
 | anywhere
-| Restart the whole machine immediately. Accepted blocks survive; an open draft may not.
+| Reboot Compy immediately. Accepted blocks survive; an open draft may not.
 |-
 | Shift+Enter / Alt+Enter
 | editor, console
@@ -343,8 +341,8 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 
 == Things that will catch you out ==
 
-* <code>project &quot;name&quot;</code> creates a new program if no program has that name. <code>run &quot;name&quot;</code> refuses an unknown name instead.
-* There is no way to delete a program from the console (use Maintenance → Files, or remove its folder from the SD card on a computer).
+* <code>open &quot;name&quot;</code> creates a new program if no program has that name. <code>run &quot;name&quot;</code> raises an error for an unknown name instead.
+* <code>reset(&quot;name&quot;)</code> removes a program of your own, and <code>restore()</code> brings it back.
 * Typing in the editor inserts a ''new'' block before the white highlight. To change an existing block, press '''F2''' to load it first.
 * Accepted blocks are written immediately. Undo history stays while the file is open (including across '''Ctrl+T''' runs) and ends when you close the file.
 * '''Shift+Enter''' or '''Alt+Enter''' adds a new line inside what you are typing; plain '''Enter''' submits a complete statement (or adds a new line when a Lua block is unfinished).
@@ -358,7 +356,7 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 ! width="34%" | Command
 ! width="66%" | What it does
 |-
-| <code>list_projects()</code>
+| <code>ps()</code>
 | List the programs on the machine.
 |-
 | <code>run &quot;name&quot;</code>
@@ -370,10 +368,10 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 | <code>run(nil, &quot;file.lua&quot;)</code>
 | Run another file of the open program from a clean start.
 |-
-| <code>project &quot;name&quot;</code>
+| <code>open &quot;name&quot;</code>
 | Open a program, or create it if the name is unknown.
 |-
-| <code>list_contents()</code>
+| <code>fs()</code>
 | List the files in the open program.
 |-
 | <code>edit()</code>
@@ -388,14 +386,20 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 | <code>clone(&quot;from&quot;, &quot;to&quot;)</code>
 | Copy a program. Do this before changing one you care about.
 |-
+| <code>clear()</code>
+| Stop any running program, clear its variables, sounds, the picture, and the console; keep files and history.
+|-
 | <code>reset()</code>
-| Stop any running program, clear runtime state, picture, and console; keep files and history.
+| Put the open program’s original back, or remove a program of your own; Compy saves it in a safety snapshot first.
 |-
-| <code>current_project()</code>
-| Say which program is open.
+| <code>restore()</code>
+| Undo the last reset.
 |-
-| <code>close_project()</code>
-| Close the open program and open <code>scratchpad</code>.
+| <code>print(project())</code>
+| Say which program is open, as in <code>workspace:maze</code>.
+|-
+| <code>open &quot;scratchpad&quot;</code>
+| Leave the open program for <code>scratchpad</code>.
 |}
 
 <div class="compy-guide-nav noprint">

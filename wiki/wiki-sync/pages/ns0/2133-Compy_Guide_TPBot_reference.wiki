@@ -27,28 +27,28 @@ Both models use the same micro:bit slot, the same four AAA alkaline cells, the s
 | <code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, <code>go</code>
 |-
 | Timed or continuous wheel power
-| <code>move</code>, <code>tpbot.set_motors_speed</code>
-| <code>move</code>, <code>tpbot2.set_motors_speed</code>
+| <code>move</code>, <code>tpbot.setMotorsSpeed</code>
+| <code>move</code>, <code>tpbot2.setMotorsSpeed</code>
 |-
 | Wheel-encoder distances and turns
 | —
-| <code>go</code>, <code>turn</code>, <code>tpbot2.run_distance</code>, <code>tpbot2.turn</code>, <code>tpbot2.pivot</code>, <code>tpbot2.busy</code>
+| <code>go</code>, <code>turn</code>, <code>tpbot2.runDistance</code>, <code>tpbot2.turn</code>, <code>tpbot2.pivot</code>, <code>tpbot2.busy</code>
 |-
 | Wheel speed in mm/s
 | —
-| <code>tpbot2.speed_control</code>, <code>tpbot2.set_speed</code>
+| <code>tpbot2.speedControl</code>, <code>tpbot2.setSpeed</code>
 |-
 | Motor encoder calibration
 | —
-| <code>tpbot2.adjust_motor_speed</code>, <code>tpbot2.reset_motor_adjust</code>
+| <code>tpbot2.tuneMotorSpeed</code>, <code>tpbot2.resetMotorTuning</code>
 |-
 | Headlights (RGB, <code>0</code>–<code>255</code>)
-| <code>light</code>, <code>tpbot.set_car_light</code>
-| <code>light</code>, <code>tpbot2.set_car_light</code>
+| <code>light</code>, <code>tpbot.setLight</code>
+| <code>light</code>, <code>tpbot2.setLight</code>
 |-
 | Front ultrasonic sensor (<code>P16</code> / <code>P15</code>)
-| <code>distance</code>, <code>tpbot.get_distance</code>
-| <code>distance</code>, <code>tpbot2.get_distance</code>
+| <code>distance</code>, <code>tpbot.getDistance</code>
+| <code>distance</code>, <code>tpbot2.getDistance</code>
 |-
 | Underside line sensors (<code>P13</code> left, <code>P14</code> right)
 | <code>microbit.io</code> digital pins
@@ -56,7 +56,7 @@ Both models use the same micro:bit slot, the same four AAA alkaline cells, the s
 |-
 | Servo command in firmware
 | —
-| <code>tpbot2.set_servo</code>
+| <code>tpbot2.setServo</code>
 |-
 | Compass heading hold (<code>robot</code>)
 | <code>robot.pid(100, 30, 5)</code>
@@ -75,7 +75,7 @@ Both models use the same micro:bit slot, the same four AAA alkaline cells, the s
 
 === What runs on the micro:bit ===
 
-The Compy’s <code>microbit</code> project (<code>project(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>) puts one of four kinds of firmware image onto the micro:bit V2:
+The Compy’s <code>microbit</code> project (<code>open(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>) puts one of four kinds of firmware image onto the micro:bit V2:
 
 * '''<code>upload(&quot;tpbot.lua&quot;)</code>:''' the Compy Lua firmware with the global robot words (<code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, <code>go</code>) added and <code>tpbot</code> and <code>tpbot2</code> already loaded at the <code>&gt;</code> prompt on the USB cable.
 * '''<code>upload(&quot;tpbot-radio.lua&quot;)</code>:''' the same firmware and robot words; at every power-on it prints <code>&gt;</code> and immediately enters <code>listen()</code>, waiting for a radio call from any board and swallowing USB input until '''Ctrl+C''' or '''Ctrl+D''' ends <code>listen()</code> (press '''Enter''' afterwards to show a fresh <code>&gt;</code> prompt).
@@ -85,7 +85,7 @@ The Compy’s <code>microbit</code> project (<code>project(&quot;microbit&quot;)
 === What runs on the Compy ===
 
 * '''<code>terminal</code>''' (<code>run(&quot;terminal&quot;)</code>): opens a <code>Lua&gt;</code> line that sends each command you type to the connected micro:bit and prints its reply.
-* '''<code>microbit</code> tools''' (<code>project(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>): provides <code>upload</code>, <code>embed</code>, <code>extract</code>, <code>hexmap</code>, <code>exec</code>, <code>send</code>, <code>restart_microbit</code>, and <code>echo</code> at the Compy console.
+* '''<code>microbit</code> tools''' (<code>open(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>): provides <code>upload</code>, <code>embed</code>, <code>extract</code>, <code>hexMap</code>, <code>exec</code>, <code>send</code>, and <code>restartSerial</code> at the prompt.
 * '''<code>slalom</code>''' (<code>run(&quot;slalom&quot;)</code>): reads <code>r.lua</code> and sends one line each time the micro:bit’s <code>&gt;</code> prompt returns.
 
 -----
@@ -103,19 +103,19 @@ The robot does not answer. Check that it is switched on, or switch it off and on
 </syntaxhighlight>
 <code>move</code>, <code>light</code>, <code>turn</code>, and <code>go</code> return no Lua values; <code>distance</code> returns one value (<code>number</code> or <code>nil</code>).
 
-* <code>move(left, right, seconds)</code>: Drives the left and right wheels at speeds <code>left</code> and <code>right</code> for <code>seconds</code> seconds (<code>0</code> to <code>3600</code>), then stops both wheels (<code>0, 0</code>); returns nothing and leaves the headlights unchanged. Fractions of a second are allowed (<code>math.floor(seconds * 1000)</code> ms). Wheel speeds truncate toward zero and must land in the integer range <code>-255</code> to <code>255</code> (<code>-100</code> to <code>100</code> recommended; negative runs backward; below about <code>40</code> the motors are too weak to roll the car). If <code>seconds</code> is missing, non-numeric, <code>nan</code>, negative, or above <code>3600</code>, <code>move</code> stops before touching the bus with <code>move needs how many seconds to drive, from 0 to 3600, such as move(50, 50, 1).</code> Cleanup always attempts <code>set_motors_speed(0, 0)</code>: if the start and wait succeeded and that stop write fails, <code>move</code> raises the stop error; when both the start (or wait) and the stop write fail, the original start or wait error is reported. Works on both TPBot Classic and TPBot Edu.
+* <code>move(left, right, seconds)</code>: Drives the left and right wheels at speeds <code>left</code> and <code>right</code> for <code>seconds</code> seconds (<code>0</code> to <code>3600</code>), then stops both wheels (<code>0, 0</code>); returns nothing and leaves the headlights unchanged. Fractions of a second are allowed (<code>math.floor(seconds * 1000)</code> ms). Wheel speeds truncate toward zero and must land in the integer range <code>-255</code> to <code>255</code> (<code>-100</code> to <code>100</code> recommended; negative runs backward; below about <code>40</code> the motors are too weak to roll the car). If <code>seconds</code> is missing, non-numeric, <code>nan</code>, negative, or above <code>3600</code>, <code>move</code> stops before touching the bus with <code>move needs how many seconds to drive, from 0 to 3600, such as move(50, 50, 1).</code> Cleanup always attempts <code>setMotorsSpeed(0, 0)</code>: if the start and wait succeeded and that stop write fails, <code>move</code> raises the stop error; when both the start (or wait) and the stop write fail, the original start or wait error is reported. Works on both TPBot Classic and TPBot Edu.
 * <code>light(r, g, b)</code>: Sets the front RGB headlights on whichever robot answers, with <code>r</code>, <code>g</code>, and <code>b</code> truncating toward zero into integers <code>0</code> to <code>255</code> (<code>0, 0, 0</code> turns them off); returns nothing. Works on both robots.
 * <code>distance()</code>: Triggers the front ultrasonic sensor and returns the distance calculated from the measured echo in millimeters, or <code>nil</code> when no echo completes within <code>25,000</code> µs (open space past about 4 m, or a soft or angled surface that reflects no echo back). Uses pins <code>P16</code> and <code>P15</code> directly and performs no I2C write or read. Works on both robots.
-* <code>turn(hours)</code>: Spins a TPBot Edu on the spot by <code>hours</code> on a 12-hour clock face (<code>30</code> degrees per hour), taking the shorter way round, '''lighting the headlights green (<code>0, 255, 0</code>) while turning, and switching them off (<code>0, 0, 0</code>) once the turn finishes'''; returns nothing. Positive <code>hours</code> turn clockwise (to the right): <code>turn(3)</code> turns 90° right, <code>turn(-3)</code> or <code>turn(9)</code> turns 90° left, and both <code>turn(6)</code> and <code>turn(-6)</code> turn 180° right. Any turn whose shortest angle is under 5° (such as <code>turn(0)</code> or <code>turn(0.1)</code>) returns at once without touching the bus or the headlights. If lighting, starting, or waiting fails, <code>turn</code> attempts both <code>set_motors_speed(0, 0)</code> and <code>set_car_light(0, 0, 0)</code> before reporting the error. On a TPBot Classic, stops with <code>turn needs a TPBot Edu, which measures its moves; this robot drives with move.</code>
-* <code>go(steps)</code>: Drives a TPBot Edu straight by <code>steps</code> grid lengths of <code>14.5</code> cm (<code>145</code> mm each), backward when <code>steps</code> is negative, '''lighting the headlights green (<code>0, 255, 0</code>) while moving and switching them off (<code>0, 0, 0</code>) once the move finishes'''; returns nothing. A move with <code>math.abs(steps * 145) &lt; 10</code> (under <code>10</code> mm, such as <code>go(0.06)</code>) returns at once without touching the bus or the headlights; <code>math.abs(steps * 145) &gt;= 65536</code> (about <code>451.97</code> steps or more), <code>nan</code>, or <code>inf</code> raises <code>out of range</code>. If lighting, starting, or waiting fails, <code>go</code> attempts both <code>set_motors_speed(0, 0)</code> and <code>set_car_light(0, 0, 0)</code> before reporting the error. On a TPBot Classic, stops with <code>go needs a TPBot Edu, which measures its moves; this robot drives with move.</code>
+* <code>turn(hours)</code>: Spins a TPBot Edu on the spot by <code>hours</code> on a 12-hour clock face (<code>30</code> degrees per hour), taking the shorter way round, '''lighting the headlights green (<code>0, 255, 0</code>) while turning, and switching them off (<code>0, 0, 0</code>) once the turn finishes'''; returns nothing. Positive <code>hours</code> turn clockwise (to the right): <code>turn(3)</code> turns 90° right, <code>turn(-3)</code> or <code>turn(9)</code> turns 90° left, and both <code>turn(6)</code> and <code>turn(-6)</code> turn 180° right. Any turn whose shortest angle is under 5° (such as <code>turn(0)</code> or <code>turn(0.1)</code>) returns at once without touching the bus or the headlights. If lighting, starting, or waiting fails, <code>turn</code> attempts both <code>setMotorsSpeed(0, 0)</code> and <code>setLight(0, 0, 0)</code> before reporting the error. On a TPBot Classic, stops with <code>turn needs a TPBot Edu, which measures its moves; this robot drives with move.</code>
+* <code>go(steps)</code>: Drives a TPBot Edu straight by <code>steps</code> grid lengths of <code>14.5</code> cm (<code>145</code> mm each), backward when <code>steps</code> is negative, '''lighting the headlights green (<code>0, 255, 0</code>) while moving and switching them off (<code>0, 0, 0</code>) once the move finishes'''; returns nothing. A move with <code>math.abs(steps * 145) &lt; 10</code> (under <code>10</code> mm, such as <code>go(0.06)</code>) returns at once without touching the bus or the headlights; <code>math.abs(steps * 145) &gt;= 65536</code> (about <code>451.97</code> steps or more), <code>nan</code>, or <code>inf</code> raises <code>out of range</code>. If lighting, starting, or waiting fails, <code>go</code> attempts both <code>setMotorsSpeed(0, 0)</code> and <code>setLight(0, 0, 0)</code> before reporting the error. On a TPBot Classic, stops with <code>go needs a TPBot Edu, which measures its moves; this robot drives with move.</code>
 
 '''Stopping a move.''' No key cancels a <code>move</code>, <code>turn</code>, or <code>go</code> already in progress, and keys behave differently by connection:
 
 * '''At a USB prompt (<code>tpbot.lua</code>):''' <code>microbit.sleep</code> does not run serial events, so the prompt reads '''Ctrl+C''' only after the move returns, discarding characters typed for the next line.
 * '''On a listening board’s own USB port (<code>listen()</code> / <code>tpbot-radio.lua</code>):''' <code>listen()</code> checks USB serial on its outer loop, so a local USB '''Ctrl+C''' ends <code>listen()</code> after the running command finishes.
 * '''From a radio caller board (<code>connect</code>):''' '''Ctrl+C''' must cross the radio link before the robot’s session sees it, and keys sent while the robot board is busy running a move can be lost.
-* '''Resetting the board running the move''' ('''Ctrl+M''' or <code>restart_microbit()</code> on a cable robot, or the reset button on the robot’s micro:bit): restarts that micro:bit mid-wait and '''skips motor-stop cleanup''', sending no stop frame to the chassis.
-* '''Resetting a radio caller board''' ('''Ctrl+M''', <code>restart_microbit()</code>, or the caller’s reset button): restarts the caller and '''drops the radio link''', while the robot’s running command still finishes and attempts its stop write. Lift the robot off the floor and double-press its power button whenever you need the wheels to stop immediately.
+* '''Resetting the board running the move''' ('''Ctrl+M''' or <code>restartSerial()</code> on a cable robot, or the reset button on the robot’s micro:bit): restarts that micro:bit mid-wait and '''skips motor-stop cleanup''', sending no stop frame to the chassis.
+* '''Resetting a radio caller board''' ('''Ctrl+M''', <code>restartSerial()</code>, or the caller’s reset button): restarts the caller and '''drops the radio link''', while the robot’s running command still finishes and attempts its stop write. Lift the robot off the floor and double-press its power button whenever you need the wheels to stop immediately.
 
 -----
 
@@ -125,12 +125,12 @@ Full module page: [[tpbot]], [[Drive a TPBot Classic]].
 
 <code>require(&quot;tpbot&quot;)</code> loads the TPBot Classic driver, stores it in global <code>tpbot</code>, and returns the module table. In <code>tpbot.lua</code> and <code>tpbot-radio.lua</code>, <code>tpbot</code> is already required.
 
-<code>set_car_light</code> and <code>set_motors_speed</code> convert each numeric argument by truncating fractional parts toward zero and require the resulting integer to lie within the parameter’s <code>low</code>..<code>high</code> bounds (<code>low - 1 &lt; x</code> and <code>x &lt; high + 1</code>); <code>nan</code>, <code>inf</code>, or a value truncating outside those bounds raises <code>bad argument #&lt;n&gt; to '&lt;name&gt;' (out of range)</code>. Both commands write a 4-byte I2C frame to address <code>32</code> and return no Lua values; if the robot refuses the write, the call raises <code>The robot does not answer. Check that it is switched on, or switch it off and on again.</code> A TPBot Edu acknowledges and ignores <code>tpbot.set_car_light</code> and <code>tpbot.set_motors_speed</code> frames.
+<code>setLight</code> and <code>setMotorsSpeed</code> convert each numeric argument by truncating fractional parts toward zero and require the resulting integer to lie within the parameter’s <code>low</code>..<code>high</code> bounds (<code>low - 1 &lt; x</code> and <code>x &lt; high + 1</code>); <code>nan</code>, <code>inf</code>, or a value truncating outside those bounds raises <code>bad argument #&lt;n&gt; to '&lt;name&gt;' (out of range)</code>. Both commands write a 4-byte I2C frame to address <code>32</code> and return no Lua values; if the robot refuses the write, the call raises <code>The robot does not answer. Check that it is switched on, or switch it off and on again.</code> A TPBot Edu acknowledges and ignores <code>tpbot.setLight</code> and <code>tpbot.setMotorsSpeed</code> frames.
 
 * <code>tpbot.info()</code>: Probes the I2C bus using writes only and returns <code>true, &quot;TPBot Classic&quot;</code> or <code>true, &quot;TPBot Edu&quot;</code> when a switched-on robot answers, or <code>false</code> (one value, without raising an error) when none answers: <code>local connected, model = tpbot.info()</code>. Waits about 5 s before returning <code>false</code> when a switched-off TPBot Edu holds the bus.
-* <code>tpbot.set_car_light(r, g, b)</code>: Sets the Classic’s RGB headlights (<code>r</code>, <code>g</code>, and <code>b</code> truncating into integers <code>0</code> to <code>255</code>; <code>0, 0, 0</code> turns them off) and returns nothing.
-* <code>tpbot.set_motors_speed(left, right)</code>: Runs the Classic’s left and right wheels continuously until the next motor command (<code>left</code> and <code>right</code> truncating into integers <code>-255</code> to <code>255</code>; <code>-100</code> to <code>100</code> recommended; negative runs backward; <code>0, 0</code> stops both wheels) and returns nothing. A wheel given <code>0</code> is sent with its reverse direction bit set, stopping a Classic wheel from creeping after a forward run.
-* <code>tpbot.get_distance()</code>: Triggers the front ultrasonic sensor (<code>P16</code> trigger, <code>P15</code> echo) and returns the distance calculated from the measured echo in millimeters (<code>echo_us * 0.1715</code>), or <code>nil</code> when no echo arrives within <code>25,000</code> µs (open space past about 4 m, or a non-reflecting angle or surface). Performs no I2C write or read and works on both TPBot Classic and TPBot Edu.
+* <code>tpbot.setLight(r, g, b)</code>: Sets the Classic’s RGB headlights (<code>r</code>, <code>g</code>, and <code>b</code> truncating into integers <code>0</code> to <code>255</code>; <code>0, 0, 0</code> turns them off) and returns nothing.
+* <code>tpbot.setMotorsSpeed(left, right)</code>: Runs the Classic’s left and right wheels continuously until the next motor command (<code>left</code> and <code>right</code> truncating into integers <code>-255</code> to <code>255</code>; <code>-100</code> to <code>100</code> recommended; negative runs backward; <code>0, 0</code> stops both wheels) and returns nothing. A wheel given <code>0</code> is sent with its reverse direction bit set, stopping a Classic wheel from creeping after a forward run.
+* <code>tpbot.getDistance()</code>: Triggers the front ultrasonic sensor (<code>P16</code> trigger, <code>P15</code> echo) and returns the distance calculated from the measured echo in millimeters (<code>echo_us * 0.1715</code>), or <code>nil</code> when no echo arrives within <code>25,000</code> µs (open space past about 4 m, or a non-reflecting angle or surface). Performs no I2C write or read and works on both TPBot Classic and TPBot Edu.
 
 -----
 
@@ -140,21 +140,21 @@ Full module page: [[tpbot2]], [[Drive a TPBot Edu]].
 
 <code>require(&quot;tpbot2&quot;)</code> loads the TPBot Edu driver, stores it in global <code>tpbot2</code>, and returns the module table. In <code>tpbot.lua</code> and <code>tpbot-radio.lua</code>, <code>tpbot2</code> is already required.
 
-The ten write-only Edu commands (<code>set_car_light</code>, <code>set_motors_speed</code>, <code>speed_control</code>, <code>set_speed</code>, <code>run_distance</code>, <code>turn</code>, <code>pivot</code>, <code>set_servo</code>, <code>adjust_motor_speed</code>, and <code>reset_motor_adjust</code>) write an <code>FF F9</code> frame to address <code>32</code> and return no Lua values as soon as the frame is sent; any failed I2C write (or failed write/read in <code>tpbot2.busy()</code>) raises <code>The robot does not answer. Check that it is switched on, or switch it off and on again.</code> <code>tpbot2.info()</code> returns <code>false</code> without raising when no robot answers, and <code>tpbot2.get_distance()</code> uses pins <code>P16</code> and <code>P15</code> without touching I2C. Integer-parameter calls (<code>set_car_light</code>, <code>set_motors_speed</code>, <code>speed_control</code>, <code>set_speed</code>, <code>set_servo</code>) accept any finite number that truncates toward zero into <code>low</code>..<code>high</code> (<code>low - 1 &lt; x</code> and <code>x &lt; high + 1</code>, so <code>set_speed(-0.5)</code> truncates to <code>0</code>). A TPBot Classic acknowledges and ignores <code>tpbot2</code>’s write-only frames, and locks up if <code>tpbot2.busy()</code> reads from it.
+The ten write-only Edu commands (<code>setLight</code>, <code>setMotorsSpeed</code>, <code>speedControl</code>, <code>setSpeed</code>, <code>runDistance</code>, <code>turn</code>, <code>pivot</code>, <code>setServo</code>, <code>tuneMotorSpeed</code>, and <code>resetMotorTuning</code>) write an <code>FF F9</code> frame to address <code>32</code> and return no Lua values as soon as the frame is sent; any failed I2C write (or failed write/read in <code>tpbot2.busy()</code>) raises <code>The robot does not answer. Check that it is switched on, or switch it off and on again.</code> <code>tpbot2.info()</code> returns <code>false</code> without raising when no robot answers, and <code>tpbot2.getDistance()</code> uses pins <code>P16</code> and <code>P15</code> without touching I2C. Integer-parameter calls (<code>setLight</code>, <code>setMotorsSpeed</code>, <code>speedControl</code>, <code>setSpeed</code>, <code>setServo</code>) accept any finite number that truncates toward zero into <code>low</code>..<code>high</code> (<code>low - 1 &lt; x</code> and <code>x &lt; high + 1</code>, so <code>setSpeed(-0.5)</code> truncates to <code>0</code>). A TPBot Classic acknowledges and ignores <code>tpbot2</code>’s write-only frames, and locks up if <code>tpbot2.busy()</code> reads from it.
 
-* <code>tpbot2.set_car_light(r, g, b)</code>: Sets the Edu’s RGB headlights (<code>r</code>, <code>g</code>, and <code>b</code> truncating into integers <code>0</code> to <code>255</code>; <code>0, 0, 0</code> turns them off) and returns nothing.
-* <code>tpbot2.set_motors_speed(left, right)</code>: Runs the Edu’s wheels continuously until the next motor command (<code>left</code> and <code>right</code> truncating into integers <code>-255</code> to <code>255</code>; <code>-100</code> to <code>100</code> recommended; negative runs backward; <code>0, 0</code> stops both wheels and cancels a running <code>run_distance</code>, <code>turn</code>, or <code>pivot</code> on tested Edu units) and returns nothing.
-* <code>tpbot2.speed_control(left, right)</code>: Sends the Edu’s encoder speed-control frame with speeds truncating into integers <code>-65535</code> to <code>65535</code> mm/s (negative backward, <code>0</code> stop; ElecFreaks’ <code>pxt-TPBot</code> uses <code>200</code> to <code>500</code> mm/s) and returns nothing.
-* <code>tpbot2.set_speed(mm_per_s)</code>: Sends the travel speed in mm/s (<code>mm_per_s</code> truncating into <code>0</code> to <code>65535</code>, so <code>&lt;= -1</code> or <code>&gt;= 65536</code> raises <code>out of range</code>) for subsequent <code>run_distance</code>, <code>turn</code>, and <code>pivot</code> commands, and returns nothing.
-* <code>tpbot2.run_distance(mm)</code>: Starts driving straight by <code>mm</code> millimeters (negative drives backward) and returns nothing as soon as the frame is sent. <code>|mm| &gt;= 65536</code>, <code>nan</code>, or <code>inf</code> raises <code>out of range</code>; <code>|mm| &lt; 1</code> returns without sending a frame; otherwise <code>|mm|</code> truncates to an integer. Sending another <code>run_distance</code>, <code>turn</code>, or <code>pivot</code> while one runs cuts the earlier move short. On tested Edu units, <code>1</code> or <code>2</code> mm keeps the wheels turning until <code>tpbot2.set_motors_speed(0, 0)</code> stops them.
-* <code>tpbot2.turn(degrees)</code>: Starts spinning on the spot by <code>degrees</code> and returns nothing as soon as the frame is sent. '''Positive angles turn left''' and negative angles turn right (<code>tpbot2.turn(-90)</code> is a quarter turn to the right). <code>|degrees| &gt;= 65536</code>, <code>nan</code>, or <code>inf</code> raises <code>out of range</code>; <code>|degrees| &lt; 1</code> sends nothing. On tested Edu units, <code>1</code> degree keeps spinning until <code>tpbot2.set_motors_speed(0, 0)</code> stops it, and angles under <code>5</code> degrees happen only some of the time.
+* <code>tpbot2.setLight(r, g, b)</code>: Sets the Edu’s RGB headlights (<code>r</code>, <code>g</code>, and <code>b</code> truncating into integers <code>0</code> to <code>255</code>; <code>0, 0, 0</code> turns them off) and returns nothing.
+* <code>tpbot2.setMotorsSpeed(left, right)</code>: Runs the Edu’s wheels continuously until the next motor command (<code>left</code> and <code>right</code> truncating into integers <code>-255</code> to <code>255</code>; <code>-100</code> to <code>100</code> recommended; negative runs backward; <code>0, 0</code> stops both wheels and cancels a running <code>runDistance</code>, <code>turn</code>, or <code>pivot</code> on tested Edu units) and returns nothing.
+* <code>tpbot2.speedControl(left, right)</code>: Sends the Edu’s encoder speed-control frame with speeds truncating into integers <code>-65535</code> to <code>65535</code> mm/s (negative backward, <code>0</code> stop; ElecFreaks’ <code>pxt-TPBot</code> uses <code>200</code> to <code>500</code> mm/s) and returns nothing.
+* <code>tpbot2.setSpeed(mm_per_s)</code>: Sends the travel speed in mm/s (<code>mm_per_s</code> truncating into <code>0</code> to <code>65535</code>, so <code>&lt;= -1</code> or <code>&gt;= 65536</code> raises <code>out of range</code>) for subsequent <code>runDistance</code>, <code>turn</code>, and <code>pivot</code> commands, and returns nothing.
+* <code>tpbot2.runDistance(mm)</code>: Starts driving straight by <code>mm</code> millimeters (negative drives backward) and returns nothing as soon as the frame is sent. <code>|mm| &gt;= 65536</code>, <code>nan</code>, or <code>inf</code> raises <code>out of range</code>; <code>|mm| &lt; 1</code> returns without sending a frame; otherwise <code>|mm|</code> truncates to an integer. Sending another <code>runDistance</code>, <code>turn</code>, or <code>pivot</code> while one runs cuts the earlier move short. On tested Edu units, <code>1</code> or <code>2</code> mm keeps the wheels turning until <code>tpbot2.setMotorsSpeed(0, 0)</code> stops them.
+* <code>tpbot2.turn(degrees)</code>: Starts spinning on the spot by <code>degrees</code> and returns nothing as soon as the frame is sent. '''Positive angles turn left''' and negative angles turn right (<code>tpbot2.turn(-90)</code> is a quarter turn to the right). <code>|degrees| &gt;= 65536</code>, <code>nan</code>, or <code>inf</code> raises <code>out of range</code>; <code>|degrees| &lt; 1</code> sends nothing. On tested Edu units, <code>1</code> degree keeps spinning until <code>tpbot2.setMotorsSpeed(0, 0)</code> stops it, and angles under <code>5</code> degrees happen only some of the time.
 * <code>tpbot2.pivot(degrees)</code>: Starts pivoting around one wheel and returns nothing as soon as the frame is sent: a positive angle sends <code>2 * math.floor(degrees)</code> to the right wheel (<code>0</code> to the left) to pivot left, and a negative angle sends <code>2 * math.floor(-degrees)</code> to the left wheel (<code>0</code> to the right) to pivot right. <code>|degrees| &gt;= 32768</code>, <code>nan</code>, or <code>inf</code> raises <code>out of range</code>; <code>|degrees| &lt; 1</code> sends nothing.
-* <code>tpbot2.busy()</code>: Writes the Edu status query <code>FF F9 A0 01 00</code> to address <code>32</code>, reads 1 byte back, and returns <code>false</code> when that byte equals <code>1</code> or <code>true</code> for any other value. On tested Edu units, <code>busy()</code> returns <code>true</code> while a <code>run_distance</code>, <code>turn</code>, or <code>pivot</code> is still running and <code>false</code> once it finishes: wait with <code>while tpbot2.busy() do microbit.sleep(20) end</code> (if a move does not finish or the wheels keep turning, switch the robot off). '''Never call <code>tpbot2.busy()</code> on a TPBot Classic:''' reading address <code>32</code> locks up a Classic until it is switched off and on, so check <code>tpbot.info()</code> first when the model is unknown.
-* <code>tpbot2.set_servo(servo, value)</code>: Sends the Edu servo frame <code>FF F9 20 02 &lt;servo&gt; &lt;value&gt;</code> with <code>servo</code> and <code>value</code> truncating into integers <code>0</code> to <code>255</code>, and returns nothing. In ElecFreaks’ <code>pxt-TPBot</code> protocol, <code>S1</code> to <code>S4</code> are numbered <code>1</code> to <code>4</code>, and values <code>0</code> to <code>180</code> represent a 180° servo’s angle in degrees, half of a 360° servo’s angle, or a continuous-rotation servo’s speed (<code>90</code> for still).
-* <code>tpbot2.adjust_motor_speed()</code>: Sends the Edu motor-calibration frame <code>FF F9 F0 01 00</code> and returns nothing. On tested Edu units, the robot drives forward and often backward several times, turns its headlights green when done, answers nothing on I2C for roughly 20 s, and stops answering I2C until switched off and on if read from (for example with <code>tpbot2.busy()</code>) before calibration finishes. Wait until the robot stops moving, its headlights turn green, and at least 20 s have passed before using I2C again.
-* <code>tpbot2.reset_motor_adjust()</code>: Sends the Edu reset-motor-adjustment frame <code>FF F9 F1 01 00</code> and returns nothing.
+* <code>tpbot2.busy()</code>: Writes the Edu status query <code>FF F9 A0 01 00</code> to address <code>32</code>, reads 1 byte back, and returns <code>false</code> when that byte equals <code>1</code> or <code>true</code> for any other value. On tested Edu units, <code>busy()</code> returns <code>true</code> while a <code>runDistance</code>, <code>turn</code>, or <code>pivot</code> is still running and <code>false</code> once it finishes: wait with <code>while tpbot2.busy() do microbit.sleep(20) end</code> (if a move does not finish or the wheels keep turning, switch the robot off). '''Never call <code>tpbot2.busy()</code> on a TPBot Classic:''' reading address <code>32</code> locks up a Classic until it is switched off and on, so check <code>tpbot.info()</code> first when the model is unknown.
+* <code>tpbot2.setServo(servo, value)</code>: Sends the Edu servo frame <code>FF F9 20 02 &lt;servo&gt; &lt;value&gt;</code> with <code>servo</code> and <code>value</code> truncating into integers <code>0</code> to <code>255</code>, and returns nothing. In ElecFreaks’ <code>pxt-TPBot</code> protocol, <code>S1</code> to <code>S4</code> are numbered <code>1</code> to <code>4</code>, and values <code>0</code> to <code>180</code> represent a 180° servo’s angle in degrees, half of a 360° servo’s angle, or a continuous-rotation servo’s speed (<code>90</code> for still).
+* <code>tpbot2.tuneMotorSpeed()</code>: Sends the Edu motor-calibration frame <code>FF F9 F0 01 00</code> and returns nothing. On tested Edu units, the robot drives forward and often backward several times, turns its headlights green when done, answers nothing on I2C for roughly 20 s, and stops answering I2C until switched off and on if read from (for example with <code>tpbot2.busy()</code>) before calibration finishes. Wait until the robot stops moving, its headlights turn green, and at least 20 s have passed before using I2C again.
+* <code>tpbot2.resetMotorTuning()</code>: Sends the Edu reset-motor-adjustment frame <code>FF F9 F1 01 00</code> and returns nothing.
 * <code>tpbot2.info()</code>: Same function as <code>tpbot.info()</code>.
-* <code>tpbot2.get_distance()</code>: Same function as <code>tpbot.get_distance()</code>.
+* <code>tpbot2.getDistance()</code>: Same function as <code>tpbot.getDistance()</code>.
 
 -----
 
@@ -167,7 +167,7 @@ Full module page: [[robot]], [[Drive a robot and steer by compass]].
 * <code>robot.pid(kp, ki, kd)</code>: Sets the proportional, integral, and derivative gains of the heading controller; returns nothing. All three start at <code>0</code> at boot, which applies zero steering differential. On a '''TPBot Classic''', <code>robot.pid(100, 30, 5)</code> holds a heading; on a '''TPBot Edu''', those gains wobble and throw the magnetometer off its circle.
 * <code>robot.hold(fx, fy, fz, c, s, speed, ms)</code>: Turns the robot to heading <code>(c, s)</code> — the cosine and sine of the desired angle clockwise from magnetic north toward east (<code>1, 0</code> north, <code>0, 1</code> east, <code>-1, 0</code> south, <code>0, -1</code> west) — and holds it at mean wheel speed <code>speed</code>, in '''percent of full speed''' (<code>-100</code> to <code>100</code>), returning nothing once started. <code>(fx, fy, fz)</code> is the robot’s forward direction in the micro:bit’s axes (<code>0, 0, -1</code> for a micro:bit seated upright in a TPBot slot with its LED display facing forward). Duration is counted in '''valid 50 ms on-circle compass samples''' (<code>ms / 50</code> integer division), rather than wall-clock time: pass <code>0</code> to hold until stopped, or a nonnegative duration of at least <code>50</code> ms (<code>1</code> to <code>49</code> ms gives <code>0</code> steps and ends at the next valid sample or on circle loss; <code>-50</code> or below makes <code>ms / 50</code> negative, which runs indefinitely like <code>0</code>). Raises <code>no circle</code> if <code>compass.track</code> has not yet found a circle '''or''' if the magnetic field is temporarily off its fitted circle at the moment <code>hold</code> is called, and raises <code>bad argument #1 to 'hold' (forward is along up)</code> when <code>(fx, fy, fz)</code> has no component perpendicular to <code>up</code>. A target more than 90° behind steers at full error (<code>±1</code>). While a disturbance pulls the field off the circle during a hold, target wheel speeds drop to <code>0, 0</code> without consuming sample steps; if the field stays off the circle for 3 s, the circle is lost and the hold ends.
 * <code>robot.stop()</code>: Ends the active hold, sets target wheel speeds to <code>0, 0</code>, queues a <code>robot.drive</code> event (unless one is already waiting) to request a <code>robot.drive(0, 0)</code> callback, and skips <code>robot.done</code>; returns nothing. The physical wheels stop once Lua dispatches that event and your <code>robot.drive</code> writes <code>0, 0</code> to the robot.
-* <code>robot.drive(left, right)</code>: Callback your program defines on <code>robot</code>. Called as queued drive events are dispatched, with wheel speeds in '''percent of full speed''' — whole numbers clamped to <code>-100</code>..<code>100</code> — and with <code>0, 0</code> when the hold ends, pauses off the circle, or stops via <code>robot.stop()</code>. (<code>tpbot</code> and <code>tpbot2</code> <code>set_motors_speed</code> accept up to <code>255</code>.)
+* <code>robot.drive(left, right)</code>: Callback your program defines on <code>robot</code>. Called as queued drive events are dispatched, with wheel speeds in '''percent of full speed''' — whole numbers clamped to <code>-100</code>..<code>100</code> — and with <code>0, 0</code> when the hold ends, pauses off the circle, or stops via <code>robot.stop()</code>. (<code>tpbot</code> and <code>tpbot2</code> <code>setMotorsSpeed</code> accept up to <code>255</code>.)
 * <code>robot.done(lost)</code>: Callback your program defines on <code>robot</code>. Called after Lua has taken the final <code>robot.drive(0, 0)</code> event at a hold’s natural end, with <code>false</code> when its sample count ran out and <code>true</code> when the compass circle was lost. <code>robot.stop()</code> does not call <code>robot.done</code>.
 
 === Event delivery, display animations, and standalone scripts ===
@@ -183,11 +183,11 @@ while microbit.display.busy() do
 end
 </syntaxhighlight></li>
 <li><p>'''Over a radio link:''' <code>robot.hold</code> returns as soon as the hold starts. When your command returns to the prompt right after calling <code>robot.hold</code>, the listening board returns to <code>listen()</code>’s loop and keeps sending radio beacons every 1–2 s while steering 20 times a second in the background; staying inside any command or <code>exec</code> chunk for ~4 s or more starves beacons and risks crossing the 6 s radio link timeout. Note that <code>print</code> inside <code>robot.done</code> or <code>compass.found</code> between commands writes to the robot board’s own USB port and does not cross the radio link.</p></li>
-<li><p>'''In a standalone <code>upload(&quot;my_hold.lua&quot;)</code> script:''' <code>upload</code> replaces the firmware’s prompt script, so <code>microbit.handler</code> starts as <code>nil</code>. Set <code>microbit.handler = {}</code> and wire <code>on_event</code> before calling <code>compass.track</code> or <code>robot.hold</code>, as shown in [[Compy Guide/micro:bit reference#Handlers in an uploaded program|Handlers in an uploaded program]]; without <code>microbit.handler</code>, <code>compass.track</code> stops the board.</p></li></ul>
+<li><p>'''In a standalone <code>upload(&quot;my_hold.lua&quot;)</code> script:''' <code>upload</code> replaces the firmware’s prompt script, so <code>microbit.handler</code> starts as <code>nil</code>. Set <code>microbit.handler = {}</code> and wire <code>eventreceived</code> before calling <code>compass.track</code> or <code>robot.hold</code>, as shown in [[Compy Guide/micro:bit reference#Handlers in an uploaded program|Handlers in an uploaded program]]; without <code>microbit.handler</code>, <code>compass.track</code> stops the board.</p></li></ul>
 
 === Example: calibrate and hold north on a TPBot Classic ===
 
-Open <code>project(&quot;microbit&quot;)</code>, save this file as <code>hold.lua</code>, run <code>require(&quot;tools&quot;)</code>, and run <code>exec(&quot;hold.lua&quot;)</code> over the USB cable while the TPBot Classic stands on clear floor away from iron table legs. The calibration spin stops after 10 s if iron nearby prevents a circle fit, and exiting or erroring stops the hold and the wheels (if the wheels keep turning, switch the robot off):
+Open the <code>microbit</code> project, save this file as <code>hold.lua</code>, run <code>require(&quot;tools&quot;)</code>, and run <code>exec(&quot;hold.lua&quot;)</code> over the USB cable while the TPBot Classic stands on clear floor away from iron table legs. The calibration spin stops after 10 s if iron nearby prevents a circle fit, and exiting or erroring stops the hold and the wheels (if the wheels keep turning, switch the robot off):
 
 <syntaxhighlight lang="lua">
 local microbit = require("microbit")
@@ -198,25 +198,25 @@ local ux, uy, uz = require("microbit.accelerometer").vertical()
 assert(ux, "keep the robot still while measuring up")
 local ready, done, lost = false, false, false
 robot.pid(100, 30, 5)
-function robot.drive(left, right) tpbot.set_motors_speed(left, right) end
+function robot.drive(left, right) tpbot.setMotorsSpeed(left, right) end
 function compass.found() ready = true end
 function robot.done(circle_lost) done, lost = true, circle_lost end
 
 local ok, err = pcall(function()
   compass.track(ux, uy, uz, 0.05)
   local deadline = microbit.systemTime() + 10000
-  tpbot.set_motors_speed(45, -45)
+  tpbot.setMotorsSpeed(45, -45)
   while not ready and microbit.systemTime() < deadline do
     microbit.sleep(50)
   end
-  tpbot.set_motors_speed(0, 0)
+  tpbot.setMotorsSpeed(0, 0)
   assert(ready, "no compass circle; move away from iron")
   microbit.sleep(200)
   robot.hold(0, 0, -1, 1, 0, 50, 3000)
   while not done do microbit.sleep(50) end
 end)
 robot.stop()
-tpbot.set_motors_speed(0, 0)
+tpbot.setMotorsSpeed(0, 0)
 if not ok then error(err, 0) end
 print(lost and "lost circle" or "done")
 </syntaxhighlight>
@@ -238,12 +238,12 @@ print(microbit.io.getDigitalValue(left), microbit.io.getDigitalValue(right))
 </syntaxhighlight>
 === Ultrasonic sensor (<code>P16</code> and <code>P15</code>) ===
 
-<code>distance()</code>, <code>tpbot.get_distance()</code>, and <code>tpbot2.get_distance()</code> drive trigger pin <code>P16</code> high for <code>10</code> µs and time the echo pulse on <code>P15</code> (waiting up to <code>60,000</code> µs first if an earlier echo still holds <code>P15</code> high, then up to <code>25,000</code> µs for the echo). The return value is the distance calculated from that measured echo at room temperature (<code>echo_us * 0.1715</code> mm), or <code>nil</code> when no echo finishes within <code>25,000</code> µs; soft fabric, oblique angles, or air temperature shifts can alter or suppress the echo even when an object is close.
+<code>distance()</code>, <code>tpbot.getDistance()</code>, and <code>tpbot2.getDistance()</code> drive trigger pin <code>P16</code> high for <code>10</code> µs and time the echo pulse on <code>P15</code> (waiting up to <code>60,000</code> µs first if an earlier echo still holds <code>P15</code> high, then up to <code>25,000</code> µs for the echo). The return value is the distance calculated from that measured echo at room temperature (<code>echo_us * 0.1715</code> mm), or <code>nil</code> when no echo finishes within <code>25,000</code> µs; soft fabric, oblique angles, or air temperature shifts can alter or suppress the echo even when an object is close.
 
 === PlanetX pins and I2C address <code>32</code> ===
 
 * '''Pin and bus assignments:''' <code>require(&quot;planetx&quot;).getDigitalPin(port)</code> maps PlanetX port numbers <code>1</code> to <code>4</code> to <code>P8</code>, <code>P12</code>, <code>P14</code>, and <code>P16</code> (TPBot Edu carries four RJ11 sockets; TPBot Classic carries none). Because <code>P14</code> and <code>P16</code> are wired to the TPBot’s right line sensor and ultrasonic trigger, port numbers <code>3</code> and <code>4</code> share pins with those built-in sensors while <code>1</code> (<code>P8</code>) and <code>2</code> (<code>P12</code>) do not. In firmware, PlanetX gesture (<code>0xE6</code>) and color (<code>0x86</code> or <code>0x72</code>) drivers use I2C addresses distinct from TPBot’s address <code>32</code>.
-* '''TPBot Classic I2C read lockup:''' Any I2C read from address <code>32</code> — <code>tpbot2.busy()</code>, <code>microbit.i2c.read(32, n)</code>, or <code>nezha2</code>’s <code>motor_travel</code>, <code>motor_position</code>, and <code>motor_speed</code> — causes a TPBot Classic to hold <code>SCL</code> (<code>P19</code>) low until you switch the robot off and on again.
+* '''TPBot Classic I2C read lockup:''' Any I2C read from address <code>32</code> — <code>tpbot2.busy()</code>, <code>microbit.i2c.read(32, n)</code>, or <code>nezha2</code>’s <code>motorTravel</code>, <code>motorPosition</code>, and <code>motorSpeed</code> — causes a TPBot Classic to hold <code>SCL</code> (<code>P19</code>) low until you switch the robot off and on again.
 
 -----
 
@@ -251,10 +251,10 @@ print(microbit.io.getDigitalValue(left), microbit.io.getDigitalValue(right))
 
 === <code>terminal</code>, <code>microbit</code> tools, and <code>slalom</code> ===
 
-* '''<code>terminal</code> keys:''' <code>Up</code> and <code>Down</code> recall the last 100 lines; '''Ctrl+Q''' leaves <code>terminal</code>; '''Ctrl+C''' sends <code>\3</code> (clearing buffered characters on the current prompt line or ending a local <code>listen()</code>); '''Ctrl+D''' sends <code>\4</code> (closing an active radio link or stopping <code>connect</code> retries); '''Ctrl+M''' resets the '''USB-attached''' micro:bit via <code>compy.serial.reset()</code>. Resetting a cable robot’s micro:bit with '''Ctrl+M''' or <code>restart_microbit()</code> restarts it mid-wait and skips motor-stop cleanup; resetting a USB radio caller board restarts the caller and drops the <code>connect</code> link while the robot’s running command still finishes and attempts its stop.
-* '''<code>exec(filename)</code> and <code>send(filename)</code>''' (in <code>project(&quot;microbit&quot;)</code> after <code>require(&quot;tools&quot;)</code>):
-** <code>exec</code> wraps the file in a <code>loadstring</code> chunk, installs serial handlers, sends the first line, and returns to the Compy console right away while transferring the remaining lines in the background (waiting up to <code>60</code> s for the board to accept each line). Wait for <code>exec</code>’s completion message to know the file has reached the board: '''<code>&lt;file&gt; is on the board</code>''' when the chunk has already finished, '''<code>&lt;file&gt; is on the board and still running</code>''' when <code>5</code> s pass after the final line with no prompt back (leaving <code>echo</code> watching for the end frame while '''the micro:bit keeps running the chunk with no time limit'''), or <code>&lt;file&gt; was run, and stopped on the mistake above</code> / <code>&lt;file&gt; could not run, because of the mistake above</code> on an error. Over a radio link, the listening board sends no beacons while a chunk runs, so any single <code>exec</code> chunk lasting ~4 s or more can lose the 6 s radio link.
-** <code>send</code> installs serial handlers, sends the first line, and returns to the Compy console while forwarding continues in the background: each <code>&gt;</code> prompt gates the ''next'' line, and '''forwarding finishes on the final line’s echo''' (after <code>send</code> itself has returned), while that final command may still be running (<code>echo</code> stays on and shows the final <code>&gt;</code> prompt when it finishes; <code>send</code> warns after <code>5</code> s and stops unsent lines after <code>60</code> s if an earlier line never returns a prompt). Wait for the final <code>&gt;</code> prompt and stopped wheels before touching or resetting a moving robot.
+* '''<code>terminal</code> keys:''' <code>Up</code> and <code>Down</code> recall the last 100 lines; '''Ctrl+Q''' leaves <code>terminal</code>; '''Ctrl+C''' sends <code>\3</code> (clearing buffered characters on the current prompt line or ending a local <code>listen()</code>); '''Ctrl+D''' sends <code>\4</code> (closing an active radio link or stopping <code>connect</code> retries); '''Ctrl+M''' resets the '''USB-attached''' micro:bit via <code>compy.serial.restart()</code>. Resetting a cable robot’s micro:bit with '''Ctrl+M''' or <code>restartSerial()</code> restarts it mid-wait and skips motor-stop cleanup; resetting a USB radio caller board restarts the caller and drops the <code>connect</code> link while the robot’s running command still finishes and attempts its stop.
+* '''<code>exec(filename)</code> and <code>send(filename)</code>''' (in the <code>microbit</code> project after <code>require(&quot;tools&quot;)</code>):
+** <code>exec</code> wraps the file in a <code>loadstring</code> chunk, installs serial handlers, sends the first line, and returns to the prompt right away while transferring the remaining lines in the background (waiting up to <code>60</code> s for the board to accept each line). Wait for <code>exec</code>’s completion message to know the file has reached the board: '''<code>&lt;file&gt; is on the board</code>''' when the chunk has already finished, '''<code>&lt;file&gt; is on the board and still running</code>''' when <code>5</code> s pass after the final line with no prompt back (leaving <code>echo</code> watching for the end frame while '''the micro:bit keeps running the chunk with no time limit'''), or <code>&lt;file&gt; was run, and stopped on the mistake above</code> / <code>&lt;file&gt; could not run, because of the mistake above</code> on an error. Over a radio link, the listening board sends no beacons while a chunk runs, so any single <code>exec</code> chunk lasting ~4 s or more can lose the 6 s radio link.
+** <code>send</code> installs serial handlers, sends the first line, and returns to the prompt while forwarding continues in the background: each <code>&gt;</code> prompt gates the ''next'' line, and '''forwarding finishes on the final line’s echo''' (after <code>send</code> itself has returned), while that final command may still be running (<code>echo</code> stays on and shows the final <code>&gt;</code> prompt when it finishes; <code>send</code> warns after <code>5</code> s and stops unsent lines after <code>60</code> s if an earlier line never returns a prompt). Wait for the final <code>&gt;</code> prompt and stopped wheels before touching or resetting a moving robot.
 * '''<code>embed(hex_name, [lua_name])</code>:''' runs the same script checks as <code>upload</code> and '''only writes <code>hex_name</code>''' in the current project folder from <code>MICROBIT.hex</code> and <code>lua_name</code> (for example <code>embed(&quot;tpbot.hex&quot;, &quot;tpbot.lua&quot;)</code> or <code>embed(&quot;tpbot-radio.hex&quot;, &quot;tpbot-radio.lua&quot;)</code>) without flashing or needing a micro:bit connected, so you can copy that <code>.hex</code> file onto a <code>MICROBIT</code> USB drive from another computer when <code>upload</code> cannot reach a board.
 * '''<code>slalom</code>:''' <code>main.lua</code> splits <code>r.lua</code> into non-empty lines, sends a carriage return to wake the prompt, and sends the next line each time incoming serial text ends with <code>&quot;&gt; &quot;</code>. Edit <code>r.lua</code> (putting comments on lines of their own) or copy the project first with <code>clone(&quot;slalom&quot;, &quot;my_route&quot;)</code>.
 
@@ -285,21 +285,21 @@ collectgarbage("collect")
 
 local ran, err = pcall(function()
   for _ = 1, 8 do
-    local d = car.get_distance()
+    local d = car.getDistance()
     if not d then
-      car.set_motors_speed(0, 0)
-      car.set_car_light(200, 120, 0)
+      car.setMotorsSpeed(0, 0)
+      car.setLight(200, 120, 0)
     elseif d < 200 then
-      car.set_car_light(200, 0, 0)
-      car.set_motors_speed(-50, 50)
+      car.setLight(200, 0, 0)
+      car.setMotorsSpeed(-50, 50)
     else
-      car.set_car_light(0, 180, 0)
-      car.set_motors_speed(45, 45)
+      car.setLight(0, 180, 0)
+      car.setMotorsSpeed(45, 45)
     end
     microbit.sleep(400)
   end
 end)
-car.set_motors_speed(0, 0)
+car.setMotorsSpeed(0, 0)
 if not ran then error(err, 0) end
 </syntaxhighlight>
 
@@ -315,31 +315,31 @@ if not ran then error(err, 0) end
 ! width="29%" | Bytes written to <code>32</code> (hex)
 ! width="33%" | Notes
 |-
-| <code>tpbot.set_car_light(r, g, b)</code>
+| <code>tpbot.setLight(r, g, b)</code>
 | <code>20 &lt;r&gt; &lt;g&gt; &lt;b&gt;</code>
 | 4 bytes; Edu ACKs and ignores
 |-
-| <code>tpbot.set_motors_speed(l, r)</code>
+| <code>tpbot.setMotorsSpeed(l, r)</code>
 | <code>01 &lt;abs(l)&gt; &lt;abs(r)&gt; &lt;dir&gt;</code>
 | <code>dir = (l &lt;= 0) + 2 * (r &lt;= 0)</code>; <code>0, 0</code> sends <code>01 00 00 03</code>
 |-
-| <code>tpbot2.set_car_light(r, g, b)</code>
+| <code>tpbot2.setLight(r, g, b)</code>
 | <code>FF F9 30 03 &lt;r&gt; &lt;g&gt; &lt;b&gt;</code>
 | Classic ACKs and ignores
 |-
-| <code>tpbot2.set_motors_speed(l, r)</code>
+| <code>tpbot2.setMotorsSpeed(l, r)</code>
 | <code>FF F9 10 03 &lt;abs(l)&gt; &lt;abs(r)&gt; &lt;dir&gt;</code>
 | <code>dir = (l &lt; 0) + 2 * (r &lt; 0)</code>
 |-
-| <code>tpbot2.speed_control(l, r)</code>
+| <code>tpbot2.speedControl(l, r)</code>
 | <code>FF F9 40 05 &lt;lh&gt; &lt;ll&gt; &lt;rh&gt; &lt;rl&gt; &lt;dir&gt;</code>
 | Big-endian 16-bit mm/s, <code>dir = (l &lt; 0) + 2 * (r &lt; 0)</code>
 |-
-| <code>tpbot2.set_speed(v)</code>
+| <code>tpbot2.setSpeed(v)</code>
 | <code>FF F9 4F 02 &lt;vh&gt; &lt;vl&gt;</code>
 | Big-endian 16-bit mm/s
 |-
-| <code>tpbot2.run_distance(mm)</code>
+| <code>tpbot2.runDistance(mm)</code>
 | <code>FF F9 41 03 &lt;mh&gt; &lt;ml&gt; &lt;dir&gt;</code>
 | <code>dir = 0</code> forward, <code>3</code> backward
 |-
@@ -351,15 +351,15 @@ if not ran then error(err, 0) end
 | <code>FF F9 42 05 &lt;lh&gt; &lt;ll&gt; &lt;rh&gt; &lt;rl&gt; 00</code>
 | Outer wheel gets <code>2 * math.floor(math.abs(deg))</code>, inner wheel <code>0</code>
 |-
-| <code>tpbot2.set_servo(s, v)</code>
+| <code>tpbot2.setServo(s, v)</code>
 | <code>FF F9 20 02 &lt;s&gt; &lt;v&gt;</code>
 | <code>s</code> and <code>v</code> <code>0</code>–<code>255</code> (<code>S1</code>–<code>S4</code> as <code>1</code>–<code>4</code> in <code>pxt-TPBot</code>)
 |-
-| <code>tpbot2.adjust_motor_speed()</code>
+| <code>tpbot2.tuneMotorSpeed()</code>
 | <code>FF F9 F0 01 00</code>
 | Silent on I2C (~20 s on tested Edu)
 |-
-| <code>tpbot2.reset_motor_adjust()</code>
+| <code>tpbot2.resetMotorTuning()</code>
 | <code>FF F9 F1 01 00</code>
 | Resets Edu motor trim
 |-
@@ -407,7 +407,7 @@ if not ran then error(err, 0) end
 |-
 | Sad face + <code>030</code>
 | micro:bit LEDs
-| CODAL heap error (<code>DEVICE_HEAP_ERROR</code>). Stop the robot if moving, then press the micro:bit reset button (or <code>Ctrl+M</code> / <code>restart_microbit()</code> when that board is on USB).
+| CODAL heap error (<code>DEVICE_HEAP_ERROR</code>). Stop the robot if moving, then press the micro:bit reset button (or <code>Ctrl+M</code> / <code>restartSerial()</code> when that board is on USB).
 |-
 | Sad face + <code>045</code>
 | micro:bit LEDs

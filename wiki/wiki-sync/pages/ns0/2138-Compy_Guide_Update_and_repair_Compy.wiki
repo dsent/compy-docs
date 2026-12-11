@@ -2,9 +2,9 @@ Compy Repair is a program for a Windows or Linux computer that works on a Compy 
 
 A release is one file, <code>Compy-Release-&lt;version&gt;.zip</code>. Compy Repair reads the complete ZIP or its intact extracted folder.
 
-Compy Repair uses two names. The '''ROM''' is what a Compy runs: the Compy apps, the original copies of the supplied programs, and the system parts they need. The '''Baseline ROM''' is the saved copy that a factory reset returns to.
+Compy Repair uses two names. The '''ROM''' is what a Compy runs: the Compy Console and the Launcher, the original copies of the supplied programs, and the system parts they need. The '''Baseline ROM''' is the saved copy that a factory reset returns to.
 
-An update installs the release’s Compy apps and its original copies of the supplied programs. Your own programs and the Baseline ROM stay as they are. Maintenance shows the release a Compy runs, as '''Compy release'''.
+An update installs the release’s Compy Console and Launcher and its original copies of the supplied programs. Your own programs and the Baseline ROM stay as they are. Maintenance shows the release a Compy runs, as '''Compy release'''.
 
 == What you need ==
 
@@ -16,15 +16,15 @@ An update installs the release’s Compy apps and its original copies of the sup
 == Start Compy Repair ==
 
 # Copy the Compy Repair archive for your computer out of the release, <code>Compy-Repair-&lt;build&gt;-windows-amd64.zip</code> or <code>Compy-Repair-&lt;build&gt;-linux-amd64.zip</code>, and extract it into a new folder. Keep that folder together.
-# Start Compy and connect it to the computer.
+# Turn Compy on and connect it to the computer.
 # On Windows, open <code>Recover Compy.cmd</code>. On Linux, open a terminal in the folder and run <code>./compy-repair</code>.
 # Compy Repair lists the devices it finds. If it finds only one, it selects that one for you. If it finds several, type the number next to your Compy, or '''0''' to exit. It then checks the Compy and shows the menu.
 
 == Update ==
 
 # Choose '''3 Update ROM''' and enter the full path of the release ZIP or of its extracted folder.
-# Wait while Compy Repair checks the release, checks the Compy, and installs. If it asks you to restart Compy, restart it and choose '''3''' again with the same release.
-# Choose '''1 Check ROM and storage'''. It lists the IDE and Launcher versions now installed.
+# Wait while Compy Repair checks the release, checks the Compy, and installs. If it asks you to reboot Compy, reboot it and choose '''3''' again with the same release.
+# Choose '''1 Check ROM and storage'''. It lists the Compy Console and Launcher versions now installed.
 
 Keep the files of an extracted release together and unchanged. Compy Repair checks the release before installing it.
 
@@ -57,7 +57,7 @@ A factory reset still returns Compy to its earlier Baseline ROM. To have a reset
 | Puts back the ROM Compy had before an update that did not finish.
 |-
 | '''6 Restore apps from an app backup'''
-| Installs only the two Compy apps again, from an app backup on the Compy or its card.
+| Installs only the Compy Console and the Launcher again, from an app backup on the Compy or its card.
 |-
 | '''7 Check Baseline ROM'''
 | Shows which release the Baseline ROM is.
@@ -72,7 +72,7 @@ A factory reset still returns Compy to its earlier Baseline ROM. To have a reset
 | Closes Compy Repair.
 |}
 
-Compy’s protection is the lock that keeps a Compy in the Compy app. Actions 2, 3, 5 and 6 leave your programs and the Baseline ROM as they are.
+Compy’s protection is the lock that keeps a Compy in the Compy Console. Actions 2, 3, 5 and 6 leave your programs and the Baseline ROM as they are.
 
 == Check a Compy ==
 
@@ -82,7 +82,7 @@ Choose '''1''' whenever a Compy behaves oddly, and after every other action. The
 
 Choose '''2''' and enter the path of the release the Compy runs, as a ZIP or a folder. Compy Repair checks that the release suits the Compy before it changes anything, then installs that ROM again and restores Compy’s protection.
 
-'''6''' is a shorter repair for the two Compy apps alone. Type <code>internal</code> for the app backup in Compy’s built-in storage or <code>card</code> for the one on its project card. It works when that backup holds exactly the apps of the release the Compy has; otherwise use '''2'''.
+'''6''' is a shorter repair for the Compy Console and the Launcher alone. Type <code>internal</code> for the app backup in Compy’s built-in storage or <code>card</code> for the one on its project card. It works when that backup holds exactly the apps of the release the Compy has; otherwise use '''2'''.
 
 == Set the clock ==
 
@@ -94,7 +94,7 @@ To stop one yourself, press '''Ctrl+C''' once and wait for Compy Repair to finis
 
 The last message says what to do next. In most cases, choose the same action again with the same release, then choose '''1''' before using Compy. Run one Compy Repair at a time.
 
-'''5''' puts back the earlier ROM instead and reports any restart or step that still needs you. If the earlier ROM had a problem of its own, the check says so; choose '''2''' to repair it.
+'''5''' puts back the earlier ROM instead and reports any reboot or step that still needs you. If the earlier ROM had a problem of its own, the check says so; choose '''2''' to repair it.
 
 == Replace the Baseline ROM ==
 
@@ -106,13 +106,13 @@ An update leaves the Baseline ROM alone, so a Compy can run a newer release than
 
 Replacing the Baseline ROM leaves the ROM Compy runs, your programs, the project card and Compy’s setup as they are. It does not reset Compy; [[Compy Guide/Factory reset|Factory reset]] describes the reset.
 
-Keep the backup and the receipt that Compy Repair writes with it. If a replacement is interrupted, keep the Compy powered, keep both files, and choose '''8''' to read the state of the Baseline ROM. Compy Repair does not continue an interrupted replacement and does not start another. Send the backup, the receipt and the messages to whoever supplied your Compy.
+Keep the backup and the receipt that Compy Repair writes with it. If a replacement is interrupted, keep Compy turned on, keep both files, and choose '''8''' to read the state of the Baseline ROM. Compy Repair does not continue an interrupted replacement and does not start another. Send the backup, the receipt and the messages to whoever supplied your Compy.
 
 A setup SD sets Compy up again from its own release: it installs that release’s ROM and Baseline ROM ([[Compy Guide/Setup SD recovery|Setup SD recovery]]). It does not continue the interrupted replacement or use your backup. Compy Repair may still refuse '''9''' afterward until whoever supplied your Compy has checked it. Keep the backup and the receipt even if setup succeeds.
 
 == If Compy Repair finds no Compy ==
 
-* Check that the cable carries data and that Compy is switched on.
+* Check that the cable carries data and that Compy is turned on.
 * If the list shows several devices and you cannot tell which is your Compy, enter '''0''' to exit. Disconnect the other Android devices and start Compy Repair again.
 * If Compy shows a question about USB debugging, allow it. If the connection is reported as offline, unplug the cable and plug it in again.
 * Another Android tool on the computer may be holding the USB connection. Compy Repair names it and asks whether to stop it for one more try. Type <code>yes</code> to allow that. Any other answer leaves the tool running; close it yourself and start again.

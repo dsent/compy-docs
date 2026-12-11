@@ -20,10 +20,10 @@ That is the whole model. A moving picture is a <code>love.update</code> that cha
 Make a program and open the editor:
 
 <syntaxhighlight lang="lua">
-project "bouncer"
+open "bouncer"
 edit()
 </syntaxhighlight>
-Press '''End''' ('''Fn+→''') to move past the starter line. Type the program one block at a time. Press Enter after each block; Compy adds it to the file, and saves it, immediately.
+The <code>main.lua</code> of a new program is empty. Type the program one block at a time. Press Enter after each block; Compy adds it to the file, and saves it, immediately.
 
 <syntaxhighlight lang="lua">
 gfx = love.graphics

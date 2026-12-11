@@ -6,11 +6,11 @@ This chapter starts from a Compy that is set up, with its project SD card ready 
 
 == Start with your project card ==
 
-With Compy switched off, insert your project SD card into the card slot. Hold '''Power''' for a few seconds to start Compy. The Compy console opens; this is where you type commands.
+With Compy turned off, insert your project SD card into the card slot. Hold '''Power''' for a few seconds to turn Compy on. The Compy Console opens, with the prompt where you type commands.
 
-To see the available programs, type <code>list_projects()</code> and press '''Enter'''. Type <code>run &quot;maze&quot;</code> to start the maze, and press '''Ctrl+Q''' to stop a program and return to the console (in <code>maze</code>, '''Esc''' also steps back and leaves from the menu). [[Compy Guide/The basics|The basics]] takes you through running, reading, and editing programs, and [[Compy Guide/A first program|A first program]] through writing one.
+To see the available programs, type <code>ps()</code> and press '''Enter'''. Type <code>run &quot;maze&quot;</code> to start the maze, and press '''Ctrl+Q''' to stop a program and return to the console (in <code>maze</code>, '''Esc''' also steps back and leaves from the menu). [[Compy Guide/The basics|The basics]] takes you through running, reading, and editing programs, and [[Compy Guide/A first program|A first program]] through writing one.
 
-Your project card holds your work. Power Compy off completely before you take the card out: [[Compy Guide/Maintenance and project cards#Change the project card|Change the project card]] gives the steps.
+Your project card holds your work. Turn Compy off completely before you take the card out: [[Compy Guide/Maintenance and project cards#Change the project card|Change the project card]] gives the steps.
 
 If the console says that the SD card is missing, stop and check the card. Programs made while no card is in place go to Compy’s built-in storage; [[Compy Guide/Maintenance and project cards#Programs saved without a card|Programs saved without a card]] shows how to move them to a card.
 
@@ -23,8 +23,8 @@ The console, a running program, and the editor each have their own keys. The [[C
 == The Power button ==
 
 * A brief press puts Compy to sleep, and another brief press wakes it. Sleep keeps everything open and still uses the battery.
-* Press and hold '''Power''', then choose '''Power off''', to shut Compy down. Shut it down before changing cards.
-* Hold '''Power''' for a few seconds to start Compy again.
+* Press and hold '''Power''', then choose '''Power off''', to turn Compy off. Turn it off before changing cards.
+* Hold '''Power''' for a few seconds to turn Compy on again.
 
 == Power and charging ==
 
@@ -36,7 +36,7 @@ Open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]] 
 
 == Getting back to a familiar screen ==
 
-'''Ctrl+Esc''' restarts the Compy app from any state (on release) and returns to a clean console (see [[Compy Guide/The basics#Restarting Compy|Restarting Compy]]). Accepted editor blocks stay saved, so accept the block you are changing before you restart. [[Compy Guide/The basics#Saving and undo|The basics]] explains saving and undo.
+'''Ctrl+Esc''' restarts the Compy Console from any state (on release), and it comes back with a fresh console (see [[Compy Guide/The basics#Restarting the Compy Console|Restarting the Compy Console]]). Accepted editor blocks stay saved, so accept the block you are changing before you restart. [[Compy Guide/The basics#Saving and undo|The basics]] explains saving and undo.
 
 For settings and files, open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]]. To put back a supplied program you changed, see [[Compy Guide/Restore a supplied program|Restore a supplied program]].
 

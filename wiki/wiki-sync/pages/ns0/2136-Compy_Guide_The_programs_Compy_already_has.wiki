@@ -88,7 +88,7 @@ Learning the mouse, the way <code>keyboard</code> teaches the keyboard: meet the
 
 == The small examples ==
 
-These ship with the Compy IDE rather than with the lessons. They are short — a screen or two of code — and they are worth reading precisely because they are small enough to read.
+These ship with the Compy Console rather than with the lessons. They are short — a screen or two of code — and they are worth reading precisely because they are small enough to read.
 
 === clock ===
 
@@ -145,8 +145,8 @@ clone("draw", "draw_practice")
 Now the original still works, the lesson still works, and you can do what you like to the copy.
 
 <syntaxhighlight lang="lua">
-project "draw_practice"
-list_contents()
+open "draw_practice"
+fs()
 </syntaxhighlight>
 
 [[File:Compy-guide-modify-contents.png|frame|The files in draw]]
@@ -223,7 +223,7 @@ Copy it, and open its constants:
 
 <syntaxhighlight lang="lua">
 clone("sapper", "sapper_practice")
-project "sapper_practice"
+open "sapper_practice"
 edit("config.lua")
 </syntaxhighlight>
 <code>config.lua</code> is ninety-odd lines. Press '''Home''' to jump to the first block, where the numbers you want are the first three lines of the file:

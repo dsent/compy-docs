@@ -38,7 +38,7 @@ Tracked as <code>compy-ide-upload-lost-reply-after-end-of-file</code>.
 
 '''What you see:''' Compy cannot use the SD card, or programs you saved on it seem to be missing. On some cards, the switch slides to '''LOCK''' as you insert the card.
 
-'''What to do:''' power Compy off completely and take out the card. Slide the switch away from '''LOCK''', toward the metal contacts. Put the card back in without moving the switch, then start Compy.
+'''What to do:''' turn Compy off completely and take out the card. Slide the switch away from '''LOCK''', toward the metal contacts. Put the card back in without moving the switch, then turn Compy on.
 
 Tracked as <code>compy-howto-sd-card-lock-switch</code>.
 

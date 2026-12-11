@@ -2,7 +2,7 @@ The shapes library builds pictures out of a few filled shapes, such as circles, 
 
 == How it works ==
 
-Open the project with <code>project("shapesticker")</code>. After <code>require("shapes")</code> you can call the library's ten words and use its constant <code>BRIGHT</code>, at the console or in a file of the project.
+Open the project with <code>open("shapesticker")</code>. After <code>require("shapes")</code> you can call the library's ten words and use its constant <code>BRIGHT</code>. The prompt and a program keep separate variables, so type <code>require("shapes")</code> at the prompt to use the words there, and put it at the top of a file that uses them.
 
 <code>clear()</code> wipes the console and the picture and sets up the grid. The point <code>(0, 0)</code> is the top left corner, <code>x</code> grows to the right and <code>y</code> grows downward. One unit of the grid is 12.5 pixels.
 
@@ -33,7 +33,7 @@ color("green")
 line(2, 18, 24, 18)
 </syntaxhighlight>
 
-Back at the console, <code>dofile("house.lua")</code> draws the picture.
+Back at the prompt, <code>dofile("house.lua")</code> draws the picture.
 
 * The sun is a circle 4 units wide, with its left and right edges at 18 and 22 and its top at 2.
 * The wall is a square. Its first side runs to the right, from <code>(6, 10)</code> to <code>(14, 10)</code>, so the square lies below that side.

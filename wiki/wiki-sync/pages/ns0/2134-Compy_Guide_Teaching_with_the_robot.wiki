@@ -47,7 +47,7 @@ Every scenario below includes a '''Simplify''' entry point and an '''Extend''' p
 
 * '''Equipment:''' 1 cable robot (<code>tpbot.lua</code>) and 1 Compy per pair, two or three cones in a line.
 * '''Why it fits <code>7–10</code>:''' Translates between two concrete representations — an arrow sketch on paper with distances/times written beside each arrow, and the line-by-line command list in <code>r.lua</code> — while keeping routes to 3–6 lines so students can watch on the floor and on screen exactly which line went wide.
-* '''Flow:''' Each pair runs <code>clone(&quot;slalom&quot;, &quot;slalom_pair1&quot;)</code>, opens <code>project(&quot;slalom_pair1&quot;)</code> and <code>edit(&quot;r.lua&quot;)</code>, changes '''one line at a time''' (<code>F2</code> to load, <code>Enter</code> to accept, <code>Esc</code> when empty to leave), predicts where the car will end up, and runs <code>run()</code>. If a move misses a gate, <code>r.lua</code> stays intact on the Compy; lift the robot back to the start tape and refine that line.
+* '''Flow:''' Each pair runs <code>clone(&quot;slalom&quot;, &quot;slalom_pair1&quot;)</code>, opens it with <code>open(&quot;slalom_pair1&quot;)</code> and <code>edit(&quot;r.lua&quot;)</code>, changes '''one line at a time''' (<code>F2</code> to load, <code>Enter</code> to accept, <code>Esc</code> when empty to leave), predicts where the car will end up, and runs <code>run()</code>. If a move misses a gate, <code>r.lua</code> stays intact on the Compy; lift the robot back to the start tape and refine that line.
 * '''Simplify:''' Start with two gates (forward, turn, forward — three lines).
 * '''Extend:''' Reverse challenge — set up two cones on the floor so your route threads them cleanly, then trade cone layouts with another pair (short, opt-in swap with no leaderboard or timer).
 
@@ -66,7 +66,7 @@ Every scenario below includes a '''Simplify''' entry point and an '''Extend''' p
 *# '''Keep every whole command or chunk under ~3 seconds''' so the robot board returns to <code>listen()</code>’s loop in time to send beacons (a chunk approaching 4–6 s of total work — even three 2-second moves inside one loop — can miss the 6 s beacon window and lose the link).
 *# '''Press Ctrl+D''' whenever a robot is switched off for more than a moment so the Compy board stops broadcasting 30 ms retry calls that slow neighbors’ links.
 * '''Simplify:''' Drive interactively from <code>terminal</code> through a shared floor maze, one 2-second move per prompt.
-* '''Extend:''' Send a multi-line route file '''one prompt at a time''' with <code>send(&quot;route.lua&quot;)</code> in <code>project(&quot;microbit&quot;)</code> after <code>require(&quot;tools&quot;)</code> (<code>send</code> returns right away while background handlers gate each next line on <code>&gt;</code>, and forwarding finishes on the final line’s echo — have students wait for the final <code>&gt;</code> prompt and stopped wheels before touching the robot), or use <code>exec(&quot;helpers.lua&quot;)</code> to define fast helper functions (<code>&lt; 1</code> s to load) and call one short step per prompt.
+* '''Extend:''' Send a multi-line route file '''one prompt at a time''' with <code>send(&quot;route.lua&quot;)</code> in the <code>microbit</code> project after <code>require(&quot;tools&quot;)</code> (<code>send</code> returns right away while background handlers gate each next line on <code>&gt;</code>, and forwarding finishes on the final line’s echo — have students wait for the final <code>&gt;</code> prompt and stopped wheels before touching the robot), or use <code>exec(&quot;helpers.lua&quot;)</code> to define fast helper functions (<code>&lt; 1</code> s to load) and call one short step per prompt.
 
 === 7. Headlights, sonar obstacle stop, and line following (<code>11–15</code>; prompt sonar at <code>7–10</code>) ===
 
@@ -76,7 +76,7 @@ Every scenario below includes a '''Simplify''' entry point and an '''Extend''' p
 <ol style="list-style-type: decimal;">
 <li>Place a box at 100, 200, and 400 mm and compare <code>distance()</code> against a ruler straight-on, at 30°, and against soft cloth so students see that the sensor reports the '''measured echo''' and returns <code>nil</code> whenever no echo comes back (open space ''or'' an unreflected pulse).</li>
 <li>In <code>microbit.io</code>, get pin handles with <code>getPin(13)</code> (left) and <code>getPin(14)</code> (right), call <code>setPullNone(pin)</code> once on each, and read <code>getDigitalValue(pin)</code> over both white board and black tape to '''measure your kit’s actual polarity''' before writing the loop (<code>0</code> on black and <code>1</code> on white on standard kits; see [[Compy Guide/TPBot reference#Underside line sensors (P13 and P14)|Underside line sensors]]).</li>
-<li>Teams of 3–4 self-select roles (sensor tester, loop author, floor observer) and write an <code>exec(&quot;follow.lua&quot;)</code> script (after <code>require(&quot;tools&quot;)</code> in <code>project(&quot;microbit&quot;)</code>) that selects the answering driver once with <code>tpbot.info()</code>, '''stops on <code>d == nil</code> as well as <code>d &lt; 150</code>''', and stops the wheels when the run finishes or fails (if the wheels keep turning, switch the robot off):</li></ol>
+<li>Teams of 3–4 self-select roles (sensor tester, loop author, floor observer) and write an <code>exec(&quot;follow.lua&quot;)</code> script (after <code>require(&quot;tools&quot;)</code> in the <code>microbit</code> project) that selects the answering driver once with <code>tpbot.info()</code>, '''stops on <code>d == nil</code> as well as <code>d &lt; 150</code>''', and stops the wheels when the run finishes or fails (if the wheels keep turning, switch the robot off):</li></ol>
 
 <syntaxhighlight lang="lua">
 local microbit = require("microbit")
@@ -87,19 +87,19 @@ local car = model == "TPBot Classic" and tpbot or require("tpbot2")
 
 local ok, err = pcall(function()
   for _ = 1, 100 do
-    local d = car.get_distance()
+    local d = car.getDistance()
     if not d or d < 150 then
-      car.set_motors_speed(0, 0)
-      car.set_car_light(200, 0, 0)
+      car.setMotorsSpeed(0, 0)
+      car.setLight(200, 0, 0)
       return
     end
-    car.set_car_light(0, 180, 0)
-    car.set_motors_speed(45, 45)
+    car.setLight(0, 180, 0)
+    car.setMotorsSpeed(45, 45)
     microbit.sleep(60)
   end
-  car.set_car_light(0, 0, 0)
+  car.setLight(0, 0, 0)
 end)
-car.set_motors_speed(0, 0)
+car.setMotorsSpeed(0, 0)
 if not ok then error(err, 0) end
 </syntaxhighlight></li>
 <li>'''Simplify:''' At <code>7–10</code> or as an entry step, poll <code>print(distance())</code> at the prompt and write a 3-branch <code>if</code> chunk (<code>not d</code>, <code>d &lt; 200</code>, <code>else</code>) setting amber, red, or green headlights while stationary.</li>
@@ -107,25 +107,25 @@ if not ok then error(err, 0) end
 
 === 8. Compass calibration and closed-loop heading hold (<code>11–15</code>, TPBot Classic) ===
 
-* '''Equipment:''' TPBot Classic on a 3 m USB cable, Compy with <code>project(&quot;microbit&quot;)</code>, open floor at least 1 m from steel furniture or speaker magnets.
-* '''Flow:''' Walk through why open-loop <code>set_motors_speed(50, 50)</code> curves when two motors differ slightly, then examine <code>robot.hold</code>. In <code>project(&quot;microbit&quot;)</code>, teams load <code>require(&quot;tools&quot;)</code> and run <code>exec(&quot;hold.lua&quot;)</code> using the calibration-and-hold script from the [[Compy Guide/TPBot reference#Example: calibrate and hold north on a TPBot Classic|TPBot reference]] (<code>vertical</code> -&gt; <code>compass.track</code> -&gt; <code>compass.found</code> -&gt; <code>robot.hold</code>), testing single-variable PID changes (<code>robot.pid(kp, 0, 0)</code> first, then <code>kd</code>, then <code>ki</code> up to <code>100, 30, 5</code>), predicting overshoot vs sluggishness before each run. Show heading status from the top-level loop with <code>scrollAsync</code> and <code>display.busy()</code> so students see why blocking <code>scroll</code> stalls steering.
+* '''Equipment:''' TPBot Classic on a 3 m USB cable, Compy with the <code>microbit</code> project open, open floor at least 1 m from steel furniture or speaker magnets.
+* '''Flow:''' Walk through why open-loop <code>setMotorsSpeed(50, 50)</code> curves when two motors differ slightly, then examine <code>robot.hold</code>. In the <code>microbit</code> project, teams load <code>require(&quot;tools&quot;)</code> and run <code>exec(&quot;hold.lua&quot;)</code> using the calibration-and-hold script from the [[Compy Guide/TPBot reference#Example: calibrate and hold north on a TPBot Classic|TPBot reference]] (<code>vertical</code> -&gt; <code>compass.track</code> -&gt; <code>compass.found</code> -&gt; <code>robot.hold</code>), testing single-variable PID changes (<code>robot.pid(kp, 0, 0)</code> first, then <code>kd</code>, then <code>ki</code> up to <code>100, 30, 5</code>), predicting overshoot vs sluggishness before each run. Show heading status from the top-level loop with <code>scrollAsync</code> and <code>display.busy()</code> so students see why blocking <code>scroll</code> stalls steering.
 * '''Simplify:''' Start from <code>hold.lua</code> with <code>robot.pid(100, 30, 5)</code> and change only the <code>(cos, sin)</code> target vector to drive east <code>(0, 1)</code> then north <code>(1, 0)</code>.
 * '''Extend:''' Chain four holds in the top-level loop (waiting for <code>robot.done</code> on each leg) to drive a compass-stabilized square and measure closure drift.
 
 === 9. Untethered boot program and end-of-class reset (<code>11–15</code>) ===
 
 <ul>
-<li><p>'''Equipment:''' TPBot Classic or Edu, Compy with <code>project(&quot;microbit&quot;)</code>.</p></li>
-<li><p>'''Flow:''' Students turn a tested <code>exec</code> script into an autonomous robot program flashed with <code>upload(&quot;patrol.lua&quot;)</code> — adding explicit <code>require</code> lines, <code>collectgarbage(&quot;setpause&quot;, 100)</code> and <code>collectgarbage(&quot;setstepmul&quot;, 400)</code>, a 2-second startup pause with <code>microbit.sleep(2000)</code> so hands are clear after pressing power, '''<code>collectgarbage(&quot;collect&quot;)</code> right before the main loop''' so the heap mark resets before allocating, a <code>pcall</code> around the loop followed by <code>set_motors_speed(0, 0)</code> (if the wheels keep turning, switch the robot off), and LED or headlight status. For USB output, load <code>microbit.serial</code> and call <code>microbit.serial.send(&quot;text\r\n&quot;)</code>. Reserve the last five minutes of class for every team to plug back in and run <code>upload(&quot;tpbot.lua&quot;)</code> (or <code>upload(&quot;tpbot-radio.lua&quot;)</code>) so kits return to the cupboard ready for next week.</p></li>
-<li><p>'''Simplify:''' Check <code>local ok, model = require(&quot;tpbot&quot;).info()</code> after a 2 s pause: on a <code>&quot;TPBot Edu&quot;</code>, repeat four sides in '''drive -&gt; wait -&gt; turn -&gt; wait''' order (<code>tpbot2.run_distance(290)</code>, <code>while tpbot2.busy() do microbit.sleep(20) end</code>, <code>tpbot2.turn(-90)</code>, <code>while tpbot2.busy() do microbit.sleep(20) end</code> — waiting after each straight before sending the turn so the turn does not cut the side short); on a <code>&quot;TPBot Classic&quot;</code>, drive a timed square with <code>tpbot.set_motors_speed</code> and <code>microbit.sleep</code> (never call <code>tpbot2.busy()</code> on a Classic; if the wheels keep turning, switch the robot off).</p></li>
-<li><p>'''Extend:''' Add <code>on_event</code> so the autonomous patrol waits after boot until a student presses micro:bit '''Button A''' to launch and '''Button B''' to stop and park. Because '''a handler’s own <code>microbit.sleep</code> runs no other handler''', putting the patrol loop inside <code>on_event</code> leaves '''Button B''' queued and unresponsive until that loop ends; have <code>on_event</code> only set a flag and return, while the top-level patrol runs in short steps, yields in <code>microbit.sleep(50)</code>, and checks the flag between steps:</p>
+<li><p>'''Equipment:''' TPBot Classic or Edu, Compy with the <code>microbit</code> project open.</p></li>
+<li><p>'''Flow:''' Students turn a tested <code>exec</code> script into an autonomous robot program flashed with <code>upload(&quot;patrol.lua&quot;)</code> — adding explicit <code>require</code> lines, <code>collectgarbage(&quot;setpause&quot;, 100)</code> and <code>collectgarbage(&quot;setstepmul&quot;, 400)</code>, a 2-second startup pause with <code>microbit.sleep(2000)</code> so hands are clear after pressing power, '''<code>collectgarbage(&quot;collect&quot;)</code> right before the main loop''' so the heap mark resets before allocating, a <code>pcall</code> around the loop followed by <code>setMotorsSpeed(0, 0)</code> (if the wheels keep turning, switch the robot off), and LED or headlight status. For USB output, load <code>microbit.serial</code> and call <code>microbit.serial.send(&quot;text\r\n&quot;)</code>. Reserve the last five minutes of class for every team to plug back in and run <code>upload(&quot;tpbot.lua&quot;)</code> (or <code>upload(&quot;tpbot-radio.lua&quot;)</code>) so kits return to the cupboard ready for next week.</p></li>
+<li><p>'''Simplify:''' Check <code>local ok, model = require(&quot;tpbot&quot;).info()</code> after a 2 s pause: on a <code>&quot;TPBot Edu&quot;</code>, repeat four sides in '''drive -&gt; wait -&gt; turn -&gt; wait''' order (<code>tpbot2.runDistance(290)</code>, <code>while tpbot2.busy() do microbit.sleep(20) end</code>, <code>tpbot2.turn(-90)</code>, <code>while tpbot2.busy() do microbit.sleep(20) end</code> — waiting after each straight before sending the turn so the turn does not cut the side short); on a <code>&quot;TPBot Classic&quot;</code>, drive a timed square with <code>tpbot.setMotorsSpeed</code> and <code>microbit.sleep</code> (never call <code>tpbot2.busy()</code> on a Classic; if the wheels keep turning, switch the robot off).</p></li>
+<li><p>'''Extend:''' Add <code>eventreceived</code> so the autonomous patrol waits after boot until a student presses micro:bit '''Button A''' to launch and '''Button B''' to stop and park. Because '''a handler’s own <code>microbit.sleep</code> runs no other handler''', putting the patrol loop inside <code>eventreceived</code> leaves '''Button B''' queued and unresponsive until that loop ends; have <code>eventreceived</code> only set a flag and return, while the top-level patrol runs in short steps, yields in <code>microbit.sleep(50)</code>, and checks the flag between steps:</p>
 <syntaxhighlight lang="lua">
 local microbit = require("microbit")
 local tpbot = require("tpbot")
 collectgarbage("setpause", 100)
 collectgarbage("setstepmul", 400)
 local active = false
-function on_event(source, value)
+function eventreceived(source, value)
   if value ~= microbit.DEVICE_BUTTON_EVT_DOWN then return end
   if source == microbit.DEVICE_ID_BUTTON_A then active = true end
   if source == microbit.DEVICE_ID_BUTTON_B then active = false end
@@ -137,17 +137,17 @@ local car = model == "TPBot Classic" and tpbot or require("tpbot2")
 collectgarbage("collect")
 local ran, err = pcall(function()
   while true do
-    local d = active and car.get_distance()
+    local d = active and car.getDistance()
     if d and d >= 180 then
-      car.set_motors_speed(45, 45)
+      car.setMotorsSpeed(45, 45)
     else
       active = false
-      car.set_motors_speed(0, 0)
+      car.setMotorsSpeed(0, 0)
     end
     microbit.sleep(50)
   end
 end)
-car.set_motors_speed(0, 0)
+car.setMotorsSpeed(0, 0)
 if not ran then error(err, 0) end
 </syntaxhighlight></li></ul>
 
@@ -159,15 +159,15 @@ if not ran then error(err, 0) end
 
 '''For:''' ages <code>4–6</code> (picture cards with a typist), <code>7–10</code>, <code>11–15</code>, and teacher.
 
-Flash <code>tpbot.lua</code> once (<code>project(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>, <code>upload(&quot;tpbot.lua&quot;)</code>), seat the micro:bit with its LEDs facing the headlights, switch the robot on (one press), and run <code>run(&quot;terminal&quot;)</code>. Type <code>move(40, 40, 1)</code> and press '''Enter'''; press '''Ctrl+Q''' to leave <code>terminal</code>. Full first-time steps live in [[Compy Guide/The robot|The robot]].
+Flash <code>tpbot.lua</code> once (<code>open(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>, <code>upload(&quot;tpbot.lua&quot;)</code>), seat the micro:bit with its LEDs facing the headlights, switch the robot on (one press), and run <code>run(&quot;terminal&quot;)</code>. Type <code>move(40, 40, 1)</code> and press '''Enter'''; press '''Ctrl+Q''' to leave <code>terminal</code>. Full first-time steps live in [[Compy Guide/The robot|The robot]].
 
 === Run a multi-step route from a file (<code>slalom</code> vs <code>send</code> vs <code>exec</code>)? ===
 
 '''For:''' ages <code>7–10</code>, <code>11–15</code>, and teacher.
 
 * '''<code>slalom</code> (<code>r.lua</code>):''' simplest for <code>7–10</code>. Sends one line per <code>&gt;</code> prompt and continues to the next line even if one line errors; '''Ctrl+Q''' stops sending further lines.
-* '''<code>send(&quot;file.lua&quot;)</code> (in <code>project(&quot;microbit&quot;)</code> after <code>require(&quot;tools&quot;)</code>):''' installs serial handlers, sends the first line, and returns to the Compy console right away: each <code>&gt;</code> prompt gates the ''next'' line, and '''forwarding finishes on the final line’s echo''' (after <code>send</code> itself has returned) while that last move may still be running. Have students wait for the final <code>&gt;</code> prompt and stopped wheels before handling or resetting the robot.
-* '''<code>exec(&quot;file.lua&quot;)</code>:''' installs serial handlers, sends the first line, and returns to the Compy console right away while transferring and running the whole file on the micro:bit as one Lua chunk (<code>local</code> variables, loops, and functions spanning lines work, and the first runtime error stops the chunk). Wait for <code>exec</code>’s completion message to know the transfer has finished: '''<code>&lt;file&gt; is on the board</code>''' (chunk finished), '''<code>&lt;file&gt; is on the board and still running</code>''' (printed <code>5</code> s after the final line when a loop or long move keeps running on the micro:bit with no time limit), or <code>&lt;file&gt; was run, and stopped on the mistake above</code> / <code>&lt;file&gt; could not run, because of the mistake above</code> on a runtime or syntax error (see [[Compy Guide/TPBot reference#terminal, microbit tools, and slalom|terminal, microbit tools, and slalom]]). Best for <code>11–15</code> cable sensor loops; over radio, keep any single <code>exec</code> chunk under ~3 s so beacons are not starved.
+* '''<code>send(&quot;file.lua&quot;)</code> (in the <code>microbit</code> project after <code>require(&quot;tools&quot;)</code>):''' installs serial handlers, sends the first line, and returns to the prompt right away: each <code>&gt;</code> prompt gates the ''next'' line, and '''forwarding finishes on the final line’s echo''' (after <code>send</code> itself has returned) while that last move may still be running. Have students wait for the final <code>&gt;</code> prompt and stopped wheels before handling or resetting the robot.
+* '''<code>exec(&quot;file.lua&quot;)</code>:''' installs serial handlers, sends the first line, and returns to the prompt right away while transferring and running the whole file on the micro:bit as one Lua chunk (<code>local</code> variables, loops, and functions spanning lines work, and the first runtime error stops the chunk). Wait for <code>exec</code>’s completion message to know the transfer has finished: '''<code>&lt;file&gt; is on the board</code>''' (chunk finished), '''<code>&lt;file&gt; is on the board and still running</code>''' (printed <code>5</code> s after the final line when a loop or long move keeps running on the micro:bit with no time limit), or <code>&lt;file&gt; was run, and stopped on the mistake above</code> / <code>&lt;file&gt; could not run, because of the mistake above</code> on a runtime or syntax error (see [[Compy Guide/TPBot reference#terminal, microbit tools, and slalom|terminal, microbit tools, and slalom]]). Best for <code>11–15</code> cable sensor loops; over radio, keep any single <code>exec</code> chunk under ~3 s so beacons are not starved.
 
 === Tell whether a robot is a TPBot Classic or a TPBot Edu? ===
 
@@ -202,23 +202,23 @@ Once <code>connect(&quot;pegas&quot;)</code> has printed <code>pegas connected.<
 
 '''For:''' ages <code>7–10</code>, <code>11–15</code>, and teacher.
 
-Press '''Ctrl+D''' in <code>terminal</code> and wait up to five seconds for <code>&lt;name&gt; disconnected.</code> and the local <code>&gt;</code> prompt. While a board is retrying a lost link, it ignores ordinary keys and broadcasts every 30 ms, slowing other radio pairs in the room — always press '''Ctrl+D''' when putting a robot away. If <code>terminal</code> is closed or unresponsive, '''Ctrl+M''' in <code>terminal</code> (or <code>restart_microbit()</code> in <code>project(&quot;microbit&quot;)</code>) resets the USB caller board at once (run <code>connect</code> again afterwards when you want a new link). To cap retries in advanced lessons, call <code>connect(&quot;pegas&quot;, 5000, 2)</code>.
+Press '''Ctrl+D''' in <code>terminal</code> and wait up to five seconds for <code>&lt;name&gt; disconnected.</code> and the local <code>&gt;</code> prompt. While a board is retrying a lost link, it ignores ordinary keys and broadcasts every 30 ms, slowing other radio pairs in the room — always press '''Ctrl+D''' when putting a robot away. If <code>terminal</code> is closed or unresponsive, '''Ctrl+M''' in <code>terminal</code> (or <code>restartSerial()</code> in the <code>microbit</code> project) resets the USB caller board at once (run <code>connect</code> again afterwards when you want a new link). To cap retries in advanced lessons, call <code>connect(&quot;pegas&quot;, 5000, 2)</code>.
 
 === Stop a runaway robot immediately? ===
 
 '''For:''' ages <code>4–6</code>, <code>7–10</code>, <code>11–15</code>, and teacher.
 
-'''Pick the robot up off the floor''', then double-press its power button to switch it off. Neither '''Ctrl+C''' nor '''Ctrl+Q''' interrupts a <code>move</code>, <code>turn</code>, or <code>go</code> already running; resetting the micro:bit running the move ('''Ctrl+M''' on a cable robot or the reset button on the robot’s micro:bit) restarts it mid-wait without sending a <code>0, 0</code> wheel-stop frame to the chassis, whereas '''Ctrl+M''' on a radio caller board drops the radio link while the robot’s running command finishes and attempts its stop. From code using <code>tpbot</code> or <code>tpbot2</code> directly, <code>set_motors_speed(0, 0)</code> stops the wheels; during <code>robot.hold</code>, <code>robot.stop()</code> requests a <code>robot.drive(0, 0)</code> stop callback.
+'''Pick the robot up off the floor''', then double-press its power button to switch it off. Neither '''Ctrl+C''' nor '''Ctrl+Q''' interrupts a <code>move</code>, <code>turn</code>, or <code>go</code> already running; resetting the micro:bit running the move ('''Ctrl+M''' on a cable robot or the reset button on the robot’s micro:bit) restarts it mid-wait without sending a <code>0, 0</code> wheel-stop frame to the chassis, whereas '''Ctrl+M''' on a radio caller board drops the radio link while the robot’s running command finishes and attempts its stop. From code using <code>tpbot</code> or <code>tpbot2</code> directly, <code>setMotorsSpeed(0, 0)</code> stops the wheels; during <code>robot.hold</code>, <code>robot.stop()</code> requests a <code>robot.drive(0, 0)</code> stop callback.
 
 === Make a robot run a program at boot with no Compy attached? ===
 
 '''For:''' ages <code>11–15</code> and teacher.
 
-Write your script in <code>project(&quot;microbit&quot;)</code> (for example <code>edit(&quot;patrol.lua&quot;)</code>) and flash it with <code>upload(&quot;patrol.lua&quot;)</code>. <code>upload</code> checks syntax with LuaJIT before flashing (<code>embed(&quot;patrol.hex&quot;, &quot;patrol.lua&quot;)</code> runs the same checks and only writes <code>patrol.hex</code>): avoid <code>goto</code>, <code>::labels::</code>, nested <code><nowiki>[[</nowiki></code> strings, and <code>\z</code> before a line break, which Lua 5.1 rejects at boot with <code>Compile error:</code>, and avoid <code>\x</code> and same-line <code>\z</code> in strings, which Lua 5.1 reads without their backslash so string bytes change silently:
+Write your script in the <code>microbit</code> project (for example <code>edit(&quot;patrol.lua&quot;)</code>) and flash it with <code>upload(&quot;patrol.lua&quot;)</code>. <code>upload</code> checks syntax with LuaJIT before flashing (<code>embed(&quot;patrol.hex&quot;, &quot;patrol.lua&quot;)</code> runs the same checks and only writes <code>patrol.hex</code>): avoid <code>goto</code>, <code>::labels::</code>, nested <code><nowiki>[[</nowiki></code> strings, and <code>\z</code> before a line break, which Lua 5.1 rejects at boot with <code>Compile error:</code>, and avoid <code>\x</code> and same-line <code>\z</code> in strings, which Lua 5.1 reads without their backslash so string bytes change silently:
 
 # Require every module you call (<code>require(&quot;microbit&quot;)</code>, <code>require(&quot;tpbot&quot;)</code> or <code>require(&quot;tpbot2&quot;)</code>, etc.); <code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, and <code>go</code> are absent unless your file defines them.
 # To send text to Compy from an uploaded program, load <code>microbit.serial</code> and call <code>microbit.serial.send(&quot;text\r\n&quot;)</code>. See [[Compy Guide/TPBot reference#Standalone robot programs|Standalone robot programs]] for how <code>print</code> behaves across firmware versions.
-# Tune <code>collectgarbage(&quot;setpause&quot;, 100)</code> and <code>collectgarbage(&quot;setstepmul&quot;, 400)</code>, sleep <code>microbit.sleep(2000)</code> so hands are clear after pressing power, and '''call <code>collectgarbage(&quot;collect&quot;)</code> right before your long loop''' so the heap mark resets before the loop allocates. Wrap motor loops in <code>pcall</code> and call <code>set_motors_speed(0, 0)</code> after it so exiting or erroring stops the wheels (if the wheels keep turning, switch the robot off).
+# Tune <code>collectgarbage(&quot;setpause&quot;, 100)</code> and <code>collectgarbage(&quot;setstepmul&quot;, 400)</code>, sleep <code>microbit.sleep(2000)</code> so hands are clear after pressing power, and '''call <code>collectgarbage(&quot;collect&quot;)</code> right before your long loop''' so the heap mark resets before the loop allocates. Wrap motor loops in <code>pcall</code> and call <code>setMotorsSpeed(0, 0)</code> after it so exiting or erroring stops the wheels (if the wheels keep turning, switch the robot off).
 
 See [[Compy Guide/TPBot reference#Standalone robot programs|Standalone robot programs]] for a complete template.
 
@@ -226,7 +226,7 @@ See [[Compy Guide/TPBot reference#Standalone robot programs|Standalone robot pro
 
 '''For:''' ages <code>11–15</code> and teacher.
 
-Plug the micro:bit into the Compy over USB, open <code>project(&quot;microbit&quot;)</code>, run <code>require(&quot;tools&quot;)</code>, and call:
+Plug the micro:bit into the Compy over USB, open the <code>microbit</code> project, run <code>require(&quot;tools&quot;)</code>, and call:
 
 * <code>upload(&quot;tpbot.lua&quot;)</code> for a cable robot with the robot words (<code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, <code>go</code>);
 * <code>upload(&quot;tpbot-radio.lua&quot;)</code> for a radio robot that listens at boot;
@@ -241,7 +241,7 @@ This overwrites any MakeCode, MicroPython, or custom <code>upload(&quot;...&quot
 Build the <code>.hex</code> file directly on the card with <code>embed</code>, which runs without needing a micro:bit detected (unlike <code>upload</code>, which checks for a board first on the drive path):
 
 <syntaxhighlight lang="lua">
-project("microbit")
+open("microbit")
 require("tools")
 embed("tpbot.hex", "tpbot.lua")
 </syntaxhighlight>
@@ -251,7 +251,7 @@ Use <code>embed(&quot;tpbot-radio.hex&quot;, &quot;tpbot-radio.lua&quot;)</code>
 
 '''For:''' ages <code>7–10</code> and <code>11–15</code>.
 
-With <code>tpbot.lua</code> or <code>tpbot-radio.lua</code>, call <code>light(255, 0, 0)</code> (<code>0</code>–<code>255</code> red, green, blue; <code>0, 0, 0</code> off) and <code>print(distance())</code>. The sensor returns the distance calculated from the measured echo in millimeters, or <code>nil</code> when no echo returns within ~4 m or off an angled/soft surface — always check <code>if not d</code> before comparing <code>d &lt; limit</code> so a <code>nil</code> reading stops the motors cleanly. In standalone scripts, use <code>tpbot.set_car_light</code> / <code>tpbot2.set_car_light</code> and <code>tpbot.get_distance()</code>.
+With <code>tpbot.lua</code> or <code>tpbot-radio.lua</code>, call <code>light(255, 0, 0)</code> (<code>0</code>–<code>255</code> red, green, blue; <code>0, 0, 0</code> off) and <code>print(distance())</code>. The sensor returns the distance calculated from the measured echo in millimeters, or <code>nil</code> when no echo returns within ~4 m or off an angled/soft surface — always check <code>if not d</code> before comparing <code>d &lt; limit</code> so a <code>nil</code> reading stops the motors cleanly. In standalone scripts, use <code>tpbot.setLight</code> / <code>tpbot2.setLight</code> and <code>tpbot.getDistance()</code>.
 
 === Read the underside line sensors (<code>P13</code> and <code>P14</code>)? ===
 
@@ -263,20 +263,20 @@ Call <code>microbit.io.setPullNone</code> once on <code>microbit.io.getPin(13)</
 
 '''For:''' ages <code>11–15</code> and teacher.
 
-* '''Servos on TPBot Edu:''' <code>require(&quot;tpbot2&quot;).set_servo(port, value)</code> sends the Edu servo frame (<code>0</code>–<code>255</code>; in <code>pxt-TPBot</code>, <code>S1</code>–<code>S4</code> are <code>1</code>–<code>4</code> and <code>0</code>–<code>180</code> sets degrees or continuous speed with <code>90</code> for still — verify range and travel on your servo before mounting linkages). <code>tpbot</code> has no Classic servo binding.
+* '''Servos on TPBot Edu:''' <code>require(&quot;tpbot2&quot;).setServo(port, value)</code> sends the Edu servo frame (<code>0</code>–<code>255</code>; in <code>pxt-TPBot</code>, <code>S1</code>–<code>S4</code> are <code>1</code>–<code>4</code> and <code>0</code>–<code>180</code> sets degrees or continuous speed with <code>90</code> for still — verify range and travel on your servo before mounting linkages). <code>tpbot</code> has no Classic servo binding.
 * '''PlanetX on TPBot Edu:''' port numbers '''1''' (<code>P8</code>) and '''2''' (<code>P12</code>) avoid the pins wired to the right line sensor ('''3''', <code>P14</code>) and sonar trigger ('''4''', <code>P16</code>), and the firmware’s PlanetX gesture (<code>0xE6</code>) and color (<code>0x86</code> / <code>0x72</code>) drivers use I2C addresses distinct from TPBot’s <code>32</code>. (TPBot Classic has no RJ11 sockets.)
 
 === Calibrate a TPBot Edu’s motors without locking its I2C bus? ===
 
 '''For:''' ages <code>11–15</code> and teacher.
 
-Place the TPBot Edu on clear floor with room in front and behind, run <code>tpbot2.adjust_motor_speed()</code>, and '''send no I2C command and no <code>tpbot2.busy()</code> read until the robot has stopped moving, its headlights have turned green, and at least 20 seconds have passed'''. On tested Edu units, reading from the robot before calibration completes wedges its I2C bus until you switch the robot off and on. <code>tpbot2.reset_motor_adjust()</code> clears the saved adjustment.
+Place the TPBot Edu on clear floor with room in front and behind, run <code>tpbot2.tuneMotorSpeed()</code>, and '''send no I2C command and no <code>tpbot2.busy()</code> read until the robot has stopped moving, its headlights have turned green, and at least 20 seconds have passed'''. On tested Edu units, reading from the robot before calibration completes wedges its I2C bus until you switch the robot off and on. <code>tpbot2.resetMotorTuning()</code> clears the saved adjustment.
 
 === Hold a compass heading (<code>robot.hold</code>) while showing text on the LEDs? ===
 
 '''For:''' ages <code>11–15</code>.
 
-Use a '''TPBot Classic''' with <code>robot.pid(100, 30, 5)</code> and forward vector <code>0, 0, -1</code> (see the bounded calibration-and-hold script in [[Compy Guide/TPBot reference#Compass heading hold (robot)|TPBot reference]]). Show LED messages from the '''top-level script or command''' (outside event callbacks, whose own <code>sleep</code> runs no other handlers) using <code>microbit.display.scrollAsync(...)</code> followed by <code>while microbit.display.busy() do microbit.sleep(10) end</code> so <code>robot.drive</code> continues firing every 50 ms. On a TPBot Edu, drive measured straight lines with <code>go</code> or <code>tpbot2.run_distance</code>; the Classic’s <code>robot.pid</code> gains wobble on an Edu.
+Use a '''TPBot Classic''' with <code>robot.pid(100, 30, 5)</code> and forward vector <code>0, 0, -1</code> (see the bounded calibration-and-hold script in [[Compy Guide/TPBot reference#Compass heading hold (robot)|TPBot reference]]). Show LED messages from the '''top-level script or command''' (outside event callbacks, whose own <code>sleep</code> runs no other handlers) using <code>microbit.display.scrollAsync(...)</code> followed by <code>while microbit.display.busy() do microbit.sleep(10) end</code> so <code>robot.drive</code> continues firing every 50 ms. On a TPBot Edu, drive measured straight lines with <code>go</code> or <code>tpbot2.runDistance</code>; the Classic’s <code>robot.pid</code> gains wobble on an Edu.
 
 === Fix <code>&quot;The robot does not answer&quot;</code>? ===
 
@@ -294,9 +294,9 @@ Check four things in order:
 '''For:''' ages <code>11–15</code> and teacher.
 
 * '''1. Stop a moving robot first:''' if the wheels are turning, pick the robot up and double-press its power button (a micro:bit panic or reset sends no motor-stop command to the chassis).
-* '''2. Cable robot showing a sad face + <code>020</code>, <code>030</code>, <code>045</code>, or <code>080</code>:''' press the reset button on the back of the micro:bit, or press '''Ctrl+M''' in <code>terminal</code> (<code>restart_microbit()</code> in <code>project(&quot;microbit&quot;)</code>). (<code>080</code> appears on both versions for <code>microbit.panic(80)</code>, and as the automatic diagnostic for C <code>abort()</code> or a failed C <code>assert()</code> on firmware newer than Compy v0.6.0.) If an uploaded boot script panics at every start, reflash with <code>upload(&quot;tpbot.lua&quot;)</code> or <code>upload()</code>.
+* '''2. Cable robot showing a sad face + <code>020</code>, <code>030</code>, <code>045</code>, or <code>080</code>:''' press the reset button on the back of the micro:bit, or press '''Ctrl+M''' in <code>terminal</code> (<code>restartSerial()</code> in the <code>microbit</code> project). (<code>080</code> appears on both versions for <code>microbit.panic(80)</code>, and as the automatic diagnostic for C <code>abort()</code> or a failed C <code>assert()</code> on firmware newer than Compy v0.6.0.) If an uploaded boot script panics at every start, reflash with <code>upload(&quot;tpbot.lua&quot;)</code> or <code>upload()</code>.
 * '''3. Radio robot showing a panic:''' press the physical '''reset button on the robot’s own micro:bit''' (pressing '''Ctrl+M''' on the Compy resets the Compy’s USB caller board, leaving the panicked robot untouched). With <code>tpbot-radio.lua</code>, the robot restarts into <code>listen()</code> and an active caller reconnects automatically once the robot is switched back on.
-* '''4. Compy radio caller board was reset''' (by '''Ctrl+M''', <code>restart_microbit()</code>, unplugging, or a panic on the caller board): resetting the caller clears its radio session back to its local prompt, so run <code>connect(&quot;&lt;name&gt;&quot;)</code> again in <code>terminal</code> after its greeting finishes.
+* '''4. Compy radio caller board was reset''' (by '''Ctrl+M''', <code>restartSerial()</code>, unplugging, or a panic on the caller board): resetting the caller clears its radio session back to its local prompt, so run <code>connect(&quot;&lt;name&gt;&quot;)</code> again in <code>terminal</code> after its greeting finishes.
 * '''5. Compy keyboard stops answering while a micro:bit is on USB:''' unplug the micro:bit’s USB cable from the Compy, wait two seconds until keys respond again, and plug it back in (see [[Compy Guide/Known problems|Known problems]]).
 
 -----
@@ -323,7 +323,7 @@ Check four things in order:
 |-
 | <code>attempt to call global 'move' (a nil value)</code>
 | Board has plain <code>MICROBIT.hex</code> (no robot words)
-| Run <code>project(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>, <code>upload(&quot;tpbot.lua&quot;)</code>.
+| Run <code>open(&quot;microbit&quot;)</code>, <code>require(&quot;tools&quot;)</code>, <code>upload(&quot;tpbot.lua&quot;)</code>.
 |-
 | <code>turn</code> / <code>go</code> says it needs a TPBot Edu
 | Chassis is a TPBot Classic

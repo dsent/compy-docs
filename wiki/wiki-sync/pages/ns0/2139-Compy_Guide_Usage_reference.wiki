@@ -14,7 +14,7 @@ The quickest way to tell what state Compy is in is the '''status bar''' (its col
 | style="text-align: left;"| '''Console''' (<code>ready</code>)
 | style="text-align: left;"| '''Dark gray''' bar, white text, project + yellow <code>console</code>
 | style="text-align: left;"| Console output and input field
-| style="text-align: left;"| Normally a project is open: the one you opened, or <code>scratchpad</code>. Edit its files, run it, list its contents, or run commands like <code>list_projects()</code> or <code>run &quot;maze&quot;</code>. Hold <kbd>F1</kbd> to look up shortcuts; release <kbd>F1</kbd> before trying one.
+| style="text-align: left;"| Normally a project is open: the one you opened, or <code>scratchpad</code>. Edit its files, run it, list its contents, or run commands like <code>ps()</code> or <code>run &quot;maze&quot;</code>. Hold <kbd>F1</kbd> to look up shortcuts; release <kbd>F1</kbd> before trying one.
 |-
 | style="text-align: left;"| '''Running''' (<code>running</code>)
 | style="text-align: left;"| '''Dark gray''' bar at the bottom: project, entry file + yellow <code>running</code> (or the program’s own prompt when it shows an input field; hidden on full picture)
@@ -24,7 +24,7 @@ The quickest way to tell what state Compy is in is the '''status bar''' (its col
 | style="text-align: left;"| '''Paused''' (<code>inspect</code>)
 | style="text-align: left;"| '''Dark red''' bar, white text, project, entry file + yellow <code>paused</code>
 | style="text-align: left;"| Console over paused program state
-| style="text-align: left;"| Type <code>continue()</code>, <code>edit()</code>, or <code>stop()</code>, or press <kbd>Ctrl</kbd>+<kbd>Q</kbd>. Hold <kbd>F1</kbd> to look up console shortcuts; release <kbd>F1</kbd> before trying one.
+| style="text-align: left;"| Type <code>resume()</code>, <code>edit()</code>, or <code>stop()</code>, or press <kbd>Ctrl</kbd>+<kbd>Q</kbd>. Hold <kbd>F1</kbd> to look up console shortcuts; release <kbd>F1</kbd> before trying one.
 |-
 | style="text-align: left;"| '''Editor''' (<code>editor</code>)
 | style="text-align: left;"| '''Blue''' bar, white text, project, file name + yellow state (<code>browsing</code>, <code>inserting</code>, or <code>replacing</code>)
@@ -32,14 +32,15 @@ The quickest way to tell what state Compy is in is the '''status bar''' (its col
 | style="text-align: left;"| Browse, insert, or replace blocks. Hold <kbd>F1</kbd> to look up editor shortcuts; release <kbd>F1</kbd> before trying one.
 |}
 
-Without an SD card, <code>[no sd]</code> appears in orange at the start of every IDE status bar.
+Without an SD card, <code>[no sd]</code> appears in orange at the start of every status bar.
 
 === Identifying the Open Project and Reading Scrollback ===
 
 The status bar always starts with the open project’s name. You can also check from the console:
 
-* '''<code>current_project()</code>''': Prints the name of the currently open project.
-* '''<code>list_contents()</code>''': Prints the project name and lists all files inside it.
+* '''<code>print(project())</code>''': Prints the address of the open project, such as <code>workspace:maze</code>.
+* '''<code>status()</code>''': Prints where the open project comes from and which of its files you changed.
+* '''<code>fs()</code>''': Lists the files of the open project.
 
 The console keeps the last 1,000 rows that scroll off the top of its output:
 
@@ -85,20 +86,19 @@ Inside the code editor, the status bar and block highlight show which of the thr
 
 === Projects &amp; Commands ===
 
-* <code>list_projects()</code>: Lists available projects on your Compy.
-* <code>project(&quot;hello&quot;)</code>: Opens a project. If none has that name, creates one whose <code>main.lua</code> prints <code>Hello world!</code>.
-* <code>example_projects()</code>: Copies every example built into Compy into your projects: <code>clock</code>, <code>colors</code>, <code>life</code>, <code>sine</code>, <code>tixy</code>, <code>microbit</code>, <code>terminal</code>, and five more that a new Compy does not carry (<code>guess</code>, <code>pong</code>, <code>repl</code>, <code>turtle</code>, <code>valid</code>). It writes over any changes you made to their files.
-* <code>list_contents()</code>: Lists files inside the currently open project.
+* <code>ps()</code>: Lists available projects on your Compy.
+* <code>open(&quot;hello&quot;)</code>: Opens a project. If none has that name, creates one with an empty <code>main.lua</code>. A project is always open; <code>open(&quot;scratchpad&quot;)</code> leaves the open project for <code>scratchpad</code>.
+* <code>fs()</code>: Lists files inside the currently open project.
 * <code>clone(&quot;from&quot;, &quot;to&quot;)</code>: Copies a project under a new name.
 * <code>tidy()</code> / <code>tidy(&quot;file.lua&quot;)</code>: Formats a Lua file as the editor writes it.
 
 === Running Software ===
 
 * <code>run()</code>: Runs the current project’s <code>main.lua</code> from a clean environment.
-* <code>run(&quot;pong3d&quot;)</code>: Opens and runs an existing project (<code>run</code> creates no project; an unknown name is refused with a hint to use <code>project()</code>).
+* <code>run(&quot;pong3d&quot;)</code>: Opens and runs an existing project (<code>run</code> creates no project; an unknown name is an error).
 * <code>run(nil, &quot;second.lua&quot;)</code> / <code>run(&quot;proj&quot;, &quot;second.lua&quot;)</code>: Runs another file of the project as the entry point from a clean start.
 * Read the values after the entry filename with <code>...</code> at the top of your file. For example, <code>run(nil, "emulate.lua", "blink.lua", nil)</code> passes two values. In <code>emulate.lua</code>, <code>local filename, option = ...</code> sets <code>filename</code> to <code>"blink.lua"</code> and <code>option</code> to <code>nil</code>. A callback in the file can use those locals too. <code>select("#", ...)</code> counts the values, including a final <code>nil</code>. With no extra values it returns 0.
-* <code>dofile(&quot;file.lua&quot;)</code>: Runs a file in the console’s current environment so its definitions stay available at the console.
+* <code>dofile(&quot;file.lua&quot;)</code>: Typed at the prompt, runs a file with the prompt’s variables, so its definitions stay available at the prompt. A program you start with <code>run</code> has variables of its own and sees none of them.
 * <kbd>Ctrl</kbd>+<kbd>T</kbd>: In the editor (<code>browsing</code> state, empty field), leaves the editor and runs <code>main.lua</code>. During an edit (<code>inserting</code> or <code>replacing</code>), <kbd>Ctrl</kbd>+<kbd>T</kbd> is refused with a notice: submit with <kbd>Enter</kbd> or drop with <kbd>Esc</kbd> first.
 
 === Taking a Photo ===
@@ -139,14 +139,14 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 
 === Stopping a Running Program ===
 
-* <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Release <kbd>F1</kbd>, then press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop a live program (running, paused, or idling behind the console) and return to the console; the project stays open. <code>close_project()</code> closes the project and returns to <code>scratchpad</code>.
+* <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Release <kbd>F1</kbd>, then press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop a live program (running, paused, or idling behind the console) and return to the console; the project stays open.
 * <kbd>Esc</kbd>: Each program decides what <kbd>Esc</kbd> does (for example, in <code>maze</code>, <kbd>Esc</kbd> steps back one level or clears the command field, and leaves for the console from the main menu).
 * Press <kbd>Ctrl</kbd>+<kbd>Pause</kbd> to pause a live program and inspect it with its state intact. If the program has drawn a picture, you see combined view. If it has only used text, you see text view.
-* Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to restart a live program from its entry file with every original argument back in its place, including any trailing <code>nil</code>. This works while the program is running, paused, or idling behind the console. The shortcut does nothing in the editor or when no program is live.
+* Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to run a live program anew from its entry file with every original argument back in its place, including any trailing <code>nil</code>. This works while the program is running, paused, or idling behind the console. The shortcut does nothing in the editor or when no program is live.
 
 === Leaving <code>inspect</code> (Paused) Mode ===
 
-* Type <code>continue()</code> to resume the program and return to the view you had just before you paused it.
+* Type <code>resume()</code> to carry on with the program and return to the view you had just before you paused it.
 * <code>stop()</code> or <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Stops the program and returns to the console.
 * <code>edit()</code> or <kbd>Ctrl</kbd>+<kbd>T</kbd>: Opens the editor.
 
@@ -162,10 +162,10 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 
 === Restarting &amp; Resetting ===
 
-* <code>reset()</code>: Stops any running program, clears runtime variables, handlers, sounds, the picture, and console output, and keeps all files and command history.
-* <code>reset_scratchpad()</code>: Moves <code>scratchpad</code> aside as <code>scratchpad.old</code> (or <code>scratchpad.old.N</code> when that name is already taken) and recreates a fresh <code>scratchpad</code>.
-* <kbd>Ctrl</kbd>+<kbd>Esc</kbd> ''(on release)'': Exits and immediately restarts Compy from any state with a fresh console.
-* <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>: Restarts the whole machine immediately. Accepted blocks survive; an open draft may not.
+* <code>clear()</code>: Stops any running program, clears its variables, handlers, sounds, the picture, and console output, and keeps all files and command history. <code>clearRuntime()</code> stops the program and clears its variables and handlers, and keeps the output and the picture.
+* <code>reset()</code>: Returns the open project’s saved work to its original, or removes a project of your own. Compy saves the work in a safety snapshot first, and <code>restore()</code> undoes the reset.
+* <kbd>Ctrl</kbd>+<kbd>Esc</kbd> ''(on release)'': Restarts the Compy Console from any state, and it comes back with a fresh console.
+* <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>: Reboots Compy immediately. Accepted blocks survive; an open draft may not.
 
 -----
 
@@ -183,7 +183,7 @@ Compy allows opening companion files inside the editor:
 
 == Software Catalog (The {{Compy Guide facts|programs_count}} Shipped Programs) ==
 
-Out of the box, a new Compy arrives with {{Compy Guide facts|programs_count}} programs ready to run (visible by typing <code>list_projects()</code>, which also shows <code>scratchpad</code>, the project Compy makes the first time it starts):
+Out of the box, a new Compy arrives with {{Compy Guide facts|programs_count}} programs ready to run (visible by typing <code>ps()</code>, which also shows <code>scratchpad</code>, the project Compy makes the first time it starts):
 
 === Robotics ===
 

@@ -1,4 +1,4 @@
-A factory reset erases Compy’s built-in storage and returns the Compy apps and the supplied programs to the Baseline ROM. Preserve the project card: cancel if the reset screen offers no way to keep its contents.
+A factory reset erases Compy’s built-in storage and returns the Compy Console, the Launcher and the supplied programs to the Baseline ROM. Preserve the project card: cancel if the reset screen offers no way to keep its contents.
 
 == Before you reset ==
 
@@ -13,8 +13,8 @@ A factory reset erases Compy’s built-in storage and returns the Compy apps and
 # Open '''System''' → '''Reset options''' → '''Erase all data (factory reset)'''.
 # Read what the screen says it will erase. If it offers to erase the SD card as well, leave that off. If the screen gives no way to keep the card, cancel, and pass the message to whoever supplied your Compy.
 # Choose '''Erase all data''' and confirm as the screen asks.
-# Compy restarts and sets itself up again in two stages, '''Stage 1/2''' and '''Stage 2/2''', with one restart between them. Wait for '''Compy is ready.''' and the console.
-# Run a supplied program, and check that <code>list_projects()</code> shows the programs on your project card.
+# Compy reboots and sets itself up again in two stages, '''Stage 1/2''' and '''Stage 2/2''', with one reboot between them. Wait for '''Compy is ready.''' and the console.
+# Run a supplied program, and check that <code>ps()</code> lists the programs on your project card.
 
 If the reset option is missing or setup stops, keep Compy on its charger, note the message on the screen, and pass it to whoever supplied your Compy.
 

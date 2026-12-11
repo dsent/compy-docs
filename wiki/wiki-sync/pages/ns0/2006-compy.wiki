@@ -50,12 +50,10 @@ Assign a function to each of these names; Compy calls it.
 |}
 
 == Shorthands ==
-Each short name is the same function or table as its full name. They work at the console and in a program.
+Each short name is the same table as its full name. They work at the prompt and in a program.
 
 {| class="wikitable"
 ! Short name !! Full name
-|-
-| <code>prj</code> || <code>project</code> (see [[Console commands]])
 |-
 | <code>tty</code> || [[compy.terminal]]
 |-

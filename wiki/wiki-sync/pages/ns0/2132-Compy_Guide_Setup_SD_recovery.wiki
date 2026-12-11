@@ -45,12 +45,12 @@ sudo cmp --bytes="$(stat -c %s compy-linux-provisioning.img)" \
 
 == Run setup on Compy ==
 
-# Fully power off Compy, insert the verified setup SD, connect power, and turn Compy on. A brief Power press only puts it to sleep; wait for full shutdown before changing any card.
+# Turn Compy off completely, insert the verified setup SD, connect power, and turn Compy on. A brief Power press only puts it to sleep; wait until Compy is off before changing any card.
 # Wait for '''Ready to set up Compy?'''. The initial choice is '''Cancel'''. Use Left/Right to select '''Start setup''', then press and release Enter. Keep power connected and leave the card in place while setup copies and checks its files.
 # At '''Setup files verified''', follow the displayed handoff: hold Power until the screen turns off, remove the setup SD, insert your project SD, and turn Compy on again.
-# Allow Android setup to finish. It runs Stage 1/2, restarts Compy once, then runs Stage 2/2. Keep power connected throughout. Wait for '''Compy is ready.''' and the console. A black screen or a restart alone does not mean that setup has finished.
+# Allow Android setup to finish. It runs Stage 1/2, reboots Compy once, then runs Stage 2/2. Keep power connected throughout. Wait for '''Compy is ready.''' and the console. A black screen or a reboot alone does not mean that setup has finished.
 # Follow “Prepare a new project card” in the “Maintenance and project cards” chapter.
 
-To stop before writing, choose '''Cancel''' at the initial SD screen and follow its power-off instructions. Once copying begins, keep power connected. If the SD stage stops, keep the card and the displayed message. Follow the screen’s instructions: some failures allow another attempt with a verified setup card; others require help from whoever supplied your Compy. If Android setup stops or reports an error, keep the message and keep power connected. Do not repeatedly force restarts or treat an incomplete setup as ready to use.
+To stop before writing, choose '''Cancel''' at the initial SD screen and follow its instructions for turning Compy off. Once copying begins, keep power connected. If the SD stage stops, keep the card and the displayed message. Follow the screen’s instructions: some failures allow another attempt with a verified setup card; others require help from whoever supplied your Compy. If Android setup stops or reports an error, keep the message and keep power connected. Do not repeatedly force reboots or treat an incomplete setup as ready to use.
 
 [[Category:Compy Guide|Setup SD recovery]]

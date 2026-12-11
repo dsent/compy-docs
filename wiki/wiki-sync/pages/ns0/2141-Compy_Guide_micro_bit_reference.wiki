@@ -222,11 +222,11 @@ Use <code>microbit.compass.heading()</code> for a bearing in degrees (see [[Find
 
 === Handlers in an uploaded program ===
 
-<code>found</code> and <code>lost</code> reach the program through <code>microbit.handler</code>, the firmware program’s table of handlers by event source, which its <code>on_event</code> calls. At the prompt that table is there. A program put on the board with <code>upload</code> has to set <code>microbit.handler</code> to a table before it calls <code>track</code>, and its <code>on_event</code> has to call the handler for the event’s source when there is one, as the firmware’s own does. Without the table, <code>track</code> can stop the board:
+<code>found</code> and <code>lost</code> reach the program through <code>microbit.handler</code>, the firmware program’s table of handlers by event source, which its <code>eventreceived</code> calls. At the prompt that table is there. A program put on the board with <code>upload</code> has to set <code>microbit.handler</code> to a table before it calls <code>track</code>, and its <code>eventreceived</code> has to call the handler for the event’s source when there is one, as the firmware’s own does. Without the table, <code>track</code> can stop the board:
 
 <syntaxhighlight lang="lua">
 microbit.handler = {}
-function on_event(source, value, timestamp)
+function eventreceived(source, value, timestamp)
   local handle = microbit.handler[source]
   if handle then
     handle(value, timestamp)
@@ -260,7 +260,7 @@ Full-duplex serial communication.
 * <code>microbit.serial.getChar()</code> / <code>getCharAsync()</code>: Reads single character.
 * <code>microbit.serial.getByte()</code> / <code>getByteAsync()</code>: Reads single byte.
 * <code>microbit.serial.setBaud(baudrate)</code>: Configures baud rate (e.g. 115200).
-* <code>microbit.serial.redirect(tx_pin, rx_pin)</code>: Re-routes serial to custom pins (pass pin handles from <code>io.getPin()</code>); <code>redirect(microbit.io.getPin(30), microbit.io.getPin(31))</code> puts the port back on USB, where the Compy’s console is.
+* <code>microbit.serial.redirect(tx_pin, rx_pin)</code>: Re-routes serial to custom pins (pass pin handles from <code>io.getPin()</code>); <code>redirect(microbit.io.getPin(30), microbit.io.getPin(31))</code> puts the port back on USB, where the Compy Console is.
 * <code>microbit.serial.setRxBufferSize(n)</code> / <code>setTxBufferSize(n)</code>: Buffer sizing.
 * <code>microbit.serial.getRxBufferSize()</code> / <code>getTxBufferSize()</code>: Buffer limits.
 * <code>microbit.serial.clearRxBuffer()</code> / <code>clearTxBuffer()</code>: Flushes buffers.
@@ -304,7 +304,7 @@ end
 
 readTyping()
 
-function on_event(source, value)
+function eventreceived(source, value)
   if source == microbit.DEVICE_ID_SERIAL and
      value == microbit.CODAL_SERIAL_EVT_HEAD_MATCH then
     readTyping()
@@ -433,15 +433,15 @@ Full reference: [[nezha2]], [[Control Nezha Pro smart motors]].
 
 <code>require(&quot;nezha2&quot;)</code> drives the motors of an Elecfreaks Nezha 2 board, over I2C at the same address as a TPBot. <code>motor</code> is the motor’s number on the board; a command the board does not take stops with <code>The robot does not answer. Check that it is switched on, or switch it off and on again.</code>
 
-* <code>nezha2.motor_turn(motor, amount, unit)</code>: Turns the motor by <code>amount</code> in <code>nezha2.TURNS</code>, <code>nezha2.DEGREES</code> or <code>nezha2.SECONDS</code>, counterclockwise for a negative amount.
-* <code>nezha2.motor_goto(motor, way, angle)</code>: Turns the motor to <code>angle</code> degrees, taken modulo 360, by <code>nezha2.SHORTESTARC</code>, <code>nezha2.CLOCKWISE</code> or <code>nezha2.COUNTERCLOCKWISE</code>.
-* <code>nezha2.motor_spin(motor, speed)</code>: Spins the motor at <code>speed</code>, -255 to 255, counterclockwise for a negative speed.
-* <code>nezha2.motor_reset(motor)</code>: Sends the board’s reset for that motor.
-* <code>nezha2.motor_travel(motor)</code>: How far the motor has turned, in degrees to a tenth, counting every turn and negative the other way.
-* <code>nezha2.motor_position(motor)</code>: Where the motor stands, from 0 up to 360 degrees.
-* <code>nezha2.motor_speed(motor)</code>: The speed the board measures for the motor.
+* <code>nezha2.motorTurn(motor, amount, unit)</code>: Turns the motor by <code>amount</code> in <code>nezha2.TURNS</code>, <code>nezha2.DEGREES</code> or <code>nezha2.SECONDS</code>, counterclockwise for a negative amount.
+* <code>nezha2.motorGoto(motor, way, angle)</code>: Turns the motor to <code>angle</code> degrees, taken modulo 360, by <code>nezha2.SHORTEST_ARC</code>, <code>nezha2.CLOCKWISE</code> or <code>nezha2.COUNTERCLOCKWISE</code>.
+* <code>nezha2.motorSpin(motor, speed)</code>: Spins the motor at <code>speed</code>, -255 to 255, counterclockwise for a negative speed.
+* <code>nezha2.motorReset(motor)</code>: Sends the board’s reset for that motor.
+* <code>nezha2.motorTravel(motor)</code>: How far the motor has turned, in degrees to a tenth, counting every turn and negative the other way.
+* <code>nezha2.motorPosition(motor)</code>: Where the motor stands, from 0 up to 360 degrees.
+* <code>nezha2.motorSpeed(motor)</code>: The speed the board measures for the motor.
 
-<code>motor_travel</code>, <code>motor_position</code> and <code>motor_speed</code> read from the board, which locks up a TPBot Classic, as <code>microbit.i2c.read</code> does.
+<code>motorTravel</code>, <code>motorPosition</code> and <code>motorSpeed</code> read from the board, which locks up a TPBot Classic, as <code>microbit.i2c.read</code> does.
 
 -----
 
@@ -461,10 +461,10 @@ The firmware’s own program reads some of Lua’s own globals as its prompt run
 
 Full event constant pages: [[microbit]].
 
-When hardware events occur (button clicks, gestures, pin pulses, serial data), the firmware executes the global <code>on_event</code> Lua callback function:
+When hardware events occur (button clicks, gestures, pin pulses, serial data), the firmware executes the global <code>eventreceived</code> Lua callback function:
 
 <syntaxhighlight lang="lua">
-function on_event(source, value, timestamp)
+function eventreceived(source, value, timestamp)
   if source == microbit.DEVICE_ID_BUTTON_A and
      value == microbit.DEVICE_BUTTON_EVT_CLICK then
     microbit.display.scroll("A")
@@ -508,7 +508,7 @@ State transitions for Buttons A, B, A+B, and LOGO:
 
 Triggered by <code>DEVICE_ID_GESTURE</code> or <code>DEVICE_ID_ACCELEROMETER</code>:
 
-* <code>ACCELEROMETER_EVT_DATA_UPDATE</code>: New 3D sample ready. The firmware drops this event before <code>on_event</code>: a program reads <code>getSample()</code> when it needs a sample.
+* <code>ACCELEROMETER_EVT_DATA_UPDATE</code>: New 3D sample ready. The firmware drops this event before <code>eventreceived</code>: a program reads <code>getSample()</code> when it needs a sample.
 * <code>ACCELEROMETER_EVT_TILT_UP</code>: Board tilted with top edge up.
 * <code>ACCELEROMETER_EVT_TILT_DOWN</code>: Board tilted with top edge down.
 * <code>ACCELEROMETER_EVT_TILT_LEFT</code>: Board tilted to the left edge.
@@ -521,12 +521,12 @@ Triggered by <code>DEVICE_ID_GESTURE</code> or <code>DEVICE_ID_ACCELEROMETER</co
 
 ==== Magnetometer Events (<code>value</code>) ====
 
-* <code>COMPASS_EVT_DATA_UPDATE</code>: New magnetometer sample ready. The firmware drops this event before <code>on_event</code>: a program reads <code>microbit.compass.getSample()</code>, or <code>north()</code> while <code>track</code> runs.
+* <code>COMPASS_EVT_DATA_UPDATE</code>: New magnetometer sample ready. The firmware drops this event before <code>eventreceived</code>: a program reads <code>microbit.compass.getSample()</code>, or <code>north()</code> while <code>track</code> runs.
 
 ==== Display Events (<code>value</code>) ====
 
 * <code>DISPLAY_EVT_ANIMATION_COMPLETE</code>: An animation, scroll or print has ended; the firmware’s own program shows its smiley then.
-* <code>DISPLAY_EVT_FREE</code>: CODAL’s note that the display is free. It goes out on CODAL’s own channel and never reaches <code>on_event</code>; a program asks <code>busy()</code>.
+* <code>DISPLAY_EVT_FREE</code>: CODAL’s note that the display is free. It goes out on CODAL’s own channel and never reaches <code>eventreceived</code>; a program asks <code>busy()</code>.
 * <code>LED_MATRIX_EVT_LIGHT_SENSE</code>: The display has measured the light for <code>readLightLevel</code>, once per refresh.
 
 ==== Radio, Serial &amp; BLE Events (<code>value</code>) ====
@@ -579,7 +579,7 @@ To bridge C++ interrupts to Lua safely:
 # One Lua call runs at a time: the program at boot, a command typed at the REPL, or a handler. An event that arrives meanwhile waits, in the order the events came.
 # Waiting events are handled when the running call returns, or while it waits in <code>microbit.sleep</code>, each handler to its end; the running call is the program at boot or a command typed at the REPL. A handler’s own sleep handles nothing, so handlers never nest, and a handler may sleep or scroll. Other waits handle nothing either: a press during a blocking scroll waits until the scroll ends.
 # Up to 16 events wait; one that comes while 16 wait is dropped. The serial port’s head-match event, which the REPL waits for, has a slot of its own and is never dropped: a typed command never starts during a sleep, and goes first once the running call returns.
-# The dispatcher calls <code>on_event(source, value, timestamp)</code> when the global <code>on_event</code>, read from <code>_G</code> itself, is a function. The firmware’s own program sets it, and its <code>on_event</code> brings the REPL what is typed, so a program that puts its own in its place takes over the REPL’s typing too. A program uploaded in place of the firmware’s own gets no events until it sets <code>on_event</code>.
+# The dispatcher calls <code>eventreceived(source, value, timestamp)</code> when the global <code>eventreceived</code>, read from <code>_G</code> itself, is a function. The firmware’s own program sets it, and its <code>eventreceived</code> brings the REPL what is typed, so a program that puts its own in its place takes over the REPL’s typing too. A program uploaded in place of the firmware’s own gets no events until it sets <code>eventreceived</code>.
 
 === Linker Script Descriptor Block (<code>LuaMeta</code>) ===
 
@@ -616,7 +616,7 @@ If the magic signature does not match <code>0x4C554131</code> on boot, the firmw
 | Fatal internal memory engine panic (<code>lua_atpanic</code>).
 |}
 
-A mistake in an event handler also goes to the serial port as <code>Runtime error:</code> and the message, so the Compy’s console shows it while the port is on USB. A mistake in the script at boot, and a script that does not compile, show on the display only; the script is named <code>[string &quot;embedded&quot;]</code> in the message.
+A mistake in an event handler also goes to the serial port as <code>Runtime error:</code> and the message, so the Compy Console shows it while the port is on USB. A mistake in the script at boot, and a script that does not compile, show on the display only; the script is named <code>[string &quot;embedded&quot;]</code> in the message.
 
 === Further Reading &amp; Search Terms ===
 

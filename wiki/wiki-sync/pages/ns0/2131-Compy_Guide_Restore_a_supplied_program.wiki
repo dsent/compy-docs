@@ -21,8 +21,8 @@ When Compy finds no complete set of originals, it says so and names what to try.
 # Copy the version folder from <code>stock</code> into <code>projects</code> and rename the copy to the plain program name, <code>maze</code>.
 # Choose '''Exit maintenance mode''', run the program, and check that it works. Then delete <code>maze-broken</code> if you no longer need it.
 
-== The small examples ==
+== Restore one program at the prompt ==
 
-<code>example_projects()</code> at the console writes fresh copies of the examples built into Compy into your projects, among them <code>clock</code>, <code>colors</code>, <code>life</code>, <code>sine</code>, <code>tixy</code>, <code>microbit</code> and <code>terminal</code>. It overwrites changes you made to them.
+<code>reset(&quot;maze&quot;)</code> at the prompt returns <code>maze</code> to the original built into Compy, and <code>reset()</code> does the same for the open program. Compy first saves the work it replaces in a safety snapshot and prints the command that undoes the reset. <code>restore()</code> brings your version back. A program that already matches its original stays as it is.
 
 [[Category:Compy Guide|Restore a supplied program]]

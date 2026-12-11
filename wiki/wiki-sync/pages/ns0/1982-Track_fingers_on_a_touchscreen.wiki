@@ -45,7 +45,7 @@ In every frame, [[love.draw]] asks for the list of touches and walks through it.
 
 == Sources ==
 
-'''Background.''' The LÖVE wiki’s [https://love2d.org/wiki/love.touch touch reference] describes touch IDs, positions and pressure. Compy’s [[Compy Guide/Getting started|Getting started]] describes the built-in screen and touchpad.
+'''Background.''' The LÖVE wiki’s [https://love2d.org/wiki/love.touch touch reference] describes touch IDs, positions and pressure.
 
 '''Adapted example.''' The circle under each finger follows the [https://love2d.org/wiki/love.touch.getPosition#Examples LÖVE wiki contributors’ example]. This version sets the color and uses touch pressure to size each circle.
 

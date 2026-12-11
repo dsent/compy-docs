@@ -12,7 +12,7 @@ The names that the words accept are kept in the project's <code>game.lua</code>,
 
 == A first game ==
 
-Open one of the two projects, for example with <code>project("mygame")</code>, and make its <code>main.lua</code> read:
+Open one of the two projects, for example with <code>open("mygame")</code>, and make its <code>main.lua</code> read:
 
 <syntaxhighlight lang="lua">
 require("game")

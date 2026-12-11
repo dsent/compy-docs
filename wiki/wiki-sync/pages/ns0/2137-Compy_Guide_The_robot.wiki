@@ -26,18 +26,18 @@ A Compy carries three programs for it:
 | A program that drives the robot. Its moves are in a file; you edit them and run it.
 |}
 
-<blockquote>'''⚠ One program on the cable at a time — restart Compy before switching.'''
+<blockquote>'''⚠ One program on the cable at a time — restart the Compy Console before switching.'''
 
-The <code>microbit</code> tools, the <code>terminal</code>, and <code>slalom</code> each take the USB port, and whichever asked first keeps it. Before moving from one to another, restart Compy: press '''Ctrl+Esc''', or type <code>quit()</code> at the console. If the screen stays black for more than a few seconds, '''Ctrl+Alt+Del''' restarts the whole machine.
+The <code>microbit</code> tools, the <code>terminal</code>, and <code>slalom</code> each take the USB port, and whichever asked first keeps it. Before moving from one to another, restart the Compy Console with '''Ctrl+Esc'''. If the screen stays black for more than a few seconds, reboot Compy with '''Ctrl+Alt+Del'''.
 
-Every section below starts from a freshly restarted Compy.
+Every section below starts from a freshly restarted Compy Console.
 </blockquote>
 == What you need ==
 
 * A TPBot, Edu or Classic, and a '''micro:bit V2'''. The Compy puts files only on a V2, and the firmware has been tested on that board only.
 * '''Four AAA alkaline batteries.''' The maker advises against 1.2 V rechargeable cells.
 * A USB '''data''' cable with a micro-USB plug for the micro:bit and a USB-C plug for the Compy. About 3 m reaches the floor from a table.
-* A charged Compy whose <code>list_projects()</code> shows <code>microbit</code> and <code>terminal</code>. The USB-C port is its only port, so while the robot is plugged in the Compy runs on its battery.
+* A charged Compy whose <code>ps()</code> shows <code>microbit</code> and <code>terminal</code>. The USB-C port is its only port, so while the robot is plugged in the Compy runs on its battery.
 * For [[#Driving by radio|driving by radio]]: a second micro:bit.
 
 == 1. Batteries ==
@@ -51,7 +51,7 @@ The Compy does this itself. A micro:bit keeps whatever program was last put on i
 Plug the micro:bit into the Compy with the cable, on its own or already seated in the robot. At the console:
 
 <syntaxhighlight lang="lua">
-project("microbit")
+open("microbit")
 require("tools")
 upload("tpbot.lua")
 </syntaxhighlight>
@@ -60,7 +60,7 @@ The Compy writes <code>tpbot.hex</code>, the firmware with the robot words, and 
 * '''The micro:bit did not take the file.''' The Compy says why and what helps. Do that, then type <code>upload(&quot;tpbot.lua&quot;)</code> again.
 * '''<code>upload</code> is missing''' after leaving the project and opening it again: leaving a project forgets what <code>require</code> loaded. Type <code>require(&quot;tools&quot;)</code> again.
 * A micro:bit plugged in '''with its reset button held''' starts in maintenance mode, and <code>upload</code> says so: unplug it, then plug it back in without holding the button.
-* While the Compy has the micro:bit open, its drive stays out of Android’s Files app, and comes back the next time you plug the micro:bit in after the Compy closes.
+* While the Compy has the micro:bit open, its drive stays out of Android’s Files app, and comes back the next time you plug the micro:bit in after the Compy Console closes.
 * When <code>upload</code> says to put the firmware on from a computer, the file to copy is <code>tpbot.hex</code>, in the <code>microbit</code> project’s folder: see [[Compy Guide/Using the micro:bit#If the Compy cannot put the firmware on|Using the micro:bit]].
 
 == 3. Seat the micro:bit and switch on ==
@@ -96,7 +96,7 @@ That is the whole setup. The next three sections are the three ways to drive.
 
 == Driving from the terminal ==
 
-''From a freshly restarted Compy — see the warning at the top.''
+''From a freshly restarted Compy Console — see the warning at the top.''
 
 <syntaxhighlight lang="lua">
 run("terminal")
@@ -163,7 +163,7 @@ Every other instruction in the [[Compy Guide/TPBot reference|TPBot reference]] a
 
 == A program: slalom ==
 
-''From a freshly restarted Compy — see the warning at the top.''
+''From a freshly restarted Compy Console — see the warning at the top.''
 
 <code>slalom</code> is an ordinary program. Its <code>main.lua</code> sends the file <code>r.lua</code> to the micro:bit one line at a time: each line goes when the micro:bit’s prompt comes back, once the line before it has finished. <code>r.lua</code> is the moves:
 
@@ -180,7 +180,7 @@ run "slalom"
 To change it, open the program and edit the moves — the editor works as in [[Compy Guide/The basics|The basics]]: <code>F2</code> loads the highlighted block to change it, <code>Enter</code> accepts what you typed, and <code>Esc</code> (or <code>Ctrl+Q</code>) leaves when the field is empty.
 
 <syntaxhighlight lang="lua">
-project "slalom"
+open "slalom"
 edit("r.lua")
 </syntaxhighlight>
 Each line is one instruction to the micro:bit, in the same words as the terminal, so anything that worked there can go in the file: <code>go</code> and <code>turn</code> on a TPBot Edu, the headlights, a word on the display. Keep comments on lines of their own: the editor does not accept a comment at the end of a line of code. Then:
@@ -207,14 +207,14 @@ Each micro:bit has a five-letter name, which it scrolls after the greeting and a
 <ol style="list-style-type: decimal;">
 <li><p>'''Put the radio robot words on A.''' Plug '''A''' into the Compy. Where [[#2. Put the firmware on the micro:bit|step 2]] has <code>upload(&quot;tpbot.lua&quot;)</code>, type:</p>
 <syntaxhighlight lang="lua">
-project("microbit")
+open("microbit")
 require("tools")
 upload("tpbot-radio.lua")
 </syntaxhighlight>
 <p><code>tpbot-radio.lua</code> holds the same robot words. With it, '''A''' greets you at every start, prints <code>&gt;</code>, and immediately enters <code>listen()</code> to wait for a radio call from any board, swallowing input on the cable until '''Ctrl+C''' or '''Ctrl+D''' ends <code>listen()</code> (press '''Enter''' afterwards to show a fresh <code>&gt;</code>). <code>upload(&quot;tpbot.lua&quot;)</code> makes it a cable robot again.</p>
 <p>Unplug '''A''', seat it in the robot, and switch the robot on.</p></li>
 <li><p>'''Put the firmware alone on B''' with <code>upload()</code>, as in [[Compy Guide/Using the micro:bit#1. Put the firmware on the micro:bit|Using the micro:bit]].</p></li>
-<li><p>'''Make the call.''' Restart Compy with '''Ctrl+Esc''', plug in '''B''', and in the terminal call '''A''' by its name, here <code>pegas</code>, once:</p>
+<li><p>'''Make the call.''' Restart the Compy Console with '''Ctrl+Esc''', plug in '''B''', and in the terminal call '''A''' by its name, here <code>pegas</code>, once:</p>
 <syntaxhighlight lang="lua">
 run("terminal")
 connect("pegas")
