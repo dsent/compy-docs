@@ -1,4 +1,4 @@
-Console commands for a micro:bit plugged into the Compy: they run Lua files on the board, restart it, and build and send its firmware. They load with <code>require("tools")</code> in the <code>microbit</code> project.
+Console commands for a micro:bit plugged into the Compy: they run Lua files on the board, restart it, and build and send its firmware. They load when you type <code>require("tools")</code> at the prompt with the <code>microbit</code> project open. The prompt and a running program keep separate variables, so a program that uses the tools loads them with a <code>require("tools")</code> of its own.
 
 New here? Read [[Install firmware and run micro:bit code]].
 
@@ -12,7 +12,7 @@ New here? Read [[Install firmware and run micro:bit code]].
 |-
 | <code>exec(filename)</code> || Send a file of the open project to the board and run it there as one piece, showing what it prints and how it ended.
 |-
-| <code>resetSerial()</code> || Restart the board, as its reset button does, stop a <code>send</code> or <code>exec</code> that is still going, and turn the console's echo of the board back on, so that its greeting shows.
+| <code>restartSerial()</code> || Restart the board, as its reset button does, stop a <code>send</code> or <code>exec</code> that is still going, and turn the console's echo of the board back on, so that its greeting shows. The board keeps its program. A shortcut to <code>compy.serial.restart()</code>.
 |-
 | <code>hexMap([filename])</code> || Print what an Intel HEX firmware file holds: its memory regions, where its Lua script sits, the script's size and the room set aside for it, and the first 256 bytes of the script at most; <code>filename</code> defaults to <code>"MICROBIT.hex"</code>.
 |-

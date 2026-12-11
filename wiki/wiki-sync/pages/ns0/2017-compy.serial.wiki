@@ -8,29 +8,29 @@ New here? Read [[Talk to a micro:bit from Compy]].
 |-
 | <code>compy.serial.send(line)</code> || Send the text <code>line</code> to the board exactly as given, with no line ending added; returns <code>true</code>, or <code>nil</code> and a reason when no board is connected or a flash is running.
 |-
-| <code>compy.serial.reset()</code> || Restart the board, as its reset button does; returns <code>true</code>, or <code>nil</code> and a reason.
+| <code>compy.serial.restart()</code> || Restart the board, as its reset button does; the board keeps its program. Returns <code>true</code>, or <code>nil</code> and a reason.
 |-
-| <code>compy.serial.isConnected()</code> || Return <code>true</code> when a board is connected and its serial connection is open.
+| <code>compy.serial.isConnected()</code> || Return <code>true</code> when a serial connection to a board is open, and <code>false</code> otherwise, also for a board that is plugged in and could not be opened.
 |-
 | <code>compy.serial.isFlashing()</code> || Return <code>true</code> while a firmware file is being prepared or sent to the board.
 |-
-| <code>compy.serial.setEcho([on[, frame[, rest]]])</code> || Show what the board sends in the Compy console, or stop showing it when <code>on</code> is <code>false</code>; returns <code>true</code> when the echo is on and <code>nil</code> when it is off. The echo starts off, and <code>frame</code> and <code>rest</code> serve the <code>exec</code> command of the [[micro:bit tools]].
+| <code>compy.serial.setEcho([on[, frame[, rest]]])</code> || Show what the board sends in the console, or stop showing it when <code>on</code> is <code>false</code>; returns <code>true</code> when the echo is on and <code>nil</code> when it is off. The echo starts off, and <code>frame</code> and <code>rest</code> serve the <code>exec</code> command of the [[micro:bit tools]]. The echo of a line you type at the prompt is a separate switch, <code>compy.terminal.setEcho</code>.
 |}
 
 == Callbacks ==
 
-Assign a function to one of these fields, and Compy calls it. Assigning to any other field of <code>compy.serial</code> is an error.
+Assign a function to one of these fields, and Compy calls it. Assigning to any other field of <code>compy.serial</code> is an error. The Compy Console and your program share the one serial port. A program you run starts with none of these set, a pause holds them until <code>resume()</code>, and stopping the program clears them.
 
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>compy.serial.connected(info)</code> || Called when a board is plugged in and its serial connection opens; <code>info.name</code> is the USB device name, and <code>info.acm</code> is set only when the board declined part of the connection setup.
+| <code>compy.serial.connected(info)</code> || Called when a serial connection to a board opens; <code>info.name</code> is the USB device name, and <code>info.acm</code> is set only when the board declined part of the connection setup.
 |-
 | <code>compy.serial.disconnected()</code> || Called when the board is unplugged or stops answering.
 |-
 | <code>compy.serial.bytesreceived(chunk)</code> || Called with each chunk of bytes as it arrives from the board, before the lines that chunk completes go to <code>linereceived</code>.
 |-
-| <code>compy.serial.linereceived(line)</code> || Called with each complete line from the board, without its line ending.
+| <code>compy.serial.linereceived(line)</code> || Called with each complete line from the board, without its line ending. A line too long to deliver is dropped, and the console warns about it.
 |-
 | <code>compy.serial.update(dt)</code> || Called on every frame, after that frame's bytes and lines, with the seconds since the frame before; a function that raises an error is removed.
 |}

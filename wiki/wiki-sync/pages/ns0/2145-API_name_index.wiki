@@ -1,8 +1,9 @@
 __NOTOC__
 <span id="api-names"></span>
-This index covers the draft API for the Compy IDE, micro:bit Lua, Easy, and
-Classroom Pack 1. Select a name to jump to its full reference entry below.
-The console and project share the same IDE API.
+This index covers the API approved for the Compy Console ahead of its first
+release, and the draft API for micro:bit Lua, Easy, and Classroom Pack 1.
+Select a name to jump to its full reference entry below. The prompt and a
+running project use the same commands, each with variables of its own.
 
 '''[[#index-namespaces|Namespaces]] · [[#index-functions|Functions]] ·
 [[#index-callbacks|Callbacks]] · [[#index-aliases|Aliases]] ·
@@ -51,7 +52,9 @@ The console and project share the same IDE API.
 * [[#compy-ide-ide-project-global-appver|<code>appVer</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-brick|<code>brick</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-circle|<code>circle</code>]]
-* [[#classroom-pack-1-shapesticker-shapes-global-clear|<code>clear</code>]]
+* <code>clear</code> <small>[[#compy-ide-ide-project-global-clear|Compy Console]] · [[#classroom-pack-1-shapesticker-shapes-global-clear|Shapes Library (shapesticker)]]</small>
+* [[#compy-ide-ide-project-global-clearcanvas|<code>clearCanvas</code>]]
+* [[#compy-ide-ide-project-global-clearruntime|<code>clearRuntime</code>]]
 * [[#compy-ide-ide-project-global-clone|<code>clone</code>]]
 * [[#compy-ide-ide-project-global-cls|<code>cls</code>]]
 * <code>color</code> <small>[[#easy-easy-library-global-color|Easy]] · [[#easy-mygame-library-global-color|Mygame]] · [[#classroom-pack-1-shapesticker-shapes-global-color|Shapes Library (shapesticker)]]</small>
@@ -140,14 +143,13 @@ The console and project share the same IDE API.
 * [[#compy-ide-ide-project-global-compy-screen-shownotice|<code>compy.screen.showNotice</code>]]
 * [[#compy-ide-ide-project-global-compy-serial-isconnected|<code>compy.serial.isConnected</code>]]
 * [[#compy-ide-ide-project-global-compy-serial-isflashing|<code>compy.serial.isFlashing</code>]]
-* [[#compy-ide-ide-project-global-compy-serial-reset|<code>compy.serial.reset</code>]]
+* [[#compy-ide-ide-project-global-compy-serial-restart|<code>compy.serial.restart</code>]]
 * [[#compy-ide-ide-project-global-compy-serial-send|<code>compy.serial.send</code>]]
 * [[#compy-ide-ide-project-global-compy-serial-setecho|<code>compy.serial.setEcho</code>]]
 * [[#compy-ide-ide-project-global-compy-terminal-gotoxy|<code>compy.terminal.gotoXY</code>]]
 * [[#compy-ide-ide-project-global-compy-terminal-setecho|<code>compy.terminal.setEcho</code>]]
 * [[#compy-ide-ide-project-global-compy-unask|<code>compy.unask</code>]]
 * [[#microbit-lua-board-prompt-global-connect|<code>connect</code>]]
-* [[#compy-ide-ide-project-global-continue|<code>continue</code>]]
 * [[#compy-ide-board-microbit-robot-global-distance|<code>distance</code>]]
 * [[#compy-ide-ide-project-global-dofile|<code>dofile</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-dot|<code>dot</code>]]
@@ -173,7 +175,7 @@ The console and project share the same IDE API.
 * [[#compy-ide-example-microbit-hex-module-hex-write|<code>hex.write</code>]]
 * [[#compy-ide-example-microbit-tools-global-hexmap|<code>hexMap</code>]]
 * [[#compy-ide-example-tixy-mathlib-global-hypot|<code>hypot</code>]]
-* <code>io.write</code> <small>[[#microbit-lua-board-prompt-global-io-write|Board prompt]] · [[#compy-ide-ide-project-global-io-write|Compy IDE]]</small>
+* <code>io.write</code> <small>[[#microbit-lua-board-prompt-global-io-write|Board prompt]] · [[#compy-ide-ide-project-global-io-write|Compy Console]]</small>
 * [[#compy-ide-board-microbit-robot-global-light|<code>light</code>]]
 * [[#compy-ide-ide-project-global-linevalidators|<code>lineValidators</code>]]
 * [[#microbit-lua-board-prompt-global-listen|<code>listen</code>]]
@@ -372,6 +374,7 @@ The console and project share the same IDE API.
 * [[#microbit-lua-board-nezha2-module-nezha2-motorspin|<code>nezha2.motorSpin</code>]]
 * [[#microbit-lua-board-nezha2-module-nezha2-motortravel|<code>nezha2.motorTravel</code>]]
 * [[#microbit-lua-board-nezha2-module-nezha2-motorturn|<code>nezha2.motorTurn</code>]]
+* [[#compy-ide-ide-project-global-open|<code>open</code>]]
 * [[#compy-ide-ide-project-global-pause|<code>pause</code>]]
 * [[#microbit-lua-board-planetx-module-planetx-color|<code>planetx.color</code>]]
 * [[#microbit-lua-board-planetx-module-planetx-colorhsv|<code>planetx.colorHSV</code>]]
@@ -380,7 +383,7 @@ The console and project share the same IDE API.
 * [[#microbit-lua-board-planetx-module-planetx-getdigitalpin|<code>planetx.getDigitalPin</code>]]
 * [[#microbit-lua-board-planetx-module-planetx-neopixelsend|<code>planetx.neopixelSend</code>]]
 * [[#microbit-lua-board-planetx-module-planetx-trimpot|<code>planetx.trimpot</code>]]
-* <code>print</code> <small>[[#microbit-lua-board-prompt-global-print|Board prompt]] · [[#compy-ide-ide-project-global-print|Compy IDE]]</small>
+* <code>print</code> <small>[[#microbit-lua-board-prompt-global-print|Board prompt]] · [[#compy-ide-ide-project-global-print|Compy Console]]</small>
 * [[#compy-ide-ide-project-global-printlist|<code>printList</code>]]
 * [[#compy-ide-ide-project-global-project|<code>project</code>]]
 * [[#compy-ide-ide-project-global-projects|<code>projects</code>]]
@@ -389,14 +392,20 @@ The console and project share the same IDE API.
 * [[#compy-ide-ide-project-global-quit|<code>quit</code>]]
 * [[#compy-ide-ide-project-global-readfile|<code>readFile</code>]]
 * [[#compy-ide-ide-project-global-readlines|<code>readLines</code>]]
-* <code>require</code> <small>[[#microbit-lua-board-prompt-global-require|Board prompt]] · [[#compy-ide-ide-project-global-require|Compy IDE]]</small>
+* <code>require</code> <small>[[#microbit-lua-board-prompt-global-require|Board prompt]] · [[#compy-ide-ide-project-global-require|Compy Console]]</small>
 * [[#compy-ide-ide-project-global-reset|<code>reset</code>]]
-* [[#compy-ide-example-microbit-tools-global-resetserial|<code>resetSerial</code>]]
+* [[#compy-ide-ide-project-global-restart|<code>restart</code>]]
+* [[#compy-ide-example-microbit-tools-global-restartserial|<code>restartSerial</code>]]
+* [[#compy-ide-ide-project-global-restore|<code>restore</code>]]
+* [[#compy-ide-ide-project-global-resume|<code>resume</code>]]
 * [[#microbit-lua-board-robot-module-robot-hold|<code>robot.hold</code>]]
 * [[#microbit-lua-board-robot-module-robot-pid|<code>robot.pid</code>]]
 * [[#microbit-lua-board-robot-module-robot-stop|<code>robot.stop</code>]]
 * [[#compy-ide-ide-project-global-run|<code>run</code>]]
 * [[#compy-ide-example-microbit-tools-global-send|<code>send</code>]]
+* [[#compy-ide-ide-project-global-snaps|<code>snaps</code>]]
+* [[#compy-ide-ide-project-global-snapshot|<code>snapshot</code>]]
+* [[#compy-ide-ide-project-global-snapshots|<code>snapshots</code>]]
 * <code>speed</code> <small>[[#easy-easy-library-global-speed|Easy]] · [[#easy-mygame-library-global-speed|Mygame]]</small>
 * [[#classroom-pack-1-shapesticker-shapes-global-square|<code>square</code>]]
 * [[#compy-ide-ide-project-global-stop|<code>stop</code>]]
@@ -474,7 +483,6 @@ The console and project share the same IDE API.
 * [[#compy-ide-ide-project-global-kbd|<code>kbd</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-line|<code>line</code>]]
 * [[#compy-ide-ide-project-global-pal|<code>pal</code>]]
-* [[#compy-ide-ide-project-global-prj|<code>prj</code>]]
 * [[#compy-ide-ide-project-global-serial|<code>serial</code>]]
 * [[#compy-ide-ide-project-global-tty|<code>tty</code>]]
 * [[#compy-ide-ide-project-global-ubit|<code>ubit</code>]]
@@ -485,9 +493,9 @@ The console and project share the same IDE API.
 <span id="compy-api-reference"></span>
 == Compy API Reference ==
 
-<blockquote>'''Upcoming API:''' This draft describes commands and behavior planned for Compy. The changes still need verification on the corresponding builds.
+<blockquote>'''Approved API:''' The Compy Console chapter describes the commands and behavior approved for the first release of the Compy Console. The other chapters are drafts.
 </blockquote>
-At the '''Compy console or in a project''', use the IDE commands to work with files, draw on the screen, handle input or talk to a connected micro:bit.
+At the '''prompt of the Compy Console or in a project''', use the console commands to work with files, draw on the screen, handle input or talk to a connected micro:bit.
 
 At the '''micro:bit's Lua prompt''', use the firmware commands to work with the board's LEDs, pins, sensors and radio. The <code>microbit</code> example project also includes scripts you can upload to the board to control a TPBot.
 
@@ -502,12 +510,12 @@ Signature blocks use <code>function name(arg?: Type) -&gt; ReturnType</code> not
 
 * [[#manual-upstream-references|Upstream References]]
 * [[#manual-source-chapters|Source Chapters]]
-* [[#chapter-compy-ide|Compy IDE]] — Console commands, shorthands, the compy namespace, global helpers, adapted Lua and LÖVE APIs, and bundled IDE example libraries.
+* [[#chapter-compy-ide|Compy Console]] — Console commands, shorthands, the compy namespace, global helpers, adapted Lua and LÖVE APIs, and bundled example libraries.
 ** [[#compy-ide-surface-board-microbit-robot|micro:bit Robot Classroom Words (On-Board Scripts) (<code>board.microbit.robot</code>)]]
 ** [[#compy-ide-surface-example-microbit-hex|micro:bit Intel HEX Module (<code>example.microbit.hex</code>)]]
 ** [[#compy-ide-surface-example-microbit-tools|micro:bit Console Tools (<code>example.microbit.tools</code>)]]
 ** [[#compy-ide-surface-example-tixy-mathlib|tixy Math Helper (<code>example.tixy.mathlib</code>)]]
-** [[#compy-ide-surface-ide-project|Compy IDE Environment (<code>ide.project</code>)]]
+** [[#compy-ide-surface-ide-project|Compy Console Environment (<code>ide.project</code>)]]
 * [[#chapter-microbit-lua|micro:bit Lua Firmware]] — Board prompt globals, core microbit.* hardware modules, PlanetX sensors, TPBot Classic and Edu, Nezha 2 motors, robot heading hold, and optional BLE UART.
 ** [[#microbit-lua-surface-board-ble-uart|Bluetooth Low Energy UART (<code>microbit.ble.uart</code>) (<code>board.ble.uart</code>)]]
 ** [[#microbit-lua-surface-board-compass|Magnetometer And Compass (<code>microbit.compass</code>) (<code>board.compass</code>)]]
@@ -539,10 +547,10 @@ Signature blocks use <code>function name(arg?: Type) -&gt; ReturnType</code> not
 | Lua language and standard library reference. The board chapter lists the libraries included in its firmware.
 |-
 | [https://luajit.org/luajit.html LuaJIT Documentation]
-| The Lua runtime used by the Compy IDE on Android and desktop.
+| The Lua runtime that the Compy Console uses.
 |-
 | [https://love2d.org/wiki/Main_Page LÖVE 11.5 Wiki]
-| The graphics, audio, input and other LÖVE modules you can use in the IDE. Compy disables <code>love.joystick</code> and <code>love.physics</code>.
+| The graphics, audio, input and other LÖVE modules you can use in your programs. Compy disables <code>love.joystick</code> and <code>love.physics</code>.
 |-
 | [https://github.com/lancaster-university/codal-microbit-v2 CODAL micro:bit V2 Runtime]
 | The micro:bit V2 hardware runtime behind the firmware’s <code>microbit</code> modules.
@@ -563,7 +571,7 @@ Signature blocks use <code>function name(arg?: Type) -&gt; ReturnType</code> not
 ! SHA-256 (prefix)
 ! Provenance
 |-
-| [[#chapter-compy-ide|Compy IDE]]
+| [[#chapter-compy-ide|Compy Console]]
 | [https://github.com/dsent/compy-ide github.com/dsent/compy-ide]
 | <code>codex/upcoming-api-reference</code>
 | <code>doc/api.md</code>
@@ -601,23 +609,20 @@ Signature blocks use <code>function name(arg?: Type) -&gt; ReturnType</code> not
 <span id="chapter-compy-ide"></span>
 
 <span id="compy-ide"></span>
-=== Compy IDE ===
+=== Compy Console ===
 
 ''Source: [https://github.com/dsent/compy-ide github.com/dsent/compy-ide] (branch <code>codex/upcoming-api-reference</code>, <code>doc/api.md</code>, pinned at <code>b100dac2525e</code>)''
 
-''Upcoming target API.'' These definitions describe the accepted target Compy IDE API ahead of runtime updates and make no claim of current runtime conformance.
+''Approved API.'' These definitions describe the API approved for the first release of the Compy Console.
 
-The Compy console and your running project share the same Lua commands. At the console, type <code>ps()</code> to list your projects. In a program, use <code>projects()</code> to get their names as a table.
+The prompt of the Compy Console and your running project share the same Lua commands. At the prompt, type <code>ps()</code> to list your projects. In a program, use <code>projects()</code> to get their names as a table.
 
-You can use these short names anywhere in the console or your project. Each one refers to the same function or table as its full name.
+You can use these short names anywhere at the prompt or in your project. Each one refers to the same function or table as its full name.
 
 {| class="wikitable"
 |-
 ! Short name
 ! Full name
-|-
-| <code>prj</code>
-| <code>project</code>
 |-
 | <code>tty</code>
 | <code>compy.terminal</code>
@@ -638,9 +643,15 @@ You can use these short names anywhere in the console or your project. Each one 
 | <code>compy.serial</code>
 |}
 
-Some commands end the line or callback that called them. For example, when <code>project(&quot;drawings&quot;)</code> opens a project, any code after that call on the same console line is skipped. Enter commands for the new project at the next prompt.
+Some commands end the line or callback that called them: an accepted <code>run</code>, <code>restart</code>, <code>stop</code>, <code>open</code>, <code>clearRuntime</code> and a <code>clear</code> that clears the runtime. For example, when <code>open(&quot;drawings&quot;)</code> opens a project, any code after that call on the same console line is skipped, so a test such as <code>if stop() then</code> has no use. Enter commands for the new project at the next prompt.
 
-Compy uses LÖVE 11.5. You can use <code>utf8</code> directly. The <code>love.joystick</code> and <code>love.physics</code> modules are unavailable. Availability notes tell you when a command differs between a Compy, the desktop IDE, and the web demo.
+A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command ignores arguments past the ones it takes.
+
+The prompt and each run have a Lua environment of their own. A line typed at the prompt changes what the next typed line reads and never the globals of a later run, and a program's globals do not stay behind at the prompt when it ends. Both environments hold the public API alone: Lua, LÖVE, the <code>compy</code> namespace, the global helpers and the short names. The Compy Console's own internal classes are visible in neither.
+
+A command that takes a project takes a bare name or an address: <code>workspace:&lt;project&gt;</code> (or <code>w:&lt;project&gt;</code>) for your copy on the project card, <code>rom:&lt;project&gt;</code> for a read-only built-in original, and <code>snap:&lt;id&gt;:&lt;project&gt;</code> for a project inside a snapshot.
+
+Compy uses LÖVE 11.5. You can use <code>utf8</code> directly. The <code>love.joystick</code> and <code>love.physics</code> modules are unavailable. Availability notes tell you when a command differs between a Compy, a computer, and the web build.
 
 For walkthroughs of the input widget and event dispatch chain, see the [https://github.com/dsent/compy-ide/blob/codex/upcoming-api-reference/doc/input_api.md input widget guide]. The <code>board.microbit.robot</code> section documents the five classroom robot words (<code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, <code>go</code>) that run on a BBC micro:bit V2 board after you upload <code>tpbot.lua</code> or <code>tpbot-radio.lua</code> from the <code>microbit</code> project; for the underlying board firmware APIs, see the [https://github.com/nagydani/microbit-lua micro:bit Lua firmware repository].
 
@@ -649,7 +660,7 @@ For walkthroughs of the input widget and event dispatch chain, see the [https://
 <span id="microbit-robot-classroom-words-on-board-scripts-boardmicrobitrobot"></span>
 ==== micro:bit Robot Classroom Words (On-Board Scripts) (<code>board.microbit.robot</code>) ====
 
-Open the <code>microbit</code> project and upload <code>tpbot.lua</code> with <code>upload(&quot;tpbot.lua&quot;)</code> (USB prompt) or <code>tpbot-radio.lua</code> with <code>upload(&quot;tpbot-radio.lua&quot;)</code> (starts in <code>listen()</code> at boot for radio control via <code>connect(&quot;&lt;board-name&gt;&quot;)</code>). Both scripts run on the BBC micro:bit V2 board (Lua 5.1 firmware) rather than inside the Compy IDE, and define the same five global words (<code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, <code>go</code>) over the board prompt and pre-required <code>tpbot</code> and <code>tpbot2</code> modules.
+Open the <code>microbit</code> project and upload <code>tpbot.lua</code> with <code>upload(&quot;tpbot.lua&quot;)</code> (USB prompt) or <code>tpbot-radio.lua</code> with <code>upload(&quot;tpbot-radio.lua&quot;)</code> (starts in <code>listen()</code> at boot for radio control via <code>connect(&quot;&lt;board-name&gt;&quot;)</code>). Both scripts run on the BBC micro:bit V2 board (Lua 5.1 firmware) rather than inside the Compy Console, and define the same five global words (<code>move</code>, <code>light</code>, <code>distance</code>, <code>turn</code>, <code>go</code>) over the board prompt and pre-required <code>tpbot</code> and <code>tpbot2</code> modules.
 
 Available via global environment (<code>_G</code>).
 
@@ -1449,7 +1460,7 @@ Fields:
 <span id="microbit-console-tools-examplemicrobittools"></span>
 ==== micro:bit Console Tools (<code>example.microbit.tools</code>) ====
 
-Open the <code>microbit</code> project. At the Compy console, enter <code>require(&quot;tools&quot;)</code> to enable console serial echo (<code>compy.serial.setEcho()</code>), print <code>help()</code>, and add the commands for sending a program to your board or working with firmware files.
+Open the <code>microbit</code> project. At the prompt, enter <code>require(&quot;tools&quot;)</code> to enable console serial echo (<code>compy.serial.setEcho()</code>), print <code>help()</code>, and add the commands for sending a program to your board or working with firmware files.
 
 Available via global environment (<code>_G</code>, after loading <code>tools</code>).
 
@@ -1649,15 +1660,15 @@ Failures:
 | —
 |}
 
-<span id="compy-ide-example-microbit-tools-global-resetserial"></span>
+<span id="compy-ide-example-microbit-tools-global-restartserial"></span>
 
-<span id="resetserial"></span>
-====== <code>resetSerial</code> ======
+<span id="restartserial"></span>
+====== <code>restartSerial</code> ======
 
-<syntaxhighlight lang="text">function resetSerial()</syntaxhighlight>
-Restart the connected micro:bit via <code>compy.serial.reset()</code>, stopping any in-flight <code>send</code> or <code>exec</code>, re-enabling console serial echo so the board's greeting appears, and printing recovery instructions if the reset fails or no greeting arrives.
+<syntaxhighlight lang="text">function restartSerial()</syntaxhighlight>
+Restart the connected micro:bit via <code>compy.serial.restart()</code>, stopping any in-flight <code>send</code> or <code>exec</code>, re-enabling console serial echo so the board's greeting appears, and printing recovery instructions if the restart fails or no greeting arrives. The board keeps its program.
 
-<syntaxhighlight lang="lua">resetSerial()</syntaxhighlight>
+<syntaxhighlight lang="lua">restartSerial()</syntaxhighlight>
 Failures:
 
 {| class="wikitable"
@@ -1672,9 +1683,9 @@ Failures:
 | No micro:bit is connected or a flash is currently in progress.
 | —
 |-
-| <code>reset-failed</code>
+| <code>restart-failed</code>
 | <code>device</code>
-| <code>compy.serial.reset()</code> fails to send the USB break pulse (prints manual reset-button instructions).
+| <code>compy.serial.restart()</code> fails to send the USB break pulse (prints manual reset-button instructions).
 | —
 |}
 
@@ -1851,7 +1862,7 @@ Returns:
 <span id="compy-ide-surface-ide-console"></span><span id="compy-ide-surface-ide-project"></span>
 
 <span id="compy-ide-environment-ideproject"></span>
-==== Compy IDE Environment (<code>ide.project</code>) ====
+==== Compy Console Environment (<code>ide.project</code>) ====
 
 Use these names at the console prompt and in your project files. Compy calls the callbacks you define when input arrives, a frame is drawn, or your program stops.
 
@@ -1914,7 +1925,7 @@ Profiles: <code>android-default</code>, <code>desktop-default</code> (desktop-dr
 | <code>lua-5.1</code>
 | <code>lua51.debug</code>
 | <code>debug.*</code>
-| [https://www.lua.org/manual/5.1/manual.html#5.9 Upstream docs] — Standard Lua 5.1 debug library (distinct from the IDE-private Debug table).
+| [https://www.lua.org/manual/5.1/manual.html#5.9 Upstream docs] — Standard Lua 5.1 debug library.
 |-
 | <code>luajit-2.1</code>
 | <code>luajit.bit</code>
@@ -1939,7 +1950,7 @@ Profiles: <code>android-default</code>, <code>desktop-default</code> (desktop-dr
 | <code>love-11.5</code>
 | <code>love115.event</code>
 | <code>love.event.*</code>
-| [https://love2d.org/wiki/love.event Upstream docs] — love.event.quit and love.event.push tag quit events internally for IDE/Android lifecycle separation.
+| [https://love2d.org/wiki/love.event Upstream docs] — love.event.quit and love.event.push tag quit events internally to tell a program's request from an Android shutdown.
 |-
 | <code>love-11.5</code>
 | <code>love115.audio</code>
@@ -2033,9 +2044,101 @@ Profiles: <code>android-default</code>, <code>desktop-default</code> (desktop-dr
 ====== <code>appVer</code> ======
 
 <syntaxhighlight lang="text">function appVer()</syntaxhighlight>
-Print the Compy IDE version string from the packaged <code>ver.txt</code> file.
+Print the Compy version string from the packaged <code>ver.txt</code> file.
 
 <syntaxhighlight lang="lua">appVer()</syntaxhighlight>
+<span id="compy-ide-ide-console-global-clear"></span><span id="compy-ide-ide-project-global-clear"></span>
+
+====== <code>clear</code> ======
+
+<syntaxhighlight lang="text">function clear(options?: table)</syntaxhighlight>
+Stop any live program (calling its <code>love.quit</code> callback), clear its globals, handlers, hooks, shortcuts and loaded modules, stop all playing audio, and clear the console text, the output kept above it and the picture canvas. Project files, snapshots and the prompt's command history are kept. Prints <code>Cleanup complete. All files kept.</code>
+
+Each field of <code>options</code> switches one step with <code>true</code> or <code>false</code>. With the runtime step selected, an accepted call ends the calling line or callback and returns nothing to it. With <code>runtime = false</code>, the selected steps run and the call returns to its caller with no values.
+
+<syntaxhighlight lang="lua">clear()
+clear({ runtime = false, history = true })</syntaxhighlight>
+{| class="wikitable"
+|-
+! Option
+! Default
+! Step
+|-
+| <code>runtime</code>
+| <code>true</code>
+| Stop the program and clear the runtime, as <code>clearRuntime()</code> does.
+|-
+| <code>text</code>
+| <code>true</code>
+| Clear the console text, as <code>cls()</code> does.
+|-
+| <code>scrollback</code>
+| <code>true</code>
+| Discard the output kept above the screen, as <code>clearScrollback()</code> does.
+|-
+| <code>canvas</code>
+| <code>true</code>
+| Clear the picture canvas, as <code>clearCanvas()</code> does.
+|-
+| <code>audio</code>
+| <code>true</code>
+| Stop all playing audio.
+|-
+| <code>history</code>
+| <code>false</code>
+| Empty the prompt's command history, as <code>clearHistory()</code> does.
+|}
+
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>options?</code>
+| <code>table</code>
+| <code>{}</code>
+| Steps to switch on or off.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-options</code>
+| <code>raises</code>
+| <code>options</code> is not a table, holds an unknown field, or holds a value that is not a boolean.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-clearcanvas"></span><span id="compy-ide-ide-project-global-clearcanvas"></span>
+
+<span id="clearcanvas"></span>
+====== <code>clearCanvas</code> ======
+
+<syntaxhighlight lang="text">function clearCanvas()</syntaxhighlight>
+Clear the picture canvas to the default gray and restore the default graphics state, as <code>gfx.reset()</code> followed by <code>gfx.clear()</code>. Console text and the output kept above it stay, the program goes on, and a running <code>love.draw</code> draws again on its next frame. Returns nothing.
+
+<syntaxhighlight lang="lua">clearCanvas()</syntaxhighlight>
+<span id="compy-ide-ide-console-global-clearruntime"></span><span id="compy-ide-ide-project-global-clearruntime"></span>
+
+<span id="clearruntime"></span>
+====== <code>clearRuntime</code> ======
+
+<syntaxhighlight lang="text">function clearRuntime()</syntaxhighlight>
+Stop any live program (calling its <code>love.quit</code> callback) and clear globals, handlers, hooks, shortcuts, serial handlers, the input widget and program-loaded modules, restoring the graphics and input defaults. The console output, the picture canvas and the prompt's command history stay. A sound that is playing finishes, and a looping sound stops repeating.
+
+An accepted call ends the calling line or callback and returns nothing to it.
+
+<syntaxhighlight lang="lua">clearRuntime()</syntaxhighlight>
 <span id="compy-ide-ide-console-global-clone"></span><span id="compy-ide-ide-project-global-clone"></span>
 
 ====== <code>clone</code> ======
@@ -2109,7 +2212,7 @@ Top-level Compy platform namespace. Assigning an unknown key on <code>compy</cod
 ====== <code>compy.answered</code> ======
 
 <syntaxhighlight lang="text">function compy.answered(answer?: string)</syntaxhighlight>
-Called when a question opened by <code>compy.ask</code> finishes. Receives the submitted string (lines joined with <code>&quot;\n&quot;</code>) on Enter, or <code>nil</code> when the user presses Escape. Widget settings are restored before this callback runs, so it may call <code>compy.ask</code> again for a follow-up question.
+Called when a question opened by <code>compy.ask</code> finishes. Receives the submitted string (lines joined with <code>&quot;\n&quot;</code>) on Enter, which is <code>&quot;&quot;</code> for an empty draft that passes the field's checks, or <code>nil</code> when an Escape is accepted. A <code>compy.input.callbacks.beforecancel</code> that returns a true value keeps the draft, and nothing is delivered. Widget settings are restored before this callback runs, so it may call <code>compy.ask</code> again for a follow-up question.
 
 Parameters:
 
@@ -2134,7 +2237,7 @@ Initial value: <code>nil</code>.
 ====== <code>compy.ask</code> ======
 
 <syntaxhighlight lang="text">function compy.ask(prompt?: string | false, highlighter?: InputHighlighter | false, text?: string | string[], cursor?: InputCursor)</syntaxhighlight>
-Show a one-shot input prompt using the simple API. Saves the current widget lifecycle flags and callbacks, enables clear-and-hide on both submit and cancel, and shows the widget. Pressing Enter restores settings and calls <code>compy.answered(text)</code>; pressing Escape restores settings and calls <code>compy.answered(nil)</code>.
+Show a one-shot input prompt using the simple API. Saves the current widget lifecycle flags and callbacks, enables clear-and-hide on both submit and cancel, and shows the widget. Pressing Enter restores settings and calls <code>compy.answered(text)</code>; an accepted Escape restores settings and calls <code>compy.answered(nil)</code>.
 
 All parameters are optional: omitting <code>prompt</code> or <code>highlighter</code> keeps any previously configured widget setting (pass <code>false</code> to clear or restore the default), omitting <code>text</code> leaves any existing draft intact (pass <code>&quot;&quot;</code> to start empty), and omitting <code>cursor</code> keeps the default end-of-text caret position.
 
@@ -2255,7 +2358,7 @@ Initial value: <code>nil</code>.
 <span id="compyaudio"></span>
 ====== <code>compy.audio</code> ======
 
-Ready-made sound effects preloaded at IDE startup. Each of the 32 entries is a zero-argument playback function backed by a private static LÖVE <code>Source</code> (<code>assets/sounds/&lt;name&gt;.ogg</code>). Calling a function stops that sound if already playing and plays it from the beginning.
+Ready-made sound effects preloaded when the Compy Console starts. Each of the 32 entries is a zero-argument playback function backed by a private static LÖVE <code>Source</code> (<code>assets/sounds/&lt;name&gt;.ogg</code>). Calling a function stops that sound if already playing and plays it from the beginning.
 
 To loop or adjust pitch/volume on your own copy, load the asset directly with <code>love.audio.newSource</code>:
 
@@ -3645,9 +3748,9 @@ Event dispatch order for every channel in <code>InputEventName</code>:
 
 In tiers 2 and 3, returning any truthy value consumes the event and stops further dispatch; returning <code>nil</code> or <code>false</code> lets it fall through.
 
-When you press Enter, the widget calls <code>beforesubmit(text)</code>. A truthy return stops submission. Otherwise, the widget checks that the input contains text, then runs <code>validator(lines)</code> if you set one. After a successful check it applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> followed by <code>aftersubmit(text)</code>.
+When you press Enter, the widget calls <code>beforesubmit(text)</code>. A truthy return stops submission. Otherwise, the widget runs <code>validator(lines)</code> if you set one. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. After a successful check it applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> followed by <code>aftersubmit(text)</code>.
 
-When you press Escape, the widget calls <code>beforecancel(text)</code>. A truthy return keeps the input open. Otherwise, the widget applies <code>clearoncancel</code> and <code>hideoncancel</code>, then calls <code>aftercancel(text)</code>.
+When you press Escape, the widget calls <code>beforecancel(text)</code>. A truthy return keeps the input open with its draft and cursor; <code>beforecancel</code> alone can veto Escape. Otherwise, the widget applies <code>clearoncancel</code> and <code>hideoncancel</code>, then calls <code>aftercancel(text)</code>.
 
 In <code>show</code> and <code>configure</code>, explicit booleans set the lifecycle flags: <code>clearonsubmit = false</code> keeps submitted text. Pass <code>false</code> to unset a callback, highlighter or validator; <code>prompt</code> and <code>maxrows</code> describe their own default-restoring behavior.
 
@@ -4719,10 +4822,12 @@ Controls which combination of console text and program picture is shown.
 
 Automatic mode transitions during a run:
 
-* A program starts in <code>&quot;text&quot;</code> mode with a clean picture canvas.
-* The first graphics draw call from a running program automatically switches to <code>&quot;picture&quot;</code> mode unless the program already called <code>compy.screen.show</code>.
-* Drawing from the console switches to <code>&quot;combined&quot;</code> mode so console text stays visible over the picture.
-* <code>pause()</code> switches to <code>&quot;text&quot;</code> mode; <code>continue()</code> restores the program's mode; <code>stop()</code> keeps the last picture viewable via F12 until the next <code>run()</code> or <code>reset()</code>.
+* A run starts in <code>&quot;text&quot;</code> view with a blank picture canvas.
+* The first successful draw to the program canvas selects <code>&quot;view&quot;</code> unless the program has selected a view with <code>compy.screen.show</code>. Clearing, drawing offscreen and printing leave the view alone.
+* Drawing at the prompt in <code>&quot;text&quot;</code> view switches to <code>&quot;base&quot;</code>, which shows the console text over the picture.
+* Pausing a program that drew opens <code>&quot;combined&quot;</code>, and pausing a text-only program opens <code>&quot;text&quot;</code>; <code>resume()</code> restores the view the program had at the pause.
+* When a run ends, the view from before the run returns. The canvas keeps the last drawing until the next <code>run()</code>, <code>clear()</code> or <code>clearCanvas()</code>.
+* F12 selects the next view and Shift+F12 the previous one, at the prompt and while a program runs or is paused: <code>&quot;base&quot;</code>, <code>&quot;view&quot;</code>, <code>&quot;combined&quot;</code>, <code>&quot;text&quot;</code>, then <code>&quot;base&quot;</code> again.
 
 <span id="compy-ide-ide-console-global-compy-screen-getmode"></span><span id="compy-ide-ide-project-global-compy-screen-getmode"></span>
 
@@ -4732,7 +4837,7 @@ Automatic mode transitions during a run:
 <syntaxhighlight lang="text">function compy.screen.getMode() -> mode: ScreenMode</syntaxhighlight>
 Return the screen viewing mode currently displayed.
 
-<syntaxhighlight lang="lua">if compy.screen.getMode() == "picture" then
+<syntaxhighlight lang="lua">if compy.screen.getMode() == "view" then
  compy.screen.show("combined")
 end</syntaxhighlight>
 Returns:
@@ -4756,7 +4861,7 @@ Returns:
 ====== <code>compy.screen.show</code> ======
 
 <syntaxhighlight lang="text">function compy.screen.show(mode: ScreenMode)</syntaxhighlight>
-Set the active screen viewing mode (<code>&quot;text&quot;</code>, <code>&quot;combined&quot;</code>, or <code>&quot;picture&quot;</code>). A program's explicit choice overrides the automatic switch on first draw until the run ends. Raises an error on any other value.
+Set the active screen viewing mode: exactly <code>&quot;base&quot;</code>, <code>&quot;view&quot;</code>, <code>&quot;combined&quot;</code> or <code>&quot;text&quot;</code>. A program's explicit choice overrides the automatic switch on first draw until the run ends. Raises an error on any other value.
 
 <syntaxhighlight lang="lua">compy.screen.show("combined")</syntaxhighlight>
 Parameters:
@@ -4785,7 +4890,7 @@ Failures:
 |-
 | <code>invalid-mode</code>
 | <code>raises</code>
-| <code>mode</code> is not <code>&quot;text&quot;</code>, <code>&quot;combined&quot;</code>, or <code>&quot;picture&quot;</code>.
+| <code>mode</code> is not <code>&quot;base&quot;</code>, <code>&quot;view&quot;</code>, <code>&quot;combined&quot;</code> or <code>&quot;text&quot;</code>.
 | —
 |}
 
@@ -4795,7 +4900,9 @@ Failures:
 ====== <code>compy.screen.showNotice</code> ======
 
 <syntaxhighlight lang="text">function compy.screen.showNotice(text: string)</syntaxhighlight>
-Display <code>text</code> in the notice band above the status line, or clear the notice band when <code>text</code> is <code>&quot;&quot;</code>.
+Display <code>text</code> in the notice band above the status line, in a notice's orange, wrapped between words on up to three rows. Each notice replaces the one before it, and <code>&quot;&quot;</code> clears it. The band covers the output under it and moves nothing.
+
+The next key press dismisses the notice and still does its own work; a modifier or lock key alone leaves it. While a program runs, the notice shows in each view that shows console text, and a pause keeps it. Every run starts with no notice, and every stop, every clear of the runtime and every restart of the Compy Console clear it.
 
 <syntaxhighlight lang="lua">compy.screen.showNotice("Saved!")
 compy.screen.showNotice("")</syntaxhighlight>
@@ -4834,9 +4941,9 @@ Failures:
 <span id="compyserial"></span>
 ====== <code>compy.serial</code> ======
 
-USB serial communication with a connected micro:bit board. The <code>compy.serial</code> table refuses assignment to unknown keys on the assigning line. On Android Compies, connects to a plugged-in micro:bit over USB CDC-ACM; on desktop builds without a USB serial backend, <code>isConnected()</code> is <code>false</code>. On those desktop builds, <code>send</code> returns <code>nil, &quot;no device connected&quot;</code> and <code>reset</code> returns <code>nil, &quot;no serial on this platform&quot;</code>.
+USB serial communication with a connected micro:bit board. The <code>compy.serial</code> table refuses assignment to unknown keys on the assigning line. On Android Compies, connects to a plugged-in micro:bit over USB CDC-ACM; on desktop builds without a USB serial backend, <code>isConnected()</code> is <code>false</code>. On those desktop builds, <code>send</code> returns <code>nil, &quot;no device connected&quot;</code> and <code>restart</code> returns <code>nil, &quot;no serial on this platform&quot;</code>.
 
-Event delivery order per frame: raw chunks fire <code>bytesreceived</code> first, then any lines completed by those chunks fire <code>linereceived</code>, and finally <code>update(dt)</code> runs after that frame's bytes. While a program is running, console echo pauses so the program speaks exclusively for the board; pausing a program suspends its serial handlers until <code>continue()</code>, and stopping clears them.
+Event delivery order per frame: raw chunks fire <code>bytesreceived</code> first, then any lines completed by those chunks fire <code>linereceived</code>, and finally <code>update(dt)</code> runs after that frame's bytes. While a program is running, console echo pauses so the program speaks exclusively for the board; pausing a program suspends its serial handlers until <code>resume()</code>, and stopping clears them.
 
 <span id="compy-ide-ide-console-global-compy-serial-bytesreceived"></span><span id="compy-ide-ide-project-global-compy-serial-bytesreceived"></span>
 
@@ -4924,7 +5031,7 @@ Returns:
 | 1
 | <code>connected</code>
 | <code>boolean</code>
-| <code>true</code> when a board is connected and open.
+| <code>true</code> when a serial connection to a board is open; <code>false</code> for a board that is plugged in and could not be opened.
 |}
 
 <span id="compy-ide-ide-console-global-compy-serial-isflashing"></span><span id="compy-ide-ide-project-global-compy-serial-isflashing"></span>
@@ -4978,15 +5085,15 @@ Parameters:
 
 Initial value: <code>nil</code>.
 
-<span id="compy-ide-ide-console-global-compy-serial-reset"></span><span id="compy-ide-ide-project-global-compy-serial-reset"></span>
+<span id="compy-ide-ide-console-global-compy-serial-restart"></span><span id="compy-ide-ide-project-global-compy-serial-restart"></span>
 
-<span id="compyserialreset"></span>
-====== <code>compy.serial.reset</code> ======
+<span id="compyserialrestart"></span>
+====== <code>compy.serial.restart</code> ======
 
-<syntaxhighlight lang="text">function compy.serial.reset() -> ok: true?, err: string?</syntaxhighlight>
-Restart the connected micro:bit by sending a USB serial break pulse, equivalent to pressing its hardware reset button. Drops any queued outgoing bytes and clears partial incoming line and echo buffers before pulsing reset. Returning <code>true</code> confirms the break was sent.
+<syntaxhighlight lang="text">function compy.serial.restart() -> ok: true?, err: string?</syntaxhighlight>
+Restart the connected micro:bit by sending a USB serial break pulse, equivalent to pressing its hardware reset button. The board keeps its program. Drops any queued outgoing bytes and clears partial incoming line and echo buffers before the pulse. Returning <code>true</code> confirms the break was sent.
 
-<syntaxhighlight lang="lua">local ok, err = serial.reset()</syntaxhighlight>
+<syntaxhighlight lang="lua">local ok, err = serial.restart()</syntaxhighlight>
 Returns:
 
 {| class="wikitable"
@@ -4999,7 +5106,7 @@ Returns:
 | 1
 | <code>ok</code>
 | <code>true?</code>
-| <code>true</code> if the reset signal was sent, or <code>nil</code> on error.
+| <code>true</code> if the restart signal was sent, or <code>nil</code> on error.
 |-
 | 2
 | <code>err</code>
@@ -5103,7 +5210,7 @@ Failures:
 ====== <code>compy.serial.setEcho</code> ======
 
 <syntaxhighlight lang="text">function compy.serial.setEcho(on?: boolean, frame?: string, rest?: string) -> active: true?</syntaxhighlight>
-Show or hide bytes received from the micro:bit in the Compy console. Starts disabled until turned on. Pass <code>false</code> to stop echoing (returning <code>nil</code>); omit <code>on</code> or pass any value other than <code>false</code> to enable echoing (returning <code>true</code>). Optional <code>frame</code> and <code>rest</code> support the micro:bit tools' <code>exec</code> completion framing.
+Show or hide bytes received from the micro:bit in the console. Starts disabled until turned on. Pass <code>false</code> to stop echoing (returning <code>nil</code>); omit <code>on</code> or pass any value other than <code>false</code> to enable echoing (returning <code>true</code>). Optional <code>frame</code> and <code>rest</code> support the micro:bit tools' <code>exec</code> completion framing.
 
 <syntaxhighlight lang="lua">serial.setEcho(true)
 serial.setEcho(false)</syntaxhighlight>
@@ -5153,7 +5260,7 @@ Returns:
 ====== <code>compy.serial.update</code> ======
 
 <syntaxhighlight lang="text">function compy.serial.update(dt: number)</syntaxhighlight>
-Called on every IDE update frame with elapsed seconds <code>dt</code>, after that frame's serial bytes and lines have been dispatched. If the handler raises an error, the dispatcher automatically clears <code>compy.serial.update</code> to <code>nil</code> so the fault does not repeat every frame.
+Called on every update frame with elapsed seconds <code>dt</code>, after that frame's serial bytes and lines have been dispatched. If the handler raises an error, the dispatcher automatically clears <code>compy.serial.update</code> to <code>nil</code> so the fault does not repeat every frame.
 
 Parameters:
 
@@ -5185,7 +5292,7 @@ Console text-grid output controls.
 ====== <code>compy.terminal.gotoXY</code> ======
 
 <syntaxhighlight lang="text">function compy.terminal.gotoXY(x: number, y: number)</syntaxhighlight>
-Move the console text grid cursor to 1-based column <code>x</code> and row <code>y</code>. Values are floored to whole numbers and clamped to the grid bounds (64 columns; 16 rows when an input field is shown, or 17 rows while a running program owns input with no field shown). Use <code>cls()</code> to clear the grid.
+Move the console text grid cursor to 1-based column <code>x</code> and row <code>y</code>; what is then printed appears there. <code>tty.gotoXY</code> is the same function. Values are floored to whole numbers and a position outside the grid goes to its nearest edge (64 columns; 16 rows when an input field is shown, or 17 rows while a running program owns input with no field shown). Use <code>cls()</code> to clear the grid.
 
 <syntaxhighlight lang="lua">cls()
 compy.terminal.gotoXY(1, 1)
@@ -5221,7 +5328,7 @@ Failures:
 |-
 | <code>non-numeric</code>
 | <code>raises</code>
-| <code>x</code> or <code>y</code> cannot be converted to a number with <code>tonumber</code>.
+| <code>x</code> or <code>y</code> is missing or is not a number.
 | —
 |}
 
@@ -5231,7 +5338,9 @@ Failures:
 ====== <code>compy.terminal.setEcho</code> ======
 
 <syntaxhighlight lang="text">function compy.terminal.setEcho(on: boolean)</syntaxhighlight>
-Enable or disable echoing accepted console input lines into the console output. Takes effect on the next accepted console line and resets to <code>true</code> when a run starts or stops.
+Switch the blue echo of an accepted line typed at the prompt. Echo starts on. The switch takes effect on the next accepted line, so the line that switches it off is itself echoed. With echo off, a line adds only what it prints; refusals and errors show as usual, and Up still recalls every line.
+
+A program can switch echo off before <code>pause()</code>, so that the lines typed at the pause add only their answers. Every run starts with echo on, and every stop, every clear of the runtime and every restart of the Compy Console bring it back on; a pause and <code>resume()</code> keep the run's setting. <code>compy.serial.setEcho</code> is a separate switch for what a micro:bit sends.
 
 <syntaxhighlight lang="lua">tty.setEcho(false)</syntaxhighlight>
 Parameters:
@@ -5273,29 +5382,6 @@ Failures:
 Withdraw an active <code>compy.ask</code> question, hiding the widget and restoring its saved settings without calling <code>compy.answered</code>.
 
 <syntaxhighlight lang="lua">compy.unask()</syntaxhighlight>
-<span id="compy-ide-ide-console-global-continue"></span><span id="compy-ide-ide-project-global-continue"></span>
-
-====== <code>continue</code> ======
-
-<syntaxhighlight lang="text">function continue()</syntaxhighlight>
-Resume a paused program, restoring its saved screen mode, event handlers, serial delivery, mouse state, and any key releases owed while paused.
-
-<syntaxhighlight lang="lua">continue()</syntaxhighlight>
-Failures:
-
-{| class="wikitable"
-|-
-! ID
-! Channel
-! Condition
-! Detail
-|-
-| <code>nothing-paused</code>
-| <code>device</code>
-| Called when no program is paused.
-| —
-|}
-
 <span id="compy-ide-ide-console-global-dofile"></span><span id="compy-ide-ide-project-global-dofile"></span>
 
 ====== <code>dofile</code> ======
@@ -5357,11 +5443,12 @@ Failures:
 
 ====== <code>edit</code> ======
 
-<syntaxhighlight lang="text">function edit(name?: string)</syntaxhighlight>
-Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. If you give a new filename, Compy creates the file when you first save it. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, <code>edit()</code> returns normally. Calls from a running main loop or from <code>love.quit</code> have no effect.
+<syntaxhighlight lang="text">function edit(project?: string, name?: string)</syntaxhighlight>
+Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. One argument names a file of the open project; with two, the first names the project. The file opens at the top with its first block highlighted and the field empty, and End, pressed with an empty field, goes past the last block to append. A file of a read-only copy, as in <code>edit(&quot;rom:pong3d&quot;, &quot;main.lua&quot;)</code>, opens for reading only and leaves the open project selected. If you give a new filename, Compy creates the file when you first save it. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, <code>edit()</code> returns normally. Calls from a running main loop or from <code>love.quit</code> have no effect.
 
 <syntaxhighlight lang="lua">edit()
-edit("helpers.lua")</syntaxhighlight>
+edit("helpers.lua")
+edit("rom:pong3d", "main.lua")</syntaxhighlight>
 Parameters:
 
 {| class="wikitable"
@@ -5370,6 +5457,11 @@ Parameters:
 ! Type
 ! Default
 ! Description
+|-
+| <code>project?</code>
+| <code>string</code>
+| the open project
+| Project name or address, given only in the two-argument form.
 |-
 | <code>name?</code>
 | <code>string</code>
@@ -5460,11 +5552,26 @@ Failures:
 
 ====== <code>files</code> ======
 
-<syntaxhighlight lang="text">function files() -> names: string[]</syntaxhighlight>
-Return an array of file and folder names in the open project without printing. Internal temporary save files (<code>.&lt;name&gt;.compy-tmp</code>) are omitted. Use <code>fs()</code> to print the names one per line.
+<syntaxhighlight lang="text">function files(query?: string | table | function) -> names: string[]</syntaxhighlight>
+Return an array of the names of the files directly in the open project without printing, skipping subfolders. Internal temporary save files (<code>.&lt;name&gt;.compy-tmp</code>) are omitted. A string keeps the names that contain it, and <code>files { project = &quot;sketch&quot; }</code> lists the files of another project, a read-only copy included. Use <code>fs()</code> to print the names one per line.
 
 <syntaxhighlight lang="lua">local names = files()
 printList(names)</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>query?</code>
+| <code>string | table | function</code>
+| <code>nil</code>
+| Text to find in the names, an options table (<code>project</code>, <code>filter</code>, <code>info</code>), or a function that accepts or rejects each record.
+|}
+
 Returns:
 
 {| class="wikitable"
@@ -5477,17 +5584,33 @@ Returns:
 | 1
 | <code>names</code>
 | <code>string[]</code>
-| File and folder names in the open project.
+| File names, or information records with <code>info = true</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-query</code>
+| <code>raises</code>
+| Unknown option, empty search text, malformed query, a missing project, or a filter function that fails.
+| —
 |}
 
 <span id="compy-ide-ide-console-global-fs"></span><span id="compy-ide-ide-project-global-fs"></span>
 
 ====== <code>fs</code> ======
 
-<syntaxhighlight lang="text">function fs()</syntaxhighlight>
-Print the open project's file and folder names, one per line, using <code>printList(files())</code>. Use <code>files()</code> when your program needs the names as a table.
+<syntaxhighlight lang="text">function fs(query?: string | table | function)</syntaxhighlight>
+Print the files that <code>files(query)</code> would return, one per row, with <code>[modified]</code> or <code>[custom]</code> beside a file you changed or added. Returns nothing. Use <code>files()</code> when your program needs the names as a table.
 
-<syntaxhighlight lang="lua">fs()</syntaxhighlight>
+<syntaxhighlight lang="lua">fs()
+fs(".lua")</syntaxhighlight>
 <span id="compy-ide-ide-console-global-gfx"></span><span id="compy-ide-ide-project-global-gfx"></span>
 
 ====== <code>gfx</code> ======
@@ -5504,7 +5627,7 @@ gfx.rectangle("fill", 50, 50, 120, 80)</syntaxhighlight>
 ====== <code>io.write</code> ======
 
 <syntaxhighlight lang="text">function io.write(...: string | number) -> ok: true?, message: string?, errno: integer?</syntaxhighlight>
-Write strings or numbers to the current default output without a trailing newline. When <code>io.output()</code> is the default output, also writes each value to the Compy console text grid at the current cursor position. Preserves Lua 5.1 / LuaJIT 2.1's <code>io.write</code> contract: returns <code>true</code> on success, or <code>nil, message[, errno]</code> on failure.
+Write strings or numbers to the current default output without a trailing newline. When <code>io.output()</code> is the default output, also writes each value to the console text grid at the current cursor position. Preserves Lua 5.1 / LuaJIT 2.1's <code>io.write</code> contract: returns <code>true</code> on success, or <code>nil, message[, errno]</code> on failure.
 
 <syntaxhighlight lang="lua">io.write("Loading")
 io.write("...\n")</syntaxhighlight>
@@ -5929,7 +6052,7 @@ Parameters:
 ====== <code>love.event.quit</code> ======
 
 <syntaxhighlight lang="text">function love.event.quit(exitstatus?: integer | "restart")</syntaxhighlight>
-Compy-adapted <code>love.event.quit</code>: tags the quit event internally so the IDE distinguishes program-requested exits from Android OS shutdowns while preserving the exit status (<code>number</code> or <code>&quot;restart&quot;</code>).
+Compy-adapted <code>love.event.quit</code>: tags the quit event internally so the Compy Console distinguishes program-requested exits from Android OS shutdowns while preserving the exit status (<code>number</code> or <code>&quot;restart&quot;</code>).
 
 Parameters:
 
@@ -6316,11 +6439,11 @@ Parameters:
 ====== <code>love.quit</code> ======
 
 <syntaxhighlight lang="text">function love.quit()</syntaxhighlight>
-Called when a live program is torn down (<code>stop()</code>, Ctrl+Q, Ctrl+R, Ctrl+T, <code>edit()</code>, <code>reset()</code>, <code>run()</code>, <code>project(name)</code>, <code>quit()</code>, or natural program end).
+Called when a live program is torn down (<code>stop()</code>, Ctrl+Q, Ctrl+R, Ctrl+T, <code>edit()</code>, <code>clear()</code>, <code>clearRuntime()</code>, <code>run()</code>, <code>restart()</code>, <code>open(name)</code>, <code>quit()</code>, or natural program end).
 
-Runs at the start of teardown before the IDE clears globals, handlers, and the input widget, so your variables, <code>writeFile</code>, and <code>compy.serial.send</code> still work. Unsent bytes queued for the serial board before teardown are dropped first so a final line sent from <code>love.quit</code> goes out last.
+Runs at the start of teardown before Compy clears globals, handlers, and the input widget, so your variables, <code>writeFile</code>, and <code>compy.serial.send</code> still work. Unsent bytes queued for the serial board before teardown are dropped first so a final line sent from <code>love.quit</code> goes out last.
 
-Unlike stock LÖVE, the return value is ignored: a program cannot refuse or defer a stop. Not called when top-level startup code raises or when Ctrl+Escape exits the IDE immediately. Lifecycle calls (<code>stop()</code>, <code>run()</code>, <code>project(name)</code>, <code>reset()</code>) inside <code>love.quit</code> end the callback immediately and are dropped so teardown continues.
+Unlike stock LÖVE, the return value is ignored: a program cannot refuse or defer a stop. Not called when top-level startup code raises or when Ctrl+Esc restarts the Compy Console. Lifecycle calls (<code>stop()</code>, <code>run()</code>, <code>restart()</code>, <code>open(name)</code>, <code>clear()</code>, <code>clearRuntime()</code>) inside <code>love.quit</code> end the callback immediately and are dropped so teardown continues.
 
 <syntaxhighlight lang="lua">function love.quit()
  writeFile("best.txt", tostring(bestScore))
@@ -6493,6 +6616,88 @@ Returns:
 | Whole-number quotient, or <code>0</code> if NaN.
 |}
 
+<span id="compy-ide-ide-console-global-open"></span><span id="compy-ide-ide-project-global-open"></span>
+
+====== <code>open</code> ======
+
+<syntaxhighlight lang="text">function open(name: string) -> ok: nil, message: string</syntaxhighlight>
+Open a workspace project, or create it with starter files (<code>main.lua</code> and <code>README.md</code>) when the name is new. Opening a built-in project copies it to the project card first when the card holds no copy. <code>open(&quot;w:maze&quot;)</code> opens the card's <code>maze</code> and raises an error when the card has none. A project is always open: <code>open(&quot;scratchpad&quot;)</code> stands in for closing one.
+
+Every accepted call ends the calling line or callback and returns nothing to it, including one that names the project already open, which stops its program and clears its environment without changing its files. Enclosing assignments and trailing statements do not complete.
+
+Compy checks the call before anything changes. When storage does not allow the switch, the call returns <code>nil</code> and a message and leaves the open project and any running or paused program as they are. If opening or creating the project fails after the call was accepted, Compy opens the previous project again with its program stopped and prints an error naming the failed target.
+
+<syntaxhighlight lang="lua">open("drawings")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>name</code>
+| <code>string</code>
+| —
+| Project name or <code>workspace:</code> address to open, or a new name to create.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>nil</code>
+| Returned when storage does not allow the switch (an accepted call ends its caller and returns nothing).
+|-
+| 2
+| <code>message</code>
+| <code>string</code>
+| Explanation of the refusal.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-name</code>
+| <code>raises</code>
+| <code>name</code> is missing, not a string, empty or malformed.
+| —
+|-
+| <code>read-only-address</code>
+| <code>raises</code>
+| <code>name</code> is a read-only address such as <code>&quot;rom:pong3d&quot;</code> or <code>&quot;snap:v1:maze&quot;</code>.
+| —
+|-
+| <code>no-such-project</code>
+| <code>raises</code>
+| A <code>workspace:</code> or <code>w:</code> address names a project the card does not hold.
+| —
+|-
+| <code>storage-refused</code>
+| <code>returns</code>
+| Storage does not allow the switch.
+| —
+|-
+| <code>post-acceptance-failure</code>
+| <code>device</code>
+| Opening or creating the project fails after the call was accepted.
+| —
+|}
+
 <span id="compy-ide-ide-console-global-pal"></span><span id="compy-ide-ide-project-global-pal"></span>
 
 ====== <code>pal</code> ======
@@ -6506,8 +6711,8 @@ Shorthand alias for <code>compy.color</code>, sharing table identity.
 
 ====== <code>pause</code> ======
 
-<syntaxhighlight lang="text">function pause(msg?: any)</syntaxhighlight>
-Pause a live program and return control to the console while preserving all program variables, handlers, canvas contents, and mouse settings for <code>continue()</code>. If <code>msg</code> is provided, it is converted with <code>tostring</code>, stripped of a trailing newline, and printed in the console output (appending <code>(F12 shows the picture)</code> when the program has drawn).
+<syntaxhighlight lang="text">function pause(msg?: any) -> ok: true?, message: string?</syntaxhighlight>
+Pause a live program and return control to the prompt while preserving all program variables, handlers, canvas contents, and mouse settings for <code>resume()</code>. The line or callback that called <code>pause</code> finishes first. If <code>msg</code> is provided, it is converted with <code>tostring</code>, stripped of a trailing newline, and printed on a line of its own in the console output, followed by <code>(F12 changes view)</code> when the program has drawn. A bare <code>pause()</code> prints that hint alone, or nothing for a program that has not drawn. A call while already paused changes nothing.
 
 <syntaxhighlight lang="lua">pause("Inspecting player state")</syntaxhighlight>
 Parameters:
@@ -6522,7 +6727,27 @@ Parameters:
 | <code>msg?</code>
 | <code>any</code>
 | <code>nil</code>
-| Optional message shown in the console when paused.
+| Optional message shown in the console output when paused.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>true?</code>
+| <code>true</code> when the pause is accepted, or <code>nil</code> on refusal.
+|-
+| 2
+| <code>message</code>
+| <code>string?</code>
+| <code>Nothing is running.</code> when <code>ok</code> is <code>nil</code>.
 |}
 
 Failures:
@@ -6535,7 +6760,7 @@ Failures:
 ! Detail
 |-
 | <code>nothing-running</code>
-| <code>device</code>
+| <code>returns</code>
 | Called when no program is live.
 | —
 |}
@@ -6545,7 +6770,7 @@ Failures:
 ====== <code>print</code> ======
 
 <syntaxhighlight lang="text">function print(...: any)</syntaxhighlight>
-Convert each argument with <code>tostring</code>, join them with tabs (<code>&quot;\t&quot;</code>), write a line to standard output, and append that line to the Compy console.
+Convert each argument with <code>tostring</code>, join them with tabs (<code>&quot;\t&quot;</code>), write a line to standard output, and append that line to the console.
 
 <syntaxhighlight lang="lua">print("score:", 120)</syntaxhighlight>
 Parameters:
@@ -6587,30 +6812,43 @@ Parameters:
 | Sequence of values to print.
 |}
 
-<span id="compy-ide-ide-console-global-prj"></span><span id="compy-ide-ide-project-global-prj"></span>
-
-====== <code>prj</code> ======
-
-Alias of [[#compy-ide-ide-project-global-project|<code>project</code>]] (same runtime object).
-
-<code>prj</code> is another name for <code>project</code>. Use <code>prj()</code> to find out which project is open, or <code>prj(&quot;scratchpad&quot;)</code> to open or create one.
-
-<syntaxhighlight lang="lua">local current = prj()
-prj("scratchpad")</syntaxhighlight>
 <span id="compy-ide-ide-console-global-project"></span><span id="compy-ide-ide-project-global-project"></span>
 
 ====== <code>project</code> ======
 
 <span id="compy-ide-ide-console-global-project-case-query"></span><span id="compy-ide-ide-project-global-project-case-query"></span>
+<span id="compy-ide-ide-console-global-project-case-switch"></span><span id="compy-ide-ide-project-global-project-case-switch"></span>
 
-<span id="case-query"></span>
-======= Case <code>query</code> =======
+<syntaxhighlight lang="text">function project(name?: string) -> address: string?</syntaxhighlight>
+Answer which project a name stands for. The call changes and prints nothing, and your program (running, paused, or run from a read-only copy) keeps its state.
 
-<syntaxhighlight lang="text">function project(name?: nil) -> name: string</syntaxhighlight>
-Print and return the name of the open workspace project as one Lua string. You can also pass <code>nil</code>. Your program—whether running, paused, or an isolated read-only program—keeps its current state and the rest of the calling line or handler runs normally.
+With no argument or <code>nil</code>, return the address of the open workspace project, such as <code>&quot;workspace:maze&quot;</code>. With a name or an address, return the full address it stands for, or <code>nil</code> when there is no such project. <code>project() == name</code> is false for a bare name that <code>projects()</code> returns, since the answer is a full address.
 
-<syntaxhighlight lang="lua">local name = project()
-print("Working in " .. name)</syntaxhighlight>
+To open a project, use <code>open(name)</code>. To show the open project at the prompt, type <code>print(project())</code> or <code>status()</code>.
+
+<syntaxhighlight lang="lua">local address = project()
+print("Working in " .. address)</syntaxhighlight>
+{| class="wikitable"
+|-
+! Call
+! Result
+|-
+| <code>project()</code>, <code>project(nil)</code>
+| <code>&quot;workspace:maze&quot;</code> while <code>maze</code> is open, during a run from a read-only copy too.
+|-
+| <code>project(&quot;pong3d&quot;)</code>
+| <code>&quot;workspace:pong3d&quot;</code> when the card holds a copy, otherwise <code>&quot;rom:pong3d&quot;</code>.
+|-
+| <code>project(&quot;w:maze&quot;)</code>
+| <code>&quot;workspace:maze&quot;</code>.
+|-
+| <code>project(&quot;nosuch&quot;)</code>, <code>project(&quot;w:nosuch&quot;)</code>
+| <code>nil</code>.
+|-
+| <code>project(&quot;snap:v1:maze&quot;)</code>
+| <code>&quot;snap:v1:maze&quot;</code> when snapshot <code>v1</code> holds <code>maze</code>, otherwise <code>nil</code>.
+|}
+
 Parameters:
 
 {| class="wikitable"
@@ -6621,9 +6859,9 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
+| <code>string</code>
 | <code>nil</code>
-| <code>nil</code>
-| Omit or pass <code>nil</code> to query the selected workspace project.
+| Project name or address to look up; omit or pass <code>nil</code> for the open project.
 |}
 
 Returns:
@@ -6636,59 +6874,9 @@ Returns:
 ! Description
 |-
 | 1
-| <code>name</code>
-| <code>string</code>
-| Selected workspace project name.
-|}
-
-<span id="compy-ide-ide-console-global-project-case-switch"></span><span id="compy-ide-ide-project-global-project-case-switch"></span>
-
-<span id="case-switch"></span>
-======= Case <code>switch</code> =======
-
-<syntaxhighlight lang="text">function project(name: string) -> ok: false, message: string</syntaxhighlight>
-Open an existing workspace project or create a new one with starter files (<code>main.lua</code> and <code>README.md</code>).
-
-Before accepting the switch, Compy runs non-mutating validation and preparation checks. On refusal, Compy prints the reason and returns <code>false, message</code> while leaving project selection and any running or paused program intact.
-
-Every accepted named call is a lifecycle transition, including naming the already-open project (which stops its program and resets its execution environment without restoring source files). An accepted call interrupts the calling console line or handler and does not return normally; enclosing assignments and trailing statements do not complete. Catching the interruption with <code>pcall</code> does not produce a switch result.
-
-If opening or creating the target fails after acceptance, Compy restores the previous workspace project at its console with a clean environment and its program stopped, and prints an error naming the failed target.
-
-<syntaxhighlight lang="lua">project("drawings")</syntaxhighlight>
-Parameters:
-
-{| class="wikitable"
-|-
-! Name
-! Type
-! Default
-! Description
-|-
-| <code>name</code>
-| <code>string</code>
-| —
-| Workspace project name to open or create.
-|}
-
-Returns:
-
-{| class="wikitable"
-|-
-! Position
-! Name
-! Type
-! Description
-|-
-| 1
-| <code>ok</code>
-| <code>false</code>
-| Returned on validation or preparation refusal (an accepted switch interrupts its caller and does not return normally).
-|-
-| 2
-| <code>message</code>
-| <code>string</code>
-| Explanation of the refusal.
+| <code>address</code>
+| <code>string?</code>
+| Full address of the project, or <code>nil</code> when there is no such project.
 |}
 
 Failures:
@@ -6701,18 +6889,8 @@ Failures:
 ! Detail
 |-
 | <code>invalid-name</code>
-| <code>returns</code>
-| Argument is a non-string (other than nil), an empty string, invalid UTF-8, longer than 60 characters, contains <code>..</code> or <code>/</code>, uses a reserved temporary name, or fails workspace/domain validation.
-| —
-|-
-| <code>preparation-failed</code>
-| <code>returns</code>
-| Target structure or observable storage restriction fails non-mutating preparation before acceptance.
-| —
-|-
-| <code>post-acceptance-failure</code>
-| <code>device</code>
-| Opening or creating the target fails after lifecycle acceptance.
+| <code>raises</code>
+| <code>name</code> is neither a string nor <code>nil</code>, or is empty or malformed.
 | —
 |}
 
@@ -6720,12 +6898,28 @@ Failures:
 
 ====== <code>projects</code> ======
 
-<syntaxhighlight lang="text">function projects() -> names: string[]</syntaxhighlight>
-Return an array of available project names in storage without printing. Each element is the folder name of a valid project (a directory containing <code>main.lua</code>). Use <code>ps()</code> to print the names one per line.
+<syntaxhighlight lang="text">function projects(query?: string | table | function) -> names: string[]</syntaxhighlight>
+Return an array of project names in ascending order without printing, and an empty array when nothing matches. With no query, each project appears once under its bare name: your copy on the project card, or the built-in project when the card holds none. A string keeps the names that contain it; a catalog such as <code>&quot;rom:&quot;</code> or <code>&quot;w:&quot;</code> lists that catalog under full addresses. Pass <code>info = true</code> in an options table for one information record per project in place of its name. Use <code>ps()</code> to print the names.
 
 <syntaxhighlight lang="lua">for _, name in ipairs(projects()) do
  print(name)
-end</syntaxhighlight>
+end
+local builtin = projects("rom:")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>query?</code>
+| <code>string | table | function</code>
+| <code>nil</code>
+| Text to find in the names, a catalog such as <code>&quot;rom:&quot;</code>, an options table (<code>domain</code>, <code>filter</code>, <code>info</code>), or a function that accepts or rejects each record.
+|}
+
 Returns:
 
 {| class="wikitable"
@@ -6738,23 +6932,39 @@ Returns:
 | 1
 | <code>names</code>
 | <code>string[]</code>
-| Project names in storage.
+| Project names, or information records with <code>info = true</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-query</code>
+| <code>raises</code>
+| Unknown domain or option, empty search text, malformed query, or a filter function that fails.
+| —
 |}
 
 <span id="compy-ide-ide-console-global-ps"></span><span id="compy-ide-ide-project-global-ps"></span>
 
 ====== <code>ps</code> ======
 
-<syntaxhighlight lang="text">function ps()</syntaxhighlight>
-Print the available project names, one per line, using <code>printList(projects())</code>. Use <code>projects()</code> when your program needs the names as a table.
+<syntaxhighlight lang="text">function ps(query?: string | table | function)</syntaxhighlight>
+Print the projects that <code>projects(query)</code> would return, one per row, each with its label: <code>[rom]</code> for a built-in project with no copy on the card, <code>[modified]</code>, <code>[custom]</code>, or <code>[rom updated]</code> for a copy whose original has changed since. Prints nothing when nothing matches, and returns nothing. Use <code>projects()</code> when your program needs the names as a table.
 
-<syntaxhighlight lang="lua">ps()</syntaxhighlight>
+<syntaxhighlight lang="lua">ps()
+ps("pong")</syntaxhighlight>
 <span id="compy-ide-ide-console-global-quit"></span><span id="compy-ide-ide-project-global-quit"></span>
 
 ====== <code>quit</code> ======
 
 <syntaxhighlight lang="text">function quit()</syntaxhighlight>
-Request exit through <code>love.event.quit</code>. Calls <code>love.quit</code> for every live program before teardown. Stops a running interactive program back to the console, or exits the IDE when idle.
+Call <code>love.quit</code> for a live program, then either stop the program or restart the Compy Console. A program that updates or draws, shows its input field, or set a pointer handler as it started is stopped, and control returns to the prompt. With no program, with a paused program, and with one that idles on key hooks, shortcuts or serial handlers alone, <code>quit()</code> restarts the Compy Console, as Ctrl+Esc does. To end a paused run and stay at the prompt, use <code>stop()</code>.
 
 <syntaxhighlight lang="lua">quit()</syntaxhighlight>
 <span id="compy-ide-ide-console-global-readfile"></span><span id="compy-ide-ide-project-global-readfile"></span>
@@ -6877,7 +7087,7 @@ Failures:
 ====== <code>require</code> ======
 
 <syntaxhighlight lang="text">function require(modname: string) -> module: any</syntaxhighlight>
-Load a module from the open project (<code>&lt;name&gt;.lua</code>) or from bundled/standard Lua libraries. A project module executes in the program's environment. Modules first loaded by a program are removed from <code>package.loaded</code> when the program stops or restarts so each run starts fresh; modules preloaded by the IDE stay shared.
+Load a module from the open project (<code>&lt;name&gt;.lua</code>) or from bundled/standard Lua libraries. A project module executes in the program's environment. Modules first loaded by a program are removed from <code>package.loaded</code> when the program stops or restarts so each run starts fresh; modules that Compy preloads stay shared.
 
 <syntaxhighlight lang="lua">local hex = require("hex")</syntaxhighlight>
 Parameters:
@@ -6929,40 +7139,14 @@ Failures:
 
 ====== <code>reset</code> ======
 
-<syntaxhighlight lang="text">function reset()</syntaxhighlight>
-Reset the current runtime state without modifying project files. Stops any live program (calling its <code>love.quit</code> callback), clears globals, handlers, hooks, shortcuts, and settings, stops all playing audio, clears the console output, scrollback, and picture canvas, and prints <code>Runtime reset for &lt;project&gt;. All files kept.</code>.
+<syntaxhighlight lang="text">function reset(project?: string) -> result: table</syntaxhighlight>
+Return a project's saved work to its original: the open project when no name is given. A copy of a built-in project goes back to the built-in original; a project of your own, which has no original, is removed. Before anything changes, Compy saves the project in a safety snapshot, <code>snap:last</code>, and prints <code>Saved in snap:last (type restore(&quot;snap:last&quot;) to undo).</code> A project that already matches its original stays as it is, and the previous <code>snap:last</code> is kept.
 
-A successful reset ends the calling line or callback. If you pass an argument, Compy prints a message and leaves the program as it was.
+When the project is open, Compy closes it, clears its runtime and opens <code>scratchpad</code>. A reset of another project leaves the open project and its program alone. To stop a program and clear the screen while keeping every file, use <code>clear()</code>.
 
-<syntaxhighlight lang="lua">reset()</syntaxhighlight>
-Failures:
-
-{| class="wikitable"
-|-
-! ID
-! Channel
-! Condition
-! Detail
-|-
-| <code>unexpected-arguments</code>
-| <code>device</code>
-| One or more arguments are passed to <code>reset()</code>.
-| —
-|}
-
-<span id="compy-ide-ide-console-global-run"></span><span id="compy-ide-ide-project-global-run"></span>
-
-====== <code>run</code> ======
-
-<syntaxhighlight lang="text">function run(name?: string, entry?: string)</syntaxhighlight>
-Run the open project or an existing named project from <code>main.lua</code> or an explicit entry file, starting from a clean execution environment and blank picture canvas.
-
-To create a project, use <code>project(name)</code>. If a program is running or paused, typing <code>run()</code> at the console prints a refusal. A program can call <code>run()</code> to replace itself. On success, code after the call on the same line or in the same callback is skipped.
-
-<syntaxhighlight lang="lua">run()
-run("pong")
-run(nil, "demo.lua")
-run("microbit", "main.lua")</syntaxhighlight>
+<syntaxhighlight lang="lua">reset()
+reset("maze")
+restore()</syntaxhighlight>
 Parameters:
 
 {| class="wikitable"
@@ -6972,15 +7156,25 @@ Parameters:
 ! Default
 ! Description
 |-
-| <code>name?</code>
+| <code>project?</code>
 | <code>string</code>
-| —
-| Existing project name to open and run; omit or pass <code>nil</code> to run the open project.
+| the open project
+| Project name or <code>workspace:</code> address to reset.
+|}
+
+Returns:
+
+{| class="wikitable"
 |-
-| <code>entry?</code>
-| <code>string</code>
-| <code>&quot;main.lua&quot;</code>
-| Project file to execute as the entry point (defaults to <code>&quot;main.lua&quot;</code>).
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>result</code>
+| <code>table</code>
+| <code>{ scope = &quot;project&quot;, project = string, changed = boolean, snapshot = &quot;snap:last&quot; | nil }</code>.
 |}
 
 Failures:
@@ -6992,14 +7186,267 @@ Failures:
 ! Condition
 ! Detail
 |-
-| <code>already-running</code>
-| <code>device</code>
-| Typed from the console while a program is running or paused.
+| <code>no-such-project</code>
+| <code>raises</code>
+| No project has that name, or the address names a file.
+| —
+|-
+| <code>read-only-address</code>
+| <code>raises</code>
+| <code>project</code> is a read-only address such as <code>&quot;rom:pong3d&quot;</code>.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-restart"></span><span id="compy-ide-ide-project-global-restart"></span>
+
+====== <code>restart</code> ======
+
+<syntaxhighlight lang="text">function restart(entry?: string) -> ok: nil, message: string</syntaxhighlight>
+Run the current program anew in the same project and from the same copy, with a clean execution environment and a blank picture canvas. With no <code>entry</code>, the run starts from the entry file the current run started with; a filename selects another entry file of the same project. A program can call <code>restart</code>, and you can type it at the prompt while a program is paused.
+
+Compy checks the entry file before it ends the current program. An accepted call ends the calling line or callback and returns nothing to it.
+
+<syntaxhighlight lang="lua">restart()
+restart("two.lua")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>entry?</code>
+| <code>string</code>
+| the current entry file
+| Project file to run as the entry point.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>nil</code>
+| Returned on refusal (an accepted call ends its caller and returns nothing).
+|-
+| 2
+| <code>message</code>
+| <code>string</code>
+| <code>Nothing to restart.</code>
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>nothing-to-restart</code>
+| <code>returns</code>
+| Called when no program is running or paused.
+| —
+|-
+| <code>invalid-entry</code>
+| <code>raises</code>
+| <code>entry</code> is not a string, is malformed, or names a file the project does not hold.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-restore"></span><span id="compy-ide-ide-project-global-restore"></span>
+
+====== <code>restore</code> ======
+
+<syntaxhighlight lang="text">function restore(address?: string) -> result: table</syntaxhighlight>
+Bring saved work back from a snapshot into the workspace. With no address or <code>&quot;snap:last&quot;</code>, undo the last reset or restore: Compy puts back exactly what that operation changed and leaves other work alone. <code>&quot;snap:auto-&lt;n&gt;&quot;</code> selects an earlier safety snapshot.
+
+With a snapshot you named, <code>restore(&quot;snap:&lt;id&gt;&quot;)</code> makes the workspace match the whole snapshot, <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;&quot;)</code> restores one project under its name, and <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;/&lt;file&gt;&quot;)</code> or <code>restore(&quot;snap:&lt;id&gt;:/&lt;file&gt;&quot;)</code> restores one file. To keep both versions, copy the snapshot's project under a new name with <code>clone</code>.
+
+Before a restore changes anything, Compy saves the work it will replace in a new safety snapshot, so <code>restore()</code> undoes a restore too.
+
+<syntaxhighlight lang="lua">restore()
+restore("snap:before-contest:maze")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>address?</code>
+| <code>string</code>
+| <code>&quot;snap:last&quot;</code>
+| Snapshot address, or the address of a project or file inside a snapshot.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>result</code>
+| <code>table</code>
+| Names the snapshot restored from, the projects restored, and the new safety snapshot.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-address</code>
+| <code>raises</code>
+| <code>address</code> is malformed (such as <code>&quot;snap:v1:&quot;</code>), is not a snapshot address, or names a snapshot, project or file that does not exist.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-resume"></span><span id="compy-ide-ide-project-global-resume"></span>
+
+====== <code>resume</code> ======
+
+<syntaxhighlight lang="text">function resume() -> ok: true?, message: string?</syntaxhighlight>
+Resume a paused program with its globals, handlers and picture, restoring its saved screen mode, event handlers, serial delivery, mouse state, and any key releases owed while paused.
+
+<syntaxhighlight lang="lua">resume()</syntaxhighlight>
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>true?</code>
+| <code>true</code> when the program goes on, or <code>nil</code> on refusal.
+|-
+| 2
+| <code>message</code>
+| <code>string?</code>
+| <code>Nothing is paused.</code> when <code>ok</code> is <code>nil</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>nothing-paused</code>
+| <code>returns</code>
+| Called when no program is paused.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-run"></span><span id="compy-ide-ide-project-global-run"></span>
+
+====== <code>run</code> ======
+
+<syntaxhighlight lang="text">function run(address?: string, entry?: string, ...: any) -> ok: nil, message: string</syntaxhighlight>
+Run an existing project from <code>main.lua</code> or an explicit entry file, starting from a clean execution environment and a blank picture canvas. <code>address</code> is a project name or address; a read-only address such as <code>&quot;rom:pong3d&quot;</code> or <code>&quot;snap:v1:maze&quot;</code> runs that copy and leaves the open project as it is. Typed at the prompt, an omitted or <code>nil</code> address means the open project. A program that calls <code>run</code> names the project, and the new run replaces the program.
+
+The entry file receives the values after <code>entry</code> as Lua varargs: with <code>run(nil, &quot;emulate.lua&quot;, &quot;blink.lua&quot;, nil)</code>, <code>emulate.lua</code> can read <code>local filename, option = ...</code>. <code>select(&quot;#&quot;, ...)</code> counts every value, a trailing <code>nil</code> included, and a run with no extra values receives none. A table keeps its identity. Ctrl+R runs the same entry anew with the same values, and Ctrl+T in the editor starts <code>main.lua</code> with none.
+
+Compy checks the address and the entry before it changes the open project or stops the current program, and <code>run</code> creates nothing: to create a project, use <code>open(name)</code>. An accepted call ends the calling line or callback and returns nothing to it. Typed at the prompt while a program is paused, <code>run</code> returns <code>nil</code> and a message that names <code>resume()</code> and <code>stop()</code>.
+
+<syntaxhighlight lang="lua">run()
+run("pong")
+run(nil, "demo.lua")
+run("microbit", "main.lua")
+run(nil, "emulate.lua", "blink.lua")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>address?</code>
+| <code>string</code>
+| the open project
+| Name or address of an existing project; omit or pass <code>nil</code> at the prompt to run the open project.
+|-
+| <code>entry?</code>
+| <code>string</code>
+| <code>&quot;main.lua&quot;</code>
+| Project file to execute as the entry point (defaults to <code>&quot;main.lua&quot;</code>).
+|-
+| <code>...</code>
+| <code>any</code>
+| —
+| Values passed to the entry file as varargs.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>nil</code>
+| Returned on refusal (an accepted call ends its caller and returns nothing).
+|-
+| 2
+| <code>message</code>
+| <code>string</code>
+| Explanation of the refusal.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>paused</code>
+| <code>returns</code>
+| Typed at the prompt while a program is paused.
 | —
 |-
 | <code>missing-project-or-entry</code>
-| <code>device</code>
-| Named project does not exist, entry filename is invalid, or entry file is missing or unreadable.
+| <code>raises</code>
+| The named project or the entry file does not exist.
+| —
+|-
+| <code>invalid-argument</code>
+| <code>raises</code>
+| <code>address</code> or <code>entry</code> is not a string, is malformed, or <code>address</code> names a file; or a program calls <code>run</code> without naming its project.
 | —
 |}
 
@@ -7012,16 +7459,200 @@ Alias of [[#compy-ide-ide-project-global-compy-serial|<code>compy.serial</code>]
 Shorthand alias for <code>compy.serial</code>, sharing table identity.
 
 <syntaxhighlight lang="lua">serial.setEcho(false)</syntaxhighlight>
+<span id="compy-ide-ide-console-global-snaps"></span><span id="compy-ide-ide-project-global-snaps"></span>
+
+====== <code>snaps</code> ======
+
+<syntaxhighlight lang="text">function snaps(query?: string | table)</syntaxhighlight>
+Print the snapshots that <code>snapshots(query)</code> would return, one row each in the same order: the address, the time and the project names, within 64 columns. The row of the newest safety snapshot also names <code>snap:last</code>. Prints nothing when no snapshot matches, and returns nothing.
+
+<syntaxhighlight lang="lua">snaps()
+snaps("contest")</syntaxhighlight>
+<span id="compy-ide-ide-console-global-snapshot"></span><span id="compy-ide-ide-project-global-snapshot"></span>
+
+====== <code>snapshot</code> ======
+
+<syntaxhighlight lang="text">function snapshot(name?: string, opts?: table) -> record: table?, message: string?</syntaxhighlight>
+Save the open project in a read-only snapshot on the project card, named <code>name</code> or, with no name, for the date and time (<code>saved-YYYY-MM-DD-HHMM</code>). With <code>{ all = true }</code>, save every project you changed or made. The snapshot's address is <code>snap:&lt;name&gt;</code>.
+
+The name <code>last</code> and names that start with <code>auto-</code> belong to Compy's safety snapshots. A snapshot of an existing name is kept: the call returns <code>nil</code> and a message unless you pass <code>{ overwrite = true }</code>.
+
+<syntaxhighlight lang="lua">snapshot("before-contest")
+snapshot("everything", { all = true })</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>name?</code>
+| <code>string</code>
+| date and time
+| Name of the snapshot.
+|-
+| <code>opts?</code>
+| <code>table</code>
+| <code>{}</code>
+| <code>all = true</code> saves every changed or custom project; <code>overwrite = true</code> replaces a snapshot of the same name.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>record</code>
+| <code>table?</code>
+| The snapshot's address (<code>id</code>), its project names (<code>projects</code>) and its creation time, or <code>nil</code> on refusal.
+|-
+| 2
+| <code>message</code>
+| <code>string?</code>
+| Explanation of the refusal when <code>record</code> is <code>nil</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>already-exists</code>
+| <code>returns</code>
+| A snapshot of that name exists and <code>overwrite</code> is not set.
+| —
+|-
+| <code>invalid-name</code>
+| <code>raises</code>
+| <code>name</code> is not a string, is empty or malformed, or is a name reserved for safety snapshots; or <code>opts</code> holds an unknown field.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-snapshots"></span><span id="compy-ide-ide-project-global-snapshots"></span>
+
+====== <code>snapshots</code> ======
+
+<syntaxhighlight lang="text">function snapshots(query?: string | table) -> list: string[]</syntaxhighlight>
+Return an array of snapshot addresses, newest first, without printing; no snapshot gives an empty array. Each snapshot is listed once, under its own address. <code>snapshots(&quot;contest&quot;)</code> keeps the names that contain the text. <code>snapshots { filter = fn }</code> keeps the snapshots whose record the function accepts. <code>snapshots { info = true }</code> returns the records. Use <code>snaps()</code> to print the list.
+
+A snapshot is a catalog of read-only projects: <code>projects(&quot;snap:v1:&quot;)</code> lists them, <code>files { project = &quot;snap:v1:maze&quot; }</code> lists a project's files, and <code>run</code>, <code>edit</code> and <code>restore</code> take the same addresses.
+
+<syntaxhighlight lang="lua">for _, address in ipairs(snapshots()) do
+ print(address)
+end</syntaxhighlight>
+{| class="wikitable"
+|-
+! Record field
+! Value
+|-
+| <code>kind</code>
+| <code>&quot;snapshot&quot;</code>.
+|-
+| <code>id</code>
+| The address, such as <code>&quot;snap:before-contest&quot;</code>.
+|-
+| <code>name</code>
+| The name, such as <code>&quot;before-contest&quot;</code> or <code>&quot;auto-1&quot;</code>.
+|-
+| <code>safety</code>
+| <code>true</code> for the safety snapshots <code>auto-1</code> to <code>auto-10</code>.
+|-
+| <code>last</code>
+| <code>true</code> for the snapshot that <code>snap:last</code> names.
+|-
+| <code>createdat</code>
+| When the snapshot was made.
+|-
+| <code>projects</code>
+| The snapshot's project names in ascending order.
+|}
+
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>query?</code>
+| <code>string | table</code>
+| <code>nil</code>
+| Text to find in the names, or an options table (<code>filter</code>, <code>info</code>).
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>list</code>
+| <code>string[]</code>
+| Snapshot addresses, or records with <code>info = true</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-query</code>
+| <code>raises</code>
+| Malformed query, unknown option, empty filter text, or a filter function that fails.
+| —
+|}
+
 <span id="compy-ide-ide-console-global-stop"></span><span id="compy-ide-ide-project-global-stop"></span>
 
 ====== <code>stop</code> ======
 
-<syntaxhighlight lang="text">function stop()</syntaxhighlight>
-Stop the live program and return to the console while keeping the current project open and its picture canvas visible via F12. Calls <code>love.quit</code>, clears program globals, handlers, hooks, shortcuts, serial handlers, input widget, and program-loaded modules, resets graphics, keyboard, mouse, and audio volume, and ends looping audio.
+<syntaxhighlight lang="text">function stop() -> ok: nil, message: string</syntaxhighlight>
+Stop the live program and return to the prompt while keeping the current project open and its last picture on the canvas. Calls <code>love.quit</code>, clears program globals, handlers, hooks, shortcuts, serial handlers, input widget, and program-loaded modules, resets graphics, keyboard, mouse, and audio volume, and ends looping audio. The screen returns to the view it showed before the run.
 
-An accepted call interrupts the calling line or handler through the lifecycle boundary and does not return normally.
+An accepted call ends the calling line or callback and returns nothing to it, so code after <code>if stop() then</code> never runs.
 
 <syntaxhighlight lang="lua">stop()</syntaxhighlight>
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>nil</code>
+| Returned on refusal (an accepted call ends its caller and returns nothing).
+|-
+| 2
+| <code>message</code>
+| <code>string</code>
+| <code>Nothing is running.</code>
+|}
+
 Failures:
 
 {| class="wikitable"
@@ -7032,8 +7663,8 @@ Failures:
 ! Detail
 |-
 | <code>nothing-running</code>
-| <code>device</code>
-| Called when no program is live.
+| <code>returns</code>
+| Called when no program is running or paused.
 | —
 |}
 
@@ -8737,20 +9368,23 @@ Row in <code>compy.key.modTriples</code>: <code>{ leftKey, rightKey, genericName
 
 Which combination of console text and program picture the screen shows.
 
-<syntaxhighlight lang="lua">---@alias ScreenMode "text" | "combined" | "picture"</syntaxhighlight>
+<syntaxhighlight lang="lua">---@alias ScreenMode "base" | "view" | "combined" | "text"</syntaxhighlight>
 {| class="wikitable"
 |-
 ! Choice
 ! Description
 |-
-| <code>&quot;text&quot;</code>
-| Console text, status line, and input field.
+| <code>&quot;base&quot;</code>
+| Console text over the program's picture in full color. The view the Compy Console starts in.
+|-
+| <code>&quot;view&quot;</code>
+| The program's picture alone on the full screen.
 |-
 | <code>&quot;combined&quot;</code>
-| Console text overlaid on the program's picture.
+| Console text over the program's picture, dimmed to half.
 |-
-| <code>&quot;picture&quot;</code>
-| The program's picture alone on the full screen.
+| <code>&quot;text&quot;</code>
+| Console text alone; the picture is covered.
 |}
 
 <span id="compy-ide-ide-console-type-serialdeviceinfo"></span><span id="compy-ide-ide-project-type-serialdeviceinfo"></span>
@@ -17311,7 +17945,7 @@ Available via global environment (<code>_G</code>, after loading <code>game</cod
 | <code>compy-ide</code>
 | <code>ide.project</code>
 | <code>compy</code>, <code>gfx</code>, <code>love</code>, <code>require</code>, <code>stop</code>
-| [https://github.com/dsent/compy-ide/blob/dsent/dev/doc/api.md Upstream docs] — The easy project runs inside the Compy IDE project environment.
+| [https://github.com/dsent/compy-ide/blob/dsent/dev/doc/api.md Upstream docs] — The easy project runs inside the Compy Console's project environment.
 |}
 
 <span id="easy-easy-library-runtime"></span>
@@ -17691,7 +18325,7 @@ Available via global environment (<code>_G</code>, after loading <code>game</cod
 | <code>compy-ide</code>
 | <code>ide.project</code>
 | <code>compy</code>, <code>gfx</code>, <code>love</code>, <code>require</code>, <code>stop</code>
-| [https://github.com/dsent/compy-ide/blob/dsent/dev/doc/api.md Upstream docs] — The mygame project runs inside the Compy IDE project environment.
+| [https://github.com/dsent/compy-ide/blob/dsent/dev/doc/api.md Upstream docs] — The mygame project runs inside the Compy Console's project environment.
 |}
 
 <span id="easy-mygame-library-runtime"></span>
@@ -18068,7 +18702,7 @@ For help running a project, see the [https://github.com/dsent/compy.classroom-pa
 <span id="shapes-library-shapesticker-shapestickershapes"></span>
 ==== Shapes Library (shapesticker) (<code>shapesticker.shapes</code>) ====
 
-At the Compy console, enter <code>project(&quot;shapesticker&quot;)</code> or <code>prj(&quot;shapesticker&quot;)</code>. Then try these commands at the console or put them in a drawing file in the project.
+At the prompt, enter <code>open(&quot;shapesticker&quot;)</code>. Then try these commands at the prompt or put them in a drawing file in the project.
 
 <syntaxhighlight lang="lua">require("shapes")
 clear()
@@ -18106,7 +18740,7 @@ Available via global environment (<code>_G</code>, after loading <code>shapes</c
 | <code>compy-ide</code>
 | <code>ide.project</code>
 | <code>cls</code>, <code>compy</code>, <code>gfx</code>, <code>love</code>, <code>pal</code>, <code>require</code>
-| [https://github.com/dsent/compy-ide/blob/dsent/dev/doc/api.md Upstream docs] — The shapesticker project runs inside the Compy IDE project environment; line aliases gfx.line and color reads compy.color.
+| [https://github.com/dsent/compy-ide/blob/dsent/dev/doc/api.md Upstream docs] — The shapesticker project runs inside the Compy Console's project environment; line aliases gfx.line and color reads compy.color.
 |}
 
 <span id="classroom-pack-1-shapesticker-shapes-runtime"></span>
