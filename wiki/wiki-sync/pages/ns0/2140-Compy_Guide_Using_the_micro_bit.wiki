@@ -12,7 +12,7 @@ The firmware presents itself as a Lua prompt on the cable, the way the Compy Con
 
 * A '''micro:bit V2'''. The Compy puts files only on a V2, and the firmware has been tested on that board only.
 * A USB '''data''' cable with a micro-USB plug for the board and a USB-C plug for the Compy. The USB-C port is the Compy’s only port, so it runs on its battery while the board is plugged in.
-* A Compy whose <code>ps()</code> shows <code>microbit</code> and <code>terminal</code>. Those two programs carry everything below, including the firmware file itself. On a Compy updated from an earlier release, the two on its card may be the earlier ones: first restore the stock programs, as [[Compy Guide/Update and repair Compy#After the update|After the update]] says.
+* A Compy whose <code>ps()</code> shows <code>microbit</code> and <code>terminal</code>. Those two programs carry everything below, including the firmware file itself. On a Compy updated from an earlier release, the two on its card may be the earlier ones: first take the new originals, as [[Compy Guide/Update and repair Compy#After the update|After the update]] says.
 
 == 1. Put the firmware on the micro:bit ==
 
@@ -45,7 +45,7 @@ The <code>microbit</code> tools and the <code>terminal</code> program both take 
 
 Some boards take a file only from their drive, and <code>upload()</code> then says to put the file on from a computer. The file is the one <code>upload</code> was sending: <code>MICROBIT.hex</code> for <code>upload()</code>, and for <code>upload(&quot;blink.lua&quot;)</code> the <code>blink.hex</code> it wrote.
 
-# '''Get the file onto the computer.''' It is in <code>Documents</code> → <code>compy</code> → <code>projects</code> → the project’s folder: <code>microbit</code> for <code>MICROBIT.hex</code>, and the project you uploaded from for a file <code>upload</code> wrote. That folder is on the Compy’s SD card, or in its own storage when it has no card it can write to. From the SD card: turn Compy off, take the card out, and put it into the computer. A file in the Compy’s own storage does not reach a computer this way: ask whoever set up the Compy.
+# '''Get the file onto the computer.''' It is on the Compy’s SD card, in <code>workspace</code> → the project’s folder: <code>microbit</code> for <code>MICROBIT.hex</code>, and the project you uploaded from for a file <code>upload</code> wrote. Turn Compy off, take the card out, and put it into the computer. Without a card it can write to, Compy saves no file.
 # '''Plug the micro:bit into the computer.''' It shows up as a drive named <code>MICROBIT</code>.
 #* '''No drive shows up:''' use a data cable; a cable that only charges shows nothing.
 #* '''The drive is named <code>MAINTENANCE</code>:''' the board started with its reset button held. Unplug it, then plug it back in without holding the button.

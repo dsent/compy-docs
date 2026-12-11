@@ -51,7 +51,7 @@ When you switch to the full picture at an idle or paused console, a dark status 
 <code>run &quot;mze&quot;</code> raises an error for an unknown name and creates nothing. <code>open &quot;mze&quot;</code> creates a new program immediately if no program has that name, with an empty <code>main.lua</code>.
 
 * If <code>open</code> opens an empty program you did not expect, check your spelling.
-* '''<code>reset(&quot;mze&quot;)</code> removes a program of your own.''' Compy saves the program in a safety snapshot first, and <code>restore()</code> brings it back. For a program that came with Compy, <code>reset</code> puts the original back.
+* '''<code>reset(&quot;mze&quot;)</code> removes a program of your own.''' Compy saves the program in a safety snapshot first and prints the command that undoes the reset, such as <code>restore(&quot;snap:last&quot;)</code>. For a program that came with Compy, <code>reset</code> puts the original back ([[Compy Guide/Restore a supplied program|Restore a supplied program]]).
 
 == Writing a program of your own ==
 
@@ -342,7 +342,7 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 == Things that will catch you out ==
 
 * <code>open &quot;name&quot;</code> creates a new program if no program has that name. <code>run &quot;name&quot;</code> raises an error for an unknown name instead.
-* <code>reset(&quot;name&quot;)</code> removes a program of your own, and <code>restore()</code> brings it back.
+* <code>reset(&quot;name&quot;)</code> removes a program of your own. To get it back, type the <code>restore</code> command Compy prints after the reset.
 * Typing in the editor inserts a ''new'' block before the white highlight. To change an existing block, press '''F2''' to load it first.
 * Accepted blocks are written immediately. Undo history stays while the file is open (including across '''Ctrl+T''' runs) and ends when you close the file.
 * '''Shift+Enter''' or '''Alt+Enter''' adds a new line inside what you are typing; plain '''Enter''' submits a complete statement (or adds a new line when a Lua block is unfinished).
@@ -390,10 +390,10 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 | Stop any running program, clear its variables, sounds, the picture, and the console; keep files and history.
 |-
 | <code>reset()</code>
-| Put the open program’s original back, or remove a program of your own; Compy saves it in a safety snapshot first.
+| Put the open program’s original back, or remove a program of your own. When that replaces work of yours, Compy saves it in a safety snapshot and prints the command that undoes the reset.
 |-
-| <code>restore()</code>
-| Undo the last reset.
+| <code>restore(&quot;snap:last&quot;)</code>
+| Bring back what the newest safety snapshot holds. Use the command Compy prints after a reset.
 |-
 | <code>print(project())</code>
 | Say which program is open, as in <code>workspace:maze</code>.

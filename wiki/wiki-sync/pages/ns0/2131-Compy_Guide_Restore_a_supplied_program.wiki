@@ -1,28 +1,18 @@
-A project card keeps two copies of every supplied program: the working copy in <code>projects</code>, which you run and change, and an original in <code>stock</code>, which the editor leaves alone. When a supplied program has been changed, partly deleted or broken, put its original back.
+The original of every supplied program is built into Compy, where nothing changes it. The copy you run and change is on your project card. When a supplied program has been changed, partly deleted or broken, put its original back.
 
-== Restore all supplied programs ==
+== Restore one program ==
 
-# Open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]] and choose '''Restore stock programs'''.
-# When Compy asks for the stock location, choose '''SD card''' or '''Built-in storage'''. After an update, '''Built-in storage''' holds the new release’s originals ([[Compy Guide/Update and repair Compy#After the update|After the update]]).
-# Compy lists the programs it will restore, each on its default version. '''Tab''' moves between programs, and the arrow keys choose another of the versions kept.
-# Choose '''Restore all'''.
-# Wait for '''Stock programs restored''', then choose '''Exit maintenance mode'''.
+At the prompt, type the two lines one at a time, with the program's name in place of <code>maze</code>:
 
-Each program that is replaced is kept under a name ending in <code>.old</code>. A program that already matches its original is left as it is, and so are your own programs.
+<syntaxhighlight lang="lua">
+reset("maze")
+open("maze")
+</syntaxhighlight>
 
-When Compy finds no complete set of originals, it says so and names what to try.
+<code>reset</code> removes your copy, and <code>open</code> copies the original to the card again and opens it. <code>reset()</code> with no name resets the open program; Compy then opens <code>scratchpad</code>.
 
-== Restore one program by hand ==
+When your copy holds changes, Compy saves that work in a safety snapshot first and prints the command that undoes the reset, such as <code>restore(&quot;snap:last&quot;)</code>. Type the command it prints to get your version back. A copy that already matches its original stays as it is, and Compy saves no snapshot for it.
 
-# Open Maintenance and choose '''Files'''.
-# Open the SD card, which has a name such as <code>Compy_A0001</code>, then <code>Documents</code> → <code>compy</code> → <code>stock</code> → <code>programs</code> and the folder of the program, such as <code>maze</code>.
-# Read <code>stock.txt</code>. It names the version folder to use, such as <code>20260715-57efff0</code>.
-# Under <code>Documents</code> → <code>compy</code> → <code>projects</code>, rename the broken program folder, for example from <code>maze</code> to <code>maze-broken</code>.
-# Copy the version folder from <code>stock</code> into <code>projects</code> and rename the copy to the plain program name, <code>maze</code>.
-# Choose '''Exit maintenance mode''', run the program, and check that it works. Then delete <code>maze-broken</code> if you no longer need it.
-
-== Restore one program at the prompt ==
-
-<code>reset(&quot;maze&quot;)</code> at the prompt returns <code>maze</code> to the original built into Compy, and <code>reset()</code> does the same for the open program. Compy first saves the work it replaces in a safety snapshot and prints the command that undoes the reset. <code>restore()</code> brings your version back. A program that already matches its original stays as it is.
+After an update, a copy you have not changed needs no reset: Compy replaces it with the new original the next time you open it ([[Compy Guide/Update and repair Compy#After the update|After the update]]).
 
 [[Category:Compy Guide|Restore a supplied program]]

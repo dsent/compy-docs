@@ -14,7 +14,7 @@ run "maze"
 
 [[File:Compy-guide-showcase-maze.png|frame|maze]]
 
-A robot in a maze, driven by typed commands rather than by the arrow keys: <code>N</code>, <code>S</code>, <code>E</code>, <code>W</code> to move, <code>L</code> and <code>R</code> to turn, and shorthands like <code>3E</code> for “east three times”. The user writes a sequence, then watches it run and sees where it went wrong. It is a program, not a joystick — which is the whole point.
+A robot in a maze, driven by typed commands rather than by the arrow keys: <code>N</code>, <code>S</code>, <code>E</code>, <code>W</code> to move, <code>L</code> and <code>R</code> to turn, and shorthands like <code>3E</code> for “east three times”. You write a sequence, then watch it run and see where it went wrong. It is a program, not a joystick — which is the whole point.
 
 === draw ===
 
@@ -44,7 +44,7 @@ run "sapper"
 
 [[File:Compy-guide-showcase-sapper.png|frame|sapper]]
 
-Minesweeper. The status line tells you the board and the number of mines — <code>9 x 9 (12 mines)</code> — and both of those are numbers in a file you can change. We do exactly that [[#Making a game easier: sapper|below]].
+Minesweeper. The status line tells you the board and the number of mines — <code>9 x 9 (12 mines)</code> — and both of those are numbers in a file you can change. You do exactly that [[#Making a game easier: sapper|below]].
 
 === 2048 ===
 

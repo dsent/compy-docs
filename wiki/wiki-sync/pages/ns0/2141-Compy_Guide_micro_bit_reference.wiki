@@ -461,7 +461,7 @@ The firmware’s own program reads some of Lua’s own globals as its prompt run
 
 Full event constant pages: [[microbit]].
 
-When hardware events occur (button clicks, gestures, pin pulses, serial data), the firmware executes the global <code>eventreceived</code> Lua callback function:
+When hardware events occur (button clicks, gestures, pin pulses, serial data), the firmware executes the global <code>eventreceived</code> Lua callback function. In a program you put on the board with <code>upload</code>, define it this way:
 
 <syntaxhighlight lang="lua">
 function eventreceived(source, value, timestamp)
@@ -470,6 +470,11 @@ function eventreceived(source, value, timestamp)
     microbit.display.scroll("A")
   end
 end
+</syntaxhighlight>
+A line typed at the board’s prompt runs in an environment of its own, so a function defined there under this name is never called. At the prompt, assign the global itself; this replaces the firmware’s own callback, which serves the prompt:
+
+<syntaxhighlight lang="lua">
+_G.eventreceived = function(source, value, timestamp) print(source, value) end
 </syntaxhighlight>
 === Event constants on <code>microbit</code> ===
 

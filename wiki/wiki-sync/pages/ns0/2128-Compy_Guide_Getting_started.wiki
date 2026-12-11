@@ -12,7 +12,7 @@ To see the available programs, type <code>ps()</code> and press '''Enter'''. Typ
 
 Your project card holds your work. Turn Compy off completely before you take the card out: [[Compy Guide/Maintenance and project cards#Change the project card|Change the project card]] gives the steps.
 
-If the console says that the SD card is missing, stop and check the card. Programs made while no card is in place go to Compy’s built-in storage; [[Compy Guide/Maintenance and project cards#Programs saved without a card|Programs saved without a card]] shows how to move them to a card.
+If an orange crossed-out save icon leads the status bar, Compy has no card it can write to: stop and check the card. Without one you can still run and read the programs built into Compy, and nothing you write is saved. Compy tells you that the card is missing or cannot be written, and what you typed stays in the field.
 
 == Keyboard and pointer ==
 

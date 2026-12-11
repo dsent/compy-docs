@@ -200,7 +200,7 @@ For a copy of your own to experiment on: <code>clone(&quot;slalom&quot;, &quot;s
 
 Two micro:bits with the firmware can talk over the radio, and then the robot needs no cable: one micro:bit sits in the robot, the other stays on the Compy and passes on whatever is typed.
 
-On a Compy updated from an earlier release, the <code>microbit</code> and <code>terminal</code> projects on its card may be the earlier ones, without <code>tpbot-radio.lua</code> and without the terminal’s '''Ctrl+D''': first restore the stock programs, as [[Compy Guide/Update and repair Compy#After the update|After the update]] says.
+On a Compy updated from an earlier release, the <code>microbit</code> and <code>terminal</code> projects on its card may be the earlier ones, without <code>tpbot-radio.lua</code> and without the terminal’s '''Ctrl+D''': first take the new originals, as [[Compy Guide/Update and repair Compy#After the update|After the update]] says.
 
 Each micro:bit has a five-letter name, which it scrolls after the greeting and answers to <code>print(microbit.friendlyName())</code>. Call the one for the robot '''A''' and the one for the Compy '''B''', and write down '''A'''’s name.
 

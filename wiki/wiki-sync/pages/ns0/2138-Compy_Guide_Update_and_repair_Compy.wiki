@@ -30,7 +30,7 @@ Keep the files of an extracted release together and unchanged. Compy Repair chec
 
 == After the update ==
 
-The programs on your project card are the ones you had before. To use the new originals, choose '''Restore stock programs''' in Maintenance and select '''Built-in storage''' ([[Compy Guide/Restore a supplied program|Restore a supplied program]]). Read the list before restoring; the working copies it replaces are kept under names ending in <code>.old</code>.
+A supplied program you have not changed follows the update: the next time you open it, Compy replaces your copy with the new original and says so. A supplied program you changed stays as it is, and <code>ps()</code> marks it <code>[rom updated]</code>. To take its new original, type <code>reset(&quot;name&quot;)</code> and then <code>open(&quot;name&quot;)</code> ([[Compy Guide/Restore a supplied program|Restore a supplied program]]).
 
 A factory reset still returns Compy to its earlier Baseline ROM. To have a reset return to the new release, [[#Replace the Baseline ROM|replace the Baseline ROM]].
 

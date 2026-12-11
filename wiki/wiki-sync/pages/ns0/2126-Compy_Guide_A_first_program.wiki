@@ -1,6 +1,6 @@
 <div class="compy-guide-nav noprint">[[Compy Guide|← Back to the guide]] · Previous: [[Compy Guide/The basics|the basics]] · Next: [[Compy Guide/The programs Compy already has|the programs Compy has]]</div>
 
-We are going to put a circle on the screen, and then make it bounce around the edges. It is about twenty lines, and it is enough to show how a Compy program is put together.
+You are going to put a circle on the screen, and then make it bounce around the edges. It is about twenty lines, and it is enough to show how a Compy program is put together.
 
 This assumes [[Compy Guide/The basics|The basics]]: that you know the console is a Lua prompt, that '''Esc''' (or '''Ctrl+Q''') leaves the editor when the field is empty, and that everything you type is saved the moment Compy accepts it.
 
@@ -33,13 +33,13 @@ gfx = love.graphics
 <syntaxhighlight lang="lua">
 w, h = gfx.getDimensions()
 </syntaxhighlight>
-How big the screen is. We will need this to know where the edges are.
+How big the screen is. You will need this to know where the edges are.
 
 <syntaxhighlight lang="lua">
 x, y = 512, 300
 r = 60
 </syntaxhighlight>
-Where the circle is, and how big. Naming the position now is what makes step two easy: to move the circle, we will only have to change these numbers.
+Where the circle is, and how big. Naming the position now is what makes step two easy: to move the circle, you will only have to change these numbers.
 
 Finally, the drawing. This is more than one line: pressing '''Enter''' on an unfinished Lua block adds a new line and keeps the draft open, and '''Shift+Enter''' (or '''Alt+Enter''') always starts a new line inside the field without submitting:
 
@@ -65,7 +65,7 @@ A circle. Stop it with '''Ctrl+Q''' (or press '''Ctrl+T''' to go straight back t
 
 == Step two: make it bounce ==
 
-The circle is drawn wherever <code>x</code> and <code>y</code> say. So to make it move, we do not touch the drawing at all — we just change <code>x</code> and <code>y</code> between frames.
+The circle is drawn wherever <code>x</code> and <code>y</code> say. So to make it move, you do not touch the drawing at all — you just change <code>x</code> and <code>y</code> between frames.
 
 If you stopped with '''Ctrl+Q''', open the editor again (if you pressed '''Ctrl+T''', you are already in it):
 

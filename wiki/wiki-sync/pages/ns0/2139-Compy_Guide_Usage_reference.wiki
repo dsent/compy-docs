@@ -1,6 +1,6 @@
 == Figuring Out Where You Are ==
 
-Whenever you look at a Compy, the machine is in one of four clear states: waiting for a command at the console, running a program, paused (<code>inspect</code>), or editing a file.
+Whenever you look at a Compy, the machine is in one of four clear states: waiting for a command at the console, running a program, paused, or editing a file.
 
 The quickest way to tell what state Compy is in is the '''status bar''' (its color and its yellow state word):
 
@@ -11,32 +11,32 @@ The quickest way to tell what state Compy is in is the '''status bar''' (its col
 ! width="23%" style="text-align: left;"| What You See
 ! width="38%" style="text-align: left;"| What You Can Do
 |-
-| style="text-align: left;"| '''Console''' (<code>ready</code>)
+| style="text-align: left;"| '''Console''' (<code>console</code>)
 | style="text-align: left;"| '''Dark gray''' bar, white text, project + yellow <code>console</code>
 | style="text-align: left;"| Console output and input field
 | style="text-align: left;"| Normally a project is open: the one you opened, or <code>scratchpad</code>. Edit its files, run it, list its contents, or run commands like <code>ps()</code> or <code>run &quot;maze&quot;</code>. Hold <kbd>F1</kbd> to look up shortcuts; release <kbd>F1</kbd> before trying one.
 |-
 | style="text-align: left;"| '''Running''' (<code>running</code>)
-| style="text-align: left;"| '''Dark gray''' bar at the bottom: project, entry file + yellow <code>running</code> (or the program’s own prompt when it shows an input field; hidden on full picture)
+| style="text-align: left;"| '''Dark gray''' bar at the bottom: project, entry file + yellow <code>running</code> (while the program shows an input field of its own, the bar shows that field’s prompt and cursor position alone; hidden on full picture)
 | style="text-align: left;"| The game or program running
 | style="text-align: left;"| Interact with the running program. Press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop at once (each program decides what <kbd>Esc</kbd> does — for example, <code>maze</code> steps back and leaves from its menu).
 |-
-| style="text-align: left;"| '''Paused''' (<code>inspect</code>)
+| style="text-align: left;"| '''Paused''' (<code>paused</code>)
 | style="text-align: left;"| '''Dark red''' bar, white text, project, entry file + yellow <code>paused</code>
 | style="text-align: left;"| Console over paused program state
 | style="text-align: left;"| Type <code>resume()</code>, <code>edit()</code>, or <code>stop()</code>, or press <kbd>Ctrl</kbd>+<kbd>Q</kbd>. Hold <kbd>F1</kbd> to look up console shortcuts; release <kbd>F1</kbd> before trying one.
 |-
-| style="text-align: left;"| '''Editor''' (<code>editor</code>)
+| style="text-align: left;"| '''Editor'''
 | style="text-align: left;"| '''Blue''' bar, white text, project, file name + yellow state (<code>browsing</code>, <code>inserting</code>, or <code>replacing</code>)
 | style="text-align: left;"| Code on top, input field at bottom
 | style="text-align: left;"| Browse, insert, or replace blocks. Hold <kbd>F1</kbd> to look up editor shortcuts; release <kbd>F1</kbd> before trying one.
 |}
 
-Without an SD card, <code>[no sd]</code> appears in orange at the start of every status bar.
+When Compy has no SD card it can write to, an orange crossed-out save icon leads the status bar in the console, in the editor and while a program runs or is paused.
 
 === Identifying the Open Project and Reading Scrollback ===
 
-The status bar always starts with the open project’s name. You can also check from the console:
+In the console, in the editor and while a program runs or is paused, the status bar starts with the open project’s name. You can also check from the console:
 
 * '''<code>print(project())</code>''': Prints the address of the open project, such as <code>workspace:maze</code>.
 * '''<code>status()</code>''': Prints where the open project comes from and which of its files you changed.
@@ -76,8 +76,8 @@ Inside the code editor, the status bar and block highlight show which of the thr
 * '''Notices and errors above the status bar''': An orange notice explains why a key did nothing and what works; a red parser message explains why Lua text could not be accepted. Your next key dismisses the message and acts as usual. The editor asks no confirmation questions.
 * '''Continuation cues and wrapped lines''': Rounded orange corners mark where a line wraps. A faded top edge means more text lies above it. A faded bottom edge means more lies below. Both edges can fade in a one-row input field. An input field with one row shows the row your cursor is on. With two rows, you see that row and the next one. On the last row you see the previous row too, if there is one. With three or more rows, the field scrolls just enough to show one row above the cursor and one below it wherever those rows exist. Wrapped and empty rows count.
 * '''The status bar''':
-** ''Left side'': optional <code>[no sd]</code> mark, project name, file name, and state word in yellow.
-** ''Right side'': mode label (<code>base&gt;F12</code>, <code>combined&gt;F12</code> or <code>text&gt;F12</code> in the console), Caps Lock when on, <code>L-N</code> scrollback offset (console) or block and line count such as <code>B3 L3</code> (editor), and cursor position <code>&lt;line&gt;:&lt;col&gt;</code> in yellow.
+** ''Left side'': the orange crossed-out save icon when no card can be written, project name, file name, and state word in yellow. A Lua file that does not load shows <code>[broken]</code> after its name.
+** ''Right side'': mode label (<code>base&gt;F12</code>, <code>combined&gt;F12</code> or <code>text&gt;F12</code> in the console), Caps Lock when on, <code>L-N</code> scrollback offset and cursor position <code>&lt;line&gt;:&lt;col&gt;</code> (console), or the line in the file and the file’s line count, such as <code>L1080/1200</code>, with the cursor’s column after it while you type (editor).
 * '''Key card (<kbd>F1</kbd>)''': Hold <kbd>F1</kbd> to look up shortcuts in the console or the editor. Release <kbd>F1</kbd> before trying one: while the card is shown, shortcuts and mouse input are suspended (with <kbd>Ctrl</kbd>+<kbd>Esc</kbd> still available). Ordinary keys such as <kbd>←</kbd> and <kbd>→</kbd> are not listed. In a running program, <kbd>F1</kbd> goes to the program itself (for example, <code>keyboard</code> shows help while <kbd>F1</kbd> is held).
 
 -----
@@ -114,7 +114,7 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 === Entering the Editor ===
 
 * <code>edit()</code>: Opens <code>main.lua</code> of the open project at its first block.
-* <code>edit(&quot;drawing.lua&quot;)</code>: Opens or creates a specific file.
+* <code>edit(&quot;drawing.lua&quot;)</code>: Opens a specific file. A new name opens empty, and Compy creates the file when it accepts your first block.
 * <kbd>Ctrl</kbd>+<kbd>T</kbd>: From the console, a running program, or paused state, switches to the editor (returning to the file and browsing position you left).
 * <kbd>Ctrl</kbd>+<kbd>J</kbd> ''(inside editor, <code>browsing</code>)'': On a <code>require</code> or <code>dofile</code> block, opens that file on top of the current one.
 
@@ -144,7 +144,7 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 * Press <kbd>Ctrl</kbd>+<kbd>Pause</kbd> to pause a live program and inspect it with its state intact. If the program has drawn a picture, you see combined view. If it has only used text, you see text view.
 * Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to run a live program anew from its entry file with every original argument back in its place, including any trailing <code>nil</code>. This works while the program is running, paused, or idling behind the console. The shortcut does nothing in the editor or when no program is live.
 
-=== Leaving <code>inspect</code> (Paused) Mode ===
+=== Leaving a Pause ===
 
 * Type <code>resume()</code> to carry on with the program and return to the view you had just before you paused it.
 * <code>stop()</code> or <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Stops the program and returns to the console.
@@ -163,7 +163,7 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 === Restarting &amp; Resetting ===
 
 * <code>clear()</code>: Stops any running program, clears its variables, handlers, sounds, the picture, and console output, and keeps all files and command history. <code>clearRuntime()</code> stops the program and clears its variables and handlers, and keeps the output and the picture.
-* <code>reset()</code>: Returns the open project’s saved work to its original, or removes a project of your own. Compy saves the work in a safety snapshot first, and <code>restore()</code> undoes the reset.
+* <code>reset()</code>: Returns the open project’s saved work to its original, or removes a project of your own. A project that already matches its original stays as it is. When the reset replaces work of yours, Compy saves it in a safety snapshot first and prints the command that undoes the reset, such as <code>restore(&quot;snap:last&quot;)</code>; type the command it prints.
 * <kbd>Ctrl</kbd>+<kbd>Esc</kbd> ''(on release)'': Restarts the Compy Console from any state, and it comes back with a fresh console.
 * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>: Reboots Compy immediately. Accepted blocks survive; an open draft may not.
 

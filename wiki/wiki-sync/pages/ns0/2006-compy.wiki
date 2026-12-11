@@ -17,7 +17,7 @@ Assign a function to each of these names; Compy calls it.
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>compy.answered(answer)</code> || Called when a question from <code>compy.ask</code> ends. <code>answer</code> is the typed text after '''Enter''', with lines joined by <code>"\n"</code>, or <code>nil</code> after '''Esc'''. It may call <code>compy.ask</code> again.
+| <code>compy.answered(answer)</code> || Called when a question from <code>compy.ask</code> ends. <code>answer</code> is the typed text after '''Enter''', with lines joined by <code>"\n"</code>. '''Enter''' on an empty field is an answer too: with no validator, formatter or guard on the field, <code>answer</code> is <code>""</code>. <code>answer</code> is <code>nil</code> only after an '''Esc''' that is accepted; a <code>compy.input.callbacks.beforecancel</code> that returns <code>true</code> keeps the question open, and nothing is delivered. It may call <code>compy.ask</code> again.
 |-
 | <code>compy.askkey(key, scancode, isrepeat)</code> || Called while a question is open for each key press that is not typing: keys that produce no text, and combinations with '''Ctrl''' or '''Alt'''. A modifier key pressed alone is not reported. Return <code>true</code> to keep the key from the input field.
 |}

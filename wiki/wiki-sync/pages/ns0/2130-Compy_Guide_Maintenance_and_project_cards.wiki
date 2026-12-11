@@ -23,10 +23,6 @@ Maintenance stays active for about ten minutes; '''Maintenance mode active until
 | Prepares the card in the slot as a project card.
 |-
 | Backup and restore
-| '''Restore stock programs'''
-| Puts the supplied programs back as they came ([[Compy Guide/Restore a supplied program|Restore a supplied program]]).
-|-
-| Backup and restore
 | '''Create backup'''
 | Saves a snapshot of the programs on the card.
 |-
@@ -66,24 +62,24 @@ Initialization adds to a card and overwrites nothing. When a file already on the
 # Choose '''Create backup''', then '''Create snapshot'''.
 # Wait for '''Snapshot complete'''.
 
-Both copies stay with the Compy. For a copy kept elsewhere, turn Compy off, put the card into a computer, and copy the folder <code>Documents/compy/projects</code>.
+Both copies stay with the Compy. For a copy kept elsewhere, turn Compy off, put the card into a computer, and copy the folders <code>workspace</code> and <code>snapshots</code>.
 
 '''Restore backup''' lists the snapshots, newest first. Choose one, then '''Restore projects''', and wait for '''Restore complete'''. Programs in the snapshot replace the programs of the same name, and each replaced program is kept beside the restored one under a name ending in <code>.old</code>. Programs with other names stay as they are.
 
 == What is on a project card ==
 
-A project card holds ordinary folders and files, and a computer with a card reader can read and copy them. Compy’s own are under <code>Documents/compy</code>:
+A project card holds ordinary folders and files, and a computer with a card reader can read and copy them. Compy makes <code>workspace</code> and <code>snapshots</code> on a card when it first needs them. The originals of the supplied programs are built into Compy and are not on the card. The last four folders in the table are under <code>Documents/compy</code>:
 
 {| class="wikitable"
 |-
 ! Folder
 ! What it holds
 |-
-| <code>projects</code>
-| The programs you run and change.
+| <code>workspace</code>
+| The programs you run and change. A supplied program is copied here when you first open it.
 |-
-| <code>stock</code>
-| Original copies of the supplied programs.
+| <code>snapshots</code>
+| The snapshots you make with <code>snapshot()</code>, and the safety snapshots Compy makes before a reset.
 |-
 | <code>backups</code>
 | The snapshots made by '''Create backup'''.
@@ -98,14 +94,18 @@ A project card holds ordinary folders and files, and a computer with a card read
 | Not used. Updates install through [[Compy Guide/Update and repair Compy|Compy Repair]].
 |}
 
-== Programs saved without a card ==
+== Without a project card ==
 
-Programs created while Compy ran without a card are in its built-in storage, also under <code>Documents/compy/projects</code>. To move them to a card:
+With no card, or with a card it cannot write to, Compy opens <code>scratchpad</code> and runs and shows the programs built into it. It saves nothing: when you try to write, Compy tells you that the card is missing or cannot be written, and what you typed stays in the field. An orange crossed-out save icon leads the status bar.
+
+== Programs an earlier release saved without a card ==
+
+An earlier release saved programs created without a card in Compy’s built-in storage, under <code>Documents/compy/projects</code>. To move them to a card:
 
 # Turn Compy off, put the project card in, and turn Compy on.
 # Open Maintenance and choose '''Files'''.
 # Open Compy’s built-in storage, then <code>Documents</code> → <code>compy</code> → <code>projects</code>.
-# Copy each program folder you want into <code>Documents</code> → <code>compy</code> → <code>projects</code> on the SD card.
+# Copy each program folder you want into <code>workspace</code> on the SD card.
 # Choose '''Exit maintenance mode'''. <code>ps()</code> now lists them.
 
 [[Category:Compy Guide|Maintenance and project cards]]

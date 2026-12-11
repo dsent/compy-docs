@@ -3,7 +3,7 @@ A factory reset erases Compy’s built-in storage and returns the Compy Console,
 == Before you reset ==
 
 * Check which release the reset returns to: in Compy Repair, choose '''7 Check Baseline ROM'''. To return to another release, [[Compy Guide/Update and repair Compy#Replace the Baseline ROM|replace the Baseline ROM]] first.
-* Move the programs you need out of Compy’s built-in storage ([[Compy Guide/Maintenance and project cards#Programs saved without a card|Programs saved without a card]]). The reset also erases the backup snapshots kept there; the snapshots on the project card are separate copies.
+* If an earlier release saved programs in Compy’s built-in storage, move the ones you need to the card ([[Compy Guide/Maintenance and project cards#Programs an earlier release saved without a card|Programs an earlier release saved without a card]]). The reset also erases the backup snapshots kept there; the snapshots on the project card are separate copies.
 * Charge Compy to at least 85% and keep it on its charger throughout.
 * Leave the project card in its slot.
 
