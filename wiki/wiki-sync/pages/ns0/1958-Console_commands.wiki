@@ -186,7 +186,13 @@ A snapshot is a read-only copy of projects, kept on the project card. Compy keep
 |}
 
 == Variables at the prompt and in a program ==
-The prompt and each run have their own variables. A variable you set at the prompt is there for the next line you type and never reaches a program you run. A run starts with fresh variables, modules and handlers, and its variables are gone from the prompt when it ends. Both hold the same commands: Lua, LÖVE, the <code>compy</code> namespace, the helpers and the shorthands. The Compy Console's own internal classes are visible to neither.
+The prompt and a program share one set of variables, and Compy clears it at set moments:
+
+* A variable you set at the prompt is there for the next line you type.
+* Every run starts clean, with fresh variables, modules and handlers and a blank picture, so a variable set at the prompt before the run is not there in it.
+* While a program is paused, a line typed at the prompt sees that program's variables, and <code>resume()</code> carries on with them.
+* When a program stops, by Ctrl+Q, <code>stop()</code>, an error or its own end, Compy clears its variables, handlers and loaded modules, and the variables set at the prompt with them. The output, the last picture, the command history and the open project stay.
+* <code>clearRuntime()</code>, <code>clear()</code> and opening another project clear the variables in the same way.
 
 == See also ==
 * [[Create and run Compy projects]]

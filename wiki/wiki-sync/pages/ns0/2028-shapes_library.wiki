@@ -2,7 +2,7 @@ The shapes library builds pictures out of a few filled shapes, such as circles, 
 
 == How it works ==
 
-Open the project with <code>open("shapesticker")</code>. After <code>require("shapes")</code> you can call the library's ten words and use its constant <code>BRIGHT</code>. The prompt and a program keep separate variables, so type <code>require("shapes")</code> at the prompt to use the words there, and put it at the top of a file that uses them.
+Open the project with <code>open("shapesticker")</code>. After <code>require("shapes")</code> you can call the library's ten words and use its constant <code>BRIGHT</code>. A program you start with <code>run</code> starts clean, so put <code>require("shapes")</code> at the top of each file that uses the words. To use them at the prompt, type <code>require("shapes")</code> there, and type it again after a program stops or after <code>clear()</code>, which clear what was loaded.
 
 <code>clear()</code> wipes the console and the picture and sets up the grid. The point <code>(0, 0)</code> is the top left corner, <code>x</code> grows to the right and <code>y</code> grows downward. One unit of the grid is 12.5 pixels.
 

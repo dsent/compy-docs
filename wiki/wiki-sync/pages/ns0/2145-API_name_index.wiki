@@ -49,6 +49,7 @@ running project use the same commands, each with variables of its own.
 <span id="index-functions"></span>
 == Functions ==
 <div style="column-width: 22em; column-gap: 1.5em;">
+* [[#compy-ide-ide-project-global-allof|<code>allOf</code>]]
 * [[#compy-ide-ide-project-global-appver|<code>appVer</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-brick|<code>brick</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-circle|<code>circle</code>]]
@@ -465,6 +466,8 @@ running project use the same commands, each with variables of its own.
 * [[#classroom-pack-1-shapesticker-shapes-global-triangle|<code>triangle</code>]]
 * [[#compy-ide-board-microbit-robot-global-turn|<code>turn</code>]]
 * [[#compy-ide-example-microbit-tools-global-upload|<code>upload</code>]]
+* [[#compy-ide-ide-project-global-validatenonblank|<code>validateNonBlank</code>]]
+* [[#compy-ide-ide-project-global-validatenonempty|<code>validateNonEmpty</code>]]
 * [[#compy-ide-ide-project-global-writefile|<code>writeFile</code>]]
 </div>
 
@@ -663,7 +666,7 @@ Some commands end the line or callback that called them: an accepted <code>run</
 
 A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command ignores arguments past the ones it takes; <code>run</code> alone hands every value after <code>entry</code> to the entry file.
 
-The prompt and each run have a Lua environment of their own. A line typed at the prompt changes what the next typed line reads and never the globals of a later run, and a program's globals do not stay behind at the prompt when it ends. Both environments hold the public API alone: Lua, LÖVE, the <code>compy</code> namespace, the global helpers and the short names. The Compy Console's own internal classes are visible in neither.
+The prompt and a program share one Lua environment, which Compy clears at set moments. Every run starts from a clean environment, with fresh globals, modules and handlers and a blank canvas, so a global set at the prompt before the run is not there in it. A pause keeps the environment, and a line typed at the prompt during the pause sees the paused program's globals. Stopping a program, a top-level error and the program's own end clear its globals, handlers and loaded modules, and the globals set at the prompt with them, as <code>clearRuntime()</code> does; closing a project does the same. Output, scrollback, the last picture, command history and the open project stay.
 
 A command that takes a project takes a bare name or an address: <code>workspace:&lt;project&gt;</code> (or <code>w:&lt;project&gt;</code>) for your copy on the project card, <code>rom:&lt;project&gt;</code> for a read-only built-in original, and <code>snap:&lt;id&gt;:&lt;project&gt;</code> for a project inside a snapshot.
 
@@ -2053,6 +2056,49 @@ Profiles: <code>android-default</code>, <code>desktop-default</code> (desktop-dr
 
 <span id="runtime-api-4"></span>
 ===== Runtime API =====
+
+<span id="compy-ide-ide-console-global-allof"></span><span id="compy-ide-ide-project-global-allof"></span>
+
+<span id="allof"></span>
+====== <code>allOf</code> ======
+
+<syntaxhighlight lang="text">function allOf(...: function) -> check: function</syntaxhighlight>
+Join checks into one check: filters, validators, character tests or checks your program writes. The returned check calls the given checks in order on its argument. It returns every value of the first result whose first value is <code>false</code> or <code>nil</code>, and otherwise every value of the last result, so a validator's errors pass through. Built from no checks, it returns <code>true</code>.
+
+<code>allOf</code> works as Lua's <code>and</code> over the results, keeping every return value of the result it picks. The returned check goes wherever a check goes.
+
+<syntaxhighlight lang="lua">compy.input.show({
+ validator = allOf(validateNonBlank, syntax.validateLua),
+})</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>...</code>
+| <code>function</code>
+| —
+| The checks to join, in the order they run.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>check</code>
+| <code>function</code>
+| A check that passes when every given check passes.
+|}
 
 <span id="compy-ide-ide-console-global-appver"></span><span id="compy-ide-ide-project-global-appver"></span>
 
@@ -5658,7 +5704,7 @@ The line filter receives one line string and returns one of:
 * <code>false, message</code> to reject the line with a message;
 * <code>false, message, column</code> to reject the line and point at the 1-based character <code>column</code>.
 
-The validator returns <code>true</code> when every line passes, and otherwise <code>false</code> and a list with one error per failing line, in line order. <code>everyLine</code> supplies the failing 1-based line number: each error is <code>{ msg = message, l = line, c = column }</code>, and <code>c</code> is 1 when the filter gives no column.
+The validator returns <code>true</code> when every line passes, and otherwise <code>false</code> and a list with one error per failing line, in line order. <code>everyLine</code> supplies the failing 1-based line number: each error is <code>{ msg = message, l = line, c = column }</code>, and <code>c</code> is 1 when the filter gives no column. To apply several line filters, join them with <code>allOf</code>, as in <code>everyLine(allOf(digitsOnly, shortEnough))</code>; each line then gives its first failure.
 
 <syntaxhighlight lang="lua">local function digitsOnly(line)
  local ok, col = string.forAll(line, compy.char.isDigit)
@@ -9439,6 +9485,100 @@ Alias of [[#compy-ide-ide-project-global-compy-microbit|<code>compy.microbit</co
 Shorthand alias for <code>compy.microbit</code>, sharing table identity.
 
 <syntaxhighlight lang="lua">print(ubit.detect())</syntaxhighlight>
+<span id="compy-ide-ide-console-global-validatenonblank"></span><span id="compy-ide-ide-project-global-validatenonblank"></span>
+
+<span id="validatenonblank"></span>
+====== <code>validateNonBlank</code> ======
+
+<syntaxhighlight lang="text">function validateNonBlank(lines: string[]) -> ok: boolean, errors: ValidationError[]?</syntaxhighlight>
+Input validator that refuses a draft with no printable character. It refuses an empty draft and one that holds only spaces, tabs or empty lines, in any number and combination; the message says that the draft is blank. Use it as a field's <code>validator</code>, alone or joined with a validator of your own by <code>allOf</code>. A refusal keeps the draft in the field and shows the message, as any other validator's refusal does.
+
+<syntaxhighlight lang="lua">compy.input.show({
+ prompt = "Name:",
+ validator = validateNonBlank,
+})</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>lines</code>
+| <code>string[]</code>
+| —
+| The lines of the draft.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>boolean</code>
+| <code>true</code> when the text is accepted, otherwise <code>false</code>.
+|-
+| 2
+| <code>errors</code>
+| <code>ValidationError[]?</code>
+| On refusal, a list of one error, <code>{ msg = message }</code>, with no position.
+|}
+
+<span id="compy-ide-ide-console-global-validatenonempty"></span><span id="compy-ide-ide-project-global-validatenonempty"></span>
+
+<span id="validatenonempty"></span>
+====== <code>validateNonEmpty</code> ======
+
+<syntaxhighlight lang="text">function validateNonEmpty(lines: string[]) -> ok: boolean, errors: ValidationError[]?</syntaxhighlight>
+Input validator that refuses an empty draft. A draft of spaces alone passes; the message says that the draft is empty. Use it as a field's <code>validator</code>, alone or joined with a validator of your own by <code>allOf</code>. A refusal keeps the draft in the field and shows the message, as any other validator's refusal does.
+
+<syntaxhighlight lang="lua">compy.input.show({
+ prompt = "Name:",
+ validator = validateNonEmpty,
+})</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>lines</code>
+| <code>string[]</code>
+| —
+| The lines of the draft.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>boolean</code>
+| <code>true</code> when the text is accepted, otherwise <code>false</code>.
+|-
+| 2
+| <code>errors</code>
+| <code>ValidationError[]?</code>
+| On refusal, a list of one error, <code>{ msg = message }</code>, with no position.
+|}
+
 <span id="compy-ide-ide-console-global-writefile"></span><span id="compy-ide-ide-project-global-writefile"></span>
 
 <span id="writefile"></span>

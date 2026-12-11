@@ -73,6 +73,24 @@ On '''Enter''' the field calls <code>beforesubmit</code> and then <code>validato
 
 '''Enter''' on an empty field is a submission like any other: the field's checks decide it. A field with no validator, formatter or guard delivers the empty text, <code>textsubmitted("")</code>. A validator that refuses the empty text keeps the field as it is and shows its error, as for any other refusal. Only <code>beforecancel</code> can refuse '''Esc'''; a check on '''Enter''' has no say over it.
 
+To refuse an empty answer, give the field one of two validators that Compy supplies. Each returns <code>true</code>, or <code>false</code> and a list of one error whose message says that the text is empty or blank.
+
+{| class="wikitable"
+! Name !! Refuses
+|-
+| <code>validateNonEmpty(lines)</code> || Empty text.
+|-
+| <code>validateNonBlank(lines)</code> || Text with no printable character: empty text, and text that holds only spaces, tabs or empty lines.
+|}
+
+<code>allOf</code> joins one of them with a validator of your own. The checks run in the order written, and the first one that refuses the text gives the error:
+
+<syntaxhighlight lang="lua">
+compy.input.show {
+  validator = allOf(validateNonBlank, checkAnswer),
+}
+</syntaxhighlight>
+
 {| class="wikitable"
 ! Name !! What it does
 |-
