@@ -30,7 +30,7 @@ Assign a function to one of these fields, and Compy calls it. Assigning to any o
 |-
 | <code>compy.serial.bytesreceived(chunk)</code> || Called with each chunk of bytes as it arrives from the board, before the lines that chunk completes go to <code>linereceived</code>.
 |-
-| <code>compy.serial.linereceived(line)</code> || Called with each complete line from the board, without its line ending. A line too long to deliver is dropped, and the console warns about it.
+| <code>compy.serial.linereceived(line)</code> || Called with each complete line from the board, without its line ending. A line too long to deliver is dropped; the console warns about it while this field is set.
 |-
 | <code>compy.serial.update(dt)</code> || Called on every frame, after that frame's bytes and lines, with the seconds since the frame before; a function that raises an error is removed.
 |}

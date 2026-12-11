@@ -17,7 +17,7 @@ Every command checks its call before it changes anything, and tells a mistake in
 | <code>run</code>, <code>restart</code>, <code>stop</code>, <code>open</code>, <code>clearRuntime</code> or a <code>clear</code> that clears the runtime is accepted || Ends the line or callback that called it and returns nothing to it. The code after the call never runs, so a test such as <code>if stop() then</code> has no use.
 |}
 
-A command ignores arguments past the ones it takes, as Lua's own functions do.
+A command other than <code>run</code> and <code>restart</code> ignores arguments past the ones it takes, as Lua's own functions do.
 
 == Addresses ==
 A command that takes a project takes a name or an address.
@@ -35,7 +35,7 @@ A command that takes a project takes a name or an address.
 |-
 | <code>snap:v1:maze</code> || The project <code>maze</code> as the snapshot <code>v1</code> holds it, which is read-only.
 |-
-| <code>rom:</code>, <code>w:</code>, <code>snap:v1:</code> || A whole catalog, for <code>projects</code>, <code>ps</code>, <code>status</code> and <code>resetProjects</code>.
+| <code>rom:</code>, <code>w:</code>, <code>snap:v1:</code> || A whole catalog. <code>projects</code> and <code>ps</code> list any of them. <code>status</code> takes <code>w:</code> alone, and <code>resetProjects</code> takes only what selects projects on the project card.
 |}
 
 In an address that names a file, the file follows the project and a slash, as in <code>snap:v1:maze/main.lua</code>; <code>snap:v1:/main.lua</code> names that file of the open project. A project name, a file name and a snapshot name cannot be empty, cannot be <code>.</code> or <code>..</code>, and cannot contain a colon, a slash or a backslash.
@@ -46,15 +46,15 @@ In an address that names a file, the file follows the project and a slash, as in
 |-
 | <code>projects([query])</code> || Returns a table of project names in ascending order, and an empty table when nothing matches. With no query, each project appears once under its bare name. A string keeps the names that contain it, and a catalog such as <code>"rom:"</code> or <code>"w:"</code> lists that catalog under full addresses. An options table takes <code>domain</code>, <code>filter</code> (a string or a function) and <code>info = true</code>, which returns one record for each project in place of its name. An invalid query raises an error.
 |-
-| <code>ps([query])</code> || Prints the projects that <code>projects</code> would return, one per row, with a label for each: <code>[rom]</code> for a built-in project you have no copy of, <code>[modified]</code>, <code>[custom]</code>, or <code>[rom updated]</code> for a copy whose original has changed since. Returns nothing.
+| <code>ps([query])</code> || Prints the projects that <code>projects</code> would return, one per row, with a label for each: <code>[rom]</code> for a built-in project you have no copy of, <code>[modified]</code>, <code>[custom]</code>, or <code>[rom updated]</code> for a copy whose original has changed since. The projects of a snapshot print without a label. Returns nothing.
 |-
 | <code>project([name])</code> || Answers a question about a project and changes and prints nothing. With no name it returns the address of the open project, such as <code>"workspace:maze"</code>. With a name or an address it returns the address that name stands for (<code>"workspace:pong3d"</code> when the project card holds a copy, otherwise <code>"rom:pong3d"</code>), or <code>nil</code> when there is no such project. To show the open project, type <code>print(project())</code> or <code>status()</code>.
 |-
-| <code>open(name)</code> || Opens the project <code>name</code>, or creates it with a starter <code>main.lua</code> and <code>README.md</code> when the name is new, and ends the line or callback that called it. Opening a built-in project copies it to the project card first when the card holds no copy. Opening the project that is already open stops its program and clears its variables. <code>open("w:maze")</code> opens your copy and raises an error when there is none. A read-only address such as <code>"rom:pong3d"</code> and a missing or empty name raise an error. Returns <code>nil</code> and a message when storage does not allow the switch. A project is always open: <code>open("scratchpad")</code> stands in for closing one.
+| <code>open(name)</code> || Opens the project <code>name</code> and ends the line or callback that called it. A new name creates a project with an empty <code>main.lua</code> and prints <code>Created new project &lt;name&gt;.</code> Opening a built-in project copies it to the project card first when the card holds no copy. Opening the project that is already open stops its program and clears its variables. <code>open("w:maze")</code> opens your copy and raises an error when there is none. A read-only address such as <code>"rom:pong3d"</code> and a missing or empty name raise an error. Returns <code>nil</code> and a message when storage does not allow the switch. If the switch fails after it has begun, Compy prints an error and opens the previous project again, with its program stopped. A project is always open: <code>open("scratchpad")</code> stands in for closing one.
 |-
-| <code>clone(source, name)</code> || Copies the project at the address <code>source</code> to a new project named <code>name</code> on the project card and returns the new name. It leaves an existing project of that name as it is.
+| <code>clone(source, name)</code> || Copies the project at the address <code>source</code> to a new project named <code>name</code> on the project card, without opening it, and returns the new name. A source that does not exist and a malformed name raise an error. The name of a built-in project is free only for a copy of that built-in project itself, while the card holds none. Returns <code>nil</code> and a message, and copies nothing, when the name is taken.
 |-
-| <code>status([project])</code> || Prints where a project comes from and which of its files you changed, and returns the same facts as a table. With no argument it describes the open project. <code>status("w:")</code> sums up every project a reset of the workspace would save.
+| <code>status([project])</code> || Prints where a project comes from and which of its files you changed, and returns the same facts as a table. With no argument it describes the open project. <code>status("w:")</code> sums up every project a reset of the workspace would save; no other catalog has such a summary.
 |-
 | <code>projectInfo([name])</code> || Returns a record of facts about a project: its name and address, whether a copy is stored on the project card, whether it is read-only, and its original. Returns <code>nil</code> when there is no such project. Prints nothing.
 |-
@@ -67,11 +67,11 @@ A command that takes a file takes its name alone for a file of the open project,
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>files([query])</code> || Returns a table with the names of the files directly in the open project, skipping folders. A string keeps the names that contain it, and <code>files { project = "sketch" }</code> lists the files of another project. The options are those of <code>projects</code>.
+| <code>files([query])</code> || Returns a table with the names of the files directly in the open project, skipping folders. A string keeps the names that contain it. An options table takes <code>project</code>, <code>filter</code> and <code>info</code>: <code>files { project = "sketch" }</code> lists the files of another project.
 |-
 | <code>fs([query])</code> || Prints the files that <code>files</code> would return, one per row, with <code>[modified]</code> or <code>[custom]</code> beside a file you changed or added. Returns nothing.
 |-
-| <code>edit()</code>, <code>edit(file)</code>, <code>edit(project, file)</code> || Opens a file in the editor: <code>main.lua</code> when no file is given, a new file when the name is new. The file opens with its first block highlighted and the field empty; End, pressed with an empty field, goes past the last block, where you can add to the file. A file of a read-only copy, as in <code>edit("rom:pong3d", "main.lua")</code>, opens for reading only and leaves your open project as it is. Stops a program that is paused or still alive behind the console, and then ends the line that called it.
+| <code>edit()</code>, <code>edit(file)</code>, <code>edit(project, file)</code> || Opens a file in the editor. One argument names a file of the open project; with two, the first names the project. No file, or <code>nil</code> in its place, means <code>main.lua</code>, as in <code>edit("rom:pong3d", nil)</code>. The file opens with its first block highlighted and the field empty; End, pressed with an empty field, goes past the last block, where you can add to the file. A new name in a project of yours opens an empty file, which is created when you first submit text to it. A file of a read-only copy opens for reading only and leaves your open project as it is. A project that does not exist, and a file missing from a read-only copy, raise an error. Stops a program that is paused or still alive behind the console, and then ends the line that called it.
 |-
 | <code>tidy([name])</code> || Lays out a file the way the editor does: <code>main.lua</code> when no name is given. Returns <code>true</code> when the file is tidy and <code>false</code> when it could not be formatted.
 |-
@@ -92,7 +92,7 @@ In the editor, at the prompt and in a program's input field, the text cursor is 
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>run([address[, entry[, ...]]])</code> || Runs an existing project. An omitted or <code>nil</code> address means the open project when you type the command at the prompt; a program that calls <code>run</code> names the project. An omitted or <code>nil</code> entry means <code>main.lua</code>. A read-only address, as in <code>run("rom:pong3d")</code>, runs that copy and leaves your open project as it is. Each run starts in text mode with a blank picture and fresh variables. The entry file receives the values after <code>entry</code> through Lua's <code>...</code>, and a table among them stays the same table. At the top of the file, <code>select("#", ...)</code> counts every value, including trailing <code>nil</code> values; with no extra values the count is 0. Ctrl+R runs the program anew from the same entry file with the same values, and Ctrl+T in the editor starts <code>main.lua</code> with none. Called by a running program, <code>run</code> replaces that program. Typed while a program is paused, it returns <code>nil</code> and a message that names <code>resume()</code> and <code>stop()</code>. A project or an entry file that does not exist raises an error, and <code>run</code> creates nothing. An accepted call ends the line or callback that called it.
+| <code>run([address[, entry[, ...]]])</code> || Runs an existing project. An omitted or <code>nil</code> address means the open project when you type the command at the prompt; a program that calls <code>run</code> names the project. The name or <code>workspace:</code> address of another project opens that project and runs it, so it is the open project afterward. A read-only address, as in <code>run("rom:pong3d")</code>, runs that copy and leaves your open project as it is. An omitted or <code>nil</code> entry means <code>main.lua</code>. Each run starts in text mode with a blank picture and fresh variables. The entry file receives the values after <code>entry</code> through Lua's <code>...</code>, and a table among them stays the same table. At the top of the file, <code>select("#", ...)</code> counts every value, including trailing <code>nil</code> values; with no extra values the count is 0. Ctrl+R runs the program anew from the same entry file with the same values, and Ctrl+T in the editor starts <code>main.lua</code> with none. Called by a running program, <code>run</code> replaces that program. Typed while a program is paused, it returns <code>nil</code> and a message that names <code>resume()</code> and <code>stop()</code>. A project or an entry file that does not exist raises an error, and <code>run</code> creates nothing. An accepted call ends the line or callback that called it.
 |-
 | <code>restart([entry])</code> || Runs the program anew in the same project and from the same copy: from the entry file it started with, or from <code>entry</code>. An accepted call ends the line or callback that called it. Returns <code>nil</code> and <code>Nothing to restart.</code> when no program is running or paused.
 |-
@@ -113,9 +113,9 @@ A command whose name starts with <code>clear</code> acts on what is in memory or
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>clear([options])</code> || Stops any program, calling its [[love.quit]], and clears its variables, the sounds playing, the console text, the output kept above it and the picture. Prints <code>Cleanup complete. All files kept.</code> and ends the line or callback that called it. The options table switches single steps with <code>true</code> or <code>false</code>: <code>runtime</code>, <code>text</code>, <code>scrollback</code>, <code>canvas</code> and <code>audio</code>, which start on, and <code>history</code>, which starts off. With <code>runtime = false</code> the call returns to its caller with no value.
+| <code>clear([options])</code> || Stops any program, calling its [[love.quit]], and clears its variables, the sounds playing, the console text, the output kept above it and the picture. Prints <code>Cleanup complete. All files kept.</code> and ends the line or callback that called it. The options table switches single steps with <code>true</code> or <code>false</code>: <code>runtime</code>, <code>text</code>, <code>scrollback</code>, <code>canvas</code> and <code>audio</code>, which start on, and <code>history</code>, which starts off. With <code>runtime = false</code> the program goes on, and the call returns to its caller with no value. With <code>audio = false</code> a sound that is playing finishes; clearing the runtime still stops a looping sound from repeating. With every step off, the call does and prints nothing.
 |-
-| <code>clearRuntime()</code> || Stops any program, calling its [[love.quit]], and clears its variables, handlers and loaded modules. The output and the picture stay, and a sound that is playing finishes. Ends the line or callback that called it.
+| <code>clearRuntime()</code> || Stops any program, calling its [[love.quit]], and clears its variables, handlers and loaded modules, and the variables you set at the prompt. The output and the picture stay, and a sound that is playing finishes. Ends the line or callback that called it.
 |-
 | <code>cls()</code> || Clears the console screen and moves the output cursor to the top left. The same function as <code>compy.terminal.clear()</code>.
 |-
@@ -131,22 +131,22 @@ A command whose name starts with <code>clear</code> acts on what is in memory or
 The last five return nothing, and the program goes on.
 
 == Resetting and restoring saved work ==
-A command whose name starts with <code>reset</code> returns saved work to its original. Before a reset changes anything, Compy saves the work it will replace in a safety snapshot, <code>snap:last</code>, and prints the command that undoes it. Each reset returns a table that names what it changed and the safety snapshot.
+A command whose name starts with <code>reset</code> returns saved work to its original. Before a reset removes work of yours (a file or project you changed or made, or a copy you made under a new name), Compy saves it in a safety snapshot, <code>snap:last</code>, and prints the command that undoes it. A reset that finds nothing to change does nothing and keeps the previous <code>snap:last</code>. Each reset returns a table that names what it changed and, when it saved one, the safety snapshot.
 
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>reset([project])</code> || Returns a project to its built-in original, or removes a project of your own, which has none: the open project when no name is given. When the project is open, Compy closes it and opens <code>scratchpad</code>. A project that already matches its original stays as it is.
+| <code>reset([project])</code> || Resets one project: the open project when no name is given. Compy removes your copy from the project card. A built-in project stays listed, and the next <code>open</code> copies the original again; a project of your own is gone. A project that already matches its original stays as it is, with its program. When the project that changes is the open one, Compy closes it, clears its runtime and opens <code>scratchpad</code>; a reset of another project leaves the open project and its program alone.
 |-
-| <code>resetFile([project, ]file)</code> || Returns one file to its original, or removes a file you added, and leaves the other files of the project alone. <code>rf</code> is a shorthand for <code>resetFile</code>.
+| <code>resetFile([project, ]file)</code> || Returns one file to its original, or removes a file you added, and leaves the other files of the project alone. A file that already matches stays as it is. When the built-in original has changed since you copied the project, the call returns <code>nil</code> and a message, and your work and the previous safety snapshot stay as they are. <code>rf</code> is a shorthand for <code>resetFile</code>.
 |-
-| <code>resetFiles([project, ]selection)</code> || Resets several files of one project in one step. The selection is a list of file names, a string to find in the names, or a function.
+| <code>resetFiles([project, ]selection)</code> || Resets several files of one project in one step, with one safety snapshot, and refuses as <code>resetFile</code> does. The selection is a list of file names, a string to find in the names, or a function.
 |-
-| <code>resetProjects(selection)</code> || Resets several projects in one step. The selection is a list of names, a query string or a function, as for <code>projects</code>.
+| <code>resetProjects(selection)</code> || Resets several projects in one step, each as <code>reset</code> does, with one safety snapshot. The selection is a list of names, a query string or a function, as for <code>projects</code>. A read-only catalog or address, such as <code>"rom:"</code> or <code>"snap:v1:"</code>, raises an error.
 |-
-| <code>resetWorkspace()</code> || Removes every project from the project card and opens a fresh <code>scratchpad</code>. The built-in projects stay listed and are copied again when you open them. Snapshots you named stay.
+| <code>resetWorkspace()</code> || Removes every project from the project card, unchanged copies included, and opens a fresh <code>scratchpad</code>. The built-in projects stay listed and are copied again when you open them. Snapshots you named stay.
 |-
-| <code>restore([address])</code> || Brings saved work back from a snapshot. With no address it undoes the last reset or restore, from <code>snap:last</code>. <code>restore("snap:v1")</code> brings back the whole snapshot <code>v1</code>, <code>restore("snap:v1:maze")</code> one project and <code>restore("snap:v1:maze/main.lua")</code> one file. Compy saves the work a restore replaces in a new safety snapshot first, so <code>restore()</code> undoes a restore too. Returns a table that names the snapshot, the projects restored and the new safety snapshot.
+| <code>restore([address])</code> || Brings saved work back from a snapshot. With no address it undoes the last reset or restore, from <code>snap:last</code>: a safety snapshot puts back only what that reset or restore changed and leaves your other work alone. A whole snapshot you named, as in <code>restore("snap:v1")</code>, makes the project card match it: your other projects are removed. <code>restore("snap:v1:maze")</code> replaces one project, and its files that the snapshot does not hold are removed. <code>restore("snap:v1:maze/main.lua")</code> replaces one file. Compy saves the work a restore replaces in a new safety snapshot first, so <code>restore()</code> undoes a restore too. Returns a table with <code>restoredfrom</code>, <code>restoredprojects</code> and <code>safetysnapshot</code>.
 |}
 
 == Snapshots ==
@@ -155,7 +155,7 @@ A snapshot is a read-only copy of projects, kept on the project card. Compy keep
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>snapshot([name[, options]])</code> || Saves the open project in a snapshot named <code>name</code>, or named for the date and time when no name is given. With <code>{ all = true }</code> it saves every project you changed or made. Returns a record with the snapshot's address, its projects and its time. The name <code>last</code> and names that start with <code>auto-</code> are Compy's own. When a snapshot of that name exists, the call returns <code>nil</code> and a message and leaves the snapshot as it is, unless you pass <code>{ overwrite = true }</code>.
+| <code>snapshot([name[, options]])</code> || Saves the open project in a snapshot named <code>name</code>, or named for the date and time when no name is given. With <code>{ all = true }</code> it saves every project you changed or made and every copy you made under a new name. Returns a record with <code>id</code> (the snapshot's address), <code>projects</code> and <code>createdat</code>. The name <code>last</code> and names that start with <code>auto-</code> are Compy's own. When a snapshot of that name exists, the call returns <code>nil</code> and a message and leaves the snapshot as it is, unless you pass <code>{ overwrite = true }</code>.
 |-
 | <code>snapshots([query])</code> || Returns a table of snapshot addresses, newest first, and an empty table when there are none. Prints nothing. A string keeps the names that contain it, <code>{ filter = fn }</code> keeps the snapshots a function accepts, and <code>{ info = true }</code> returns one record for each snapshot: <code>kind</code>, <code>id</code>, <code>name</code>, <code>safety</code>, <code>last</code>, <code>createdat</code> and <code>projects</code>. An invalid query raises an error.
 |-
@@ -168,7 +168,7 @@ A snapshot is a read-only copy of projects, kept on the project card. Compy keep
 |-
 | <code>require(modname)</code> || Loads the file <code>modname.lua</code> from the open project, or a library that comes with Compy, and returns its value. See [[require]].
 |-
-| <code>dofile(name)</code> || Runs a file of the open project and returns what the file returns.
+| <code>dofile(name)</code> || Runs a file of the open project and returns what the file returns. An error in loading or running the file passes to the caller.
 |-
 | <code>loadfile([name[, mode[, env]]])</code> || Compiles a file of the open project and returns it as a function, or <code>nil</code> and a message when that fails.
 |-
@@ -182,7 +182,7 @@ A snapshot is a read-only copy of projects, kept on the project card. Compy keep
 |-
 | <code>printList(items)</code> || Prints each element of the list <code>items</code> on its own line.
 |-
-| <code>io.write(...)</code> || Writes strings or numbers to the console at the cursor, without starting a new line.
+| <code>io.write(...)</code> || Writes strings or numbers to the current output without starting a new line, and returns what Lua's <code>io.write</code> returns. The output is the console, at the cursor, unless your program chose another with <code>io.output</code>.
 |}
 
 == Variables at the prompt and in a program ==

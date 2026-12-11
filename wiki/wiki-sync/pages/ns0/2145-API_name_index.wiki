@@ -54,7 +54,10 @@ running project use the same commands, each with variables of its own.
 * [[#classroom-pack-1-shapesticker-shapes-global-circle|<code>circle</code>]]
 * <code>clear</code> <small>[[#compy-ide-ide-project-global-clear|Compy Console]] · [[#classroom-pack-1-shapesticker-shapes-global-clear|Shapes Library (shapesticker)]]</small>
 * [[#compy-ide-ide-project-global-clearcanvas|<code>clearCanvas</code>]]
+* [[#compy-ide-ide-project-global-clearconsole|<code>clearConsole</code>]]
+* [[#compy-ide-ide-project-global-clearhistory|<code>clearHistory</code>]]
 * [[#compy-ide-ide-project-global-clearruntime|<code>clearRuntime</code>]]
+* [[#compy-ide-ide-project-global-clearscrollback|<code>clearScrollback</code>]]
 * [[#compy-ide-ide-project-global-clone|<code>clone</code>]]
 * [[#compy-ide-ide-project-global-cls|<code>cls</code>]]
 * <code>color</code> <small>[[#easy-easy-library-global-color|Easy]] · [[#easy-mygame-library-global-color|Mygame]] · [[#classroom-pack-1-shapesticker-shapes-global-color|Shapes Library (shapesticker)]]</small>
@@ -156,8 +159,11 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-edit|<code>edit</code>]]
 * [[#compy-ide-example-microbit-tools-global-embed|<code>embed</code>]]
 * [[#compy-ide-ide-project-global-eval|<code>eval</code>]]
+* [[#compy-ide-ide-project-global-everyline|<code>everyLine</code>]]
 * [[#compy-ide-example-microbit-tools-global-exec|<code>exec</code>]]
 * [[#compy-ide-example-microbit-tools-global-extract|<code>extract</code>]]
+* [[#compy-ide-ide-project-global-fileinfo|<code>fileInfo</code>]]
+* [[#compy-ide-ide-project-global-filestate|<code>fileState</code>]]
 * [[#compy-ide-ide-project-global-files|<code>files</code>]]
 * <code>food</code> <small>[[#easy-easy-library-global-food|Easy]] · [[#easy-mygame-library-global-food|Mygame]]</small>
 * [[#compy-ide-ide-project-global-fs|<code>fs</code>]]
@@ -177,7 +183,6 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-example-tixy-mathlib-global-hypot|<code>hypot</code>]]
 * <code>io.write</code> <small>[[#microbit-lua-board-prompt-global-io-write|Board prompt]] · [[#compy-ide-ide-project-global-io-write|Compy Console]]</small>
 * [[#compy-ide-board-microbit-robot-global-light|<code>light</code>]]
-* [[#compy-ide-ide-project-global-linevalidators|<code>lineValidators</code>]]
 * [[#microbit-lua-board-prompt-global-listen|<code>listen</code>]]
 * [[#compy-ide-ide-project-global-load|<code>load</code>]]
 * [[#compy-ide-ide-project-global-loadfile|<code>loadfile</code>]]
@@ -201,8 +206,6 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-love-graphics-reset|<code>love.graphics.reset</code>]]
 * [[#compy-ide-ide-project-global-love-graphics-setbackgroundcolor|<code>love.graphics.setBackgroundColor</code>]]
 * [[#compy-ide-ide-project-global-love-graphics-setcanvas|<code>love.graphics.setCanvas</code>]]
-* [[#compy-ide-ide-project-global-luahighlighter|<code>luaHighlighter</code>]]
-* [[#compy-ide-ide-project-global-luasyntaxvalidator|<code>luaSyntaxValidator</code>]]
 * <code>many</code> <small>[[#easy-easy-library-global-many|Easy]] · [[#easy-mygame-library-global-many|Mygame]]</small>
 * [[#compy-ide-ide-project-global-math-intdiv|<code>math.intDiv</code>]]
 * [[#microbit-lua-board-prompt-global-microbit-accelerometer-configure|<code>microbit.accelerometer.configure</code>]]
@@ -386,7 +389,9 @@ running project use the same commands, each with variables of its own.
 * <code>print</code> <small>[[#microbit-lua-board-prompt-global-print|Board prompt]] · [[#compy-ide-ide-project-global-print|Compy Console]]</small>
 * [[#compy-ide-ide-project-global-printlist|<code>printList</code>]]
 * [[#compy-ide-ide-project-global-project|<code>project</code>]]
+* [[#compy-ide-ide-project-global-projectinfo|<code>projectInfo</code>]]
 * [[#compy-ide-ide-project-global-projects|<code>projects</code>]]
+* [[#compy-ide-ide-project-global-projectstate|<code>projectState</code>]]
 * [[#compy-ide-ide-project-global-ps|<code>ps</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-quarter|<code>quarter</code>]]
 * [[#compy-ide-ide-project-global-quit|<code>quit</code>]]
@@ -394,6 +399,10 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-readlines|<code>readLines</code>]]
 * <code>require</code> <small>[[#microbit-lua-board-prompt-global-require|Board prompt]] · [[#compy-ide-ide-project-global-require|Compy Console]]</small>
 * [[#compy-ide-ide-project-global-reset|<code>reset</code>]]
+* [[#compy-ide-ide-project-global-resetfile|<code>resetFile</code>]]
+* [[#compy-ide-ide-project-global-resetfiles|<code>resetFiles</code>]]
+* [[#compy-ide-ide-project-global-resetprojects|<code>resetProjects</code>]]
+* [[#compy-ide-ide-project-global-resetworkspace|<code>resetWorkspace</code>]]
 * [[#compy-ide-ide-project-global-restart|<code>restart</code>]]
 * [[#compy-ide-example-microbit-tools-global-restartserial|<code>restartSerial</code>]]
 * [[#compy-ide-ide-project-global-restore|<code>restore</code>]]
@@ -408,6 +417,7 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-snapshots|<code>snapshots</code>]]
 * <code>speed</code> <small>[[#easy-easy-library-global-speed|Easy]] · [[#easy-mygame-library-global-speed|Mygame]]</small>
 * [[#classroom-pack-1-shapesticker-shapes-global-square|<code>square</code>]]
+* [[#compy-ide-ide-project-global-status|<code>status</code>]]
 * [[#compy-ide-ide-project-global-stop|<code>stop</code>]]
 * [[#compy-ide-ide-project-global-string-charat|<code>string.charAt</code>]]
 * [[#compy-ide-ide-project-global-string-forall|<code>string.forAll</code>]]
@@ -418,6 +428,8 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-string-ulen|<code>string.ulen</code>]]
 * [[#compy-ide-ide-project-global-string-usub|<code>string.usub</code>]]
 * [[#compy-ide-ide-project-global-string-wrapwords|<code>string.wrapWords</code>]]
+* [[#compy-ide-ide-project-global-syntax-highlightlua|<code>syntax.highlightLua</code>]]
+* [[#compy-ide-ide-project-global-syntax-validatelua|<code>syntax.validateLua</code>]]
 * [[#compy-ide-ide-project-global-table-clone|<code>table.clone</code>]]
 * [[#compy-ide-ide-project-global-table-deletebyvalue|<code>table.deleteByValue</code>]]
 * [[#compy-ide-ide-project-global-table-fill|<code>table.fill</code>]]
@@ -483,6 +495,7 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-kbd|<code>kbd</code>]]
 * [[#classroom-pack-1-shapesticker-shapes-global-line|<code>line</code>]]
 * [[#compy-ide-ide-project-global-pal|<code>pal</code>]]
+* [[#compy-ide-ide-project-global-rf|<code>rf</code>]]
 * [[#compy-ide-ide-project-global-serial|<code>serial</code>]]
 * [[#compy-ide-ide-project-global-tty|<code>tty</code>]]
 * [[#compy-ide-ide-project-global-ubit|<code>ubit</code>]]
@@ -624,6 +637,9 @@ You can use these short names anywhere at the prompt or in your project. Each on
 ! Short name
 ! Full name
 |-
+| <code>rf</code>
+| <code>resetFile</code>
+|-
 | <code>tty</code>
 | <code>compy.terminal</code>
 |-
@@ -645,7 +661,7 @@ You can use these short names anywhere at the prompt or in your project. Each on
 
 Some commands end the line or callback that called them: an accepted <code>run</code>, <code>restart</code>, <code>stop</code>, <code>open</code>, <code>clearRuntime</code> and a <code>clear</code> that clears the runtime. For example, when <code>open(&quot;drawings&quot;)</code> opens a project, any code after that call on the same console line is skipped, so a test such as <code>if stop() then</code> has no use. Enter commands for the new project at the next prompt.
 
-A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command ignores arguments past the ones it takes.
+A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command other than <code>run</code> and <code>restart</code> ignores arguments past the ones it takes.
 
 The prompt and each run have a Lua environment of their own. A line typed at the prompt changes what the next typed line reads and never the globals of a later run, and a program's globals do not stay behind at the prompt when it ends. Both environments hold the public API alone: Lua, LÖVE, the <code>compy</code> namespace, the global helpers and the short names. The Compy Console's own internal classes are visible in neither.
 
@@ -2052,9 +2068,9 @@ Print the Compy version string from the packaged <code>ver.txt</code> file.
 ====== <code>clear</code> ======
 
 <syntaxhighlight lang="text">function clear(options?: table)</syntaxhighlight>
-Stop any live program (calling its <code>love.quit</code> callback), clear its globals, handlers, hooks, shortcuts and loaded modules, stop all playing audio, and clear the console text, the output kept above it and the picture canvas. Project files, snapshots and the prompt's command history are kept. Prints <code>Cleanup complete. All files kept.</code>
+Stop any live program (calling its <code>love.quit</code> callback), clear its globals, handlers, hooks, shortcuts and loaded modules and the globals set at the prompt, stop all playing audio, and clear the console text, the output kept above it and the picture canvas. Project files, snapshots and the prompt's command history are kept. After the selected steps, prints <code>Cleanup complete. All files kept.</code>
 
-Each field of <code>options</code> switches one step with <code>true</code> or <code>false</code>. With the runtime step selected, an accepted call ends the calling line or callback and returns nothing to it. With <code>runtime = false</code>, the selected steps run and the call returns to its caller with no values.
+Each field of <code>options</code> switches one step with <code>true</code> or <code>false</code>. With the runtime step selected, an accepted call ends the calling line or callback and returns nothing to it. With <code>runtime = false</code>, the program goes on, the selected steps run and the call returns to its caller with no values. With <code>audio = false</code>, playing sounds finish; the runtime step still stops a looping sound from repeating. With every step off, the call changes nothing and prints nothing.
 
 <syntaxhighlight lang="lua">clear()
 clear({ runtime = false, history = true })</syntaxhighlight>
@@ -2128,25 +2144,55 @@ Failures:
 Clear the picture canvas to the default gray and restore the default graphics state, as <code>gfx.reset()</code> followed by <code>gfx.clear()</code>. Console text and the output kept above it stay, the program goes on, and a running <code>love.draw</code> draws again on its next frame. Returns nothing.
 
 <syntaxhighlight lang="lua">clearCanvas()</syntaxhighlight>
+<span id="compy-ide-ide-console-global-clearconsole"></span><span id="compy-ide-ide-project-global-clearconsole"></span>
+
+<span id="clearconsole"></span>
+====== <code>clearConsole</code> ======
+
+<syntaxhighlight lang="text">function clearConsole()</syntaxhighlight>
+Clear the console text and the output kept above it, discard output still waiting to print, and return the output cursor to the top left. The picture canvas stays and the program goes on. At the prompt, Ctrl+L does the same. Returns nothing.
+
+<syntaxhighlight lang="lua">clearConsole()</syntaxhighlight>
+<span id="compy-ide-ide-console-global-clearhistory"></span><span id="compy-ide-ide-project-global-clearhistory"></span>
+
+<span id="clearhistory"></span>
+====== <code>clearHistory</code> ======
+
+<syntaxhighlight lang="text">function clearHistory()</syntaxhighlight>
+Empty the list of lines that Up recalls at the prompt, the line that called it included. The program, the editor and the screen stay as they are. Returns nothing.
+
+<syntaxhighlight lang="lua">clearHistory()</syntaxhighlight>
 <span id="compy-ide-ide-console-global-clearruntime"></span><span id="compy-ide-ide-project-global-clearruntime"></span>
 
 <span id="clearruntime"></span>
 ====== <code>clearRuntime</code> ======
 
 <syntaxhighlight lang="text">function clearRuntime()</syntaxhighlight>
-Stop any live program (calling its <code>love.quit</code> callback) and clear globals, handlers, hooks, shortcuts, serial handlers, the input widget and program-loaded modules, restoring the graphics and input defaults. The console output, the picture canvas and the prompt's command history stay. A sound that is playing finishes, and a looping sound stops repeating.
+Stop any live program (calling its <code>love.quit</code> callback) and clear its globals and the globals set at the prompt, handlers, hooks, shortcuts, serial handlers, the input widget and program-loaded modules, restoring the graphics and input defaults. The console output, the picture canvas and the prompt's command history stay. A sound that is playing finishes, and a looping sound stops repeating.
 
 An accepted call ends the calling line or callback and returns nothing to it.
 
 <syntaxhighlight lang="lua">clearRuntime()</syntaxhighlight>
+<span id="compy-ide-ide-console-global-clearscrollback"></span><span id="compy-ide-ide-project-global-clearscrollback"></span>
+
+<span id="clearscrollback"></span>
+====== <code>clearScrollback</code> ======
+
+<syntaxhighlight lang="text">function clearScrollback()</syntaxhighlight>
+Discard the output kept above the screen and return a scrolled view to the newest rows. The rows on screen and the picture canvas stay, and the program goes on. Returns nothing.
+
+<syntaxhighlight lang="lua">clearScrollback()</syntaxhighlight>
 <span id="compy-ide-ide-console-global-clone"></span><span id="compy-ide-ide-project-global-clone"></span>
 
 ====== <code>clone</code> ======
 
-<syntaxhighlight lang="text">function clone(old: string, new: string)</syntaxhighlight>
-Copy an existing project <code>old</code> to a new project named <code>new</code>. Refuses and prints a reason in the console output if <code>old</code> does not exist, <code>new</code> is invalid or already taken, or copying fails.
+<syntaxhighlight lang="text">function clone(source: string, name: string) -> name: string?, message: string?</syntaxhighlight>
+Copy the project at the address <code>source</code> to a new project named <code>name</code> on the project card, without opening it, and return the new name. The source can be a project of yours, a built-in original (<code>rom:</code>) or a project inside a snapshot. The copy keeps the link to its original, so its changes are counted against that original.
 
-<syntaxhighlight lang="lua">clone("microbit", "myboard")</syntaxhighlight>
+The name of a built-in project is free only for a copy of that built-in project itself, while the card holds no copy of it. When the card already holds <code>name</code>, or <code>name</code> belongs to another built-in project, the call copies nothing and returns <code>nil</code> and a message.
+
+<syntaxhighlight lang="lua">clone("microbit", "myboard")
+clone("snap:v1:maze", "maze-old")</syntaxhighlight>
 Parameters:
 
 {| class="wikitable"
@@ -2156,15 +2202,35 @@ Parameters:
 ! Default
 ! Description
 |-
-| <code>old</code>
+| <code>source</code>
 | <code>string</code>
 | —
-| Existing source project name.
+| Name or address of the project to copy.
 |-
-| <code>new</code>
+| <code>name</code>
 | <code>string</code>
 | —
-| New destination project name.
+| Name of the new project.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>name</code>
+| <code>string?</code>
+| Name of the new project, or <code>nil</code> on refusal.
+|-
+| 2
+| <code>message</code>
+| <code>string?</code>
+| Explanation of the refusal when <code>name</code> is <code>nil</code>.
 |}
 
 Failures:
@@ -2177,18 +2243,23 @@ Failures:
 ! Detail
 |-
 | <code>missing-source</code>
-| <code>device</code>
-| Source project <code>old</code> does not exist.
+| <code>raises</code>
+| <code>source</code> names no project.
 | —
 |-
-| <code>invalid-or-existing-target</code>
-| <code>device</code>
-| Target name <code>new</code> fails filename validation or already exists.
+| <code>invalid-name</code>
+| <code>raises</code>
+| <code>source</code> or <code>name</code> is missing, not a string, empty or malformed.
+| —
+|-
+| <code>name-taken</code>
+| <code>returns</code>
+| The card holds a project named <code>name</code>, or <code>name</code> belongs to another built-in project.
 | —
 |-
 | <code>copy-failed</code>
 | <code>device</code>
-| Copying files to the target directory fails.
+| Copying files to the new project fails.
 | —
 |}
 
@@ -5444,7 +5515,7 @@ Failures:
 ====== <code>edit</code> ======
 
 <syntaxhighlight lang="text">function edit(project?: string, name?: string)</syntaxhighlight>
-Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. One argument names a file of the open project; with two, the first names the project. The file opens at the top with its first block highlighted and the field empty, and End, pressed with an empty field, goes past the last block to append. A file of a read-only copy, as in <code>edit(&quot;rom:pong3d&quot;, &quot;main.lua&quot;)</code>, opens for reading only and leaves the open project selected. If you give a new filename, Compy creates the file when you first save it. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, <code>edit()</code> returns normally. Calls from a running main loop or from <code>love.quit</code> have no effect.
+Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. One argument names a file of the open project; with two, the first names the project. The file opens at the top with its first block highlighted and the field empty, and End, pressed with an empty field, goes past the last block to append. A file of a read-only copy, as in <code>edit(&quot;rom:pong3d&quot;, &quot;main.lua&quot;)</code>, opens for reading only and leaves the open project selected. A new filename in a project of yours opens an empty file, which Compy creates when you first submit text to it. <code>nil</code> in the file's place means <code>main.lua</code>, as in <code>edit(&quot;rom:pong3d&quot;, nil)</code>. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, <code>edit()</code> returns normally. Calls from a running main loop or from <code>love.quit</code> have no effect.
 
 <syntaxhighlight lang="lua">edit()
 edit("helpers.lua")
@@ -5483,9 +5554,14 @@ Failures:
 | No project is open.
 | —
 |-
-| <code>invalid-or-unreadable</code>
+| <code>invalid-or-missing</code>
+| <code>raises</code>
+| A name is malformed, the project does not exist, or a read-only copy does not hold the file.
+| —
+|-
+| <code>unreadable</code>
 | <code>device</code>
-| Filename fails validation, cannot be read, or contains non-UTF-8 bytes.
+| The file cannot be read or contains non-UTF-8 bytes.
 | —
 |}
 
@@ -5545,6 +5621,181 @@ Failures:
 | <code>syntax-or-runtime-error</code>
 | <code>raises</code>
 | <code>s</code> is not a valid Lua expression or raises during evaluation.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-linevalidators"></span><span id="compy-ide-ide-project-global-linevalidators"></span><span id="compy-ide-ide-console-global-everyline"></span><span id="compy-ide-ide-project-global-everyline"></span>
+
+<span id="linevalidators"></span><span id="everyline"></span>
+====== <code>everyLine</code> ======
+
+<syntaxhighlight lang="text">function everyLine(check: LineFilter) -> validator: InputValidator</syntaxhighlight>
+Build a whole-widget <code>InputValidator</code> that applies one <code>LineFilter</code> to every line.
+
+The line filter receives one line string and returns one of:
+
+* <code>true</code> to accept the line;
+* <code>false, message</code> to reject the line with a message;
+* <code>false, message, column</code> to reject the line and point at the 1-based character <code>column</code>.
+
+The validator returns <code>true</code> when every line passes, and otherwise <code>false</code> and a list with one error per failing line, in line order. <code>everyLine</code> supplies the failing 1-based line number: each error is <code>{ msg = message, l = line, c = column }</code>, and <code>c</code> is 1 when the filter gives no column.
+
+<syntaxhighlight lang="lua">local function digitsOnly(line)
+ local ok, col = string.forAll(line, compy.char.isDigit)
+ if ok then return true end
+ return false, "Expected a digit", col
+end
+
+compy.input.show({
+ prompt = "Number:",
+ validator = everyLine(digitsOnly),
+ textsubmitted = function(text) print(tonumber(text)) end,
+})</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>check</code>
+| <code>LineFilter</code>
+| —
+| Line filter applied to every line.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>validator</code>
+| <code>InputValidator</code>
+| Whole-widget validator function.
+|}
+
+<span id="compy-ide-ide-console-global-fileinfo"></span><span id="compy-ide-ide-project-global-fileinfo"></span>
+
+<span id="fileinfo"></span>
+====== <code>fileInfo</code> ======
+
+<syntaxhighlight lang="text">function fileInfo(project?: string, file: string) -> info: table?</syntaxhighlight>
+Return a fresh record of facts about a file without printing: <code>kind</code> (<code>&quot;file&quot;</code>), <code>name</code>, <code>project</code>, <code>stored</code> and <code>readonly</code>. One argument names a file of the open project; with two, the first names the project. Returns <code>nil</code> when there is no such file. Changing the returned table changes nothing else.
+
+<syntaxhighlight lang="lua">local info = fileInfo("main.lua")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>project?</code>
+| <code>string</code>
+| the open project
+| Project name or address, given only in the two-argument form.
+|-
+| <code>file</code>
+| <code>string</code>
+| —
+| File name.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>info</code>
+| <code>table?</code>
+| Record of the file, or <code>nil</code> when it does not exist.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-name</code>
+| <code>raises</code>
+| A name is missing, not a string or malformed, or the file name is a subfolder.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-filestate"></span><span id="compy-ide-ide-project-global-filestate"></span>
+
+<span id="filestate"></span>
+====== <code>fileState</code> ======
+
+<syntaxhighlight lang="text">function fileState(project?: string, file: string) -> state: string?</syntaxhighlight>
+Return <code>&quot;unmodified&quot;</code>, <code>&quot;modified&quot;</code> or <code>&quot;custom&quot;</code> for a file of a project on the card, without printing. A file of a read-only copy gives <code>nil</code>: only a working copy has a state against its original.
+
+<syntaxhighlight lang="lua">if fileState("main.lua") == "modified" then print("changed") end</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>project?</code>
+| <code>string</code>
+| the open project
+| Project name or address, given only in the two-argument form.
+|-
+| <code>file</code>
+| <code>string</code>
+| —
+| File name.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>state</code>
+| <code>string?</code>
+| <code>&quot;unmodified&quot;</code>, <code>&quot;modified&quot;</code>, <code>&quot;custom&quot;</code>, or <code>nil</code> for a read-only copy.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>missing-file</code>
+| <code>raises</code>
+| The file does not exist, is a subfolder, or a name is malformed.
 | —
 |}
 
@@ -5695,63 +5946,6 @@ Alias of [[#compy-ide-ide-project-global-compy-key|<code>compy.key</code>]] (sam
 Shorthand alias for <code>compy.key</code>, sharing table identity.
 
 <syntaxhighlight lang="lua">if kbd.isDown("space") then fire() end</syntaxhighlight>
-<span id="compy-ide-ide-console-global-linevalidators"></span><span id="compy-ide-ide-project-global-linevalidators"></span>
-
-<span id="linevalidators"></span>
-====== <code>lineValidators</code> ======
-
-<syntaxhighlight lang="text">function lineValidators(filters: LineFilter | LineFilter[]) -> validator: InputValidator</syntaxhighlight>
-Build a whole-widget <code>InputValidator</code> from one <code>LineFilter</code> or an array of <code>LineFilter</code> functions.
-
-Each line filter receives one line string and returns one of:
-
-* <code>true</code> to accept the line;
-* <code>false, message</code> to reject the line with a message;
-* <code>false, message, column</code> to reject the line and highlight from 1-based character <code>column</code>.
-
-<code>lineValidators</code> runs every filter on every submitted line and supplies the failing 1-based line number on each rejection record (<code>{ msg, c, l }</code>).
-
-<syntaxhighlight lang="lua">local function digitsOnly(line)
- local ok, col = string.forAll(line, compy.char.isDigit)
- if ok then return true end
- return false, "Expected a digit", col
-end
-
-compy.input.show({
- prompt = "Number:",
- validator = lineValidators({ digitsOnly }),
- textsubmitted = function(text) print(tonumber(text)) end,
-})</syntaxhighlight>
-Parameters:
-
-{| class="wikitable"
-|-
-! Name
-! Type
-! Default
-! Description
-|-
-| <code>filters</code>
-| <code>LineFilter | LineFilter[]</code>
-| —
-| Single line filter or list of line filters.
-|}
-
-Returns:
-
-{| class="wikitable"
-|-
-! Position
-! Name
-! Type
-! Description
-|-
-| 1
-| <code>validator</code>
-| <code>InputValidator</code>
-| Whole-widget validator function.
-|}
-
 <span id="compy-ide-ide-console-global-load"></span><span id="compy-ide-ide-project-global-load"></span>
 
 ====== <code>load</code> ======
@@ -6443,7 +6637,7 @@ Called when a live program is torn down (<code>stop()</code>, Ctrl+Q, Ctrl+R, Ct
 
 Runs at the start of teardown before Compy clears globals, handlers, and the input widget, so your variables, <code>writeFile</code>, and <code>compy.serial.send</code> still work. Unsent bytes queued for the serial board before teardown are dropped first so a final line sent from <code>love.quit</code> goes out last.
 
-Unlike stock LÖVE, the return value is ignored: a program cannot refuse or defer a stop. Not called when top-level startup code raises or when Ctrl+Esc restarts the Compy Console. Lifecycle calls (<code>stop()</code>, <code>run()</code>, <code>restart()</code>, <code>open(name)</code>, <code>clear()</code>, <code>clearRuntime()</code>) inside <code>love.quit</code> end the callback immediately and are dropped so teardown continues.
+Unlike stock LÖVE, the return value is ignored: a program cannot refuse or defer a stop. Not called when top-level startup code raises or when Ctrl+Esc restarts the Compy Console. Lifecycle calls (<code>stop()</code>, <code>run()</code>, <code>restart()</code>, <code>open(name)</code>, <code>clearRuntime()</code>, and a <code>clear()</code> that clears the runtime) inside <code>love.quit</code> end the callback immediately and are dropped so teardown continues.
 
 <syntaxhighlight lang="lua">function love.quit()
  writeFile("best.txt", tostring(bestScore))
@@ -6484,93 +6678,6 @@ Parameters:
 |}
 
 Initial value: <code>nil</code>.
-
-<span id="compy-ide-ide-console-global-luahighlighter"></span><span id="compy-ide-ide-project-global-luahighlighter"></span>
-
-<span id="luahighlighter"></span>
-====== <code>luaHighlighter</code> ======
-
-<syntaxhighlight lang="text">function luaHighlighter(lines: string[]) -> coloring: SyntaxColoring</syntaxhighlight>
-Highlight an array of Lua source lines for the input widget. Pass directly to the <code>highlighter</code> option of <code>compy.input.show</code>, <code>compy.input.configure</code>, or <code>compy.ask</code>.
-
-<syntaxhighlight lang="lua">compy.input.show({
- prompt = "Lua:",
- highlighter = luaHighlighter,
- validator = luaSyntaxValidator,
-})</syntaxhighlight>
-Parameters:
-
-{| class="wikitable"
-|-
-! Name
-! Type
-! Default
-! Description
-|-
-| <code>lines</code>
-| <code>string[]</code>
-| —
-| Source lines to color.
-|}
-
-Returns:
-
-{| class="wikitable"
-|-
-! Position
-! Name
-! Type
-! Description
-|-
-| 1
-| <code>coloring</code>
-| <code>SyntaxColoring</code>
-| Per-line table of <code>0..63</code> palette indices for the widget.
-|}
-
-<span id="compy-ide-ide-console-global-luasyntaxvalidator"></span><span id="compy-ide-ide-project-global-luasyntaxvalidator"></span>
-
-<span id="luasyntaxvalidator"></span>
-====== <code>luaSyntaxValidator</code> ======
-
-<syntaxhighlight lang="text">function luaSyntaxValidator(lines: string[]) -> ok: boolean, errors: ValidationError[]?</syntaxhighlight>
-Validate an array of Lua source lines for syntax errors. Returns <code>true</code> when the lines parse as valid Lua, or <code>false, errors</code> where <code>errors</code> is a one-element list containing a positioned <code>ValidationError</code> (<code>{ msg, c, l }</code>).
-
-<syntaxhighlight lang="lua">local ok, errs = luaSyntaxValidator({ "local x = 1 + 2" })</syntaxhighlight>
-Parameters:
-
-{| class="wikitable"
-|-
-! Name
-! Type
-! Default
-! Description
-|-
-| <code>lines</code>
-| <code>string[]</code>
-| —
-| Source lines to parse.
-|}
-
-Returns:
-
-{| class="wikitable"
-|-
-! Position
-! Name
-! Type
-! Description
-|-
-| 1
-| <code>ok</code>
-| <code>boolean</code>
-| <code>true</code> if <code>lines</code> is syntactically valid Lua.
-|-
-| 2
-| <code>errors</code>
-| <code>ValidationError[]?</code>
-| Positioned parse errors when <code>ok</code> is <code>false</code>.
-|}
 
 <span id="compy-ide-ide-console-global-math-intdiv"></span><span id="compy-ide-ide-project-global-math-intdiv"></span>
 
@@ -6621,7 +6728,7 @@ Returns:
 ====== <code>open</code> ======
 
 <syntaxhighlight lang="text">function open(name: string) -> ok: nil, message: string</syntaxhighlight>
-Open a workspace project, or create it with starter files (<code>main.lua</code> and <code>README.md</code>) when the name is new. Opening a built-in project copies it to the project card first when the card holds no copy. <code>open(&quot;w:maze&quot;)</code> opens the card's <code>maze</code> and raises an error when the card has none. A project is always open: <code>open(&quot;scratchpad&quot;)</code> stands in for closing one.
+Open a workspace project. A new name creates a project with an empty <code>main.lua</code> and prints <code>Created new project &lt;name&gt;.</code> Opening a built-in project copies it to the project card first when the card holds no copy. <code>open(&quot;w:maze&quot;)</code> opens the card's <code>maze</code> and raises an error when the card has none. A project is always open: <code>open(&quot;scratchpad&quot;)</code> stands in for closing one.
 
 Every accepted call ends the calling line or callback and returns nothing to it, including one that names the project already open, which stops its program and clears its environment without changing its files. Enclosing assignments and trailing statements do not complete.
 
@@ -6894,6 +7001,88 @@ Failures:
 | —
 |}
 
+<span id="compy-ide-ide-console-global-projectinfo"></span><span id="compy-ide-ide-project-global-projectinfo"></span>
+
+<span id="projectinfo"></span>
+====== <code>projectInfo</code> ======
+
+<syntaxhighlight lang="text">function projectInfo(name?: string) -> info: table?</syntaxhighlight>
+Return a fresh record of facts about a project without printing: the open project when no name is given. Returns <code>nil</code> when there is no such project, an unknown snapshot included. Changing the returned table changes nothing else.
+
+<syntaxhighlight lang="lua">local info = projectInfo("pong3d")
+print(info.stored, info.readonly)</syntaxhighlight>
+{| class="wikitable"
+|-
+! Field
+! Value
+|-
+| <code>kind</code>
+| <code>&quot;project&quot;</code>.
+|-
+| <code>name</code>
+| The project's own name, such as <code>&quot;pong3d&quot;</code>.
+|-
+| <code>project</code>
+| The bare name, or the full address when you asked with one, such as <code>&quot;rom:pong3d&quot;</code>.
+|-
+| <code>stored</code>
+| <code>true</code> when the project card holds a folder for this copy.
+|-
+| <code>readonly</code>
+| <code>true</code> for a built-in original, a snapshot's project, and a project on storage that cannot be written.
+|-
+| <code>origin</code>
+| The original this copy came from (<code>domain</code>, <code>name</code>, <code>id</code>, <code>label</code>), or <code>nil</code> for a project of your own and for a read-only copy.
+|-
+| <code>originupdated</code>
+| <code>true</code> when the original has changed since the copy was made, <code>false</code> when it has not, <code>nil</code> when that cannot be told.
+|}
+
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>name?</code>
+| <code>string</code>
+| the open project
+| Project name or address.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>info</code>
+| <code>table?</code>
+| Record of the project, or <code>nil</code> when it does not exist.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-name</code>
+| <code>raises</code>
+| <code>name</code> is not a string, or is empty or malformed.
+| —
+|}
+
 <span id="compy-ide-ide-console-global-projects"></span><span id="compy-ide-ide-project-global-projects"></span>
 
 ====== <code>projects</code> ======
@@ -6950,12 +7139,66 @@ Failures:
 | —
 |}
 
+<span id="compy-ide-ide-console-global-projectstate"></span><span id="compy-ide-ide-project-global-projectstate"></span>
+
+<span id="projectstate"></span>
+====== <code>projectState</code> ======
+
+<syntaxhighlight lang="text">function projectState(name?: string) -> state: string?</syntaxhighlight>
+Return <code>&quot;unmodified&quot;</code>, <code>&quot;modified&quot;</code> or <code>&quot;custom&quot;</code> for a project, without printing: the open project when no name is given. A built-in project with no copy on the card is unmodified. A read-only copy named by its address gives <code>nil</code>.
+
+<syntaxhighlight lang="lua">print(projectState())</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>name?</code>
+| <code>string</code>
+| the open project
+| Project name or address.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>state</code>
+| <code>string?</code>
+| <code>&quot;unmodified&quot;</code>, <code>&quot;modified&quot;</code>, <code>&quot;custom&quot;</code>, or <code>nil</code> for a read-only copy.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>missing-project</code>
+| <code>raises</code>
+| The project does not exist, or <code>name</code> is malformed.
+| —
+|}
+
 <span id="compy-ide-ide-console-global-ps"></span><span id="compy-ide-ide-project-global-ps"></span>
 
 ====== <code>ps</code> ======
 
 <syntaxhighlight lang="text">function ps(query?: string | table | function)</syntaxhighlight>
-Print the projects that <code>projects(query)</code> would return, one per row, each with its label: <code>[rom]</code> for a built-in project with no copy on the card, <code>[modified]</code>, <code>[custom]</code>, or <code>[rom updated]</code> for a copy whose original has changed since. Prints nothing when nothing matches, and returns nothing. Use <code>projects()</code> when your program needs the names as a table.
+Print the projects that <code>projects(query)</code> would return, one per row, each with its label: <code>[rom]</code> for a built-in project with no copy on the card, <code>[modified]</code>, <code>[custom]</code>, or <code>[rom updated]</code> for a copy whose original has changed since. The projects of a snapshot print without a label. Prints nothing when nothing matches, and returns nothing. Use <code>projects()</code> when your program needs the names as a table.
 
 <syntaxhighlight lang="lua">ps()
 ps("pong")</syntaxhighlight>
@@ -7087,7 +7330,7 @@ Failures:
 ====== <code>require</code> ======
 
 <syntaxhighlight lang="text">function require(modname: string) -> module: any</syntaxhighlight>
-Load a module from the open project (<code>&lt;name&gt;.lua</code>) or from bundled/standard Lua libraries. A project module executes in the program's environment. Modules first loaded by a program are removed from <code>package.loaded</code> when the program stops or restarts so each run starts fresh; modules that Compy preloads stay shared.
+Load a module from the open project (<code>&lt;name&gt;.lua</code>) or from bundled/standard Lua libraries. A project module executes in the program's environment. Modules first loaded by a program are removed from <code>package.loaded</code> when you stop the program or run it anew, so each run starts fresh; modules that Compy preloads stay shared.
 
 <syntaxhighlight lang="lua">local hex = require("hex")</syntaxhighlight>
 Parameters:
@@ -7140,9 +7383,11 @@ Failures:
 ====== <code>reset</code> ======
 
 <syntaxhighlight lang="text">function reset(project?: string) -> result: table</syntaxhighlight>
-Return a project's saved work to its original: the open project when no name is given. A copy of a built-in project goes back to the built-in original; a project of your own, which has no original, is removed. Before anything changes, Compy saves the project in a safety snapshot, <code>snap:last</code>, and prints <code>Saved in snap:last (type restore(&quot;snap:last&quot;) to undo).</code> A project that already matches its original stays as it is, and the previous <code>snap:last</code> is kept.
+Reset one project: the open project when no name is given. Compy removes your copy from the project card. A built-in project stays listed, and the next <code>open</code> copies the original again; a project of your own, which has no original, is gone.
 
-When the project is open, Compy closes it, clears its runtime and opens <code>scratchpad</code>. A reset of another project leaves the open project and its program alone. To stop a program and clear the screen while keeping every file, use <code>clear()</code>.
+Before it removes a copy you changed, a project of your own, or a copy you made under a new name, Compy saves it in a safety snapshot, <code>snap:last</code>, and prints <code>Saved in snap:last (type restore(&quot;snap:last&quot;) to undo).</code> An unchanged copy of a built-in project is removed without a new snapshot. A project that already matches its original, and a built-in project with no copy on the card, stay as they are: the call prints <code>Project &lt;project&gt; is already unmodified.</code> and keeps the open project, its program and the previous <code>snap:last</code>.
+
+When the project that changes is the open one, Compy closes it, clears its runtime and opens <code>scratchpad</code>; a reset of <code>scratchpad</code> itself opens a fresh one afterward. A reset of another project leaves the open project and its program alone. To stop a program and clear the screen while keeping every file, use <code>clear()</code>.
 
 <syntaxhighlight lang="lua">reset()
 reset("maze")
@@ -7174,7 +7419,7 @@ Returns:
 | 1
 | <code>result</code>
 | <code>table</code>
-| <code>{ scope = &quot;project&quot;, project = string, changed = boolean, snapshot = &quot;snap:last&quot; | nil }</code>.
+| <code>{ scope = &quot;project&quot;, project = string, changed = boolean, snapshot = &quot;snap:last&quot; | nil }</code>; an unchanged project gives <code>changed = false</code> and <code>snapshot = nil</code>.
 |}
 
 Failures:
@@ -7197,6 +7442,228 @@ Failures:
 | —
 |}
 
+<span id="compy-ide-ide-console-global-resetfile"></span><span id="compy-ide-ide-project-global-resetfile"></span>
+
+<span id="resetfile"></span>
+====== <code>resetFile</code> ======
+
+<syntaxhighlight lang="text">function resetFile(project?: string, file: string) -> result: table?, message: string?</syntaxhighlight>
+Reset one file and leave the other files of its project alone. A file you changed goes back to its original; a file you added, which has none, is removed. Compy saves the project in a safety snapshot, <code>snap:last</code>, first and prints the command that undoes the reset. A file that already matches its original stays as it is, with the previous <code>snap:last</code>.
+
+One argument names a file of the open project; with two, the first names the project, which is not opened. When the built-in original has changed since the project was copied, the call returns <code>nil</code> and a message, and your work and the previous safety snapshot stay as they are. <code>rf</code> is the same function.
+
+<syntaxhighlight lang="lua">resetFile("main.lua")
+resetFile("maze", "levels.lua")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>project?</code>
+| <code>string</code>
+| the open project
+| Project name or address, given only in the two-argument form.
+|-
+| <code>file</code>
+| <code>string</code>
+| —
+| File name.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>result</code>
+| <code>table?</code>
+| <code>{ scope = &quot;file&quot;, project = string, file = string, changed = boolean, snapshot = &quot;snap:last&quot; | nil }</code>, or <code>nil</code> on refusal.
+|-
+| 2
+| <code>message</code>
+| <code>string?</code>
+| Explanation of the refusal when <code>result</code> is <code>nil</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>original-updated</code>
+| <code>returns</code>
+| The built-in original has changed since the project was copied.
+| —
+|-
+| <code>missing-target</code>
+| <code>raises</code>
+| The project or the file does not exist, or a name is missing or malformed.
+| —
+|-
+| <code>read-only-address</code>
+| <code>raises</code>
+| <code>project</code> is a read-only address.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-resetfiles"></span><span id="compy-ide-ide-project-global-resetfiles"></span>
+
+<span id="resetfiles"></span>
+====== <code>resetFiles</code> ======
+
+<syntaxhighlight lang="text">function resetFiles(project?: string, selection: string[] | string | function) -> result: table?, message: string?</syntaxhighlight>
+Reset several files of one project in one step, each as <code>resetFile</code> does, with one safety snapshot for the batch. Compy checks the whole selection before it changes anything, and one <code>restore()</code> brings the files back. An empty list, and a selection of files that already match, change nothing and keep the previous <code>snap:last</code>.
+
+<syntaxhighlight lang="lua">resetFiles({ "main.lua", "levels.lua" })
+resetFiles("maze", ".lua")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>project?</code>
+| <code>string</code>
+| the open project
+| Project name or address, given only in the two-argument form.
+|-
+| <code>selection</code>
+| <code>string[] | string | function</code>
+| —
+| Text to find in the names, a list of names, or a function that accepts or rejects each record.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>result</code>
+| <code>table?</code>
+| <code>{ scope = &quot;files&quot;, project = string, resetfiles = string[], snapshot = &quot;snap:last&quot; | nil }</code>, or <code>nil</code> on refusal.
+|-
+| 2
+| <code>message</code>
+| <code>string?</code>
+| Explanation of the refusal when <code>result</code> is <code>nil</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>original-updated</code>
+| <code>returns</code>
+| The built-in original has changed since the project was copied.
+| —
+|-
+| <code>invalid-selection</code>
+| <code>raises</code>
+| The selection is missing or <code>nil</code>, names a file the project does not hold, holds a malformed entry, or its function fails.
+| —
+|-
+| <code>read-only-address</code>
+| <code>raises</code>
+| <code>project</code> or an entry is a read-only address.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-resetprojects"></span><span id="compy-ide-ide-project-global-resetprojects"></span>
+
+<span id="resetprojects"></span>
+====== <code>resetProjects</code> ======
+
+<syntaxhighlight lang="text">function resetProjects(selection: string[] | string | function) -> result: table</syntaxhighlight>
+Reset several projects in one step, each as <code>reset</code> does, with one safety snapshot for the batch. A string or a function selects as <code>projects(query)</code> does. Compy checks the whole selection before it changes anything. When the open project is among them, <code>scratchpad</code> opens once for the batch. An empty selection changes nothing.
+
+<syntaxhighlight lang="lua">resetProjects({ "maze", "pong3d" })
+resetProjects(filters.isModified)</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>selection</code>
+| <code>string[] | string | function</code>
+| —
+| Text to find in the names, a list of names, or a function that accepts or rejects each record.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>result</code>
+| <code>table</code>
+| <code>{ scope = &quot;projects&quot;, resetprojects = string[], snapshot = &quot;snap:last&quot; | nil }</code>; the list names each changed project once.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-selection</code>
+| <code>raises</code>
+| The selection is missing or <code>nil</code>, names a project that does not exist, holds a malformed entry, or its function fails.
+| —
+|-
+| <code>read-only-address</code>
+| <code>raises</code>
+| The selection is a read-only catalog or address, such as <code>&quot;rom:&quot;</code> or <code>&quot;snap:v1:&quot;</code>.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-resetworkspace"></span><span id="compy-ide-ide-project-global-resetworkspace"></span>
+
+<span id="resetworkspace"></span>
+====== <code>resetWorkspace</code> ======
+
+<syntaxhighlight lang="text">function resetWorkspace()</syntaxhighlight>
+Remove every project from the project card, unchanged copies of built-in projects included, and open a fresh <code>scratchpad</code>. Compy first saves every project you changed or made, and every copy you made under a new name, in one safety snapshot. Built-in projects stay listed and are copied again when opened, and snapshots you named stay. On a card with no projects the call changes nothing. Returns a table of the same shape as <code>resetProjects</code>.
+
+<syntaxhighlight lang="lua">resetWorkspace()
+restore()</syntaxhighlight>
 <span id="compy-ide-ide-console-global-restart"></span><span id="compy-ide-ide-project-global-restart"></span>
 
 ====== <code>restart</code> ======
@@ -7268,9 +7735,9 @@ Failures:
 ====== <code>restore</code> ======
 
 <syntaxhighlight lang="text">function restore(address?: string) -> result: table</syntaxhighlight>
-Bring saved work back from a snapshot into the workspace. With no address or <code>&quot;snap:last&quot;</code>, undo the last reset or restore: Compy puts back exactly what that operation changed and leaves other work alone. <code>&quot;snap:auto-&lt;n&gt;&quot;</code> selects an earlier safety snapshot.
+Bring saved work back from a snapshot into the workspace. With no address, <code>&quot;snap:last&quot;</code> or <code>&quot;snap:auto-&lt;n&gt;&quot;</code>, restore a safety snapshot: Compy puts back only what the reset or restore that made it changed, removes what that operation added, and leaves your other work alone.
 
-With a snapshot you named, <code>restore(&quot;snap:&lt;id&gt;&quot;)</code> makes the workspace match the whole snapshot, <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;&quot;)</code> restores one project under its name, and <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;/&lt;file&gt;&quot;)</code> or <code>restore(&quot;snap:&lt;id&gt;:/&lt;file&gt;&quot;)</code> restores one file. To keep both versions, copy the snapshot's project under a new name with <code>clone</code>.
+A whole snapshot you named, <code>restore(&quot;snap:&lt;id&gt;&quot;)</code>, makes the project card match the snapshot: its projects replace yours, and your other projects are removed. <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;&quot;)</code> replaces one project under its name, and its files that the snapshot does not hold are removed. <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;/&lt;file&gt;&quot;)</code> or <code>restore(&quot;snap:&lt;id&gt;:/&lt;file&gt;&quot;)</code> replaces one file. To keep both versions, copy the snapshot's project under a new name with <code>clone</code>.
 
 Before a restore changes anything, Compy saves the work it will replace in a new safety snapshot, so <code>restore()</code> undoes a restore too.
 
@@ -7303,7 +7770,7 @@ Returns:
 | 1
 | <code>result</code>
 | <code>table</code>
-| Names the snapshot restored from, the projects restored, and the new safety snapshot.
+| <code>{ restoredfrom = string, restoredprojects = string[], safetysnapshot = &quot;snap:last&quot; | nil }</code>.
 |}
 
 Failures:
@@ -7364,12 +7831,21 @@ Failures:
 | —
 |}
 
+<span id="compy-ide-ide-console-global-rf"></span><span id="compy-ide-ide-project-global-rf"></span>
+
+====== <code>rf</code> ======
+
+Alias of [[#compy-ide-ide-project-global-resetfile|<code>resetFile</code>]] (same runtime object).
+
+<code>rf</code> is another name for <code>resetFile</code>.
+
+<syntaxhighlight lang="lua">rf("main.lua")</syntaxhighlight>
 <span id="compy-ide-ide-console-global-run"></span><span id="compy-ide-ide-project-global-run"></span>
 
 ====== <code>run</code> ======
 
 <syntaxhighlight lang="text">function run(address?: string, entry?: string, ...: any) -> ok: nil, message: string</syntaxhighlight>
-Run an existing project from <code>main.lua</code> or an explicit entry file, starting from a clean execution environment and a blank picture canvas. <code>address</code> is a project name or address; a read-only address such as <code>&quot;rom:pong3d&quot;</code> or <code>&quot;snap:v1:maze&quot;</code> runs that copy and leaves the open project as it is. Typed at the prompt, an omitted or <code>nil</code> address means the open project. A program that calls <code>run</code> names the project, and the new run replaces the program.
+Run an existing project from <code>main.lua</code> or an explicit entry file, starting from a clean execution environment and a blank picture canvas. <code>address</code> is a project name or address; a read-only address such as <code>&quot;rom:pong3d&quot;</code> or <code>&quot;snap:v1:maze&quot;</code> runs that copy and leaves the open project as it is. Typed at the prompt, an omitted or <code>nil</code> address means the open project. The name or <code>workspace:</code> address of another project opens that project, which is the open project afterward. A program that calls <code>run</code> names the project, and the new run replaces the program.
 
 The entry file receives the values after <code>entry</code> as Lua varargs: with <code>run(nil, &quot;emulate.lua&quot;, &quot;blink.lua&quot;, nil)</code>, <code>emulate.lua</code> can read <code>local filename, option = ...</code>. <code>select(&quot;#&quot;, ...)</code> counts every value, a trailing <code>nil</code> included, and a run with no extra values receives none. A table keeps its identity. Ctrl+R runs the same entry anew with the same values, and Ctrl+T in the editor starts <code>main.lua</code> with none.
 
@@ -7473,7 +7949,7 @@ snaps("contest")</syntaxhighlight>
 ====== <code>snapshot</code> ======
 
 <syntaxhighlight lang="text">function snapshot(name?: string, opts?: table) -> record: table?, message: string?</syntaxhighlight>
-Save the open project in a read-only snapshot on the project card, named <code>name</code> or, with no name, for the date and time (<code>saved-YYYY-MM-DD-HHMM</code>). With <code>{ all = true }</code>, save every project you changed or made. The snapshot's address is <code>snap:&lt;name&gt;</code>.
+Save the open project in a read-only snapshot on the project card, named <code>name</code> or, with no name, for the date and time (<code>saved-YYYY-MM-DD-HHMM</code>). With <code>{ all = true }</code>, save every project you changed or made and every copy you made under a new name. The snapshot's address is <code>snap:&lt;name&gt;</code>.
 
 The name <code>last</code> and names that start with <code>auto-</code> belong to Compy's safety snapshots. A snapshot of an existing name is kept: the call returns <code>nil</code> and a message unless you pass <code>{ overwrite = true }</code>.
 
@@ -7496,7 +7972,7 @@ Parameters:
 | <code>opts?</code>
 | <code>table</code>
 | <code>{}</code>
-| <code>all = true</code> saves every changed or custom project; <code>overwrite = true</code> replaces a snapshot of the same name.
+| <code>all = true</code> saves every changed, custom or renamed project; <code>overwrite = true</code> replaces a snapshot of the same name.
 |}
 
 Returns:
@@ -7511,7 +7987,7 @@ Returns:
 | 1
 | <code>record</code>
 | <code>table?</code>
-| The snapshot's address (<code>id</code>), its project names (<code>projects</code>) and its creation time, or <code>nil</code> on refusal.
+| <code>{ id = &quot;snap:&lt;name&gt;&quot;, projects = string[], createdat = number }</code>, or <code>nil</code> on refusal.
 |-
 | 2
 | <code>message</code>
@@ -7620,6 +8096,62 @@ Failures:
 | <code>invalid-query</code>
 | <code>raises</code>
 | Malformed query, unknown option, empty filter text, or a filter function that fails.
+| —
+|}
+
+<span id="compy-ide-ide-console-global-status"></span><span id="compy-ide-ide-project-global-status"></span>
+
+====== <code>status</code> ======
+
+<syntaxhighlight lang="text">function status(project?: string | table) -> summary: table</syntaxhighlight>
+Print a summary of where a project comes from and which of its files you changed, and return the same facts: the open project when no argument is given. For a copy whose built-in original has changed since, the summary names the files the new original adds or removes.
+
+<code>status { domain = &quot;workspace&quot; }</code>, <code>status(&quot;workspace:&quot;)</code> and <code>status(&quot;w:&quot;)</code> sum up everything a reset of the workspace would save. No other catalog has a summary. <code>status(&quot;workspace&quot;)</code> describes the project named <code>workspace</code>.
+
+<syntaxhighlight lang="lua">status()
+local s = status("pong3d")</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>project?</code>
+| <code>string | table</code>
+| the open project
+| Project name or address, or <code>{ domain = &quot;workspace&quot; }</code>.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>summary</code>
+| <code>table</code>
+| <code>{ name = string, state = &quot;unmodified&quot; | &quot;modified&quot; | &quot;custom&quot; | nil, origin = string | nil, changedfiles = string[] }</code>.
+|}
+
+Failures:
+
+{| class="wikitable"
+|-
+! ID
+! Channel
+! Condition
+! Detail
+|-
+| <code>invalid-argument</code>
+| <code>raises</code>
+| The project does not exist, the name is malformed, or a catalog other than the workspace is given.
 | —
 |}
 
@@ -8063,6 +8595,93 @@ Returns:
 | <code>lines</code>
 | <code>string[]</code>
 | Wrapped lines.
+|}
+
+<span id="compy-ide-ide-console-global-luahighlighter"></span><span id="compy-ide-ide-project-global-luahighlighter"></span><span id="compy-ide-ide-console-global-syntax-highlightlua"></span><span id="compy-ide-ide-project-global-syntax-highlightlua"></span>
+
+<span id="luahighlighter"></span>
+====== <code>syntax.highlightLua</code> ======
+
+<syntaxhighlight lang="text">function syntax.highlightLua(lines: string[]) -> coloring: SyntaxColoring</syntaxhighlight>
+Highlight an array of Lua source lines for the input widget. <code>syntax</code> is the short name of <code>compy.syntax</code>. Pass directly to the <code>highlighter</code> option of <code>compy.input.show</code>, <code>compy.input.configure</code>, or <code>compy.ask</code>.
+
+<syntaxhighlight lang="lua">compy.input.show({
+ prompt = "Lua:",
+ highlighter = syntax.highlightLua,
+ validator = syntax.validateLua,
+})</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>lines</code>
+| <code>string[]</code>
+| —
+| Source lines to color.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>coloring</code>
+| <code>SyntaxColoring</code>
+| Per-line table of <code>0..63</code> palette indices for the widget.
+|}
+
+<span id="compy-ide-ide-console-global-luasyntaxvalidator"></span><span id="compy-ide-ide-project-global-luasyntaxvalidator"></span><span id="compy-ide-ide-console-global-syntax-validatelua"></span><span id="compy-ide-ide-project-global-syntax-validatelua"></span>
+
+<span id="luasyntaxvalidator"></span>
+====== <code>syntax.validateLua</code> ======
+
+<syntaxhighlight lang="text">function syntax.validateLua(lines: string[]) -> ok: boolean, errors: ValidationError[]?</syntaxhighlight>
+Validate an array of Lua source lines for syntax errors. Returns <code>true</code> when the lines parse as valid Lua, or <code>false, errors</code> where <code>errors</code> is a one-element list containing a positioned <code>ValidationError</code> (<code>{ msg, c, l }</code>).
+
+<syntaxhighlight lang="lua">local ok, errs = syntax.validateLua({ "local x = 1 + 2" })</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>lines</code>
+| <code>string[]</code>
+| —
+| Source lines to parse.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>boolean</code>
+| <code>true</code> if <code>lines</code> is syntactically valid Lua.
+|-
+| 2
+| <code>errors</code>
+| <code>ValidationError[]?</code>
+| Positioned parse errors when <code>ok</code> is <code>false</code>.
 |}
 
 <span id="compy-ide-ide-console-global-table-clone"></span><span id="compy-ide-ide-project-global-table-clone"></span>
@@ -9291,7 +9910,7 @@ Whole-widget validator gating submission. Returns <code>true</code> to accept, o
 <span id="linefilter-alias"></span>
 ====== <code>LineFilter</code> (alias) ======
 
-Single-line filter passed to <code>lineValidators</code>. Returns <code>true</code> to accept the line, <code>false, message</code> to reject it, or <code>false, message, column</code> (1-based column) to point at the offending character. <code>lineValidators</code> supplies the line number.
+Single-line filter passed to <code>everyLine</code>. Returns <code>true</code> to accept the line, <code>false, message</code> to reject it, or <code>false, message, column</code> (1-based column) to point at the offending character. <code>everyLine</code> supplies the line number.
 
 <syntaxhighlight lang="lua">---@alias LineFilter fun(line: string): boolean, string?, integer?</syntaxhighlight>
 <span id="compy-ide-ide-console-type-microbitflashcallbacks"></span><span id="compy-ide-ide-project-type-microbitflashcallbacks"></span>
