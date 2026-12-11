@@ -664,7 +664,7 @@ You can use these short names anywhere at the prompt or in your project. Each on
 
 Some commands end the line or callback that called them: an accepted <code>run</code>, <code>restart</code>, <code>stop</code>, <code>open</code>, <code>clearRuntime</code> and a <code>clear</code> that clears the runtime. For example, when <code>open(&quot;drawings&quot;)</code> opens a project, any code after that call on the same console line is skipped, so a test such as <code>if stop() then</code> has no use. Enter commands for the new project at the next prompt.
 
-A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command ignores arguments past the ones it takes; <code>run</code> alone hands every value after <code>entry</code> to the entry file.
+A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command ignores arguments past the ones it takes; <code>run</code> and <code>restart</code> hand every value after <code>entry</code> to the entry file.
 
 The prompt and a program share one Lua environment, which Compy clears at set moments. Every run starts from a clean environment, with fresh globals, modules and handlers and a blank canvas, so a global set at the prompt before the run is not there in it. A pause keeps the environment, and a line typed at the prompt during the pause sees the paused program's globals. Stopping a program, a top-level error and the program's own end clear its globals, handlers and loaded modules, and the globals set at the prompt with them, as <code>clearRuntime()</code> does; closing a project does the same. Output, scrollback, the last picture, command history and the open project stay.
 
@@ -7766,13 +7766,14 @@ Remove every project from the project card, unchanged copies of built-in project
 
 ====== <code>restart</code> ======
 
-<syntaxhighlight lang="text">function restart(entry?: string) -> ok: nil, message: string</syntaxhighlight>
-Run the current program anew in the same project and from the same copy, with a clean execution environment and a blank picture canvas. With no <code>entry</code>, the run starts from the entry file the current run started with; a filename selects another entry file of the same project. The new run receives the arguments the current run started with, another entry file too, as Ctrl+R does. A value after <code>entry</code> is an extra argument and is ignored; start a run with other arguments with <code>run</code>. A program can call <code>restart</code>, and you can type it at the prompt while a program is paused.
+<syntaxhighlight lang="text">function restart(entry?: string, ...: any) -> ok: nil, message: string</syntaxhighlight>
+Run the current program anew in the same project and from the same copy, with a clean execution environment and a blank picture canvas. With no <code>entry</code>, the run starts from the entry file the current run started with; a filename selects another entry file of the same project. The values after <code>entry</code> reach the entry file as Lua varargs, as with <code>run</code>; <code>restart()</code> and <code>restart(entry)</code> pass none. Ctrl+R runs the program anew with the values it started with. A program can call <code>restart</code>, and you can type it at the prompt while a program is paused.
 
 Compy checks the entry file before it ends the current program. An accepted call ends the calling line or callback and returns nothing to it.
 
 <syntaxhighlight lang="lua">restart()
-restart("two.lua")</syntaxhighlight>
+restart("two.lua")
+restart(nil, "level2")</syntaxhighlight>
 Parameters:
 
 {| class="wikitable"
@@ -7786,6 +7787,11 @@ Parameters:
 | <code>string</code>
 | the current entry file
 | Project file to run as the entry point.
+|-
+| <code>...</code>
+| <code>any</code>
+| —
+| Values handed to the entry file as <code>...</code>.
 |}
 
 Returns:
