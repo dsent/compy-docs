@@ -69,14 +69,14 @@ The keys of the <code>config</code> table. All are optional, and a setting stays
 == Callbacks ==
 Functions the input field calls. Assign them in the table <code>compy.input.callbacks</code>; the first four can also be given to <code>show</code> or <code>configure</code>.
 
-On '''Enter''' the field calls <code>beforesubmit</code>, calls <code>validator</code>, empties or hides itself as the settings say, and then calls <code>textsubmitted</code> and <code>aftersubmit</code>. On '''Esc''' it calls <code>beforecancel</code>, empties or hides itself as the settings say, and then calls <code>aftercancel</code>.
+On '''Enter''' the field calls <code>beforesubmit</code> and then <code>validator</code>, when one is set. When neither stops the text, the field empties or hides itself as the settings say, and then calls <code>textsubmitted</code> and <code>aftersubmit</code>. On '''Esc''' it calls <code>beforecancel</code>. A true value from it keeps the field as it is, with its text and cursor: nothing is emptied or hidden, and <code>aftercancel</code> is not called. Otherwise the '''Esc''' is accepted: the field empties or hides itself as the settings say, and then calls <code>aftercancel</code>.
 
 '''Enter''' on an empty field is a submission like any other: the field's checks decide it. A field with no validator, formatter or guard delivers the empty text, <code>textsubmitted("")</code>. A validator that refuses the empty text keeps the field as it is and shows its error, as for any other refusal. Only <code>beforecancel</code> can refuse '''Esc'''; a check on '''Enter''' has no say over it.
 
 {| class="wikitable"
 ! Name !! What it does
 |-
-| <code>compy.input.callbacks.textsubmitted(text)</code> || Called with the text after '''Enter''', once the validator has accepted it. The text can be <code>""</code>.
+| <code>compy.input.callbacks.textsubmitted(text)</code> || Called with the accepted text after '''Enter''', after any formatting, whether or not a validator is set. The text can be <code>""</code>.
 |-
 | <code>compy.input.callbacks.limitreached(dir, scope)</code> || Called when the cursor cannot move further. <code>dir</code> is <code>"up"</code>, <code>"down"</code>, <code>"left"</code> or <code>"right"</code>, and <code>scope</code> is <code>"line"</code> or <code>"input"</code>.
 |-
@@ -88,9 +88,9 @@ On '''Enter''' the field calls <code>beforesubmit</code>, calls <code>validator<
 |-
 | <code>compy.input.callbacks.aftersubmit(text)</code> || Called last after an accepted '''Enter'''.
 |-
-| <code>compy.input.callbacks.beforecancel(text)</code> || Called first on '''Esc'''. Return <code>true</code> to leave the field as it is, with its text and cursor.
+| <code>compy.input.callbacks.beforecancel(text)</code> || Called first on '''Esc'''. Return a true value to leave the field as it is, with its text and cursor.
 |-
-| <code>compy.input.callbacks.aftercancel(text)</code> || Called after '''Esc''' with the text that was in the field.
+| <code>compy.input.callbacks.aftercancel(text)</code> || Called after an accepted '''Esc''' with the text that was in the field.
 |}
 
 == Values ==

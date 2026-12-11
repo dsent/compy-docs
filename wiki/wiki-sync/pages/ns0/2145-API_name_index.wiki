@@ -661,7 +661,7 @@ You can use these short names anywhere at the prompt or in your project. Each on
 
 Some commands end the line or callback that called them: an accepted <code>run</code>, <code>restart</code>, <code>stop</code>, <code>open</code>, <code>clearRuntime</code> and a <code>clear</code> that clears the runtime. For example, when <code>open(&quot;drawings&quot;)</code> opens a project, any code after that call on the same console line is skipped, so a test such as <code>if stop() then</code> has no use. Enter commands for the new project at the next prompt.
 
-A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command other than <code>run</code> and <code>restart</code> ignores arguments past the ones it takes.
+A command checks its call before it changes anything. A mistake in the call raises a Lua error that names the function and the value it rejected and shows a valid form: an argument of the wrong type, a missing argument, an unknown field in an options table, an empty or malformed name or address, a read-only copy given to a command that changes work, or a name that does not exist where an existing project or file is needed. A well-formed call that the situation does not allow returns <code>nil</code> and a message and changes and prints nothing; when a typed line is one such call, the console shows the message in the output. <code>pause()</code> and <code>resume()</code> return <code>true</code> when accepted. A command ignores arguments past the ones it takes; <code>run</code> alone hands every value after <code>entry</code> to the entry file.
 
 The prompt and each run have a Lua environment of their own. A line typed at the prompt changes what the next typed line reads and never the globals of a later run, and a program's globals do not stay behind at the prompt when it ends. Both environments hold the public API alone: Lua, LÖVE, the <code>compy</code> namespace, the global helpers and the short names. The Compy Console's own internal classes are visible in neither.
 
@@ -2283,7 +2283,7 @@ Top-level Compy platform namespace. Assigning an unknown key on <code>compy</cod
 ====== <code>compy.answered</code> ======
 
 <syntaxhighlight lang="text">function compy.answered(answer?: string)</syntaxhighlight>
-Called when a question opened by <code>compy.ask</code> finishes. Receives the submitted string (lines joined with <code>&quot;\n&quot;</code>) on Enter, which is <code>&quot;&quot;</code> for an empty draft that passes the field's checks, or <code>nil</code> when an Escape is accepted. A <code>compy.input.callbacks.beforecancel</code> that returns a true value keeps the draft, and nothing is delivered. Widget settings are restored before this callback runs, so it may call <code>compy.ask</code> again for a follow-up question.
+Called when a question opened by <code>compy.ask</code> finishes. Receives the accepted string, after any formatting (lines joined with <code>&quot;\n&quot;</code>), on Enter, which is <code>&quot;&quot;</code> for an empty draft that passes the field's checks, or <code>nil</code> when an Escape is accepted. A <code>compy.input.callbacks.beforecancel</code> that returns a true value keeps the question open with its draft and cursor, and nothing is delivered. Widget settings are restored before this callback runs, so it may call <code>compy.ask</code> again for a follow-up question.
 
 Parameters:
 
@@ -3819,9 +3819,9 @@ Event dispatch order for every channel in <code>InputEventName</code>:
 
 In tiers 2 and 3, returning any truthy value consumes the event and stops further dispatch; returning <code>nil</code> or <code>false</code> lets it fall through.
 
-When you press Enter, the widget calls <code>beforesubmit(text)</code>. A truthy return stops submission. Otherwise, the widget runs <code>validator(lines)</code> if you set one. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. After a successful check it applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> followed by <code>aftersubmit(text)</code>.
+When you press Enter, the widget calls <code>beforesubmit(text)</code>. A truthy return stops submission. Otherwise, the widget runs <code>validator(lines)</code> if you set one. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. When the text is accepted, with or without a validator, the widget applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> with the accepted text, after any formatting, followed by <code>aftersubmit(text)</code>.
 
-When you press Escape, the widget calls <code>beforecancel(text)</code>. A truthy return keeps the input open with its draft and cursor; <code>beforecancel</code> alone can veto Escape. Otherwise, the widget applies <code>clearoncancel</code> and <code>hideoncancel</code>, then calls <code>aftercancel(text)</code>.
+When you press Escape, the widget calls <code>beforecancel(text)</code>. A truthy return keeps the input open with its draft and cursor, applies neither <code>clearoncancel</code> nor <code>hideoncancel</code> and does not call <code>aftercancel</code>; <code>beforecancel</code> alone can veto Escape. Otherwise the Escape is accepted: the widget applies <code>clearoncancel</code> and <code>hideoncancel</code>, then calls <code>aftercancel(text)</code>.
 
 In <code>show</code> and <code>configure</code>, explicit booleans set the lifecycle flags: <code>clearonsubmit = false</code> keeps submitted text. Pass <code>false</code> to unset a callback, highlighter or validator; <code>prompt</code> and <code>maxrows</code> describe their own default-restoring behavior.
 
@@ -5514,8 +5514,8 @@ Failures:
 
 ====== <code>edit</code> ======
 
-<syntaxhighlight lang="text">function edit(project?: string, name?: string)</syntaxhighlight>
-Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. One argument names a file of the open project; with two, the first names the project. The file opens at the top with its first block highlighted and the field empty, and End, pressed with an empty field, goes past the last block to append. A file of a read-only copy, as in <code>edit(&quot;rom:pong3d&quot;, &quot;main.lua&quot;)</code>, opens for reading only and leaves the open project selected. A project of yours named in the two-argument form becomes the open project. A new filename in a project of yours opens an empty file, which Compy creates when you first submit text to it. <code>nil</code> in the file's place means <code>main.lua</code>, as in <code>edit(&quot;rom:pong3d&quot;, nil)</code>. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, <code>edit()</code> returns normally. Calls from a running main loop or from <code>love.quit</code> have no effect.
+<syntaxhighlight lang="text">function edit(project?: string, name?: string) -> ok: true?, message: string?</syntaxhighlight>
+Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. One argument names a file of the open project; with two, the first names the project. The file opens at the top with its first block highlighted and the field empty, and End, pressed with an empty field, goes past the last block to append. A file of a read-only copy, as in <code>edit(&quot;rom:pong3d&quot;, &quot;main.lua&quot;)</code>, opens for reading only and leaves the open project selected. Otherwise the writable project the file belongs to becomes the open project: a built-in project named by its bare name is copied to the project card first, and the copy becomes the open project. A new filename in a project of yours opens an empty file, which Compy creates when you first submit text to it. <code>nil</code> in the file's place means <code>main.lua</code>, as in <code>edit(&quot;rom:pong3d&quot;, nil)</code>. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, an accepted <code>edit()</code> returns <code>true</code>. When the editor cannot admit the file, the call returns <code>nil</code> and a message and changes nothing. Calls from a running main loop or from <code>love.quit</code> have no effect.
 
 <syntaxhighlight lang="lua">edit()
 edit("helpers.lua")
@@ -5540,6 +5540,26 @@ Parameters:
 | Project filename to edit (defaults to <code>&quot;main.lua&quot;</code>).
 |}
 
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>ok</code>
+| <code>true?</code>
+| <code>true</code> when an accepted call returns to its caller, or <code>nil</code> when the editor cannot admit the file.
+|-
+| 2
+| <code>message</code>
+| <code>string?</code>
+| Explanation of the refusal when <code>ok</code> is <code>nil</code>.
+|}
+
 Failures:
 
 {| class="wikitable"
@@ -5560,8 +5580,8 @@ Failures:
 | —
 |-
 | <code>unreadable</code>
-| <code>device</code>
-| The file cannot be read or contains non-UTF-8 bytes.
+| <code>returns</code>
+| The editor cannot admit the file: it cannot be read or contains non-UTF-8 bytes.
 | —
 |}
 
@@ -6728,11 +6748,11 @@ Returns:
 ====== <code>open</code> ======
 
 <syntaxhighlight lang="text">function open(name: string) -> ok: nil, message: string</syntaxhighlight>
-Open a workspace project. A new name creates a project with an empty <code>main.lua</code> and prints <code>Created new project &lt;name&gt;.</code> Opening a built-in project copies it to the project card first when the card holds no copy. <code>open(&quot;w:maze&quot;)</code> opens the card's <code>maze</code> and raises an error when the card has none. A project is always open: <code>open(&quot;scratchpad&quot;)</code> stands in for closing one.
+Open a workspace project. A new name creates a project with an empty <code>main.lua</code> and prints <code>Created new project &lt;name&gt;.</code> Opening a built-in project copies it to the project card first when the card holds no copy. <code>open(&quot;w:maze&quot;)</code> opens the card's <code>maze</code> and, on a card that can be used, raises an error when the card has none. A project is always open: <code>open(&quot;scratchpad&quot;)</code> stands in for closing one.
 
 Every accepted call ends the calling line or callback and returns nothing to it, including one that names the project already open, which stops its program and clears its environment. A copy you changed opens with its files as they are; an unchanged copy whose built-in original has changed since is replaced by the new original, with no safety snapshot, and Compy prints a line naming both versions. Enclosing assignments and trailing statements do not complete.
 
-Compy checks the call before anything changes. When storage does not allow the switch, the call returns <code>nil</code> and a message and leaves the open project and any running or paused program as they are. If opening or creating the project fails after the call was accepted, Compy opens the previous project again with its program stopped and prints an error naming the failed target.
+Compy checks the call before anything changes. A project card that is missing or cannot be written is found before a missing project, so <code>open(&quot;w:maze&quot;)</code> with no usable card returns the card's message. When storage does not allow the switch, the call returns <code>nil</code> and a message and leaves the open project and any running or paused program as they are. If opening or creating the project fails after the call was accepted, Compy opens the previous project again with its program stopped and prints an error naming the failed target.
 
 <syntaxhighlight lang="lua">open("drawings")</syntaxhighlight>
 Parameters:
@@ -6791,12 +6811,12 @@ Failures:
 |-
 | <code>no-such-project</code>
 | <code>raises</code>
-| A <code>workspace:</code> or <code>w:</code> address names a project the card does not hold.
+| A <code>workspace:</code> or <code>w:</code> address names a project that a usable card does not hold.
 | —
 |-
 | <code>storage-refused</code>
 | <code>returns</code>
-| Storage does not allow the switch.
+| Storage does not allow the switch; a card that is missing or cannot be written is checked before the project.
 | —
 |-
 | <code>post-acceptance-failure</code>
@@ -7383,15 +7403,18 @@ Failures:
 ====== <code>reset</code> ======
 
 <syntaxhighlight lang="text">function reset(project?: string) -> result: table?, message: string?</syntaxhighlight>
-Reset one project: the open project when no name is given. Compy removes your copy from the project card. A built-in project stays listed, and the next <code>open</code> copies the original again; a project of your own, which has no original, is gone.
+Reset one project: the open project when no name is given. What the call does depends on the project's copy on the project card:
 
-Before it removes a copy you changed, a project of your own, or a copy you made under a new name, Compy saves it in a safety snapshot, <code>snap:last</code>, and prints <code>Saved in snap:last (type restore(&quot;snap:last&quot;) to undo).</code> An unchanged copy that a newer version of its built-in original has replaced is removed without a new snapshot. A project that already matches its original, and a built-in project with no copy on the card, stay as they are: the call prints <code>Project &lt;project&gt; is already unmodified.</code> and keeps the open project, its program and the previous <code>snap:last</code>.
+* A copy you changed, a project of your own, and a copy you made under a new name, changed or not: Compy saves it in a safety snapshot, <code>snap:last</code>, removes it from the card and prints <code>Saved in snap:last (type restore(&quot;snap:last&quot;) to undo).</code>
+* An unchanged copy under its built-in original's name, when a newer version of that original is available: Compy removes it without a new snapshot, and <code>snap:last</code> stays as it was.
+* An unchanged copy under its built-in original's name that matches the current original, and a built-in project with no copy on the card: nothing changes. The call prints <code>Project &lt;project&gt; is already unmodified.</code> and keeps the open project, its program and the previous <code>snap:last</code>.
 
-When the project that changes is the open one, Compy closes it, clears its runtime and opens <code>scratchpad</code>; a reset of <code>scratchpad</code> itself opens a fresh one afterward. A reset of another project leaves the open project and its program alone. To undo a reset, type the command Compy printed with it. <code>snap:last</code> is always the newest safety snapshot, so after a reset that saved nothing, <code>restore()</code> undoes an earlier operation. When the safety snapshot cannot be written, the call returns <code>nil</code> and a message, and the project, its program and the previous snapshot stay as they are. To stop a program and clear the screen while keeping every file, use <code>clear()</code>.
+After a removal, a name that a built-in project supplies stays listed, and the next <code>open</code> copies the original again; any other name is gone.
+
+When the call removes the open project, Compy closes it, clears its runtime and opens <code>scratchpad</code>; a reset that removes <code>scratchpad</code> itself opens a fresh one afterward. A reset of another project, and a reset that changes nothing, leave the open project and its program alone. To undo a reset, type the command Compy printed with it. <code>snap:last</code> is always the newest safety snapshot, so after a reset that printed no undo command, <code>restore()</code> undoes an earlier operation. When the safety snapshot cannot be written, the call returns <code>nil</code> and a message, and the project, its program and the previous snapshot stay as they are. To stop a program and clear the screen while keeping every file, use <code>clear()</code>.
 
 <syntaxhighlight lang="lua">reset()
-reset("maze")
-restore()</syntaxhighlight>
+reset("maze")</syntaxhighlight>
 Parameters:
 
 {| class="wikitable"
@@ -7540,7 +7563,7 @@ Failures:
 ====== <code>resetFiles</code> ======
 
 <syntaxhighlight lang="text">function resetFiles(project?: string, selection: string[] | string | function) -> result: table?, message: string?</syntaxhighlight>
-Reset several files of one project in one step, each as <code>resetFile</code> does, with one safety snapshot for all the work it replaces. Compy checks the whole selection before it changes anything, and one <code>restore()</code> brings the files back. An empty list, and a selection of files that already match, change nothing and keep the previous <code>snap:last</code>.
+Reset several files of one project in one step, each as <code>resetFile</code> does, with one safety snapshot for all the work it replaces. Compy checks the whole selection before it changes anything. When it changes files, it prints their names and the undo command, and that one command brings them back. An empty list, and a selection of files that already match, change nothing and keep the previous <code>snap:last</code>.
 
 <syntaxhighlight lang="lua">resetFiles({ "main.lua", "levels.lua" })
 resetFiles("maze", ".lua")</syntaxhighlight>
@@ -7690,16 +7713,15 @@ Failures:
 ====== <code>resetWorkspace</code> ======
 
 <syntaxhighlight lang="text">function resetWorkspace() -> result: table?, message: string?</syntaxhighlight>
-Remove every project from the project card, unchanged copies of built-in projects included, and open a fresh <code>scratchpad</code>. Compy first saves every project you changed or made, and every copy you made under a new name, in one safety snapshot. Built-in projects stay listed and are copied again when opened, and snapshots you named stay. On a card with no projects the call changes nothing. Returns a table of the same shape as <code>resetProjects</code>, or <code>nil</code> and a message, with nothing changed, when the safety snapshot cannot be written.
+Remove every project from the project card, unchanged copies of built-in projects included, and open a fresh <code>scratchpad</code>. Compy first saves every project you changed or made, and every copy you made under a new name, in one safety snapshot. Built-in projects stay listed and are copied again when opened, and snapshots you named stay. It prints the undo command when it saved work; when it removed only unchanged copies under their originals' names, <code>snap:last</code> stays as it was. On a card with no projects the call changes nothing. Returns a table of the same shape as <code>resetProjects</code>, or <code>nil</code> and a message, with nothing changed, when the safety snapshot cannot be written.
 
-<syntaxhighlight lang="lua">resetWorkspace()
-restore()</syntaxhighlight>
+<syntaxhighlight lang="lua">resetWorkspace()</syntaxhighlight>
 <span id="compy-ide-ide-console-global-restart"></span><span id="compy-ide-ide-project-global-restart"></span>
 
 ====== <code>restart</code> ======
 
 <syntaxhighlight lang="text">function restart(entry?: string) -> ok: nil, message: string</syntaxhighlight>
-Run the current program anew in the same project and from the same copy, with a clean execution environment and a blank picture canvas. With no <code>entry</code>, the run starts from the entry file the current run started with; a filename selects another entry file of the same project. A program can call <code>restart</code>, and you can type it at the prompt while a program is paused.
+Run the current program anew in the same project and from the same copy, with a clean execution environment and a blank picture canvas. With no <code>entry</code>, the run starts from the entry file the current run started with; a filename selects another entry file of the same project. The new run receives the arguments the current run started with, another entry file too, as Ctrl+R does. A value after <code>entry</code> is an extra argument and is ignored; start a run with other arguments with <code>run</code>. A program can call <code>restart</code>, and you can type it at the prompt while a program is paused.
 
 Compy checks the entry file before it ends the current program. An accepted call ends the calling line or callback and returns nothing to it.
 
@@ -7756,7 +7778,7 @@ Failures:
 |-
 | <code>invalid-entry</code>
 | <code>raises</code>
-| <code>entry</code> is not a string, is malformed, or names a file the project does not hold.
+| <code>entry</code> is neither a string nor <code>nil</code>, is malformed, or names a file the project does not hold.
 | —
 |}
 
@@ -7765,13 +7787,13 @@ Failures:
 ====== <code>restore</code> ======
 
 <syntaxhighlight lang="text">function restore(address?: string) -> result: table?, message: string?</syntaxhighlight>
-Bring saved work back from a snapshot into the workspace. With no address, <code>&quot;snap:last&quot;</code> or <code>&quot;snap:auto-&lt;n&gt;&quot;</code>, restore a safety snapshot: Compy puts back only what the reset or restore that made it changed, removes what that operation added, and leaves your other work alone.
+Bring saved work back from a snapshot into the workspace. With no address, <code>&quot;snap:last&quot;</code> or <code>&quot;snap:auto-&lt;n&gt;&quot;</code>, restore a safety snapshot; no address means <code>snap:last</code>, the newest one. A reset that saved nothing leaves an older snapshot in that place, so use <code>restore()</code> as an undo only after a reset or restore that printed its undo command. Compy puts back only what the reset or restore that made it changed, removes what that operation added, and leaves your other work alone.
 
 A whole snapshot you named, <code>restore(&quot;snap:&lt;id&gt;&quot;)</code>, makes the project card match the snapshot: its projects replace yours, and your other projects are removed. <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;&quot;)</code> replaces one project under its name, and its files that the snapshot does not hold are removed. <code>restore(&quot;snap:&lt;id&gt;:&lt;project&gt;/&lt;file&gt;&quot;)</code> or <code>restore(&quot;snap:&lt;id&gt;:/&lt;file&gt;&quot;)</code> replaces one file. To keep both versions, copy the snapshot's project under a new name with <code>clone</code>.
 
 Before a restore changes anything, Compy saves the work it will replace in a new safety snapshot, so <code>restore()</code> undoes a restore too. When that snapshot cannot be written, the call returns <code>nil</code> and a message and changes nothing.
 
-<syntaxhighlight lang="lua">restore()
+<syntaxhighlight lang="lua">restore("snap:last")
 restore("snap:before-contest:maze")</syntaxhighlight>
 Parameters:
 
