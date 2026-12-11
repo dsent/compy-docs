@@ -32,11 +32,17 @@ The quickest way to tell what state Compy is in is the '''status bar''' (its col
 | style="text-align: left;"| Browse, insert, or replace blocks. Hold <kbd>F1</kbd> to look up editor shortcuts; release <kbd>F1</kbd> before trying one.
 |}
 
-When Compy has no SD card it can write to, an orange crossed-out save icon leads the status bar in the console, in the editor and while a program runs or is paused.
+When Compy has no SD card it can write to, an orange crossed-out save icon comes before the project name on the status bar in the console, in the editor and while a program runs or is paused.
 
 === Identifying the Open Project and Reading Scrollback ===
 
-In the console, in the editor and while a program runs or is paused, the status bar starts with the open project’s name. You can also check from the console:
+What the status bar names depends on where you are:
+
+* In the console and in the editor, it names the open project.
+* While a program runs or is paused, it names the program’s project. A run from a read-only copy shows that copy’s address, such as <code>rom:pong3d</code>, and your open project stays the same.
+* While a program shows an input field of its own, the bar shows that field’s prompt and cursor position and names no project.
+
+To ask which project is open, type at the prompt:
 
 * '''<code>print(project())</code>''': Prints the address of the open project, such as <code>workspace:maze</code>.
 * '''<code>status()</code>''': Prints where the open project comes from and which of its files you changed.
@@ -98,7 +104,7 @@ Inside the code editor, the status bar and block highlight show which of the thr
 * <code>run(&quot;pong3d&quot;)</code>: Opens and runs an existing project (<code>run</code> creates no project; an unknown name is an error).
 * <code>run(nil, &quot;second.lua&quot;)</code> / <code>run(&quot;proj&quot;, &quot;second.lua&quot;)</code>: Runs another file of the project as the entry point from a clean start.
 * Read the values after the entry filename with <code>...</code> at the top of your file. For example, <code>run(nil, "emulate.lua", "blink.lua", nil)</code> passes two values. In <code>emulate.lua</code>, <code>local filename, option = ...</code> sets <code>filename</code> to <code>"blink.lua"</code> and <code>option</code> to <code>nil</code>. A callback in the file can use those locals too. <code>select("#", ...)</code> counts the values, including a final <code>nil</code>. With no extra values it returns 0.
-* <code>dofile(&quot;file.lua&quot;)</code>: Typed at the prompt, runs a file with the prompt’s variables, so its definitions stay available at the prompt. A program you start with <code>run</code> has variables of its own and sees none of them.
+* <code>dofile(&quot;file.lua&quot;)</code>: Runs a file where you call it. Typed at the prompt, its definitions stay available at the prompt until a program stops or <code>clear()</code> clears them. A program you start with <code>run</code> starts clean and sees none of them.
 * <kbd>Ctrl</kbd>+<kbd>T</kbd>: In the editor (<code>browsing</code> state, empty field), leaves the editor and runs <code>main.lua</code>. During an edit (<code>inserting</code> or <code>replacing</code>), <kbd>Ctrl</kbd>+<kbd>T</kbd> is refused with a notice: submit with <kbd>Enter</kbd> or drop with <kbd>Esc</kbd> first.
 
 === Taking a Photo ===

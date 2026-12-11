@@ -471,11 +471,8 @@ function eventreceived(source, value, timestamp)
   end
 end
 </syntaxhighlight>
-A line typed at the board’s prompt runs in an environment of its own, so a function defined there under this name is never called. At the prompt, assign the global itself; this replaces the firmware’s own callback, which serves the prompt:
+A line typed at the board’s prompt runs in an environment of its own, so a function defined there under this name is never called.
 
-<syntaxhighlight lang="lua">
-_G.eventreceived = function(source, value, timestamp) print(source, value) end
-</syntaxhighlight>
 === Event constants on <code>microbit</code> ===
 
 All CODAL event constants are exported directly on the global <code>microbit</code> table.

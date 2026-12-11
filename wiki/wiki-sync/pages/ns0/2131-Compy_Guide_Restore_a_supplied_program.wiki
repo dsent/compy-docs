@@ -1,6 +1,6 @@
 The original of every supplied program is built into Compy, where nothing changes it. The copy you run and change is on your project card. When a supplied program has been changed, partly deleted or broken, put its original back.
 
-== Restore one program ==
+== Restore one program at the prompt ==
 
 At the prompt, type the two lines one at a time, with the program's name in place of <code>maze</code>:
 
@@ -9,10 +9,14 @@ reset("maze")
 open("maze")
 </syntaxhighlight>
 
-<code>reset</code> removes your copy, and <code>open</code> copies the original to the card again and opens it. <code>reset()</code> with no name resets the open program; Compy then opens <code>scratchpad</code>.
+<code>reset</code> removes your copy, and <code>open</code> copies the original to the card again and opens it. <code>reset()</code> with no name resets the open program. When a reset changes the open program, Compy opens <code>scratchpad</code>.
 
 When your copy holds changes, Compy saves that work in a safety snapshot first and prints the command that undoes the reset, such as <code>restore(&quot;snap:last&quot;)</code>. Type the command it prints to get your version back. A copy that already matches its original stays as it is, and Compy saves no snapshot for it.
 
 After an update, a copy you have not changed needs no reset: Compy replaces it with the new original the next time you open it ([[Compy Guide/Update and repair Compy#After the update|After the update]]).
+
+== Restore programs in Maintenance ==
+
+Open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]] and choose '''Restore stock programs'''. It offers one supplied program or all of them. When it has finished, choose '''Exit maintenance mode'''.
 
 [[Category:Compy Guide|Restore a supplied program]]
