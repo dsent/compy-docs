@@ -3311,8 +3311,8 @@ Built-in font asset paths for <code>love.graphics.newFont</code>.
 <span id="compyfontsmono"></span>
 ====== <code>compy.fonts.mono</code> ======
 
-<syntaxhighlight lang="lua">compy.fonts.mono = "assets/fonts/ubuntu_mono_bold_nerd.ttf"</syntaxhighlight>
-Ubuntu Mono Bold Nerd font file path.
+<syntaxhighlight lang="lua">compy.fonts.mono = "assets/fonts/UbuntuSansMono-Bold.ttf"</syntaxhighlight>
+Ubuntu Sans Mono Bold font file path.
 
 <span id="compy-ide-ide-console-global-compy-fonts-retro"></span><span id="compy-ide-ide-project-global-compy-fonts-retro"></span>
 
@@ -3327,16 +3327,16 @@ Press Start 2P pixel font file path.
 <span id="compyfontssans"></span>
 ====== <code>compy.fonts.sans</code> ======
 
-<syntaxhighlight lang="lua">compy.fonts.sans = "assets/fonts/FreeSansBold.ttf"</syntaxhighlight>
-FreeSans Bold font file path.
+<syntaxhighlight lang="lua">compy.fonts.sans = "assets/fonts/NotoSans-Bold.ttf"</syntaxhighlight>
+Noto Sans Bold font file path.
 
 <span id="compy-ide-ide-console-global-compy-fonts-serif"></span><span id="compy-ide-ide-project-global-compy-fonts-serif"></span>
 
 <span id="compyfontsserif"></span>
 ====== <code>compy.fonts.serif</code> ======
 
-<syntaxhighlight lang="lua">compy.fonts.serif = "assets/fonts/FreeSerifBold.ttf"</syntaxhighlight>
-FreeSerif Bold font file path.
+<syntaxhighlight lang="lua">compy.fonts.serif = "assets/fonts/NotoSerif-Bold.ttf"</syntaxhighlight>
+Noto Serif Bold font file path.
 
 <span id="compy-ide-ide-console-global-compy-graphics"></span><span id="compy-ide-ide-project-global-compy-graphics"></span>
 

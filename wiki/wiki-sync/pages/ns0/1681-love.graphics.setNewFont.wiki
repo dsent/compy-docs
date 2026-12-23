@@ -3,40 +3,46 @@ Creates and sets a new [[Font]].
 == Function ==
 === Synopsis ===
 <source lang="lua">
-font = love.graphics.setNewFont( size )
+font = love.graphics.setNewFont( size, hinting )
 </source>
 === Arguments ===
 {{param|number|size (12)|The size of the font.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
 === Returns ===
 {{param|Font|font|The new font.}}
 == Function ==
 === Synopsis ===
 <source lang="lua">
-font = love.graphics.setNewFont( filename, size )
+font = love.graphics.setNewFont( filename, size, hinting )
 </source>
 === Arguments ===
 {{param|string|filename|The path and name of the file with the font.}}
 {{param|number|size (12)|The size of the font.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
 === Returns ===
 {{param|Font|font|The new font.}}
+=== Notes ===
+On a Compy, a <code>filename</code> from [[compy.fonts]] takes the hinting mode its table names when none is given.
 == Function ==
 === Synopsis ===
 <source lang="lua">
-font = love.graphics.setNewFont( file, size )
+font = love.graphics.setNewFont( file, size, hinting )
 </source>
 === Arguments ===
 {{param|File|file|A [[File]] with the font.}}
 {{param|number|size (12)|The size of the font.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
 === Returns ===
 {{param|Font|font|The new font.}}
 == Function ==
 === Synopsis ===
 <source lang="lua">
-font = love.graphics.setNewFont( data, size )
+font = love.graphics.setNewFont( data, size, hinting )
 </source>
 === Arguments ===
 {{param|Data|data|A [[Data]] with the font.}}
 {{param|number|size (12)|The size of the font.}}
+{{param|HintingMode|hinting ("normal")|True Type hinting mode.}}
 === Returns ===
 {{param|Font|font|The new font.}}
 == Function ==
