@@ -37,6 +37,8 @@ font = love.graphics.newFont( filename, size, hinting, dpiscale )
 {{param|number|dpiscale ([[love.graphics.getDPIScale]]())|The [[Font:getDPIScale|DPI scale factor]] of the font.}}
 === Returns ===
 {{param|Font|font|A Font object which can be used to draw text on screen.}}
+=== Notes ===
+On a Compy, a <code>filename</code> from [[compy.fonts]] takes the hinting mode its table names when none is given.
 
 == Function ==
 Create a new BMFont.

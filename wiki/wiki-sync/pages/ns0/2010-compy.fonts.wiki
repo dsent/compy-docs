@@ -1,19 +1,23 @@
-The <code>compy.fonts</code> table holds the file paths of the four fonts built into a Compy. Give one to [[love.graphics.newFont]] with a size in pixels, as in <code>gfx.newFont(compy.fonts.mono, 32)</code>.
+The <code>compy.fonts</code> table holds the file paths of the four fonts built into a Compy. Give one to [[love.graphics.newFont]] with a size in pixels, as in <code>gfx.newFont(compy.fonts.mono, 28)</code>.
 
 New here? Read [[Draw with Compy's shapes and fonts]].
 
 == Values ==
 {| class="wikitable"
-! Name !! Value !! Font
+! Name !! Value !! Font !! Hinting
 |-
-| <code>compy.fonts.mono</code> || <code>"assets/fonts/ubuntu_mono_bold_nerd.ttf"</code> || Ubuntu Mono Bold Nerd.
+| <code>compy.fonts.mono</code> || <code>"assets/fonts/UbuntuSansMono-Bold.ttf"</code> || Ubuntu Sans Mono Bold. || <code>"light"</code>
 |-
-| <code>compy.fonts.retro</code> || <code>"assets/fonts/PressStart2P-Regular.ttf"</code> || Press Start 2P, a pixel font.
+| <code>compy.fonts.retro</code> || <code>"assets/fonts/PressStart2P-Regular.ttf"</code> || Press Start 2P, a pixel font. || <code>"normal"</code>
 |-
-| <code>compy.fonts.sans</code> || <code>"assets/fonts/FreeSansBold.ttf"</code> || FreeSans Bold.
+| <code>compy.fonts.sans</code> || <code>"assets/fonts/NotoSans-Bold.ttf"</code> || Noto Sans Bold. || <code>"none"</code>
 |-
-| <code>compy.fonts.serif</code> || <code>"assets/fonts/FreeSerifBold.ttf"</code> || FreeSerif Bold.
+| <code>compy.fonts.serif</code> || <code>"assets/fonts/NotoSerif-Bold.ttf"</code> || Noto Serif Bold. || <code>"none"</code>
 |}
+
+A program that gives one of these paths and names no [[HintingMode|hinting mode]] gets the one in the table. If text in <code>compy.fonts.sans</code> or <code>compy.fonts.serif</code> looks cramped or blurry, especially at small sizes, pass <code>"light"</code>, as in <code>gfx.newFont(compy.fonts.sans, 14, "light")</code>.
+
+A font made from the path <code>compy.fonts.mono</code> draws every character the console draws, the same way, except for three control characters: [[love.graphics.print]] skips a carriage return, ends the text at a NUL, and draws a backspace as <code>␈</code>, where the console moves back a cell. The font is the console's chain of fonts: [[Font:setFallbacks|<code>font:setFallbacks</code>]] replaces the chain, and the font's letters then come only from the fonts you give it.
 
 == See also ==
 * [[Draw with Compy's shapes and fonts]]
@@ -23,7 +27,7 @@ New here? Read [[Draw with Compy's shapes and fonts]].
 
 == Sources ==
 
-'''Background.''' The [https://github.com/dsent/compy-ide/blob/d62adb7fc725730340e122175ff5e56d2d7ad9e2/api/compy.d.lua Compy API reference] defines the names and paths of the built-in fonts described on this page.
+'''Background.''' The IDE's [https://github.com/dsent/compy-ide/blob/dsent/dev/src/util/fonts.lua font table] defines the names, paths and hinting modes of the built-in fonts described on this page.
 
 [[Category:Modules]]
 [[Category:Compy]]
