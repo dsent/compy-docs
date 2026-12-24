@@ -429,6 +429,7 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-string-ulen|<code>string.ulen</code>]]
 * [[#compy-ide-ide-project-global-string-usub|<code>string.usub</code>]]
 * [[#compy-ide-ide-project-global-string-wrapwords|<code>string.wrapWords</code>]]
+* [[#compy-ide-ide-project-global-syntax-formatlua|<code>syntax.formatLua</code>]]
 * [[#compy-ide-ide-project-global-syntax-highlightlua|<code>syntax.highlightLua</code>]]
 * [[#compy-ide-ide-project-global-syntax-validatelua|<code>syntax.validateLua</code>]]
 * [[#compy-ide-ide-project-global-table-clone|<code>table.clone</code>]]
@@ -3865,11 +3866,11 @@ Event dispatch order for every channel in <code>InputEventName</code>:
 
 In tiers 2 and 3, returning any truthy value consumes the event and stops further dispatch; returning <code>nil</code> or <code>false</code> lets it fall through.
 
-When you press Enter, the widget calls <code>beforesubmit(text)</code>. A truthy return stops submission. Otherwise, the widget runs <code>validator(lines)</code> if you set one. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. When the text is accepted, with or without a validator, the widget applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> with the accepted text, after any formatting, followed by <code>aftersubmit(text)</code>.
+When you press Enter, the widget sends the draft through three steps in a fixed order, each when you set it: <code>validator(lines)</code>, then <code>formatter(lines)</code>, then <code>guard(lines)</code>. The validator checks the form of the text, the formatter returns its canonical form (or the same lines when it cannot format them), and the guard checks the result against your program's rules and its present state. The validator and the guard return <code>true</code>, or <code>false</code> and a list of at least one error. After either refusal the draft stays in the field and the first error shows; a draft the guard refuses stays in its canonical form when a formatter is set. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. When the text is accepted, with or without a validator, the widget applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> with the accepted text, after any formatting, followed by <code>aftersubmit(text)</code>.
 
 When you press Escape, the widget calls <code>beforecancel(text)</code>. A truthy return keeps the input open with its draft and cursor, applies neither <code>clearoncancel</code> nor <code>hideoncancel</code> and does not call <code>aftercancel</code>; <code>beforecancel</code> alone can veto Escape. Otherwise the Escape is accepted: the widget applies <code>clearoncancel</code> and <code>hideoncancel</code>, then calls <code>aftercancel(text)</code>.
 
-In <code>show</code> and <code>configure</code>, explicit booleans set the lifecycle flags: <code>clearonsubmit = false</code> keeps submitted text. Pass <code>false</code> to unset a callback, highlighter or validator; <code>prompt</code> and <code>maxrows</code> describe their own default-restoring behavior.
+In <code>show</code> and <code>configure</code>, explicit booleans set the lifecycle flags: <code>clearonsubmit = false</code> keeps submitted text. Pass <code>false</code> to unset a callback, highlighter, validator, formatter or guard; <code>prompt</code> and <code>maxrows</code> describe their own default-restoring behavior.
 
 <span id="compy-ide-ide-console-global-compy-input-callbacks"></span><span id="compy-ide-ide-project-global-compy-input-callbacks"></span>
 
@@ -3894,7 +3895,7 @@ Empty the input widget's draft text, clear any validation error, reset undo hist
 ====== <code>compy.input.configure</code> ======
 
 <syntaxhighlight lang="text">function compy.input.configure(config?: InputConfigureConfig)</syntaxhighlight>
-Update persistent project-owned widget settings, whether the widget is currently visible or hidden. <code>config</code> is optional (omitting it behaves like <code>{}</code>). Accepts <code>prompt</code>, <code>maxrows</code>, <code>highlighter</code>, <code>validator</code>, <code>textsubmitted</code>, <code>limitreached</code>, and the four lifecycle flags (<code>clearonsubmit</code>, <code>hideonsubmit</code>, <code>clearoncancel</code>, <code>hideoncancel</code>). Explicit booleans set those flags; <code>false</code> turns a flag off. Other fields describe their own unset or default-restoring behavior.
+Update persistent project-owned widget settings, whether the widget is currently visible or hidden. <code>config</code> is optional (omitting it behaves like <code>{}</code>). Accepts <code>prompt</code>, <code>maxrows</code>, <code>highlighter</code>, <code>validator</code>, <code>formatter</code>, <code>guard</code>, <code>textsubmitted</code>, <code>limitreached</code>, and the four lifecycle flags (<code>clearonsubmit</code>, <code>hideonsubmit</code>, <code>clearoncancel</code>, <code>hideoncancel</code>). Explicit booleans set those flags; <code>false</code> turns a flag off. Other fields describe their own unset or default-restoring behavior.
 
 <syntaxhighlight lang="lua">compy.input.configure({
  clearonsubmit = false,
@@ -4295,7 +4296,7 @@ Failures:
 |-
 | <code>unknown-or-lifecycle-key</code>
 | <code>raises</code>
-| <code>config</code> contains an unrecognized key or a lifecycle callback key (<code>beforesubmit</code>, <code>aftersubmit</code>, <code>beforecancel</code>, <code>aftercancel</code>).
+| <code>config</code> contains an unrecognized key or a lifecycle callback key (<code>aftersubmit</code>, <code>beforecancel</code>, <code>aftercancel</code>).
 | —
 |-
 | <code>invalid-value</code>
@@ -6995,19 +6996,30 @@ Parameters:
 <syntaxhighlight lang="text">function project(name?: string) -> address: string?</syntaxhighlight>
 Answer which project a name stands for. The call changes and prints nothing, and your program (running, paused, or run from a read-only copy) keeps its state.
 
-With no argument or <code>nil</code>, return the address of the open workspace project, such as <code>&quot;workspace:maze&quot;</code>. With a name or an address, return the full address it stands for, or <code>nil</code> when there is no such project. <code>project() == name</code> is false for a bare name that <code>projects()</code> returns, since the answer is a full address.
+With no argument or <code>nil</code>, return what selects the copy the calling code runs from: the bare name of your copy on the project card, such as <code>&quot;maze&quot;</code>, or the full address of a read-only copy during a run from one, such as <code>&quot;rom:test&quot;</code>. With a name or an address, return the full address it stands for, or <code>nil</code> when there is no such project. <code>project(project())</code> is therefore the full address of the copy in use.
 
-To open a project, use <code>open(name)</code>. To show the open project at the prompt, type <code>print(project())</code> or <code>status()</code>.
+<code>projects()</code> names projects, and <code>project()</code> names the copy the calling code runs from. For your copy on the project card the two agree: <code>project()</code> returns the bare name that <code>projects()</code> lists. A name from <code>projects()</code>, handed to <code>open</code>, <code>run</code> or a reset, picks the first copy found; the answer of <code>project()</code>, handed to <code>run</code>, runs the same copy again. During a run from <code>rom:test</code>, <code>projects()</code> still lists <code>&quot;test&quot;</code>.
 
-<syntaxhighlight lang="lua">local address = project()
-print("Working in " .. address)</syntaxhighlight>
+To open a project, use <code>open(name)</code>. To see the open project at the prompt, type <code>status()</code>.
+
+<syntaxhighlight lang="lua">local address = project(project())
+print("Running from " .. address)</syntaxhighlight>
 {| class="wikitable"
 |-
 ! Call
 ! Result
 |-
 | <code>project()</code>, <code>project(nil)</code>
-| <code>&quot;workspace:maze&quot;</code> while <code>maze</code> is open, during a run from a read-only copy too.
+| <code>&quot;maze&quot;</code>, the bare name, while <code>maze</code> is open and no program runs from a read-only copy.
+|-
+| <code>project()</code>, during a run from <code>rom:test</code>
+| <code>&quot;rom:test&quot;</code>, from the program and at the prompt while it is paused, even when the card holds a <code>test</code>.
+|-
+| <code>project()</code>, with no project card that can be used
+| The address of the read-only copy that is open, such as <code>&quot;rom:scratchpad&quot;</code>.
+|-
+| <code>project(project())</code>
+| A full address: <code>&quot;workspace:maze&quot;</code>, <code>&quot;rom:test&quot;</code> or <code>&quot;rom:scratchpad&quot;</code>.
 |-
 | <code>project(&quot;pong3d&quot;)</code>
 | <code>&quot;workspace:pong3d&quot;</code> when the card holds a copy, otherwise <code>&quot;rom:pong3d&quot;</code>.
@@ -7034,7 +7046,7 @@ Parameters:
 | <code>name?</code>
 | <code>string</code>
 | <code>nil</code>
-| Project name or address to look up; omit or pass <code>nil</code> for the open project.
+| Project name or address to look up; omit or pass <code>nil</code> for the copy the calling code runs from.
 |}
 
 Returns:
@@ -7049,7 +7061,7 @@ Returns:
 | 1
 | <code>address</code>
 | <code>string?</code>
-| Full address of the project, or <code>nil</code> when there is no such project.
+| The bare name or full address described above, or <code>nil</code> when there is no such project.
 |}
 
 Failures:
@@ -7396,7 +7408,7 @@ Failures:
 ====== <code>require</code> ======
 
 <syntaxhighlight lang="text">function require(modname: string) -> module: any</syntaxhighlight>
-Load a module from the open project (<code>&lt;name&gt;.lua</code>) or from bundled/standard Lua libraries. A project module executes in the program's environment. Modules first loaded by a program are removed from <code>package.loaded</code> when you stop the program or run it anew, so each run starts fresh; modules that Compy preloads stay shared.
+Load a module from the open project (<code>&lt;name&gt;.lua</code>) or from bundled/standard Lua libraries. A project module executes in the program's environment. Modules first loaded by a program are removed from <code>package.loaded</code> when you stop or restart the program, so each run starts fresh; modules that Compy preloads stay shared.
 
 <syntaxhighlight lang="lua">local hex = require("hex")</syntaxhighlight>
 Parameters:
@@ -7767,13 +7779,14 @@ Remove every project from the project card, unchanged copies of built-in project
 ====== <code>restart</code> ======
 
 <syntaxhighlight lang="text">function restart(entry?: string, ...: any) -> ok: nil, message: string</syntaxhighlight>
-Run the current program anew in the same project and from the same copy, with a clean execution environment and a blank picture canvas. With no <code>entry</code>, the run starts from the entry file the current run started with; a filename selects another entry file of the same project. The values after <code>entry</code> reach the entry file as Lua varargs, as with <code>run</code>; <code>restart()</code> and <code>restart(entry)</code> pass none. Ctrl+R runs the program anew with the values it started with. A program can call <code>restart</code>, and you can type it at the prompt while a program is paused.
+Restart the current program in the same project and from the same copy, with a clean execution environment and a blank picture canvas. With <code>entry</code> omitted or <code>nil</code>, the run starts from the entry file the current run started with; a filename selects another entry file of the same project. The values after <code>entry</code> reach the entry file as Lua varargs, as with <code>run</code>; <code>restart()</code> and <code>restart(entry)</code> pass none. <code>restart(nil, 1)</code> keeps the current entry file and passes 1, so one program can behave differently for each entry file it is started from; <code>restart(&quot;main.lua&quot;)</code> starts the default entry file. Ctrl+R restarts the program with the values it started with. A program can call <code>restart</code>, and you can type it at the prompt while a program is paused.
 
 Compy checks the entry file before it ends the current program. An accepted call ends the calling line or callback and returns nothing to it.
 
 <syntaxhighlight lang="lua">restart()
 restart("two.lua")
-restart(nil, "level2")</syntaxhighlight>
+restart(nil, "level2")
+restart("main.lua")</syntaxhighlight>
 Parameters:
 
 {| class="wikitable"
@@ -7961,9 +7974,9 @@ Alias of [[#compy-ide-ide-project-global-resetfile|<code>resetFile</code>]] (sam
 <syntaxhighlight lang="text">function run(address?: string, entry?: string, ...: any) -> ok: nil, message: string</syntaxhighlight>
 Run an existing project from <code>main.lua</code> or an explicit entry file, starting from a clean execution environment and a blank picture canvas. <code>address</code> is a project name or address; a read-only address such as <code>&quot;rom:pong3d&quot;</code> or <code>&quot;snap:v1:maze&quot;</code> runs that copy and leaves the open project as it is. Typed at the prompt, an omitted or <code>nil</code> address means the open project. The name or <code>workspace:</code> address of another project opens that project, which is the open project afterward. A program that calls <code>run</code> names the project, and the new run replaces the program.
 
-The entry file receives the values after <code>entry</code> as Lua varargs: with <code>run(nil, &quot;emulate.lua&quot;, &quot;blink.lua&quot;, nil)</code>, <code>emulate.lua</code> can read <code>local filename, option = ...</code>. <code>select(&quot;#&quot;, ...)</code> counts every value, a trailing <code>nil</code> included, and a run with no extra values receives none. A table keeps its identity. Ctrl+R runs the same entry anew with the same values, and Ctrl+T in the editor starts <code>main.lua</code> with none.
+The entry file receives the values after <code>entry</code> as Lua varargs: with <code>run(nil, &quot;emulate.lua&quot;, &quot;blink.lua&quot;, nil)</code>, <code>emulate.lua</code> can read <code>local filename, option = ...</code>. <code>select(&quot;#&quot;, ...)</code> counts every value, a trailing <code>nil</code> included, and a run with no extra values receives none. A table keeps its identity. Ctrl+R restarts the program from the same entry with the same values, and Ctrl+T in the editor starts <code>main.lua</code> with none.
 
-Compy checks the address and the entry before it changes the open project or stops the current program, and <code>run</code> creates nothing: to create a project, use <code>open(name)</code>. An accepted call ends the calling line or callback and returns nothing to it. Typed at the prompt while a program is paused, <code>run</code> returns <code>nil</code> and a message that names <code>resume()</code> and <code>stop()</code>.
+Compy checks the address and the entry before it changes the open project or stops the current program, and <code>run</code> creates nothing: to create a project, use <code>open(name)</code>. An accepted call ends the calling line or callback and returns nothing to it. Typed at the prompt while a program is paused, <code>run</code> returns <code>nil</code> and <code>The program is paused. Type resume() to continue the run or stop() to end it.</code>
 
 <syntaxhighlight lang="lua">run()
 run("pong")
@@ -8709,6 +8722,48 @@ Returns:
 | <code>lines</code>
 | <code>string[]</code>
 | Wrapped lines.
+|}
+
+<span id="compy-ide-ide-console-global-syntax-formatlua"></span><span id="compy-ide-ide-project-global-syntax-formatlua"></span>
+
+====== <code>syntax.formatLua</code> ======
+
+<syntaxhighlight lang="text">function syntax.formatLua(lines: string[]) -> formatted: string[]</syntaxhighlight>
+Format an array of Lua source lines into their canonical form, as the editor lays out Lua code. <code>syntax</code> is the short name of <code>compy.syntax</code>. Pass directly to the <code>formatter</code> option of <code>compy.input.show</code> or <code>compy.input.configure</code>, beside <code>syntax.validateLua</code> as the <code>validator</code>. Lines that it cannot format come back unchanged.
+
+<syntaxhighlight lang="lua">compy.input.show({
+ prompt = "Lua:",
+ validator = syntax.validateLua,
+ formatter = syntax.formatLua,
+})</syntaxhighlight>
+Parameters:
+
+{| class="wikitable"
+|-
+! Name
+! Type
+! Default
+! Description
+|-
+| <code>lines</code>
+| <code>string[]</code>
+| —
+| Source lines to format.
+|}
+
+Returns:
+
+{| class="wikitable"
+|-
+! Position
+! Name
+! Type
+! Description
+|-
+| 1
+| <code>formatted</code>
+| <code>string[]</code>
+| The lines in canonical form, or the same lines when they cannot be formatted.
 |}
 
 <span id="compy-ide-ide-console-global-luahighlighter"></span><span id="compy-ide-ide-project-global-luahighlighter"></span><span id="compy-ide-ide-console-global-syntax-highlightlua"></span><span id="compy-ide-ide-project-global-syntax-highlightlua"></span>
@@ -9670,7 +9725,7 @@ Fields:
 <span id="inputcallbacks-class"></span>
 ====== <code>InputCallbacks</code> (class) ======
 
-Writable callback table exposed as <code>compy.input.callbacks</code> while a project run is active (<code>nil</code> when no project run is active, such as at an idle console). Content callbacks (<code>textsubmitted</code>, <code>limitreached</code>, <code>validator</code>, <code>highlighter</code>) may also be passed to <code>show</code> or <code>configure</code>. Lifecycle callbacks (<code>beforesubmit</code>, <code>aftersubmit</code>, <code>beforecancel</code>, <code>aftercancel</code>) are assignment-only. <code>limitreached</code>, <code>aftersubmit</code>, and <code>aftercancel</code> start as no-op functions rather than <code>nil</code>; the other five start <code>nil</code>. Assign <code>false</code> or <code>nil</code> to unset any callback.
+Writable callback table exposed as <code>compy.input.callbacks</code> while a project run is active (<code>nil</code> when no project run is active, such as at an idle console). Content callbacks (<code>textsubmitted</code>, <code>limitreached</code>, <code>validator</code>, <code>formatter</code>, <code>guard</code>, <code>highlighter</code>) may also be passed to <code>show</code> or <code>configure</code>. Lifecycle callbacks (<code>aftersubmit</code>, <code>beforecancel</code>, <code>aftercancel</code>) are assignment-only. <code>limitreached</code>, <code>aftersubmit</code>, and <code>aftercancel</code> start as no-op functions rather than <code>nil</code>; the other six start <code>nil</code>. Assign <code>false</code> or <code>nil</code> to unset any callback.
 
 Fields:
 
@@ -9701,10 +9756,15 @@ Fields:
 | initial: <code>nil</code>
 | Colors draft lines for display only.
 |-
-| <code>beforesubmit?</code>
-| <code>(fun(text: string): boolean?) | false</code>
+| <code>formatter?</code>
+| <code>(fun(lines: string[]): string[]) | false</code>
 | initial: <code>nil</code>
-| Runs first on Enter; a truthy return vetoes submission.
+| Runs on Enter after the validator; returns the canonical form of the lines, or the same lines when it cannot format them.
+|-
+| <code>guard?</code>
+| <code>InputValidator | false</code>
+| initial: <code>nil</code>
+| Runs last on Enter, on the formatted lines; returns <code>true</code>, or <code>false</code> and at least one error, to refuse a text your program's rules or its present state do not allow.
 |-
 | <code>aftersubmit?</code>
 | <code>fun(text: string) | false</code>
@@ -9757,6 +9817,16 @@ Fields:
 | <code>InputValidator | false</code>
 | —
 | Whole-widget validator function, or <code>false</code> to unset.
+|-
+| <code>formatter?</code>
+| <code>(fun(lines: string[]): string[]) | false</code>
+| —
+| Formatter that returns the canonical form of the validated lines, such as <code>compy.syntax.formatLua</code>, or <code>false</code> to unset.
+|-
+| <code>guard?</code>
+| <code>InputValidator | false</code>
+| —
+| Check of the formatted lines against your program's rules and its present state, or <code>false</code> to unset.
 |-
 | <code>textsubmitted?</code>
 | <code>fun(text: string) | false</code>

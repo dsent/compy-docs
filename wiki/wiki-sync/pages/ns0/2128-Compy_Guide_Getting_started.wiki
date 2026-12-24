@@ -36,7 +36,7 @@ Open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]] 
 
 == Getting back to a familiar screen ==
 
-'''Ctrl+Esc''' restarts the Compy Console from any state (on release), and it comes back with a fresh console (see [[Compy Guide/The basics#Restarting the Compy Console|Restarting the Compy Console]]). Accepted editor blocks stay saved, so accept the block you are changing before you restart. [[Compy Guide/The basics#Saving and undo|The basics]] explains saving and undo.
+'''Ctrl+Esc''' restarts the Compy Console from any state (on release), and it comes back with a fresh console (see [[Compy Guide/The basics#Restarting the Compy Console|Restarting the Compy Console]]). Accepted editor blocks stay saved, so accept the block you are changing before you restart the Compy Console. [[Compy Guide/The basics#Saving and undo|The basics]] explains saving and undo.
 
 For settings and files, open [[Compy Guide/Maintenance and project cards#Open Maintenance|Maintenance]]. To put back a supplied program you changed, see [[Compy Guide/Restore a supplied program|Restore a supplied program]].
 

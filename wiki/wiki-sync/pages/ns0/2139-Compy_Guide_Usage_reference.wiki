@@ -44,9 +44,10 @@ What the status bar names depends on where you are:
 
 To ask which project is open, type at the prompt:
 
-* '''<code>print(project())</code>''': Prints the address of the open project, such as <code>workspace:maze</code>.
 * '''<code>status()</code>''': Prints where the open project comes from and which of its files you changed.
 * '''<code>fs()</code>''': Lists the files of the open project.
+
+'''Names and copies.''' <code>projects()</code> names projects, and <code>project()</code> names the copy the calling code runs from. A program that calls <code>project()</code> gets the bare name of your copy on the project card, such as <code>maze</code>, which is the name <code>projects()</code> lists. During a run from a read-only copy it gets that copy’s address, such as <code>rom:pong3d</code>, while <code>projects()</code> still lists <code>pong3d</code>. <code>project(project())</code> gives the full address in both cases, such as <code>workspace:maze</code>.
 
 The console keeps the last 1,000 rows that scroll off the top of its output:
 
@@ -148,7 +149,7 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 * <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Release <kbd>F1</kbd>, then press <kbd>Ctrl</kbd>+<kbd>Q</kbd> to stop a live program (running, paused, or idling behind the console) and return to the console; the project stays open.
 * <kbd>Esc</kbd>: Each program decides what <kbd>Esc</kbd> does (for example, in <code>maze</code>, <kbd>Esc</kbd> steps back one level or clears the command field, and leaves for the console from the main menu).
 * Press <kbd>Ctrl</kbd>+<kbd>Pause</kbd> to pause a live program and inspect it with its state intact. If the program has drawn a picture, you see combined view. If it has only used text, you see text view.
-* Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to run a live program anew from its entry file with every original argument back in its place, including any trailing <code>nil</code>. This works while the program is running, paused, or idling behind the console. The shortcut does nothing in the editor or when no program is live.
+* Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to restart a live program from its entry file with every original argument back in its place, including any trailing <code>nil</code>. This works while the program is running, paused, or idling behind the console. The shortcut does nothing in the editor or when no program is live.
 
 === Leaving a Pause ===
 

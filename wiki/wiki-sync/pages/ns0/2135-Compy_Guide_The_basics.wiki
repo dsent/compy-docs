@@ -228,7 +228,7 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 |-
 | Ctrl+R
 | live program
-| Run the live program anew from its entry file with its original arguments (does nothing without a live program or in the editor).
+| Restart the live program from its entry file with its original arguments (does nothing without a live program or in the editor).
 |-
 | Ctrl+Pause
 | running program
@@ -395,8 +395,8 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 | <code>restore(&quot;snap:last&quot;)</code>
 | Bring back what the newest safety snapshot holds. Use the command Compy prints after a reset.
 |-
-| <code>print(project())</code>
-| Say which program is open, as in <code>workspace:maze</code>.
+| <code>status()</code>
+| Say which program is open, where it comes from and which of its files you changed.
 |-
 | <code>open &quot;scratchpad&quot;</code>
 | Leave the open program for <code>scratchpad</code>.
