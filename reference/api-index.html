@@ -150,7 +150,7 @@ body { max-width: 84rem; padding: 0 1rem; }
 and Classroom Pack 1.</p>
 <p>Select a name or its context to open the corresponding reference entry.
 <a href="#compy-api-reference">Full reference</a></p>
-<section class="index-section" aria-labelledby="index-namespace"><h2 id="index-namespace">Namespaces <span class="count">32</span></h2>
+<section class="index-section" aria-labelledby="index-namespace"><h2 id="index-namespace">Namespaces <span class="count">33</span></h2>
 <ul class="names" role="list">
 <li><a href="#compy-ide-ide-project-global-compy" title="Compy IDE"><code>compy</code></a></li>
 <li><a href="#compy-ide-ide-project-global-compy-audio" title="Compy IDE"><code>compy.audio</code></a></li>
@@ -165,6 +165,7 @@ and Classroom Pack 1.</p>
 <li><a href="#compy-ide-ide-project-global-compy-microbit" title="Compy IDE"><code>compy.microbit</code></a></li>
 <li><a href="#compy-ide-ide-project-global-compy-screen" title="Compy IDE"><code>compy.screen</code></a></li>
 <li><a href="#compy-ide-ide-project-global-compy-serial" title="Compy IDE"><code>compy.serial</code></a></li>
+<li><a href="#compy-ide-ide-project-global-compy-syntax" title="Compy IDE"><code>compy.syntax</code></a></li>
 <li><a href="#compy-ide-ide-project-global-compy-terminal" title="Compy IDE"><code>compy.terminal</code></a></li>
 <li><a href="#compy-ide-example-microbit-hex-module-hex" title="micro:bit Intel HEX Module"><code>hex</code></a></li>
 <li><a href="#microbit-lua-board-prompt-global-io" title="Board prompt"><code>io</code></a></li>
@@ -3177,12 +3178,12 @@ error.</p>
 <p>Called when a question opened by <code>compy.ask</code> finishes.
 Receives the accepted string, after any formatting (lines joined with
 <code>"\n"</code>), on Enter, which is <code>""</code> for an empty
-draft that passes the field's checks, or <code>nil</code> when an Escape
-is accepted. A <code>compy.input.callbacks.beforecancel</code> that
-returns a true value keeps the question open with its draft and cursor,
-and nothing is delivered. Widget settings are restored before this
-callback runs, so it may call <code>compy.ask</code> again for a
-follow-up question.</p>
+draft that passes the field's checks, unless a formatter changes it, or
+<code>nil</code> when an Escape is accepted. A
+<code>compy.input.callbacks.beforecancel</code> that returns a true
+value keeps the question open with its draft and cursor, and nothing is
+delivered. Widget settings are restored before this callback runs, so it
+may call <code>compy.ask</code> again for a follow-up question.</p>
 <p>Parameters:</p>
 <table>
 <thead>
@@ -4762,15 +4763,20 @@ state. The validator and the guard return <code>true</code>, or
 <code>false</code> and a list of at least one error. After either
 refusal the draft stays in the field and the first error shows; a draft
 the guard refuses stays in its canonical form when a formatter is set. A
-step that is not set is skipped. None of the three may change the lines
-it is given, the picture or your program's state; what a formatter
-returns must pass the validator and stay the same when formatted again.
-An empty draft is a submission like any other: a field with no
-validator, formatter or guard delivers <code>""</code>. When the text is
-accepted, with or without a validator, the widget applies
-<code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls
-<code>textsubmitted(text)</code> with the accepted text, after any
-formatting, followed by <code>aftersubmit(text)</code>.</p>
+step that is not set is skipped. A refusal ends the sequence, and the
+later steps do not run. Each step receives the lines as an array of
+strings with no newline characters, <code>{ "" }</code> for an empty
+draft, and a formatter returns the same shape. None of the three may
+change the lines it is given, the draft, the field (so none calls
+<code>clear</code>, <code>hide</code>, <code>show</code> or the like),
+the picture or your program's state; what a formatter returns must pass
+the validator and stay the same when formatted again. An empty draft is
+a submission like any other: a field with no validator, formatter or
+guard delivers <code>""</code>. When the text is accepted, with or
+without a validator, the widget applies <code>clearonsubmit</code> and
+<code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code>
+with the accepted text, after any formatting, followed by
+<code>aftersubmit(text)</code>.</p>
 <p>When you press Escape, the widget calls
 <code>beforecancel(text)</code>. A truthy return keeps the input open
 with its draft and cursor, applies neither <code>clearoncancel</code>
@@ -6812,8 +6818,9 @@ append. A file of a read-only copy, as in
 leaves the open project selected. Otherwise the writable project the
 file belongs to becomes the open project: a built-in project named by
 its bare name is copied to the project card first, and the copy becomes
-the open project. A new filename in a project of yours opens an empty
-file, which Compy creates when you first submit text to it.
+the open project; with no project card that can be written, its file
+opens for reading only. A new filename in a project of yours opens an
+empty file, which Compy creates when you first submit text to it.
 <code>nil</code> in the file's place means <code>main.lua</code>, as in
 <code>edit("rom:pong3d", nil)</code>. When an idle or paused program is
 live, opening the editor stops it and ends the calling line; from an
@@ -8589,10 +8596,10 @@ names the copy the calling code runs from. For your copy on the project
 card the two agree: <code>project()</code> returns the bare name that
 <code>projects()</code> lists. A name from <code>projects()</code>,
 handed to <code>open</code>, <code>run</code> or a reset, picks the
-first copy found; the answer of <code>project()</code>, handed to
-<code>run</code>, runs the same copy again. During a run from
-<code>rom:test</code>, <code>projects()</code> still lists
-<code>"test"</code>.</p>
+first copy found; a program that hands the answer of
+<code>project()</code> to <code>run</code> runs the same copy again.
+During a run from <code>rom:test</code>, <code>projects()</code> still
+lists <code>"test"</code>.</p>
 <p>To open a project, use <code>open(name)</code>. To see the open
 project at the prompt, type <code>status()</code>.</p>
 <div class="sourceCode" id="cb331"><pre
@@ -9931,8 +9938,10 @@ read-only address such as <code>"rom:pong3d"</code> or
 as it is. Typed at the prompt, an omitted or <code>nil</code> address
 means the open project. The name or <code>workspace:</code> address of
 another project opens that project, which is the open project afterward.
-A program that calls <code>run</code> names the project, and the new run
-replaces the program.</p>
+With no project card that can be written, a built-in project named by
+its bare name runs directly from its read-only copy. A program that
+calls <code>run</code> names the project, and the new run replaces the
+program.</p>
 <p>The entry file receives the values after <code>entry</code> as Lua
 varargs: with <code>run(nil, "emulate.lua", "blink.lua", nil)</code>,
 <code>emulate.lua</code> can read
@@ -10900,7 +10909,7 @@ class="sourceCode lua"><code class="sourceCode lua"><span id="cb395-1"><a href="
 </tr>
 </tbody>
 </table>
-<p><a id="compy-ide-ide-console-global-syntax-formatlua"></a><a id="compy-ide-ide-project-global-syntax-formatlua"></a></p>
+<p><a id="compy-ide-ide-console-global-compy-syntax"></a><a id="compy-ide-ide-project-global-compy-syntax"></a><a id="compy-ide-ide-console-global-syntax-formatlua"></a><a id="compy-ide-ide-project-global-syntax-formatlua"></a></p>
 <h5 id="syntaxformatlua"><code>syntax.formatLua</code></h5>
 <pre class="text"><code>function syntax.formatLua(lines: string[]) -&gt; formatted: string[]</code></pre>
 <p>Format an array of Lua source lines into their canonical form, as the
@@ -12685,7 +12694,8 @@ already visible widget.</td>
 <h5 id="inputvalidator-alias"><code>InputValidator</code> (alias)</h5>
 <p>Whole-widget validator gating submission. Returns <code>true</code>
 to accept, or <code>false, errors</code>, with at least one error, to
-reject and display the first failure while keeping the draft intact.</p>
+reject and display the first failure; the text stays in the field, in
+its canonical form when a guard refuses a formatted text.</p>
 <div class="sourceCode" id="cb448"><pre
 class="sourceCode lua"><code class="sourceCode lua"><span id="cb448-1"><a href="#cb448-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span><span class="an">@alias</span><span class="co"> InputValidator fun(lines: string[]): boolean, ValidationError[]?</span></span></code></pre></div>
 <p><a id="compy-ide-ide-console-type-linefilter"></a><a id="compy-ide-ide-project-type-linefilter"></a></p>
