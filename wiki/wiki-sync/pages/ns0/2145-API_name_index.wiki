@@ -661,6 +661,9 @@ You can use these short names anywhere at the prompt or in your project. Each on
 |-
 | <code>serial</code>
 | <code>compy.serial</code>
+|-
+| <code>syntax</code>
+| <code>compy.syntax</code>
 |}
 
 Some commands end the line or callback that called them: an accepted <code>run</code>, <code>restart</code>, <code>stop</code>, <code>open</code>, <code>clearRuntime</code> and a <code>clear</code> that clears the runtime. For example, when <code>open(&quot;drawings&quot;)</code> opens a project, any code after that call on the same console line is skipped, so a test such as <code>if stop() then</code> has no use. Enter commands for the new project at the next prompt.
@@ -2355,7 +2358,7 @@ Initial value: <code>nil</code>.
 ====== <code>compy.ask</code> ======
 
 <syntaxhighlight lang="text">function compy.ask(prompt?: string | false, highlighter?: InputHighlighter | false, text?: string | string[], cursor?: InputCursor)</syntaxhighlight>
-Show a one-shot input prompt using the simple API. Saves the current widget lifecycle flags and callbacks, enables clear-and-hide on both submit and cancel, and shows the widget. Pressing Enter restores settings and calls <code>compy.answered(text)</code>; an accepted Escape restores settings and calls <code>compy.answered(nil)</code>.
+Show a one-shot input prompt using the simple API. Saves the current widget lifecycle flags and callbacks, enables clear-and-hide on both submit and cancel, and shows the widget. An Enter that the field's checks accept restores settings and calls <code>compy.answered(text)</code> with the text after any formatting; an accepted Escape restores settings and calls <code>compy.answered(nil)</code>.
 
 All parameters are optional: omitting <code>prompt</code> or <code>highlighter</code> keeps any previously configured widget setting (pass <code>false</code> to clear or restore the default), omitting <code>text</code> leaves any existing draft intact (pass <code>&quot;&quot;</code> to start empty), and omitting <code>cursor</code> keeps the default end-of-text caret position.
 
@@ -2375,17 +2378,17 @@ Parameters:
 ! Description
 |-
 | <code>prompt?</code>
-| <code>string | false</code>
+| <code>string &#124; false</code>
 | —
 | Prompt label shown in the widget status line (<code>false</code> restores the default).
 |-
 | <code>highlighter?</code>
-| <code>InputHighlighter | false</code>
+| <code>InputHighlighter &#124; false</code>
 | —
 | Syntax highlighter function for the draft (<code>false</code> clears highlighting).
 |-
 | <code>text?</code>
-| <code>string | string[]</code>
+| <code>string &#124; string[]</code>
 | —
 | Initial draft text.
 |-
@@ -3384,7 +3387,7 @@ Parameters:
 ! Description
 |-
 | <code>color</code>
-| <code>ColorRGBA | number[]</code>
+| <code>ColorRGBA &#124; number[]</code>
 | —
 | Color table <code>{ r, g, b [, a] }</code> with channels in <code>0..1</code>.
 |}
@@ -3866,7 +3869,7 @@ Event dispatch order for every channel in <code>InputEventName</code>:
 
 In tiers 2 and 3, returning any truthy value consumes the event and stops further dispatch; returning <code>nil</code> or <code>false</code> lets it fall through.
 
-When you press Enter, the widget sends the draft through three steps in a fixed order, each when you set it: <code>validator(lines)</code>, then <code>formatter(lines)</code>, then <code>guard(lines)</code>. The validator checks the form of the text, the formatter returns its canonical form (or the same lines when it cannot format them), and the guard checks the result against your program's rules and its present state. The validator and the guard return <code>true</code>, or <code>false</code> and a list of at least one error. After either refusal the draft stays in the field and the first error shows; a draft the guard refuses stays in its canonical form when a formatter is set. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. When the text is accepted, with or without a validator, the widget applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> with the accepted text, after any formatting, followed by <code>aftersubmit(text)</code>.
+When you press Enter, the widget sends the draft through three steps in a fixed order, each when you set it: <code>validator(lines)</code>, then <code>formatter(lines)</code>, then <code>guard(lines)</code>. The validator checks the form of the text, the formatter returns its canonical form (or the same lines when it cannot format them), and the guard checks the result against your program's rules and its present state. The validator and the guard return <code>true</code>, or <code>false</code> and a list of at least one error. After either refusal the draft stays in the field and the first error shows; a draft the guard refuses stays in its canonical form when a formatter is set. A step that is not set is skipped. None of the three may change the lines it is given, the picture or your program's state; what a formatter returns must pass the validator and stay the same when formatted again. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. When the text is accepted, with or without a validator, the widget applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> with the accepted text, after any formatting, followed by <code>aftersubmit(text)</code>.
 
 When you press Escape, the widget calls <code>beforecancel(text)</code>. A truthy return keeps the input open with its draft and cursor, applies neither <code>clearoncancel</code> nor <code>hideoncancel</code> and does not call <code>aftercancel</code>; <code>beforecancel</code> alone can veto Escape. Otherwise the Escape is accepted: the widget applies <code>clearoncancel</code> and <code>hideoncancel</code>, then calls <code>aftercancel(text)</code>.
 
@@ -4222,7 +4225,7 @@ Parameters:
 ! Description
 |-
 | <code>text?</code>
-| <code>string | string[] | false</code>
+| <code>string &#124; string[] &#124; false</code>
 | <code>nil</code>
 | New draft text, or <code>nil</code>/<code>false</code> to keep the current text.
 |-
@@ -5885,7 +5888,7 @@ Parameters:
 ! Description
 |-
 | <code>query?</code>
-| <code>string | table | function</code>
+| <code>string &#124; table &#124; function</code>
 | <code>nil</code>
 | Text to find in the names, an options table (<code>project</code>, <code>filter</code>, <code>info</code>), or a function that accepts or rejects each record.
 |}
@@ -5901,7 +5904,7 @@ Returns:
 |-
 | 1
 | <code>names</code>
-| <code>string[] | table[]</code>
+| <code>string[] &#124; table[]</code>
 | File names, or information records with <code>info = true</code>.
 |}
 
@@ -5959,7 +5962,7 @@ Parameters:
 ! Description
 |-
 | <code>...</code>
-| <code>string | number</code>
+| <code>string &#124; number</code>
 | —
 | Values to write.
 |}
@@ -6031,7 +6034,7 @@ Parameters:
 ! Description
 |-
 | <code>chunk</code>
-| <code>string | (fun(): string?)</code>
+| <code>string &#124; (fun(): string?)</code>
 | —
 | Source string or reader function yielding chunks.
 |-
@@ -6041,7 +6044,7 @@ Parameters:
 | Optional chunk name for diagnostics.
 |-
 | <code>mode?</code>
-| <code>&quot;b&quot; | &quot;t&quot; | &quot;bt&quot;</code>
+| <code>&quot;b&quot; &#124; &quot;t&quot; &#124; &quot;bt&quot;</code>
 | <code>&quot;bt&quot;</code>
 | Chunk mode (<code>&quot;b&quot;</code> binary, <code>&quot;t&quot;</code> text, <code>&quot;bt&quot;</code> both).
 |-
@@ -6110,7 +6113,7 @@ Parameters:
 | Filename inside the open project.
 |-
 | <code>mode?</code>
-| <code>&quot;b&quot; | &quot;t&quot; | &quot;bt&quot;</code>
+| <code>&quot;b&quot; &#124; &quot;t&quot; &#124; &quot;bt&quot;</code>
 | <code>&quot;bt&quot;</code>
 | Chunk mode (<code>&quot;b&quot;</code> binary, <code>&quot;t&quot;</code> text, <code>&quot;bt&quot;</code> both; LuaJIT 2.1).
 |-
@@ -6325,7 +6328,7 @@ Parameters:
 ! Description
 |-
 | <code>exitstatus?</code>
-| <code>integer | &quot;restart&quot;</code>
+| <code>integer &#124; &quot;restart&quot;</code>
 | <code>0</code>
 | Optional numeric exit code or <code>&quot;restart&quot;</code>.
 |}
@@ -7075,7 +7078,7 @@ Failures:
 |-
 | <code>invalid-name</code>
 | <code>raises</code>
-| <code>name</code> is neither a string nor <code>nil</code>, or is empty or malformed.
+| <code>name</code> is neither a string nor <code>nil</code>, is empty or malformed, or names a whole snapshot, a whole catalog, a file or an unknown domain, as <code>&quot;snap:v1&quot;</code> and <code>&quot;rom:&quot;</code> do.
 | —
 |}
 
@@ -7182,7 +7185,7 @@ Parameters:
 ! Description
 |-
 | <code>query?</code>
-| <code>string | table | function</code>
+| <code>string &#124; table &#124; function</code>
 | <code>nil</code>
 | Text to find in the names, a catalog such as <code>&quot;rom:&quot;</code>, an options table (<code>domain</code>, <code>filter</code>, <code>info</code>), or a function that accepts or rejects each record.
 |}
@@ -7198,7 +7201,7 @@ Returns:
 |-
 | 1
 | <code>names</code>
-| <code>string[] | table[]</code>
+| <code>string[] &#124; table[]</code>
 | Project names, or information records with <code>info = true</code>.
 |}
 
@@ -7500,7 +7503,7 @@ Returns:
 | 1
 | <code>result</code>
 | <code>table?</code>
-| <code>{ scope = &quot;project&quot;, project = string, changed = boolean, snapshot = &quot;snap:last&quot; | nil }</code>; an unchanged project gives <code>changed = false</code> and <code>snapshot = nil</code>. <code>nil</code> on refusal.
+| <code>{ scope = &quot;project&quot;, project = string, changed = boolean, snapshot = &quot;snap:last&quot; &#124; nil }</code>; an unchanged project gives <code>changed = false</code> and <code>snapshot = nil</code>. <code>nil</code> on refusal.
 |-
 | 2
 | <code>message</code>
@@ -7577,7 +7580,7 @@ Returns:
 | 1
 | <code>result</code>
 | <code>table?</code>
-| <code>{ scope = &quot;file&quot;, project = string, file = string, changed = boolean, snapshot = &quot;snap:last&quot; | nil }</code>, or <code>nil</code> on refusal.
+| <code>{ scope = &quot;file&quot;, project = string, file = string, changed = boolean, snapshot = &quot;snap:last&quot; &#124; nil }</code>, or <code>nil</code> on refusal.
 |-
 | 2
 | <code>message</code>
@@ -7640,7 +7643,7 @@ Parameters:
 | Project name or address, given only in the two-argument form.
 |-
 | <code>selection</code>
-| <code>string[] | string | function</code>
+| <code>string[] &#124; string &#124; function</code>
 | —
 | Text to find in the names, a list of names, or a function that accepts or rejects each record.
 |}
@@ -7657,7 +7660,7 @@ Returns:
 | 1
 | <code>result</code>
 | <code>table?</code>
-| <code>{ scope = &quot;files&quot;, project = string, resetfiles = string[], snapshot = &quot;snap:last&quot; | nil }</code>, or <code>nil</code> on refusal.
+| <code>{ scope = &quot;files&quot;, project = string, resetfiles = string[], snapshot = &quot;snap:last&quot; &#124; nil }</code>, or <code>nil</code> on refusal.
 |-
 | 2
 | <code>message</code>
@@ -7715,7 +7718,7 @@ Parameters:
 ! Description
 |-
 | <code>selection</code>
-| <code>string[] | string | function</code>
+| <code>string[] &#124; string &#124; function</code>
 | —
 | Text to find in the names, a list of names, or a function that accepts or rejects each record.
 |}
@@ -7732,7 +7735,7 @@ Returns:
 | 1
 | <code>result</code>
 | <code>table?</code>
-| <code>{ scope = &quot;projects&quot;, resetprojects = string[], snapshot = &quot;snap:last&quot; | nil }</code>; the list names each changed project once. <code>nil</code> on refusal.
+| <code>{ scope = &quot;projects&quot;, resetprojects = string[], snapshot = &quot;snap:last&quot; &#124; nil }</code>; the list names each changed project once. <code>nil</code> on refusal.
 |-
 | 2
 | <code>message</code>
@@ -7887,7 +7890,7 @@ Returns:
 | 1
 | <code>result</code>
 | <code>table?</code>
-| <code>{ restoredfrom = string, restoredprojects = string[], safetysnapshot = &quot;snap:last&quot; | nil }</code>, or <code>nil</code> on refusal.
+| <code>{ restoredfrom = string, restoredprojects = string[], safetysnapshot = &quot;snap:last&quot; &#124; nil }</code>, or <code>nil</code> on refusal.
 |-
 | 2
 | <code>message</code>
@@ -8049,7 +8052,7 @@ Failures:
 |-
 | <code>invalid-argument</code>
 | <code>raises</code>
-| <code>address</code> or <code>entry</code> is not a string, is malformed, or <code>address</code> names a file; or a program calls <code>run</code> without naming its project.
+| <code>address</code> or <code>entry</code> is neither a string nor <code>nil</code>, is malformed, or <code>address</code> names a file; or a program calls <code>run</code> without naming its project.
 | —
 |}
 
@@ -8191,7 +8194,7 @@ Parameters:
 ! Description
 |-
 | <code>query?</code>
-| <code>string | table</code>
+| <code>string &#124; table</code>
 | <code>nil</code>
 | Text to find in the names, or an options table (<code>filter</code>, <code>info</code>).
 |}
@@ -8207,7 +8210,7 @@ Returns:
 |-
 | 1
 | <code>list</code>
-| <code>string[] | table[]</code>
+| <code>string[] &#124; table[]</code>
 | Snapshot addresses, or records with <code>info = true</code>.
 |}
 
@@ -8247,7 +8250,7 @@ Parameters:
 ! Description
 |-
 | <code>project?</code>
-| <code>string | table</code>
+| <code>string &#124; table</code>
 | the open project
 | Project name or address, or <code>{ domain = &quot;workspace&quot; }</code>.
 |}
@@ -8264,7 +8267,7 @@ Returns:
 | 1
 | <code>summary</code>
 | <code>table</code>
-| <code>{ name = string, state = &quot;unmodified&quot; | &quot;modified&quot; | &quot;custom&quot; | nil, origin = string | nil, changedfiles = string[] }</code>.
+| <code>{ name = string, state = &quot;unmodified&quot; &#124; &quot;modified&quot; &#124; &quot;custom&quot; &#124; nil, origin = string &#124; nil, changedfiles = string[] }</code>.
 |}
 
 Failures:
@@ -8440,7 +8443,7 @@ Parameters:
 ! Description
 |-
 | <code>s</code>
-| <code>string | string[]</code>
+| <code>string &#124; string[]</code>
 | —
 | Text string or array of strings to split on newlines.
 |}
@@ -9665,7 +9668,7 @@ Parameters:
 | Destination filename inside the open project.
 |-
 | <code>content</code>
-| <code>string | string[]</code>
+| <code>string &#124; string[]</code>
 | —
 | Text string or sequence of line strings to write.
 |}
@@ -9737,47 +9740,47 @@ Fields:
 ! Description
 |-
 | <code>textsubmitted?</code>
-| <code>fun(text: string) | false</code>
+| <code>fun(text: string) &#124; false</code>
 | initial: <code>nil</code>
-| Called after validation and submit disposal with the submitted text.
+| Called with the accepted text once every step that is set has passed and the submit flags are applied.
 |-
 | <code>limitreached?</code>
-| <code>fun(dir: InputLimitDirection, scope: InputLimitScope) | false</code>
+| <code>fun(dir: InputLimitDirection, scope: InputLimitScope) &#124; false</code>
 | —
 | Called when cursor navigation reaches a line or widget boundary (starts as a no-op function).
 |-
 | <code>validator?</code>
-| <code>InputValidator | false</code>
+| <code>InputValidator &#124; false</code>
 | initial: <code>nil</code>
-| Gates submission on non-empty input.
+| Checks the form of every submitted draft, an empty one included.
 |-
 | <code>highlighter?</code>
-| <code>InputHighlighter | false</code>
+| <code>InputHighlighter &#124; false</code>
 | initial: <code>nil</code>
 | Colors draft lines for display only.
 |-
 | <code>formatter?</code>
-| <code>(fun(lines: string[]): string[]) | false</code>
+| <code>(fun(lines: string[]): string[]) &#124; false</code>
 | initial: <code>nil</code>
-| Runs on Enter after the validator; returns the canonical form of the lines, or the same lines when it cannot format them.
+| Runs on Enter after the validator, when one is set; returns the canonical form of the lines, or the same lines when it cannot format them.
 |-
 | <code>guard?</code>
-| <code>InputValidator | false</code>
+| <code>InputValidator &#124; false</code>
 | initial: <code>nil</code>
-| Runs last on Enter, on the formatted lines; returns <code>true</code>, or <code>false</code> and at least one error, to refuse a text your program's rules or its present state do not allow.
+| Runs last on Enter, on the formatted lines, or on the draft's lines when no formatter is set; returns <code>true</code>, or <code>false</code> and at least one error, to refuse a text your program's rules or its present state do not allow.
 |-
 | <code>aftersubmit?</code>
-| <code>fun(text: string) | false</code>
+| <code>fun(text: string) &#124; false</code>
 | —
 | Runs last after a successful submit and disposal (starts as a no-op function).
 |-
 | <code>beforecancel?</code>
-| <code>(fun(text: string): boolean?) | false</code>
+| <code>(fun(text: string): boolean?) &#124; false</code>
 | initial: <code>nil</code>
 | Runs first on Escape; a truthy return vetoes cancel disposal and <code>aftercancel</code>.
 |-
 | <code>aftercancel?</code>
-| <code>fun(text: string) | false</code>
+| <code>fun(text: string) &#124; false</code>
 | —
 | Runs after Escape disposal with the draft that was cancelled (starts as a no-op function).
 |}
@@ -9799,42 +9802,42 @@ Fields:
 ! Description
 |-
 | <code>prompt?</code>
-| <code>string | false</code>
+| <code>string &#124; false</code>
 | —
 | Label shown in the widget status line (<code>&quot;&quot;</code> for empty; <code>false</code> restores the default).
 |-
 | <code>maxrows?</code>
-| <code>integer | false</code>
+| <code>integer &#124; false</code>
 | <code>14</code>
 | Maximum visible rows (whole number from <code>1</code> to <code>14</code>, or <code>false</code> to restore <code>14</code>).
 |-
 | <code>highlighter?</code>
-| <code>InputHighlighter | false</code>
+| <code>InputHighlighter &#124; false</code>
 | —
 | Syntax highlighter function, or <code>false</code> to unset.
 |-
 | <code>validator?</code>
-| <code>InputValidator | false</code>
+| <code>InputValidator &#124; false</code>
 | —
 | Whole-widget validator function, or <code>false</code> to unset.
 |-
 | <code>formatter?</code>
-| <code>(fun(lines: string[]): string[]) | false</code>
+| <code>(fun(lines: string[]): string[]) &#124; false</code>
 | —
-| Formatter that returns the canonical form of the validated lines, such as <code>compy.syntax.formatLua</code>, or <code>false</code> to unset.
+| Formatter that returns the canonical form of the lines, such as <code>compy.syntax.formatLua</code>, or <code>false</code> to unset.
 |-
 | <code>guard?</code>
-| <code>InputValidator | false</code>
+| <code>InputValidator &#124; false</code>
 | —
-| Check of the formatted lines against your program's rules and its present state, or <code>false</code> to unset.
+| Check of the lines, formatted when a formatter is set, against your program's rules and its present state, or <code>false</code> to unset.
 |-
 | <code>textsubmitted?</code>
-| <code>fun(text: string) | false</code>
+| <code>fun(text: string) &#124; false</code>
 | —
-| Called after validation with submitted text joined by <code>&quot;\n&quot;</code>, or <code>false</code> to unset.
+| Called with the accepted text, joined by <code>&quot;\n&quot;</code>, once every step that is set has passed, or <code>false</code> to unset.
 |-
 | <code>limitreached?</code>
-| <code>fun(dir: InputLimitDirection, scope: InputLimitScope) | false</code>
+| <code>fun(dir: InputLimitDirection, scope: InputLimitScope) &#124; false</code>
 | —
 | Called when cursor movement hits an edge, or <code>false</code> to unset.
 |-
@@ -10160,12 +10163,12 @@ Fields:
 ! Description
 |-
 | <code>text?</code>
-| <code>string | string[] | false</code>
+| <code>string &#124; string[] &#124; false</code>
 | —
 | Initial draft content as one string or a dense array of line strings (<code>false</code> leaves current content unchanged; <code>&quot;&quot;</code> clears it).
 |-
 | <code>cursor?</code>
-| <code>InputCursor | false</code>
+| <code>InputCursor &#124; false</code>
 | —
 | Initial 1-based <code>{ line, col }</code> caret position applied after <code>text</code> (out-of-range coordinates clamp; <code>false</code> seats none).
 |-
@@ -10180,7 +10183,7 @@ Fields:
 <span id="inputvalidator-alias"></span>
 ====== <code>InputValidator</code> (alias) ======
 
-Whole-widget validator gating submission. Returns <code>true</code> to accept, or <code>false, errors</code> to reject and display the first failure while keeping the draft intact.
+Whole-widget validator gating submission. Returns <code>true</code> to accept, or <code>false, errors</code>, with at least one error, to reject and display the first failure while keeping the draft intact.
 
 <syntaxhighlight lang="lua">---@alias InputValidator fun(lines: string[]): boolean, ValidationError[]?</syntaxhighlight>
 <span id="compy-ide-ide-console-type-linefilter"></span><span id="compy-ide-ide-project-type-linefilter"></span>
@@ -10390,7 +10393,7 @@ Per-line, per-character palette index map returned by a widget highlighter. Each
 <span id="validationerror-class"></span>
 ====== <code>ValidationError</code> (class) ======
 
-Positioned validation failure returned in a list by a whole-widget validator.
+Validation failure returned in a list by a whole-widget validator or guard. <code>l</code> and <code>c</code> are optional and come together: with both the error is positioned, with neither it is not.
 
 Fields:
 
@@ -10408,13 +10411,13 @@ Fields:
 |-
 | <code>c?</code>
 | <code>integer</code>
-| <code>1</code>
-| 1-based offending character column.
+| —
+| 1-based offending character column, given together with <code>l</code>.
 |-
 | <code>l?</code>
 | <code>integer</code>
-| <code>1</code>
-| 1-based offending line number.
+| —
+| 1-based offending line number, given together with <code>c</code>.
 |}
 
 -----
@@ -16221,7 +16224,7 @@ Returns:
 |-
 | 1
 | <code>data</code>
-| <code>string | false | nil</code>
+| <code>string &#124; false &#124; nil</code>
 | Received bytes, <code>nil</code> if nothing ready, or <code>false</code> if the link ended.
 |-
 | 2
@@ -17685,7 +17688,7 @@ Fields:
 | Image height in pixels.
 |-
 | <code>data</code>
-| <code>string | integer[]</code>
+| <code>string &#124; integer[]</code>
 | —
 | Pixel values row by row: either a binary string with one byte per pixel (as returned by <code>microbit.display.screenShot</code>) or an array of integers (<code>0</code>–<code>255</code>). Pixels beyond the end of a shorter string or array remain <code>0</code> (off).
 |}
@@ -18875,7 +18878,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasyBackdropColor | string</code>
+| <code>EasyBackdropColor &#124; string</code>
 | <code>&quot;black&quot;</code>
 | Backdrop color from <code>BACKDROPS</code> (case-insensitive; default <code>&quot;black&quot;</code>).
 |}
@@ -18904,7 +18907,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasyFoodName | string</code>
+| <code>EasyFoodName &#124; string</code>
 | <code>&quot;star&quot;</code>
 | Food name from <code>FOODS</code> (case-insensitive; default <code>&quot;star&quot;</code>).
 |}
@@ -18934,7 +18937,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasyHeroName | string</code>
+| <code>EasyHeroName &#124; string</code>
 | <code>&quot;cat&quot;</code>
 | Hero name from <code>HEROES</code> (case-insensitive; default <code>&quot;cat&quot;</code>).
 |}
@@ -18960,7 +18963,7 @@ Parameters:
 ! Description
 |-
 | <code>count?</code>
-| <code>number | string</code>
+| <code>number &#124; string</code>
 | <code>10</code>
 | Number or numeric string clamped to <code>1</code>..<code>40</code> (default <code>10</code>).
 |}
@@ -18989,7 +18992,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasySpeedName | string</code>
+| <code>EasySpeedName &#124; string</code>
 | <code>&quot;walk&quot;</code>
 | Speed name from <code>SPEEDS</code>: <code>&quot;slow&quot;</code>, <code>&quot;walk&quot;</code>, or <code>&quot;fast&quot;</code> (case-insensitive; default <code>&quot;walk&quot;</code>).
 |}
@@ -19256,7 +19259,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasyBackdropColor | string</code>
+| <code>EasyBackdropColor &#124; string</code>
 | <code>&quot;black&quot;</code>
 | Backdrop color from <code>BACKDROPS</code> (case-insensitive; default <code>&quot;black&quot;</code>).
 |}
@@ -19286,7 +19289,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasyFoodName | string</code>
+| <code>EasyFoodName &#124; string</code>
 | <code>&quot;star&quot;</code>
 | Food name from <code>FOODS</code> (case-insensitive; default <code>&quot;star&quot;</code>).
 |}
@@ -19317,7 +19320,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasyHeroName | string</code>
+| <code>EasyHeroName &#124; string</code>
 | <code>&quot;cat&quot;</code>
 | Hero name from <code>HEROES</code> (case-insensitive; default <code>&quot;cat&quot;</code>).
 |}
@@ -19344,7 +19347,7 @@ Parameters:
 ! Description
 |-
 | <code>count?</code>
-| <code>number | string</code>
+| <code>number &#124; string</code>
 | <code>10</code>
 | Number or numeric string clamped to <code>1</code>..<code>40</code> (default <code>10</code>).
 |}
@@ -19374,7 +19377,7 @@ Parameters:
 ! Description
 |-
 | <code>name?</code>
-| <code>EasySpeedName | string</code>
+| <code>EasySpeedName &#124; string</code>
 | <code>&quot;walk&quot;</code>
 | Speed name from <code>SPEEDS</code>: <code>&quot;slow&quot;</code>, <code>&quot;walk&quot;</code>, or <code>&quot;fast&quot;</code> (case-insensitive; default <code>&quot;walk&quot;</code>).
 |}

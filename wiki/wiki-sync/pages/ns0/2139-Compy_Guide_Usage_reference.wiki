@@ -47,7 +47,7 @@ To ask which project is open, type at the prompt:
 * '''<code>status()</code>''': Prints where the open project comes from and which of its files you changed.
 * '''<code>fs()</code>''': Lists the files of the open project.
 
-'''Names and copies.''' <code>projects()</code> names projects, and <code>project()</code> names the copy the calling code runs from. A program that calls <code>project()</code> gets the bare name of your copy on the project card, such as <code>maze</code>, which is the name <code>projects()</code> lists. During a run from a read-only copy it gets that copy’s address, such as <code>rom:pong3d</code>, while <code>projects()</code> still lists <code>pong3d</code>. <code>project(project())</code> gives the full address in both cases, such as <code>workspace:maze</code>.
+'''Names and copies.''' <code>projects()</code> names projects, and <code>project()</code> names the copy the calling code runs from. A program that calls <code>project()</code> gets the bare name of your copy on the project card, such as <code>maze</code>, which is the name <code>projects()</code> lists. During a run from the built-in <code>rom:pong3d</code> it gets <code>rom:pong3d</code>, as you do at the prompt while that run is paused, and <code>projects()</code> still lists <code>pong3d</code>. With no project card that can be used, it gets the address of the read-only copy that is open. A name from <code>projects()</code> handed to <code>run</code> picks the first copy found, your copy before the built-in one; the answer of <code>project()</code> runs the same copy again.
 
 The console keeps the last 1,000 rows that scroll off the top of its output:
 
@@ -138,7 +138,7 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 ** <kbd>Ctrl</kbd>+<kbd>Delete</kbd> ''(<code>browsing</code>)'': Cut the highlighted block into the field.
 ** <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd> ''(<code>browsing</code> or <code>inserting</code>)'': Move the highlighted block up or down.
 ** <kbd>Alt</kbd>+<kbd>F</kbd> ''(<code>browsing</code>)'': Format the whole Lua file.
-* '''Field editing &amp; selection''' (same in the editor, the console, and program input fields): <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo; <kbd>Ctrl</kbd>+<kbd>Backspace</kbd> or <kbd>Ctrl</kbd>+<kbd>W</kbd> deletes a word; <kbd>Ctrl</kbd>+<kbd>K</kbd> deletes to end of line; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> moves the cursor’s line; <kbd>Shift</kbd>+movement, mouse drag, <kbd>Shift</kbd>+click, or double-click selects text (typing replaces it, <kbd>Backspace</kbd>/<kbd>Delete</kbd> removes it; there is no clipboard).
+* '''Field editing &amp; selection''' (same in the editor, the console, and program input fields): <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo; <kbd>Ctrl</kbd>+<kbd>Backspace</kbd> or <kbd>Ctrl</kbd>+<kbd>W</kbd> deletes a word; <kbd>Ctrl</kbd>+<kbd>K</kbd> deletes to end of line; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> moves the cursor’s line; <kbd>Shift</kbd>+movement, mouse drag, or <kbd>Shift</kbd>+click selects text, and a double-click selects the word under the pointer or, outside a word, only places the cursor (typing replaces a selection, <kbd>Backspace</kbd>/<kbd>Delete</kbd> removes it; there is no clipboard).
 
 -----
 
@@ -167,7 +167,8 @@ love.graphics.draw(love.graphics.newImage(photo), 0, 0)
 ** <kbd>Ctrl</kbd>+<kbd>Q</kbd>: Closes all open files and returns straight to the console.
 ** <kbd>Ctrl</kbd>+<kbd>T</kbd>: Runs <code>main.lua</code> of the open project.
 
-=== Restarting &amp; Resetting ===
+<span id="Restarting_&amp;_Resetting"></span>
+=== Restarting the Compy Console &amp; resetting a project ===
 
 * <code>clear()</code>: Stops any running program, clears its variables, handlers, sounds, the picture, and console output, and keeps all files and command history. <code>clearRuntime()</code> stops the program and clears its variables and handlers, and keeps the output and the picture.
 * <code>reset()</code>: Returns the open project’s saved work to its original, or removes a project of your own. A project that already matches its original stays as it is. When the reset replaces work of yours, Compy saves it in a safety snapshot first and prints the command that undoes the reset, such as <code>restore(&quot;snap:last&quot;)</code>; type the command it prints.

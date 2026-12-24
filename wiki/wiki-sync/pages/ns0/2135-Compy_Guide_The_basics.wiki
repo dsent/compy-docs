@@ -332,7 +332,7 @@ In <code>inserting</code> or <code>replacing</code>, '''Esc''' drops the edit an
 |-
 | Shift+movement / drag / double-click
 | field
-| Select text (typing replaces it; Backspace or Delete removes it).
+| Select text (typing replaces it; Backspace or Delete removes it). A double-click selects the word under the pointer; outside a word it only places the cursor.
 |-
 | Ctrl+L
 | console
