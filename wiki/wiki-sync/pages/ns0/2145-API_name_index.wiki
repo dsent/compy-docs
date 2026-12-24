@@ -3,7 +3,7 @@ __NOTOC__
 This index covers the API approved for the Compy Console ahead of its first
 release, and the draft API for micro:bit Lua, Easy, and Classroom Pack 1.
 Select a name to jump to its full reference entry below. The prompt and a
-running project use the same commands, each with variables of its own.
+running project use the same commands and share one Lua environment, which every run starts clean.
 
 '''[[#index-namespaces|Namespaces]] · [[#index-functions|Functions]] ·
 [[#index-callbacks|Callbacks]] · [[#index-aliases|Aliases]] ·
@@ -25,6 +25,7 @@ running project use the same commands, each with variables of its own.
 * [[#compy-ide-ide-project-global-compy-microbit|<code>compy.microbit</code>]]
 * [[#compy-ide-ide-project-global-compy-screen|<code>compy.screen</code>]]
 * [[#compy-ide-ide-project-global-compy-serial|<code>compy.serial</code>]]
+* [[#compy-ide-ide-project-global-compy-syntax|<code>compy.syntax</code>]]
 * [[#compy-ide-ide-project-global-compy-terminal|<code>compy.terminal</code>]]
 * [[#compy-ide-example-microbit-hex-module-hex|<code>hex</code>]]
 * [[#microbit-lua-board-prompt-global-io|<code>io</code>]]
@@ -2333,7 +2334,7 @@ Top-level Compy platform namespace. Assigning an unknown key on <code>compy</cod
 ====== <code>compy.answered</code> ======
 
 <syntaxhighlight lang="text">function compy.answered(answer?: string)</syntaxhighlight>
-Called when a question opened by <code>compy.ask</code> finishes. Receives the accepted string, after any formatting (lines joined with <code>&quot;\n&quot;</code>), on Enter, which is <code>&quot;&quot;</code> for an empty draft that passes the field's checks, or <code>nil</code> when an Escape is accepted. A <code>compy.input.callbacks.beforecancel</code> that returns a true value keeps the question open with its draft and cursor, and nothing is delivered. Widget settings are restored before this callback runs, so it may call <code>compy.ask</code> again for a follow-up question.
+Called when a question opened by <code>compy.ask</code> finishes. Receives the accepted string, after any formatting (lines joined with <code>&quot;\n&quot;</code>), on Enter, which is <code>&quot;&quot;</code> for an empty draft that passes the field's checks, unless a formatter changes it, or <code>nil</code> when an Escape is accepted. A <code>compy.input.callbacks.beforecancel</code> that returns a true value keeps the question open with its draft and cursor, and nothing is delivered. Widget settings are restored before this callback runs, so it may call <code>compy.ask</code> again for a follow-up question.
 
 Parameters:
 
@@ -3869,7 +3870,7 @@ Event dispatch order for every channel in <code>InputEventName</code>:
 
 In tiers 2 and 3, returning any truthy value consumes the event and stops further dispatch; returning <code>nil</code> or <code>false</code> lets it fall through.
 
-When you press Enter, the widget sends the draft through three steps in a fixed order, each when you set it: <code>validator(lines)</code>, then <code>formatter(lines)</code>, then <code>guard(lines)</code>. The validator checks the form of the text, the formatter returns its canonical form (or the same lines when it cannot format them), and the guard checks the result against your program's rules and its present state. The validator and the guard return <code>true</code>, or <code>false</code> and a list of at least one error. After either refusal the draft stays in the field and the first error shows; a draft the guard refuses stays in its canonical form when a formatter is set. A step that is not set is skipped. None of the three may change the lines it is given, the picture or your program's state; what a formatter returns must pass the validator and stay the same when formatted again. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. When the text is accepted, with or without a validator, the widget applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> with the accepted text, after any formatting, followed by <code>aftersubmit(text)</code>.
+When you press Enter, the widget sends the draft through three steps in a fixed order, each when you set it: <code>validator(lines)</code>, then <code>formatter(lines)</code>, then <code>guard(lines)</code>. The validator checks the form of the text, the formatter returns its canonical form (or the same lines when it cannot format them), and the guard checks the result against your program's rules and its present state. The validator and the guard return <code>true</code>, or <code>false</code> and a list of at least one error. After either refusal the draft stays in the field and the first error shows; a draft the guard refuses stays in its canonical form when a formatter is set. A step that is not set is skipped. A refusal ends the sequence, and the later steps do not run. Each step receives the lines as an array of strings with no newline characters, <code>{ &quot;&quot; }</code> for an empty draft, and a formatter returns the same shape. None of the three may change the lines it is given, the draft, the field (so none calls <code>clear</code>, <code>hide</code>, <code>show</code> or the like), the picture or your program's state; what a formatter returns must pass the validator and stay the same when formatted again. An empty draft is a submission like any other: a field with no validator, formatter or guard delivers <code>&quot;&quot;</code>. When the text is accepted, with or without a validator, the widget applies <code>clearonsubmit</code> and <code>hideonsubmit</code>, then calls <code>textsubmitted(text)</code> with the accepted text, after any formatting, followed by <code>aftersubmit(text)</code>.
 
 When you press Escape, the widget calls <code>beforecancel(text)</code>. A truthy return keeps the input open with its draft and cursor, applies neither <code>clearoncancel</code> nor <code>hideoncancel</code> and does not call <code>aftercancel</code>; <code>beforecancel</code> alone can veto Escape. Otherwise the Escape is accepted: the widget applies <code>clearoncancel</code> and <code>hideoncancel</code>, then calls <code>aftercancel(text)</code>.
 
@@ -5565,7 +5566,7 @@ Failures:
 ====== <code>edit</code> ======
 
 <syntaxhighlight lang="text">function edit(project?: string, name?: string) -> ok: true?, message: string?</syntaxhighlight>
-Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. One argument names a file of the open project; with two, the first names the project. The file opens at the top with its first block highlighted and the field empty, and End, pressed with an empty field, goes past the last block to append. A file of a read-only copy, as in <code>edit(&quot;rom:pong3d&quot;, &quot;main.lua&quot;)</code>, opens for reading only and leaves the open project selected. Otherwise the writable project the file belongs to becomes the open project: a built-in project named by its bare name is copied to the project card first, and the copy becomes the open project. A new filename in a project of yours opens an empty file, which Compy creates when you first submit text to it. <code>nil</code> in the file's place means <code>main.lua</code>, as in <code>edit(&quot;rom:pong3d&quot;, nil)</code>. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, an accepted <code>edit()</code> returns <code>true</code>. When the editor cannot admit the file, the call returns <code>nil</code> and a message and changes nothing. Calls from a running main loop or from <code>love.quit</code> have no effect.
+Open a project file in the block editor. With no filename, <code>edit()</code> opens <code>main.lua</code>. One argument names a file of the open project; with two, the first names the project. The file opens at the top with its first block highlighted and the field empty, and End, pressed with an empty field, goes past the last block to append. A file of a read-only copy, as in <code>edit(&quot;rom:pong3d&quot;, &quot;main.lua&quot;)</code>, opens for reading only and leaves the open project selected. Otherwise the writable project the file belongs to becomes the open project: a built-in project named by its bare name is copied to the project card first, and the copy becomes the open project; with no project card that can be written, its file opens for reading only. A new filename in a project of yours opens an empty file, which Compy creates when you first submit text to it. <code>nil</code> in the file's place means <code>main.lua</code>, as in <code>edit(&quot;rom:pong3d&quot;, nil)</code>. When an idle or paused program is live, opening the editor stops it and ends the calling line; from an idle console with no live program, an accepted <code>edit()</code> returns <code>true</code>. When the editor cannot admit the file, the call returns <code>nil</code> and a message and changes nothing. Calls from a running main loop or from <code>love.quit</code> have no effect.
 
 <syntaxhighlight lang="lua">edit()
 edit("helpers.lua")
@@ -7001,7 +7002,7 @@ Answer which project a name stands for. The call changes and prints nothing, and
 
 With no argument or <code>nil</code>, return what selects the copy the calling code runs from: the bare name of your copy on the project card, such as <code>&quot;maze&quot;</code>, or the full address of a read-only copy during a run from one, such as <code>&quot;rom:test&quot;</code>. With a name or an address, return the full address it stands for, or <code>nil</code> when there is no such project. <code>project(project())</code> is therefore the full address of the copy in use.
 
-<code>projects()</code> names projects, and <code>project()</code> names the copy the calling code runs from. For your copy on the project card the two agree: <code>project()</code> returns the bare name that <code>projects()</code> lists. A name from <code>projects()</code>, handed to <code>open</code>, <code>run</code> or a reset, picks the first copy found; the answer of <code>project()</code>, handed to <code>run</code>, runs the same copy again. During a run from <code>rom:test</code>, <code>projects()</code> still lists <code>&quot;test&quot;</code>.
+<code>projects()</code> names projects, and <code>project()</code> names the copy the calling code runs from. For your copy on the project card the two agree: <code>project()</code> returns the bare name that <code>projects()</code> lists. A name from <code>projects()</code>, handed to <code>open</code>, <code>run</code> or a reset, picks the first copy found; a program that hands the answer of <code>project()</code> to <code>run</code> runs the same copy again. During a run from <code>rom:test</code>, <code>projects()</code> still lists <code>&quot;test&quot;</code>.
 
 To open a project, use <code>open(name)</code>. To see the open project at the prompt, type <code>status()</code>.
 
@@ -7975,7 +7976,7 @@ Alias of [[#compy-ide-ide-project-global-resetfile|<code>resetFile</code>]] (sam
 ====== <code>run</code> ======
 
 <syntaxhighlight lang="text">function run(address?: string, entry?: string, ...: any) -> ok: nil, message: string</syntaxhighlight>
-Run an existing project from <code>main.lua</code> or an explicit entry file, starting from a clean execution environment and a blank picture canvas. <code>address</code> is a project name or address; a read-only address such as <code>&quot;rom:pong3d&quot;</code> or <code>&quot;snap:v1:maze&quot;</code> runs that copy and leaves the open project as it is. Typed at the prompt, an omitted or <code>nil</code> address means the open project. The name or <code>workspace:</code> address of another project opens that project, which is the open project afterward. A program that calls <code>run</code> names the project, and the new run replaces the program.
+Run an existing project from <code>main.lua</code> or an explicit entry file, starting from a clean execution environment and a blank picture canvas. <code>address</code> is a project name or address; a read-only address such as <code>&quot;rom:pong3d&quot;</code> or <code>&quot;snap:v1:maze&quot;</code> runs that copy and leaves the open project as it is. Typed at the prompt, an omitted or <code>nil</code> address means the open project. The name or <code>workspace:</code> address of another project opens that project, which is the open project afterward. With no project card that can be written, a built-in project named by its bare name runs directly from its read-only copy. A program that calls <code>run</code> names the project, and the new run replaces the program.
 
 The entry file receives the values after <code>entry</code> as Lua varargs: with <code>run(nil, &quot;emulate.lua&quot;, &quot;blink.lua&quot;, nil)</code>, <code>emulate.lua</code> can read <code>local filename, option = ...</code>. <code>select(&quot;#&quot;, ...)</code> counts every value, a trailing <code>nil</code> included, and a run with no extra values receives none. A table keeps its identity. Ctrl+R restarts the program from the same entry with the same values, and Ctrl+T in the editor starts <code>main.lua</code> with none.
 
@@ -8727,7 +8728,7 @@ Returns:
 | Wrapped lines.
 |}
 
-<span id="compy-ide-ide-console-global-syntax-formatlua"></span><span id="compy-ide-ide-project-global-syntax-formatlua"></span>
+<span id="compy-ide-ide-console-global-compy-syntax"></span><span id="compy-ide-ide-project-global-compy-syntax"></span><span id="compy-ide-ide-console-global-syntax-formatlua"></span><span id="compy-ide-ide-project-global-syntax-formatlua"></span>
 
 ====== <code>syntax.formatLua</code> ======
 
@@ -10183,7 +10184,7 @@ Fields:
 <span id="inputvalidator-alias"></span>
 ====== <code>InputValidator</code> (alias) ======
 
-Whole-widget validator gating submission. Returns <code>true</code> to accept, or <code>false, errors</code>, with at least one error, to reject and display the first failure while keeping the draft intact.
+Whole-widget validator gating submission. Returns <code>true</code> to accept, or <code>false, errors</code>, with at least one error, to reject and display the first failure; the text stays in the field, in its canonical form when a guard refuses a formatted text.
 
 <syntaxhighlight lang="lua">---@alias InputValidator fun(lines: string[]): boolean, ValidationError[]?</syntaxhighlight>
 <span id="compy-ide-ide-console-type-linefilter"></span><span id="compy-ide-ide-project-type-linefilter"></span>

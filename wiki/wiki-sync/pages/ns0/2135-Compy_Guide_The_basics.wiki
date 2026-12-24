@@ -132,7 +132,7 @@ fs()
 
 [[File:Compy-guide-inspect-contents.png|frame|The files in a program]]
 
-<code>edit()</code> opens <code>main.lua</code>, the file every program starts from. To read any other file, name it: <code>edit(&quot;core_render.lua&quot;)</code>.
+<code>edit()</code> opens <code>main.lua</code>, the file a program starts from unless you name another. To read any other file, name it: <code>edit(&quot;core_render.lua&quot;)</code>.
 
 '''A file opens at its first block.''' If you want to add code at the end, press '''End''' ('''Fn+→''') while the field is empty. '''Home''' ('''Fn+←''') takes you back to the first block.
 
